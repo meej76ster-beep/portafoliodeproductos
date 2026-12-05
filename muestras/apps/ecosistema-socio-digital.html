@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socio Digital - Ecosistema de Aprendizaje M-Learning</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para una UI moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdeLima: '#7ED321',
+                        amarilloDorado: '#F4B400',
+                        celesteTech: '#4FC3F7',
+                        magentaCreativa: '#C2188B',
+                        grisClaro: '#F5F5F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F5F5F5;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C2188B;
+            border-radius: 3px;
+        }
+        .step-active {
+            border-color: #7ED321;
+            background-color: #FFFFFF;
+        }
+        .step-completed {
+            border-color: #7ED321;
+            background-color: #7ED321;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-grisClaro text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            
+            <!-- Logo e Identidad -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-magentaCreativa flex items-center justify-center text-white font-black text-xl shadow-md shadow-magentaCreativa/20 shrink-0">
+                    S
+                </div>
+                <div>
+                    <h1 class="text-base md:text-lg font-bold text-gray-900 leading-tight">Socio Digital</h1>
+                    <p class="text-[10px] md:text-xs text-gray-500 font-medium">Programa de Gestión con IA • FATLA</p>
+                </div>
+            </div>
+            
+            <!-- Botón de Escape Seguro para Moodle (M-Learning Return) -->
+            <div class="flex items-center gap-3">
+                <a id="btn-moodle-return" href="https://epartnerclass.com/plataforma/course/view.php?id=16" target="_parent" class="bg-white border-2 border-magentaCreativa text-magentaCreativa hover:bg-magentaCreativa hover:text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm shrink-0">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Regresar al Curso</span>
+                </a>
+
+                <!-- Barra de Progreso Global (Visible en Tablets y PC) -->
+                <div class="hidden md:flex items-center gap-3 border-l pl-4 border-gray-200">
+                    <div class="text-right">
+                        <span class="text-[10px] text-gray-400 font-bold uppercase block tracking-wider leading-none">Mi Progreso</span>
+                        <span class="text-xs font-black text-gray-700" id="progress-text">0% Completado</span>
+                    </div>
+                    <div class="w-20 bg-gray-200 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-verdeLima h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Botón de Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-magentaCreativa focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal (Layout de Dos Columnas) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col md:flex-row gap-6">
+        
+        <!-- Navegación Lateral (Escritorio, Toggle en Móvil) -->
+        <aside id="sidebar" class="hidden md:block w-full md:w-64 shrink-0 space-y-2">
+            <nav class="space-y-1 bg-white p-3 rounded-2xl shadow-sm border border-gray-100">
+                <p class="px-3 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ecosistema</p>
+                
+                <button onclick="switchTab('ruta')" id="nav-ruta" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-gray-600 hover:bg-gray-50 hover:text-magentaCreativa">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>Ruta de Aprendizaje</span>
+                </button>
+                
+                <button onclick="switchTab('simulador')" id="nav-simulador" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-gray-600 hover:bg-gray-50 hover:text-magentaCreativa">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Simulador de Prompts</span>
+                    </div>
+                    <span class="bg-celesteTech/20 text-blue-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">PRO</span>
+                </button>
+
+                <button onclick="switchTab('comunidad')" id="nav-comunidad" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-gray-600 hover:bg-gray-50 hover:text-magentaCreativa">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Mural Comunidad</span>
+                </button>
+                
+                <button onclick="switchTab('admin')" id="nav-admin" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-gray-600 hover:bg-gray-50 hover:text-magentaCreativa">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>Configuración Admin</span>
+                </button>
+            </nav>
+
+            <!-- Card de Canal Tutor -->
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-4 shadow-sm border border-gray-800">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-celesteTech">Canal Tutor</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-verdeLima animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-300 mb-2">Las entregas se derivan automáticamente al número asignado:</p>
+                <div class="bg-gray-800/80 p-2.5 rounded-lg border border-gray-700/50 flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-verdeLima"></i>
+                    <span class="font-mono text-xs font-semibold text-white" id="whatsapp-sidebar-badge">+52 3781400468</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Dinámico Principal -->
+        <section class="flex-1 min-w-0 space-y-6">
+            
+            <!-- TABS MÓVILES (Solo visibles en dispositivos táctiles) -->
+            <div class="md:hidden flex overflow-x-auto gap-2 pb-2" id="mobile-tabs">
+                <button onclick="switchTab('ruta')" id="m-nav-ruta" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition shadow-sm bg-magentaCreativa text-white">
+                    📚 Mi Ruta
+                </button>
+                <button onclick="switchTab('simulador')" id="m-nav-simulador" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition shadow-sm bg-white text-gray-600 border border-gray-200">
+                    🛠️ Simulador
+                </button>
+                <button onclick="switchTab('comunidad')" id="m-nav-comunidad" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition shadow-sm bg-white text-gray-600 border border-gray-200">
+                    👥 Comunidad
+                </button>
+                <button onclick="switchTab('admin')" id="m-nav-admin" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition shadow-sm bg-white text-gray-600 border border-gray-200">
+                    ⚙️ Configurar
+                </button>
+            </div>
+
+            <!-- ================= TAB: RUTA DE APRENDIZAJE ================= -->
+            <div id="tab-ruta" class="tab-content space-y-6">
+                
+                <!-- Card Informativo -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col lg:flex-row gap-6 items-center">
+                    <div class="p-4 bg-magentaCreativa/10 rounded-2xl text-magentaCreativa shrink-0">
+                        <i data-lucide="sparkles" class="w-10 h-10"></i>
+                    </div>
+                    <div class="flex-1 text-center lg:text-left">
+                        <h2 class="text-xl font-bold text-gray-900 mb-1">¡Crea tu copiloto digital y prepárate para el cierre!</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed">Sigue la ruta pedagógica interactiva. Al completar cada desafío, marca la casilla correspondiente para actualizar tu panel y habilitar nuevas herramientas.</p>
+                    </div>
+                    <div class="shrink-0 bg-verdeLima/10 text-verdeLima text-xs font-bold px-3 py-1.5 rounded-full border border-verdeLima/20">
+                        Metodología PACIE
+                    </div>
+                </div>
+
+                <!-- Stepper de las 4 Semanas de Formación -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Semana 1 -->
+                    <div onclick="showModule(1)" id="step-card-1" class="bg-white p-4 rounded-2xl border-2 border-verdeLima shadow-sm cursor-pointer transition hover:shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Semana 1</span>
+                            <span id="step-badge-1" class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-[10px] font-bold"><i data-lucide="check" class="w-3 h-3 text-white hidden"></i></span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">Descubre tu reto</h3>
+                        <p class="text-xs text-gray-500 mt-1 truncate">Define la necesidad de tu GPT</p>
+                    </div>
+
+                    <!-- Semana 2 -->
+                    <div onclick="showModule(2)" id="step-card-2" class="bg-white p-4 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition hover:shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Semana 2</span>
+                            <span id="step-badge-2" class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-[10px] font-bold"><i data-lucide="check" class="w-3 h-3 text-white hidden"></i></span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">Crea y prueba</h3>
+                        <p class="text-xs text-gray-500 mt-1 truncate">Diseño del prompt maestro</p>
+                    </div>
+
+                    <!-- Semana 3 -->
+                    <div onclick="showModule(3)" id="step-card-3" class="bg-white p-4 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition hover:shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Semana 3</span>
+                            <span id="step-badge-3" class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-[10px] font-bold"><i data-lucide="check" class="w-3 h-3 text-white hidden"></i></span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">Integra y ajusta</h3>
+                        <p class="text-xs text-gray-500 mt-1 truncate">Uso en entornos reales</p>
+                    </div>
+
+                    <!-- Semana 4 -->
+                    <div onclick="showModule(4)" id="step-card-4" class="bg-white p-4 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition hover:shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Semana 4</span>
+                            <span id="step-badge-4" class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-[10px] font-bold"><i data-lucide="check" class="w-3 h-3 text-white hidden"></i></span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">Socializa y celebra</h3>
+                        <p class="text-xs text-gray-500 mt-1 truncate">Video de cierre y feedback</p>
+                    </div>
+                </div>
+
+                <!-- Visor Dinámico de Módulos -->
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-150 flex items-center justify-between" id="module-header-block">
+                        <div>
+                            <span class="text-xs font-bold text-magentaCreativa uppercase tracking-wider" id="module-week-text">Módulo 1 • Semana 1</span>
+                            <h3 class="text-lg font-black text-gray-900" id="module-title-text">Descubre tu reto y define tu GPT</h3>
+                        </div>
+                        <div class="shrink-0 flex items-center gap-2">
+                            <span class="text-xs text-gray-400 font-medium hidden md:inline">Estado del módulo</span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200" id="module-status-badge">Pendiente</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-6" id="module-body-content">
+                        <!-- Módulo 1 Content -->
+                        <div id="module-1" class="module-view space-y-6">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 space-y-4">
+                                    <h4 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="book-open" class="w-4 h-4 text-celesteTech"></i> Contenido Clave
+                                    </h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        Un **Socio Digital** (asistente de IA personalizado como GPT o Gem) utiliza prompts para automatizar procesos clave. A diferencia de un asistente tradicional reactivo, un **Agente de IA** cuenta con mayor grado de autonomía para encadenar tareas lógicas complejas sin necesidad de instrucciones continuas.
+                                    </p>
+                                    <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-3">
+                                        <h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider">🎯 Objetivos de esta etapa</h5>
+                                        <ul class="space-y-2 text-sm text-gray-600">
+                                            <li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-verdeLima mt-0.5"></i> Identificar una tarea repetitiva o tediosa en tu contexto educativo/organizacional.</li>
+                                            <li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-verdeLima mt-0.5"></i> Formular tu "reto GPT" en una única frase estructurada.</li>
+                                            <li class="flex items-start gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-verdeLima mt-0.5"></i> Darle un nombre memorable que represente su propósito corporativo.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100 space-y-4 shrink-0">
+                                    <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="check-square" class="w-4 h-4 text-magentaCreativa"></i> Check de Tareas
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t1-1" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(1, 1)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Presentar tu perfil y tu reto de automatización en el Foro Moodle.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t1-2" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(1, 2)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Capturar la pantalla de un GPT comercial y compartirla en WhatsApp.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t1-3" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(1, 3)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Definir el nombre y propósito usando la frase clave de FATLA.</span>
+                                        </label>
+                                    </div>
+                                    <div class="pt-2">
+                                        <button onclick="enviarMóduloWhatsApp(1)" class="w-full bg-verdeLima text-white font-bold py-2.5 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                                            <i data-lucide="send" class="w-4 h-4"></i> Enviar Reto al Tutor
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 2 Content -->
+                        <div id="module-2" class="module-view space-y-6 hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 space-y-4">
+                                    <h4 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="terminal" class="w-4 h-4 text-celesteTech"></i> Estructura del Prompt Maestro
+                                    </h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        El prompt maestro es la columna vertebral de tu socio digital. No diseñes a ciegas. Un prompt eficaz y controlado requiere estructurar meticulosamente el **Rol principal**, las **Tareas específicas**, el **Tono de comunicación** y definir con extrema claridad las **Restricciones y Límites** para mitigar alucinaciones de la IA.
+                                    </p>
+                                    <div class="p-4 bg-celesteTech/10 border border-celesteTech/20 rounded-2xl flex items-start gap-3">
+                                        <i data-lucide="info" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i>
+                                        <div class="text-xs text-gray-600 leading-relaxed">
+                                            <strong>Truco Pedagógico:</strong> Utiliza el <strong>Simulador de Prompts Maestro</strong> integrado en esta plataforma. Ve a la pestaña del simulador, configura el modelo, genera la instrucción y pruébala antes de cargarla en OpenAI o Gemini.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100 space-y-4 shrink-0">
+                                    <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="check-square" class="w-4 h-4 text-magentaCreativa"></i> Check de Tareas
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t2-1" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(2, 1)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Estructurar el Prompt Maestro utilizando los 4 elements de la plantilla.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t2-2" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(2, 2)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Cargar el Prompt en ChatGPT/Gemini y generar el enlace del GPT funcional.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t2-3" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(2, 3)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Enviar el enlace al grupo de WhatsApp para la evaluación de tus compañeros.</span>
+                                        </label>
+                                    </div>
+                                    <div class="pt-2">
+                                        <button onclick="enviarMóduloWhatsApp(2)" class="w-full bg-verdeLima text-white font-bold py-2.5 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                                            <i data-lucide="send" class="w-4 h-4"></i> Enviar Enlace GPT al Tutor
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 3 Content -->
+                        <div id="module-3" class="module-view space-y-6 hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 space-y-4">
+                                    <h4 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="smartphone" class="w-4 h-4 text-celesteTech"></i> Integración Real y Práctica
+                                    </h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        Llevar a tu socio digital al mundo real implica someterlo a pruebas auténticas. Ya sea automatizando la calificación de exámenes, redactando borradores administrativos o respondiendo consultas de alumnos. El objetivo de esta fase es recolectar **evidencia empírica** de rendimiento, identificar fallas de comportamiento y realizar el primer refinamiento del prompt original.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-3 text-xs">
+                                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                            <span class="font-bold block mb-1 text-gray-700">Evidencias Válidas:</span>
+                                            Captura de pantalla de la app, archivo descargado, o fragmento de texto generado.
+                                        </div>
+                                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                            <span class="font-bold block mb-1 text-gray-700">Refinamiento:</span>
+                                            Usa el feedback recibido para estructurar un nuevo bloque de límites del prompt.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100 space-y-4 shrink-0">
+                                    <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="check-square" class="w-4 h-4 text-magentaCreativa"></i> Check de Tareas
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t3-1" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(3, 1)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Planificar un escenario real de uso práctico de tu socio digital.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t3-2" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(3, 2)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Subir la captura de pantalla a la plataforma de entrega de Moodle.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t3-3" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(3, 3)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Compartir la estructura de ajuste de tu prompt en el grupo de WhatsApp.</span>
+                                        </label>
+                                    </div>
+                                    <div class="pt-2">
+                                        <button onclick="enviarMóduloWhatsApp(3)" class="w-full bg-verdeLima text-white font-bold py-2.5 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                                            <i data-lucide="send" class="w-4 h-4"></i> Enviar Evidencias al Tutor
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 4 Content -->
+                        <div id="module-4" class="module-view space-y-6 hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 space-y-4">
+                                    <h4 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="award" class="w-4 h-4 text-celesteTech"></i> Cierre y Evaluación Cruzada
+                                    </h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        ¡Has construido un Socio Digital real! En esta semana final de cierre, presentaremos las configuraciones en un video corto y celebraremos los logros del aprendizaje organizativo. Al evaluar a tus compañeros, destaca los aciertos constructivos y comparte un mensaje de despedida final.
+                                    </p>
+                                    <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-2">
+                                        <span class="text-xs font-bold text-gray-500 uppercase">📝 Estructura del Mensaje Final</span>
+                                        <p class="text-xs text-gray-600 leading-relaxed font-mono">
+                                            "Gracias a este curso ahora mi GPT me ayuda a [tarea]. ¡Nos vemos en la próxima aventura digital!"
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100 space-y-4 shrink-0">
+                                    <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="check-square" class="w-4 h-4 text-magentaCreativa"></i> Check de Tareas
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t4-1" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(4, 1)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Grabar y subir un video de demostración de tu GPT (máx. 2 min).</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t4-2" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(4, 2)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Evaluar a dos compañeros de clase usando la rúbrica e-learning.</span>
+                                        </label>
+                                        <label class="flex items-start gap-3 p-2 bg-white rounded-xl border border-gray-200 cursor-pointer hover:border-verdeLima transition">
+                                            <input type="checkbox" id="t4-3" class="mt-1 accent-verdeLima rounded shadow-sm" onchange="checkTask(4, 3)">
+                                            <span class="text-xs text-gray-600 leading-relaxed">Publicar tu mensaje de reflexión final ("Antes pensaba... Ahora sé...")</span>
+                                        </label>
+                                    </div>
+                                    <div class="pt-2">
+                                        <button onclick="enviarMóduloWhatsApp(4)" class="w-full bg-verdeLima text-white font-bold py-2.5 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                                            <i data-lucide="send" class="w-4 h-4"></i> Enviar Despedida al Tutor
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB: SIMULADOR DE PROMPTS ================= -->
+            <div id="tab-simulador" class="tab-content space-y-6 hidden">
+                
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-celesteTech"></i> Simulador de Prompts Maestro
+                    </h2>
+                    <p class="text-sm text-gray-500">Diseña de forma guiada el prompt de tu copiloto. Al completarlo, podrás interactuar con él en una ventana de pruebas simulada.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Formulario de Configuración -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-4">
+                        <h3 class="text-sm font-bold text-magentaCreativa uppercase tracking-wider mb-2">Ingredientes del Prompt</h3>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nombre de tu Socio Digital</label>
+                            <input id="p-nombre" type="text" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-celesteTech" placeholder="Ej: Profa Asistente o DocuBot">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">🛡️ Rol del Asistente (¿Quién es? Identidad)</label>
+                            <textarea id="p-rol" rows="3" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-celesteTech" placeholder="Ej: Eres un tutor experto en redacción científica para nivel de posgrado..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">🎯 Tarea Principal (¿Qué hará por ti?)</label>
+                            <textarea id="p-tarea" rows="3" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-celesteTech" placeholder="Ej: Ayudarme a revisar el estilo metodológico de las tesis e identificar fallas de diseño..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">🗣️ Tono de Comunicación (¿Cómo habla?)</label>
+                            <input id="p-tono" type="text" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-celesteTech" placeholder="Ej: Formal, académico pero empático y motivador">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">🛑 Límites y Estilo (¿Qué NO debe hacer?)</label>
+                            <textarea id="p-limites" rows="2" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-celesteTech" placeholder="Ej: No uses lenguaje demasiado técnico, no resuelvas la tarea completa del estudiante, mantén respuestas cortas..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Output del Prompt y Ventana de Prueba Directa -->
+                    <div class="space-y-6">
+                        
+                        <!-- Panel del Prompt Estructurado -->
+                        <div class="bg-gradient-to-br from-magentaCreativa to-purple-800 text-white rounded-3xl p-6 shadow-md border-0">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-celesteTech">Prompt Estructurado</h3>
+                                <button onclick="copiarPrompt()" class="p-1.5 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center gap-1.5 text-xs font-bold">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                                </button>
+                            </div>
+                            
+                            <div id="prompt-output" class="bg-black/25 rounded-2xl p-4 text-xs font-mono max-h-56 overflow-y-auto leading-relaxed custom-scrollbar whitespace-pre-line text-blue-100">
+                                Escribe los datos clave en el formulario de la izquierda para observar la renderización estructurada de tu prompt maestro.
+                            </div>
+
+                            <div class="mt-4 flex gap-2 flex-wrap">
+                                <button onclick="enviarPromptWhatsApp()" class="flex-1 min-w-[140px] bg-verdeLima text-white font-bold py-3 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="send" class="w-4 h-4"></i> WhatsApp
+                                </button>
+                                <button onclick="publicarMuralInterno()" class="flex-1 min-w-[140px] bg-white text-magentaCreativa font-bold py-3 px-4 rounded-xl text-xs hover:bg-gray-50 transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Publicar Mural
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat de Simulación -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-4">
+                            <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                                <i data-lucide="play" class="w-4 h-4 text-verdeLima"></i> Prueba de Interacción Local
+                            </h3>
+                            <p class="text-xs text-gray-400 leading-normal">Simula una conversación con tu nuevo socio digital configurado según tu prompt para validar su comportamiento antes de desplegarlo en OpenAI o Gemini.</p>
+                            
+                            <div id="sim-chat-box" class="h-44 bg-gray-50 rounded-2xl p-4 overflow-y-auto text-xs space-y-3 custom-scrollbar border border-gray-100">
+                                <div class="bg-white p-3 rounded-xl border border-gray-200">
+                                    <span class="font-bold text-magentaCreativa block mb-1" id="sim-agent-name">Tutor de IA</span>
+                                    <p class="text-gray-600">¡Hola! Escribe un mensaje de prueba para ver cómo me comporto basándome en el rol y el tono que programaste en tu prompt maestro.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <input id="sim-user-input" type="text" class="flex-1 p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-verdeLima" placeholder="Escribe tu mensaje de prueba...">
+                                <button onclick="enviarMensajeSimulado()" class="bg-magentaCreativa text-white p-3 rounded-xl hover:bg-opacity-90 transition">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= TAB: MURAL DE COMUNIDAD ================= -->
+            <div id="tab-comunidad" class="tab-content space-y-6 hidden">
+                
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+                            <i data-lucide="users" class="w-5 h-5 text-celesteTech"></i> Mural de Cierre Colaborativo
+                        </h2>
+                        <p class="text-sm text-gray-500">Observa cómo tus compañeros de FATLA diseñan y ajustan sus propios Socios Digitales para resolver necesidades reales.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="community-mural">
+                    <!-- Post 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-150 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-verdeLima/10 text-verdeLima text-[10px] font-bold px-2 py-0.5 rounded-full">Socio Activo</span>
+                            <span class="text-[10px] text-gray-400">Hace 2 horas</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">Profa Asistente • María Espinoza</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed font-mono bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            "Eres una tutora inteligente de IA encargada de realizar comentarios constructivos en tareas de redacción. Tu tono es empático e inspirador."
+                        </p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 border-t pt-3">
+                            <span class="flex items-center gap-1.5"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> 2 comentarios</span>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-150 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-celesteTech/10 text-blue-500 text-[10px] font-bold px-2 py-0.5 rounded-full">Socio Activo</span>
+                            <span class="text-[10px] text-gray-400">Hace 1 día</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-gray-900">DocuBot • Wilfredo Díaz</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed font-mono bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            "Eres un agente corporativo experto en analizar minutas de reuniones y resumirlas en 5 puntos de acción clave. Tu tono es directo."
+                        </p>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 border-t pt-3">
+                            <span class="flex items-center gap-1.5"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> 1 comentario</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB: CONFIGURACIÓN ADMIN ================= -->
+            <div id="tab-admin" class="tab-content space-y-6 hidden">
+                
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <i data-lucide="settings" class="w-5 h-5 text-celesteTech"></i> Configuración Administrativa
+                    </h2>
+                    <p class="text-sm text-gray-500">Ajusta los canales lógicos del ecosistema de aprendizaje, cambia los números de reporte o define el retorno dinámico a Moodle.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Configuración del Canal WhatsApp y Retorno a Moodle -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-4">
+                        <h3 class="text-sm font-bold text-magentaCreativa uppercase tracking-wider">Canal de Reporte e Integración</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Define el número de teléfono del tutor al que se enviarán los reportes y configura la URL para redirigir al curso principal.
+                        </p>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Número de WhatsApp (Sin espacios)</label>
+                            <input id="whatsapp-number-input" type="text" value="3781400468" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-magentaCreativa" placeholder="Ej: 3781400468">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Enlace de Retorno al Curso en Moodle</label>
+                            <input id="moodle-url-input" type="text" value="https://epartnerclass.com/plataforma/course/view.php?id=16" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-magentaCreativa" placeholder="Ej: https://aula.fatla.org/course/view.php?id=123">
+                        </div>
+
+                        <button onclick="guardarConfigAdmin()" class="w-full bg-magentaCreativa text-white font-bold py-3 px-4 rounded-xl text-xs hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="save" class="w-4 h-4"></i> Guardar Ajustes del Canal
+                        </button>
+                    </div>
+
+                    <!-- Reset de Progreso de Aprendizaje -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-4">
+                        <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider">Estado Pedagógico</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Si deseas repetir las actividades interactivas del taller, puedes reiniciar tus calificaciones y los checks completados en la ruta.
+                        </p>
+                        
+                        <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 flex items-start gap-3">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 shrink-0"></i>
+                            <span class="text-xs text-gray-600 leading-relaxed">
+                                <strong>Precaución:</strong> Esta acción borrará de la memoria de tu navegador los checks de los módulos actuales de forma inmediata.
+                            </span>
+                        </div>
+
+                        <button onclick="resetApp()" class="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-xl text-xs hover:bg-red-700 transition flex items-center justify-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Reiniciar Curso de Socio Digital
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Corporativo -->
+    <footer class="bg-white border-t border-gray-200 py-6 mt-12 text-center text-xs text-gray-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-bold mb-1 text-gray-500">© 2026 Programa de Experto en Gestión Empresarial con IA • FATLA</p>
+            <p>Ecosistema de M-Learning responsivo para la innovación y la capacitación tecnopedagógica corporativa.</p>
+        </div>
+    </footer>
+
+    <!-- Notificación Dinámica Tipo Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-gray-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg border border-gray-800 flex items-center gap-2 transition-transform duration-300 translate-y-24">
+        <i data-lucide="check-circle" class="w-4 h-4 text-verdeLima" id="toast-icon"></i>
+        <span id="toast-text">Notificación exitosa</span>
+    </div>
+
+    <!-- Script Principal de Control del Ecosistema -->
+    <script>
+        // Inicialización de Variables de Estado
+        let appState = {
+            progress: {
+                m1: [false, false, false],
+                m2: [false, false, false],
+                m3: [false, false, false],
+                m4: [false, false, false]
+            },
+            currentModule: 1,
+            whatsappNumber: "3781400468",
+            returnUrl: "https://epartnerclass.com/plataforma/course/view.php?id=16", // Inicializado con el ID exacto del aula de FATLA
+            promptConfig: {
+                nombre: "",
+                rol: "",
+                tarea: "",
+                tono: "",
+                limites: ""
+            }
+        };
+
+        // Carga Inicial en Document Ready
+        window.onload = function() {
+            // Rehidratación de estado desde el LocalStorage
+            if (localStorage.getItem('socioDigitalState')) {
+                appState = JSON.parse(localStorage.getItem('socioDigitalState'));
+                
+                // Evitamos que estados obsoletos vacíos o '#' pisen el link principal de FATLA
+                if(!appState.returnUrl || appState.returnUrl === "#") {
+                    appState.returnUrl = "https://epartnerclass.com/plataforma/course/view.php?id=16";
+                }
+
+                // Sincronizar inputs del DOM con estado rehidratado
+                document.getElementById('whatsapp-number-input').value = appState.whatsappNumber;
+                document.getElementById('moodle-url-input').value = appState.returnUrl;
+                document.getElementById('whatsapp-sidebar-badge').innerText = `+${appState.whatsappNumber}`;
+                document.getElementById('btn-moodle-return').setAttribute('href', appState.returnUrl);
+                
+                // Cargar valores del prompt si existen
+                if (appState.promptConfig) {
+                    document.getElementById('p-nombre').value = appState.promptConfig.nombre || "";
+                    document.getElementById('p-rol').value = appState.promptConfig.rol || "";
+                    document.getElementById('p-tarea').value = appState.promptConfig.tarea || "";
+                    document.getElementById('p-tono').value = appState.promptConfig.tono || "";
+                    document.getElementById('p-limites').value = appState.promptConfig.limites || "";
+                }
+            } else {
+                // Estado inicial predeterminado
+                document.getElementById('btn-moodle-return').setAttribute('href', appState.returnUrl);
+            }
+
+            // Sincronizar checkboxes de la UI
+            syncCheckboxes();
+            
+            // Inicialización de Iconos Lucide
+            lucide.createIcons();
+
+            // Sincronizar listeners de actualización de prompt
+            const promptInputs = ['p-nombre', 'p-rol', 'p-tarea', 'p-tono', 'p-limites'];
+            promptInputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', updatePromptOutput);
+            });
+
+            // Forzar renderizado inicial
+            updatePromptOutput();
+            updateProgressPercentage();
+            showModule(appState.currentModule);
+        };
+
+        // Cambio de Pestañas (Tab Controller)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            document.querySelectorAll('aside nav shrink-0 button, aside nav button').forEach(btn => {
+                btn.classList.remove('bg-gray-50', 'text-magentaCreativa');
+                btn.classList.add('text-gray-600');
+            });
+            document.querySelectorAll('#mobile-tabs button').forEach(btn => {
+                btn.classList.remove('bg-magentaCreativa', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600');
+                activeBtn.classList.add('bg-gray-50', 'text-magentaCreativa');
+            }
+
+            const activeMobileBtn = document.getElementById(`m-nav-${tabId}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                activeMobileBtn.classList.add('bg-magentaCreativa', 'text-white');
+            }
+        }
+
+        // Selección de Visualización de Módulos (Semana 1-4)
+        function showModule(moduleNum) {
+            appState.currentModule = moduleNum;
+            saveState();
+
+            document.querySelectorAll('.module-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`step-card-${i}`);
+                card.classList.remove('border-verdeLima');
+                card.classList.add('border-transparent');
+            }
+
+            document.getElementById(`module-${moduleNum}`).classList.remove('hidden');
+            document.getElementById(`step-card-${moduleNum}`).classList.add('border-verdeLima');
+
+            const titles = {
+                1: "Descubre tu reto y define tu GPT",
+                2: "Crea y prueba tu socio digital",
+                3: "Usa tu socio digital en una experiencia real",
+                4: "Socializa tu socio digital y celebra tu logro"
+            };
+            document.getElementById('module-week-text').innerText = `Módulo ${moduleNum} • Semana ${moduleNum}`;
+            document.getElementById('module-title-text').innerText = titles[moduleNum];
+
+            updateModuleStatusBadge(moduleNum);
+        }
+
+        // Guardar Estado
+        function saveState() {
+            localStorage.setItem('socioDigitalState', JSON.stringify(appState));
+        }
+
+        // Sincronizar Checks con la Interfaz de Usuario
+        function syncCheckboxes() {
+            for (let m = 1; m <= 4; m++) {
+                const modKey = `m${m}`;
+                for (let t = 1; t <= 3; t++) {
+                    const chk = document.getElementById(`t${m}-${t}`);
+                    if (chk) {
+                        chk.checked = appState.progress[modKey][t - 1];
+                    }
+                }
+                updateStepBadge(m);
+            }
+        }
+
+        // Manejo de clicks en Tareas
+        function checkTask(moduleNum, taskNum) {
+            const modKey = `m${moduleNum}`;
+            const chk = document.getElementById(`t${moduleNum}-${taskNum}`);
+            appState.progress[modKey][taskNum - 1] = chk.checked;
+            
+            saveState();
+            updateStepBadge(moduleNum);
+            updateModuleStatusBadge(moduleNum);
+            updateProgressPercentage();
+        }
+
+        // Actualizar visual del Stepper (Badge check de completados)
+        function updateStepBadge(moduleNum) {
+            const modKey = `m${moduleNum}`;
+            const completed = appState.progress[modKey].every(val => val === true);
+            const badge = document.getElementById(`step-badge-${moduleNum}`);
+            
+            if (completed) {
+                badge.className = "w-5 h-5 rounded-full bg-verdeLima flex items-center justify-center text-[10px] font-bold text-white border-2 border-verdeLima";
+                badge.innerHTML = '<i data-lucide="check" class="w-3 h-3 text-white"></i>';
+            } else {
+                badge.className = "w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center text-[10px] font-bold text-gray-400 bg-white";
+                badge.innerHTML = '';
+            }
+            lucide.createIcons();
+        }
+
+        // Actualizar el estado de progreso dentro del visor de módulo
+        function updateModuleStatusBadge(moduleNum) {
+            const modKey = `m${moduleNum}`;
+            const progressList = appState.progress[modKey];
+            const completedCount = progressList.filter(Boolean).length;
+            const badge = document.getElementById('module-status-badge');
+
+            if (completedCount === 3) {
+                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-green-50 text-green-600 border border-green-200";
+                badge.innerText = "Completado";
+            } else if (completedCount > 0) {
+                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200";
+                badge.innerText = `En Progreso (${completedCount}/3)`;
+            } else {
+                badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-gray-50 text-gray-500 border border-gray-200";
+                badge.innerText = "Pendiente";
+            }
+        }
+
+        // Calcular porcentaje global de progreso
+        function updateProgressPercentage() {
+            let totalTasks = 12; 
+            let completedTasks = 0;
+
+            for (let m = 1; m <= 4; m++) {
+                completedTasks += appState.progress[`m${m}`].filter(Boolean).length;
+            }
+
+            const percentage = Math.round((completedTasks / totalTasks) * 100);
+
+            document.getElementById('progress-text').innerText = `${percentage}% Completado`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        // Renderizador Dinámico de Salida del Prompt Maestro
+        function updatePromptOutput() {
+            const nombre = document.getElementById('p-nombre').value;
+            const rol = document.getElementById('p-rol').value;
+            const tarea = document.getElementById('p-tarea').value;
+            const tono = document.getElementById('p-tono').value;
+            const limites = document.getElementById('p-limites').value;
+
+            appState.promptConfig = { nombre, rol, tarea, tono, limites };
+            saveState();
+
+            document.getElementById('sim-agent-name').innerText = nombre || "Socio Digital";
+
+            if (!nombre && !rol && !tarea && !tono && !limites) {
+                document.getElementById('prompt-output').innerText = "Escribe los datos clave en el formulario de la izquierda para observar la renderización estructurada de tu prompt maestro.";
+                return;
+            }
+
+            let renderedPrompt = "";
+            if (nombre) renderedPrompt += `Identidad de la IA: ${nombre}\n\n`;
+            if (rol) renderedPrompt += `[ROL PRINCIPAL]\n${rol}\n\n`;
+            if (tarea) renderedPrompt += `[TAREA PRINCIPAL]\n${tarea}\n\n`;
+            if (tono) renderedPrompt += `[TONO DE COMUNICACIÓN]\n${tono}\n\n`;
+            if (limites) renderedPrompt += `[RESTRICCIONES Y LÍMITES]\n${limites}`;
+
+            document.getElementById('prompt-output').innerText = renderedPrompt;
+        }
+
+        // Copiar Prompt al portapapeles
+        function copiarPrompt() {
+            const textToCopy = document.getElementById('prompt-output').innerText;
+            if (textToCopy.startsWith("Escribe los datos")) {
+                showToast("Por favor crea instrucciones en el simulador.", "alert-triangle");
+                return;
+            }
+            
+            const el = document.createElement('textarea');
+            el.value = textToCopy;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("Prompt copiado al portapapeles con éxito", "check-circle");
+        }
+
+        // Simulación de interacción local de chat
+        function enviarMensajeSimulado() {
+            const userInputField = document.getElementById('sim-user-input');
+            const message = userInputField.value.trim();
+            if (!message) return;
+
+            const chatBox = document.getElementById('sim-chat-box');
+
+            const userBubble = document.createElement('div');
+            userBubble.className = "bg-celesteTech/10 p-3 rounded-xl border border-celesteTech/20 ml-6 text-right";
+            userBubble.innerHTML = `<span class="font-bold text-blue-700 block mb-1">Tú</span><p class="text-gray-700">${message}</p>`;
+            chatBox.appendChild(userBubble);
+
+            userInputField.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                const agentBubble = document.createElement('div');
+                agentBubble.className = "bg-white p-3 rounded-xl border border-gray-200 mr-6";
+                
+                const agentName = appState.promptConfig.nombre || "Socio Digital";
+                const rol = appState.promptConfig.rol ? `Actuando bajo el rol: "${appState.promptConfig.rol.slice(0, 50)}..."` : "Instrucción base cargada.";
+                const tono = appState.promptConfig.tono || "estándar";
+
+                let response = `[Simulación de Comportamiento]\n\n¡Entendido! Respondo a tu entrada con un estilo de comunicación: *${tono}*.\n\nReglas lógicas detectadas: \n- ${rol}\n- Respetando los límites de: "${appState.promptConfig.limites ? appState.promptConfig.limites.slice(0, 45) : 'Ninguno asignado'}..."\n\n¿Deseas probar esta configuración de prompt directamente en ChatGPT o compartirla por WhatsApp?`;
+
+                agentBubble.innerHTML = `<span class="font-bold text-magentaCreativa block mb-1">${agentName}</span><p class="text-gray-600 whitespace-pre-line leading-relaxed">${response}</p>`;
+                chatBox.appendChild(agentBubble);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+
+        // Publicar el prompt estructurado en el Mural de Comunidad local
+        function publicarMuralInterno() {
+            const promptTexto = document.getElementById('prompt-output').innerText;
+            if (promptTexto.startsWith("Escribe los datos")) {
+                showToast("Debes escribir parámetros en el prompt.", "alert-triangle");
+                return;
+            }
+
+            const mural = document.getElementById('community-mural');
+            const nombreSocio = appState.promptConfig.nombre || "Socio Digital";
+
+            const post = document.createElement('div');
+            post.className = "bg-white rounded-2xl p-5 border-2 border-magentaCreativa shadow-sm space-y-3 animate-fade-in";
+            post.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="bg-magentaCreativa/10 text-magentaCreativa text-[10px] font-bold px-2 py-0.5 rounded-full">¡Mi Publicación!</span>
+                    <span class="text-[10px] text-gray-400">Ahora mismo</span>
+                </div>
+                <h3 class="text-sm font-bold text-gray-900">${nombreSocio} • Alumno Integrado</h3>
+                <p class="text-xs text-gray-500 leading-relaxed font-mono bg-gray-50 p-3 rounded-xl border border-gray-100">${promptTexto.slice(0, 200)}...</p>
+                <div class="flex items-center gap-4 text-xs text-gray-400 border-t pt-3">
+                    <span class="flex items-center gap-1.5"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> 0 comentarios</span>
+                </div>
+            `;
+            mural.insertBefore(post, mural.firstChild);
+            lucide.createIcons();
+            
+            showToast("¡Prompt compartido en el mural de la clase!", "check-circle");
+            switchTab('comunidad');
+        }
+
+        // Envío del Prompt General por WhatsApp
+        function enviarPromptWhatsApp() {
+            const promptTexto = document.getElementById('prompt-output').innerText;
+            if (promptTexto.startsWith("Escribe los datos")) {
+                showToast("Por favor diseña tu prompt antes de compartir.", "alert-triangle");
+                return;
+            }
+
+            const mensaje = `*Entrega del Prompt Maestro* 🧠✨\n\n${promptTexto}`;
+            abrirWhatsApp(mensaje);
+        }
+
+        // Enviar Reporte de Completados de un módulo específico al Tutor
+        function enviarMóduloWhatsApp(moduleNum) {
+            const modKey = `m${moduleNum}`;
+            const tasks = appState.progress[modKey];
+            const completedCount = tasks.filter(Boolean).length;
+            const titles = {
+                1: "Reto Inicial de la Semana 1",
+                2: "Prompt Maestro de la Semana 2",
+                3: "Evidencias de Integración Real de la Semana 3",
+                4: "Entrega Final y Despedida"
+            };
+
+            let status = completedCount === 3 ? "✅ Completado" : "⚠️ En Progreso";
+            let mensaje = `*Reporte de Módulo de Aprendizaje - Semana ${moduleNum}*\n\n`;
+            mensaje += `*Actividad:* ${titles[moduleNum]}\n`;
+            mensaje += `*Estado Global:* ${status}\n`;
+            mensaje += `*Tareas Completadas:* ${completedCount}/3\n\n`;
+
+            if (moduleNum === 1 && appState.promptConfig.nombre) {
+                mensaje += `*Socio Digital:* ${appState.promptConfig.nombre}\n`;
+                mensaje += `*Reto Inicial:* ${appState.promptConfig.rol}\n`;
+            } else if (moduleNum === 2 && appState.promptConfig.rol) {
+                mensaje += `*Prompt Maestro:* \n${document.getElementById('prompt-output').innerText}\n`;
+            }
+
+            abrirWhatsApp(mensaje);
+        }
+
+        // Wrapper unificado para abrir WhatsApp
+        function abrirWhatsApp(mensaje) {
+            const encoded = encodeURIComponent(mensaje);
+            window.open(`https://api.whatsapp.com/send?phone=${appState.whatsappNumber}&text=${encoded}`, '_blank');
+        }
+
+        // Guardar configuración administrativa
+        function guardarConfigAdmin() {
+            const inputVal = document.getElementById('whatsapp-number-input').value.trim();
+            const urlVal = document.getElementById('moodle-url-input').value.trim();
+            const limpio = inputVal.replace(/\D/g, ''); 
+
+            if (limpio.length >= 10) {
+                appState.whatsappNumber = limpio;
+                appState.returnUrl = urlVal;
+                saveState();
+                
+                // Actualizar interfaz
+                document.getElementById('whatsapp-sidebar-badge').innerText = `+${limpio}`;
+                document.getElementById('btn-moodle-return').setAttribute('href', urlVal);
+                showToast("Configuración general guardada con éxito", "check-circle");
+            } else {
+                showToast("Número de WhatsApp inválido (min. 10 dígitos).", "alert-triangle");
+            }
+        }
+
+        // Reinicio completo de la aplicación (Local Storage)
+        function resetApp() {
+            localStorage.removeItem('socioDigitalState');
+            appState = {
+                progress: {
+                    m1: [false, false, false],
+                    m2: [false, false, false],
+                    m3: [false, false, false],
+                    m4: [false, false, false]
+                },
+                currentModule: 1,
+                whatsappNumber: "3781400468",
+                returnUrl: "https://epartnerclass.com/plataforma/course/view.php?id=16",
+                promptConfig: {
+                    nombre: "",
+                    rol: "",
+                    tarea: "",
+                    tono: "",
+                    limites: ""
+                }
+            };
+            saveState();
+            location.reload();
+        }
+
+        // Función para mostrar Toast Notifications
+        function showToast(text, iconName) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.innerText = text;
+            toastIcon.setAttribute('data-lucide', iconName);
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-24');
+            toast.classList.add('translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0');
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+        // Toggle del Menú Móvil
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

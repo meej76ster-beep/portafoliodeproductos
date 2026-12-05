@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defensa de Tesis | Modelo Operativo DAI — Reinaldo Rodríguez Habib</title>
+
+  <!--
+    ==========================================================================
+    ARQUITECTURA 100% AUTÓNOMA (ONLINE Y OFFLINE)
+    - Sin scripts externos, sin CDNs, sin fuentes externas ni imágenes remotas.
+    - Garantiza apariencia idéntica con o sin internet y carga instantánea en
+      equipos básicos, proyectores universitarios, tablets y teléfonos.
+    ==========================================================================
+  -->
+  <style>
+    /* ====================================================================== */
+    /* 1. RESET Y PALETA DE IDENTIDAD (PORTAFOLIO / CV REINALDO RODRÍGUEZ)    */
+    /* ====================================================================== */
+    :root {
+      --navy-950: #071124;
+      --navy-900: #0B1730;
+      --navy-800: #132446;
+      --navy-700: #1D355E;
+      --slate-pill: #2F466E;
+      --slate-hover: #3B5685;
+      --gold-300: #E8CC88;
+      --gold-400: #D8B45B;
+      --gold-500: #C5A059;
+      --gold-600: #9E7C3B;
+      --gold-bg: #FBF7EE;
+      --teal-700: #0F6A64;
+      --teal-bg: #EEF8F6;
+      --teal-border: #B7E1DA;
+      --danger-700: #9A3412;
+      --danger-bar: #B94A48;
+      --danger-bg: #FDF4F4;
+      --danger-border: #F2CFCF;
+      --bg-page: #F4F6FA;
+      --bg-soft: #F8FAFD;
+      --bg-blue-soft: #F4F7FC;
+      --card-bg: #FFFFFF;
+      --text-main: #1A2436;
+      --text-body: #243247;
+      --text-muted: #526178;
+      --text-light: #CBD7E8;
+      --text-subtle: #9FB2CD;
+      --border-soft: #DCE3EE;
+      --border-light: #E9EEF5;
+      --shadow-card: 0 8px 24px -10px rgba(11, 23, 48, 0.14);
+      --shadow-hover: 0 14px 32px -10px rgba(11, 23, 48, 0.22);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F4F6FA;
+      background-color: var(--bg-page);
+      color: #1A2436;
+      color: var(--text-main);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: Georgia, Cambria, 'Times New Roman', serif;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    .noscript-banner {
+      background-color: #9A3412;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ====================================================================== */
+    /* 2. UTILIDADES DE LAYOUT Y TIPOGRAFÍA (100% OFFLINE)                    */
+    /* ====================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .kicker-gold {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #C5A059;
+      color: var(--gold-500);
+    }
+
+    .kicker-light {
+      color: #E8CC88;
+      color: var(--gold-300);
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .text-justify {
+      text-align: justify;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flex-end-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flex-wrap-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2-tight {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .m-0 { margin: 0; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 10px; }
+    .mt-3 { margin-top: 14px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 10px; }
+    .mb-3 { margin-bottom: 14px; }
+
+    /* ====================================================================== */
+    /* 3. BARRA SUPERIOR STICKY Y BOTONES DE NAVEGACIÓN                       */
+    /* ====================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: #0B1730;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 4px 16px rgba(7, 17, 36, 0.25);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #C5A059;
+      background-color: #132446;
+      background-image: linear-gradient(145deg, #1D355E, #071124);
+      color: #E8CC88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #D8B45B;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background-color: #132446;
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: #D7E1F0;
+      padding: 9px 18px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .switch-btn:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .switch-btn.active {
+      background-color: #C5A059;
+      background-image: linear-gradient(135deg, #C5A059, #D8B45B);
+      color: #071124;
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(197, 160, 89, 0.35);
+    }
+
+    .action-pill {
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      background-color: #2F466E;
+      color: #F6DC8C;
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .action-pill:hover {
+      background-color: #3B5685;
+      color: #FFFFFF;
+      border-color: #E8CC88;
+    }
+
+    .action-pill-gold {
+      background-color: #C5A059;
+      color: #071124;
+      border-color: #E8CC88;
+      font-weight: 700;
+    }
+
+    .action-pill-gold:hover {
+      background-color: #D8B45B;
+      color: #071124;
+    }
+
+    .action-pill-sm {
+      padding: 6px 12px;
+      min-height: 32px;
+      font-size: 12px;
+    }
+
+    /* ====================================================================== */
+    /* 4. ENCABEZADO HERO                                                     */
+    /* ====================================================================== */
+    .hero-banner {
+      background-color: #0B1730;
+      background-image: linear-gradient(135deg, #071124 0%, #0B1730 58%, #132446 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid #C5A059;
+      padding-top: 24px;
+      padding-bottom: 52px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: #132446;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      color: #E8CC88;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34D399;
+      display: inline-block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-quote {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .hero-quote .highlight {
+      color: #E8CC88;
+    }
+
+    .hero-thesis-title {
+      margin: 14px 0 0 0;
+      font-size: 14.5px;
+      color: #CBD7E8;
+      line-height: 1.55;
+    }
+
+    .hero-thesis-title strong {
+      color: #FFFFFF;
+    }
+
+    .hero-meta-card {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .meta-lbl {
+      color: #9FB2CD;
+      font-size: 11.5px;
+    }
+
+    .meta-val {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-top: 1px;
+    }
+
+    .meta-note {
+      color: #D8B45B;
+      font-size: 11px;
+    }
+
+    .hero-meta-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ====================================================================== */
+    /* 5. KPI SPOTLIGHT Y TARJETAS EJECUTIVAS                                 */
+    /* ====================================================================== */
+    .main-wrap {
+      padding-top: 0;
+      padding-bottom: 48px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: -32px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .kpi-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE3EE;
+      border-top: 3px solid #C5A059;
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0B1730;
+      line-height: 1.1;
+    }
+
+    .kpi-value-danger { color: #9A3412; }
+    .kpi-value-teal { color: #0F6A64; }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #526178;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .exec-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE3EE;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .exec-card-compact {
+      padding: 16px 18px;
+    }
+
+    .card-accent-left {
+      border-left: 4px solid #0B1730;
+    }
+
+    .card-accent-gold {
+      border-left: 4px solid #C5A059;
+    }
+
+    .card-accent-top-gold {
+      border-top: 4px solid #C5A059;
+    }
+
+    .card-top-navy { border-top: 3px solid #0B1730; }
+    .card-top-blue { border-top: 3px solid #1D355E; }
+    .card-top-gold { border-top: 3px solid #C5A059; }
+    .card-top-teal { border-top: 3px solid #0F6A64; }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E9EEF5;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .gold-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #C5A059;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .card-heading {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0B1730;
+    }
+
+    .view-title {
+      margin: 2px 0 0 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0B1730;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #FBF7EE;
+      color: #9E7C3B;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      white-space: nowrap;
+    }
+
+    .badge-navy {
+      background-color: #EAF0F8;
+      color: #132446;
+      border-color: #C9D8EB;
+    }
+
+    .body-p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #243247;
+      line-height: 1.6;
+    }
+
+    .body-p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Cajas informativas internas */
+    .callout-soft {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #F4F7FC;
+      border-left: 3px solid #0B1730;
+      margin-bottom: 14px;
+    }
+
+    .callout-gold {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #FBF7EE;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+    }
+
+    .callout-box {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background-color: #F8FAFD;
+      border: 1px solid #E2E8F0;
+    }
+
+    .mini-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9E7C3B;
+      margin-bottom: 4px;
+    }
+
+    .mini-lbl-navy { color: #0B1730; }
+    .mini-lbl-danger { color: #9A3412; }
+    .mini-lbl-teal { color: #0F6A64; }
+
+    .mini-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0B1730;
+      line-height: 1.4;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #243247;
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .num-gold {
+      font-weight: 700;
+      color: #C5A059;
+      flex-shrink: 0;
+    }
+
+    .ref-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #243247;
+      line-height: 1.55;
+    }
+
+    .ref-list li {
+      margin-bottom: 9px;
+    }
+
+    .ref-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ====================================================================== */
+    /* 6. DIAGNÓSTICO INTERACTIVO (BARRAS APILADAS 100% CSS)                  */
+    /* ====================================================================== */
+    .dim-tab {
+      border: 1px solid #DCE3EE;
+      background-color: #F8FAFD;
+      color: #132446;
+      padding: 6px 13px;
+      min-height: 34px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dim-tab:hover, .dim-tab.active {
+      background-color: #0B1730;
+      color: #F6DC8C;
+      border-color: #0B1730;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #526178;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .bar-name {
+      font-weight: 600;
+      color: #0B1730;
+    }
+
+    .bar-nums {
+      font-size: 12px;
+      color: #526178;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background-color: #E8EEF6;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg-s { background-color: #0B1730; height: 100%; }
+    .bar-seg-av { background-color: #C5A059; height: 100%; }
+    .bar-seg-n { background-color: #B94A48; height: 100%; }
+
+    .diag-note {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #E9EEF5;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* ====================================================================== */
+    /* 7. TIMELINE Y FICHAS DE LAS 4 FASES OPERATIVAS                         */
+    /* ====================================================================== */
+    .phase-pill-card {
+      width: 100%;
+      text-align: left;
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE3EE;
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .phase-pill-card:hover {
+      border-color: #C5A059;
+    }
+
+    .phase-pill-card.active {
+      background-color: #0B1730;
+      background-image: linear-gradient(145deg, #0B1730, #132446);
+      border-color: #C5A059;
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -10px rgba(11, 23, 48, 0.5);
+    }
+
+    .phase-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9E7C3B;
+    }
+
+    .phase-kicker-teal { color: #0F6A64; }
+    .phase-pill-card.active .phase-kicker { color: #E8CC88; }
+
+    .phase-card-title {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0B1730;
+      margin-top: 4px;
+    }
+
+    .phase-pill-card.active .phase-card-title { color: #FFFFFF; }
+
+    .phase-card-sub {
+      font-size: 12px;
+      color: #526178;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .phase-pill-card.active .phase-card-sub { color: #D7E2F2; }
+
+    .phase-detail-panel {
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(197, 160, 89, 0.6);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .phase-detail-banner {
+      background-color: #0B1730;
+      background-image: linear-gradient(120deg, #0B1730 0%, #1D355E 100%);
+      color: #FFFFFF;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid #C5A059;
+    }
+
+    .phase-detail-title {
+      margin: 4px 0 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .phase-actors-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      color: #F6DC8C;
+    }
+
+    .phase-detail-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-box-neutral {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background-color: #F8FAFD;
+      border: 1px solid #DCE3EE;
+    }
+
+    .info-box-warn {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background-color: #FDF7EE;
+      border: 1px solid #EBD6AE;
+    }
+
+    .info-box-line {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE3EE;
+      border-left: 4px solid #0B1730;
+    }
+
+    .info-box-control {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background-color: #F4F7FC;
+      border: 1px solid #C9D8EB;
+    }
+
+    .info-box-smart {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background-color: #EEF8F6;
+      border: 1px solid #B7E1DA;
+    }
+
+    .box-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: #1A2436;
+      line-height: 1.5;
+    }
+
+    .box-text-teal {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #113D3A;
+      line-height: 1.5;
+    }
+
+    /* Comparativa Antes vs Después */
+    .compare-before {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background-color: #FDF4F4;
+      border: 1px solid #F2CFCF;
+    }
+
+    .compare-after {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background-color: #EEF8F6;
+      border: 1px solid #B7E1DA;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+
+    .bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tarjeta oscura de impacto y cierre */
+    .impact-dark-card {
+      background-color: #0B1730;
+      background-image: linear-gradient(135deg, #071124 0%, #132446 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .impact-lead {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      color: #FFFFFF;
+      line-height: 1.5;
+      margin: 0 0 12px 0;
+    }
+
+    .impact-sub {
+      font-size: 13.5px;
+      color: #CBD7E8;
+      line-height: 1.58;
+      margin: 0;
+    }
+
+    .impact-box-side {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+
+    /* ====================================================================== */
+    /* 8. PANELES DE VISTA, PIE DE PÁGINA, MODALES Y TOAST                    */
+    /* ====================================================================== */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid #DCE3EE;
+      background-color: #FFFFFF;
+      padding: 18px 0;
+      font-size: 12px;
+      color: #526178;
+    }
+
+    /* Modales (compatible sin 'inset') */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 60;
+      background-color: rgba(7, 17, 36, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .profile-modal {
+      width: 100%;
+      max-width: 780px;
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .profile-sidebar {
+      background-color: #0B1730;
+      color: #FFFFFF;
+      padding: 24px 20px;
+      border-right: 2px solid #C5A059;
+    }
+
+    .profile-avatar-lg {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid #C5A059;
+      background-color: #132446;
+      background-image: linear-gradient(145deg, #1E3563, #071124);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #E8CC88;
+    }
+
+    .profile-body {
+      padding: 24px;
+      color: #1A2436;
+    }
+
+    .contact-btn {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .contact-btn:hover {
+      background-color: rgba(197, 160, 89, 0.22);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #DCE3EE;
+      background-color: #FFFFFF;
+      color: #526178;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background-color: #F4F6FA;
+      color: #0B1730;
+    }
+
+    /* Modal de Impresión / Exportación */
+    .print-modal {
+      width: 100%;
+      max-width: 560px;
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .print-modal-head {
+      background-color: #0B1730;
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-bottom: 3px solid #C5A059;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .print-modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .print-option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #F8FAFD;
+      border: 1.5px solid #DCE3EE;
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .print-option-btn:hover {
+      border-color: #C5A059;
+      background-color: #FBF7EE;
+    }
+
+    .print-fallback-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #FDF7EE;
+      border: 1px solid #EBD6AE;
+      font-size: 12.5px;
+      color: #4A2525;
+      line-height: 1.5;
+    }
+
+    .print-fallback-box.show {
+      display: block;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background-color: #0B1730;
+      color: #FFFFFF;
+      border: 1px solid #C5A059;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(7, 17, 36, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* ====================================================================== */
+    /* 9. RESPONSIVO PARA TABLETS, PROYECTORES Y TELÉFONOS BÁSICOS            */
+    /* ====================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid, .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .profile-modal {
+        grid-template-columns: 1fr;
+      }
+      .profile-sidebar {
+        border-right: none;
+        border-bottom: 2px solid #C5A059;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .top-nav-inner {
+        justify-content: center;
+      }
+      .hero-quote {
+        font-size: 22px;
+      }
+      .hero-meta-grid, .kpi-grid, .grid-2, .grid-2-tight, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .exec-card {
+        padding: 16px;
+      }
+      .switch-btn {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ====================================================================== */
+    /* 10. ESTILOS DE IMPRESIÓN / PDF PROFESIONAL                             */
+    /* ====================================================================== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        font-size: 12px !important;
+      }
+      .top-nav, .no-print, .toast-box, .modal-backdrop {
+        display: none !important;
+      }
+      .hero-banner {
+        padding-top: 14px !important;
+        padding-bottom: 18px !important;
+      }
+      .kpi-grid {
+        margin-top: 14px !important;
+        margin-bottom: 16px !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+      .exec-card, .kpi-card, .phase-detail-panel, .impact-dark-card {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      body.print-all-views .view-panel {
+        display: block !important;
+      }
+      body.print-all-views #view-propuesta {
+        margin-top: 24px;
+        page-break-before: always;
+        break-before: page;
+      }
+      body.print-all-views #proposal-focus-container {
+        display: none !important;
+      }
+      body.print-all-views #proposal-matrix-container {
+        display: grid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      JavaScript está desactivado en este navegador. Active JavaScript para navegar entre el Póster Científico y la Propuesta Operativa.
+    </div>
+  </noscript>
+
+  <!-- ====================================================================== -->
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN                                           -->
+  <!-- ====================================================================== -->
+  <nav class="top-nav" aria-label="Navegación principal de defensa">
+    <div class="container top-nav-inner">
+      <!-- Identidad compacta de Reinaldo -->
+      <div class="brand-chip">
+        <div class="avatar-ring" aria-hidden="true">RR</div>
+        <div>
+          <div class="font-editorial brand-name">Reinaldo Andrés Rodríguez Habib</div>
+          <div class="brand-sub">Comercio Exterior · READIC-UNIR</div>
+        </div>
+      </div>
+
+      <!-- Selector Principal: Póster vs Propuesta -->
+      <div class="view-switcher" role="tablist" aria-label="Seleccionar vista del trabajo de grado">
+        <button type="button" id="tab-poster" class="switch-btn active" role="tab" aria-selected="true" onclick="switchView('poster')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="7" y1="8" x2="17" y2="8"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="7" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>Póster Científico</span>
+        </button>
+        <button type="button" id="tab-propuesta" class="switch-btn" role="tab" aria-selected="false" onclick="switchView('propuesta')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Propuesta Operativa</span>
+        </button>
+      </div>
+
+      <!-- Acciones rápidas -->
+      <div class="flex-wrap-gap no-print">
+        <button type="button" class="action-pill" onclick="openProfileModal()" title="Ver perfil y contacto del autor">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Perfil del Autor</span>
+        </button>
+        <button type="button" class="action-pill" onclick="openPrintModal()" title="Imprimir o guardar en PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Imprimir / PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================================================================== -->
+  <!-- ENCABEZADO HERO: FRASE CLAVE + FICHA ACADÉMICA                         -->
+  <!-- ====================================================================== -->
+  <header class="hero-banner">
+    <div class="container">
+      <div class="hero-top-row">
+        <span class="kicker-gold">Trabajo Especial de Grado · Socialización 3N-2026</span>
+        <span class="offline-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          100% Autónomo · Funciona sin internet
+        </span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="font-editorial hero-quote">
+            “De la gestión aduanera reactiva y sancionatoria a una <span class="highlight">gobernanza preventiva</span> en Maracaibo.”
+          </h1>
+          <p class="hero-thesis-title">
+            <strong>Título del TEG:</strong> Modelo operativo para optimizar el proceso de la Declaración Anticipada de Información (DAI) en la Aduana Principal de Maracaibo, Estado Zulia.
+          </p>
+        </div>
+
+        <div class="hero-meta-card">
+          <span class="kicker-gold kicker-light">Ficha de Defensa Académica</span>
+          <div class="hero-meta-grid">
+            <div>
+              <div class="meta-lbl">Autor</div>
+              <div class="meta-val">Reinaldo Rodríguez Habib</div>
+              <div class="meta-note">C.I. 32.375.992</div>
+            </div>
+            <div>
+              <div class="meta-lbl">Tutor Académico</div>
+              <div class="meta-val">Isbelia Ferrer</div>
+              <div class="meta-note">Escuela de Comercio Exterior</div>
+            </div>
+            <div>
+              <div class="meta-lbl">Institución</div>
+              <div class="meta-val">I.U.T. READIC-UNIR</div>
+            </div>
+            <div>
+              <div class="meta-lbl">Entorno y Plataforma</div>
+              <div class="meta-val">SENIAT · Bolipuertos · SIDUNEA</div>
+            </div>
+          </div>
+          <div class="hero-meta-actions no-print">
+            <button type="button" onclick="switchView('poster')" class="action-pill action-pill-sm">
+              Explorar Póster →
+            </button>
+            <button type="button" onclick="switchView('propuesta')" class="action-pill action-pill-sm">
+              Ver 4 Fases de la Propuesta →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                    -->
+  <!-- ====================================================================== -->
+  <main class="container main-wrap">
+
+    <!-- FRANJA DE 4 INDICADORES CLAVE DESTACADOS (KPI SPOTLIGHT) -->
+    <section class="kpi-grid" aria-label="Indicadores clave de la investigación">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-value">31,9%</span>
+          <span class="badge-tag">Diagnóstico</span>
+        </div>
+        <div class="kpi-label">Cumplimiento constante ("Siempre") de la DAI en el censo (n=12).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-value kpi-value-danger">79,2%</span>
+          <span class="badge-tag">Riesgo Fiscal</span>
+        </div>
+        <div class="kpi-label">Exposición de declarantes a multas de 50× tipo de cambio oficial BCV.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-value kpi-value-teal">-40%</span>
+          <span class="badge-tag badge-navy">Meta Fase III</span>
+        </div>
+        <div class="kpi-label">Reducción proyectada de asignaciones injustificadas a canal rojo.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-value kpi-value-teal">&lt; 48 h</span>
+          <span class="badge-tag badge-navy">Meta Fase IV</span>
+        </div>
+        <div class="kpi-label">Estadía portuaria objetivo con 75% de consenso interinstitucional.</div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VISTA 1: PÓSTER CIENTÍFICO INTERACTIVO                               -->
+    <!-- ==================================================================== -->
+    <section id="view-poster" class="view-panel active" role="tabpanel" aria-labelledby="tab-poster">
+      <div class="stack-gap">
+
+        <div class="flex-end-between">
+          <div>
+            <span class="kicker-gold">Vista 01 · Síntesis Académica UNIR</span>
+            <h2 class="font-editorial view-title">Póster Científico Interactivo</h2>
+          </div>
+          <span class="section-subtitle no-print">
+            Haga clic en cada dimensión del diagnóstico para mostrar las cifras exactas al jurado.
+          </span>
+        </div>
+
+        <!-- Fila 1: Introducción + Objetivos -->
+        <div class="grid-2">
+          <article class="exec-card card-accent-left">
+            <div class="card-header-row">
+              <div class="card-title-wrap">
+                <span class="gold-dot" aria-hidden="true"></span>
+                <h3 class="card-heading">Introducción</h3>
+              </div>
+              <span class="badge-tag">Contexto del Problema</span>
+            </div>
+           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+              <div>
+                <p class="body-p" style="margin-bottom: 0.35rem;"><strong>Descripción del Problema:</strong></p>
+                <ul class="body-p" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Retraso documental previo</li>
+                  <li>Incumplimiento de lapsos</li>
+                  <li>Saturación del aforo físico</li>
+                </ul>
+              </div>
+              <div>
+                <p class="body-p" style="margin-bottom: 0.35rem;"><strong>Necesidad de Investigación:</strong></p>
+                <ul class="body-p" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Evitar sanciones tributarias</li>
+                  <li>Reducir sobrecostos por almacenaje</li>
+                  <li>Dinamizar el flujo logístico</li>
+                </ul>
+              </div>
+              <div>
+                <p class="body-p" style="margin-bottom: 0.35rem;"><strong>Entorno de Estudio:</strong></p>
+                <ul class="body-p" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Aduana Principal de Maracaibo</li>
+                  <li>Circuito Marítimo del Zulia</li>
+                  <li>Plataforma SIDUNEA World</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          
+          <article class="exec-card card-accent-gold">
+            <div class="card-header-row">
+              <div class="card-title-wrap">
+                <span class="gold-dot" aria-hidden="true"></span>
+                <h3 class="card-heading">Objetivos de Investigación</h3>
+              </div>
+              <span class="badge-tag badge-navy">1 General · 3 Específicos</span>
+            </div>
+            <div class="callout-soft">
+              <div class="mini-lbl">Objetivo General</div>
+              <div class="mini-val">
+                Proponer un modelo operativo para la optimización del proceso de la Declaración Anticipada de Información en la Aduana Principal de Maracaibo, Estado Zulia.
+              </div>
+            </div>
+            <div class="mini-lbl mini-lbl-navy">Objetivos Específicos</div>
+            <ul class="clean-list">
+              <li>
+                <span class="num-gold">01.</span>
+                <span><strong>Diagnosticar</strong> la situación actual del proceso de presentación de la DAI por parte de los contribuyentes en la Aduana Principal de Maracaibo.</span>
+              </li>
+              <li>
+                <span class="num-gold">02.</span>
+                <span><strong>Identificar</strong> el marco normativo y los requerimientos operativos para la implantación del modelo propuesto.</span>
+              </li>
+              <li>
+                <span class="num-gold">03.</span>
+                <span><strong>Diseñar</strong> el modelo operativo para la optimización del proceso de DAI en la Aduana Principal de Maracaibo.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Fila 2: Metodología + Diagnóstico Interactivo -->
+        <div class="grid-2">
+          <article class="exec-card card-accent-left">
+            <div class="card-header-row">
+              <div class="card-title-wrap">
+                <span class="gold-dot" aria-hidden="true"></span>
+                <h3 class="card-heading">Metodología</h3>
+              </div>
+              <span class="badge-tag">Censo n = 12</span>
+            </div>
+            <div class="grid-2-tight mb-3">
+              <div class="callout-box">
+                <div class="mini-lbl">Modalidad y Tipo</div>
+                <div class="mini-val">Proyecto Factible · Cuantitativo · Descriptivo</div>
+              </div>
+              <div class="callout-box">
+                <div class="mini-lbl">Diseño y Período</div>
+                <div class="mini-val">No Experimental, de Campo, Transeccional (Ago–Dic 2026)</div>
+              </div>
+              <div class="callout-box">
+                <div class="mini-lbl">Instrumento</div>
+                <div class="mini-val">Cuestionario 18 ítems <br>(Likert: S / AV / N) + Obs. Directa</div>
+              </div>
+              <div class="callout-box">
+                <div class="mini-lbl">Análisis</div>
+                <div class="mini-val">Estadística descriptiva (frecuencias fa y %)</div>
+              </div>
+            </div>
+            <div class="callout-gold">
+              <div class="mini-lbl mini-lbl-navy">Composición de la Población Censal (100%)</div>
+              <p class="box-text" style="font-size: 12.5px;">
+                <strong>6 Sector Público (SENIAT/Resguardo):</strong> <br> 1 Jefe Div. Operaciones, 3 Reconocedores, 2 Oficiales Resguardo Aduanero. <br>
+                <strong>6 Sector Privado (Agencias):</strong> <br> 4 Agentes de Aduanas autorizados, 2 Coordinadores de Tráfico Marítimo.
+              </p>
+            </div>
+          </article>
+
+          <article class="exec-card card-accent-gold">
+            <div class="card-header-row">
+              <div class="card-title-wrap">
+                <span class="gold-dot" aria-hidden="true"></span>
+                <h3 class="card-heading">Resultados e Impacto</h3>
+              </div>
+              <span class="badge-tag badge-navy">Interactivo</span>
+            </div>
+
+            <div class="flex-wrap-gap mb-3 no-print" role="group" aria-label="Filtrar resultados por dimensión">
+              <button type="button" class="dim-tab active" data-dim="global" onclick="renderDiagnostic('global', this)">Global</button>
+              <button type="button" class="dim-tab" data-dim="dim1" onclick="renderDiagnostic('dim1', this)">Dim 1 · Documental</button>
+              <button type="button" class="dim-tab" data-dim="dim2" onclick="renderDiagnostic('dim2', this)">Dim 2 · Legal</button>
+              <button type="button" class="dim-tab" data-dim="dim3" onclick="renderDiagnostic('dim3', this)">Dim 3 · Operativo</button>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background-color:#0B1730;"></span>Siempre</span>
+              <span class="legend-item"><span class="swatch" style="background-color:#C5A059;"></span>Algunas Veces</span>
+              <span class="legend-item"><span class="swatch" style="background-color:#B94A48;"></span>Nunca</span>
+            </div>
+
+            <div id="diagnostic-bars"></div>
+            <div id="diagnostic-note" class="diag-note"></div>
+          </article>
+        </div>
+
+        <!-- Fila 3: Resumen Visual de las 4 Fases -->
+        <article class="exec-card card-accent-top-gold">
+          <div class="card-header-row">
+            <div class="card-title-wrap">
+              <span class="gold-dot" aria-hidden="true"></span>
+              <h3 class="card-heading">Propuesta: Modelo Operativo de Gestión Preventiva</h3>
+            </div>
+            <button type="button" onclick="switchView('propuesta')" class="action-pill action-pill-sm no-print">
+              Abrir Detalle Completo →
+            </button>
+          </div>
+          <p class="body-p">
+            Secuencia verificable en <strong>cuatro fases cronológicas (Día -30 a Día +5)</strong> que sustituye la actuación reactiva por gobernanza preventiva en SIDUNEA World. Seleccione cualquier fase para abrir su ficha técnica completa:
+          </p>
+          <div class="grid-4">
+            <button type="button" onclick="goToPhase(0)" class="phase-pill-card">
+              <div class="phase-kicker">Fase I · Día -30 a -16</div>
+              <div class="phase-card-title">Prevalidación y Permisología</div>
+              <div class="phase-card-sub">Permisos 25 días hábiles y cotejo Factura vs. B/L.</div>
+            </button>
+            <button type="button" onclick="goToPhase(1)" class="phase-pill-card">
+              <div class="phase-kicker">Fase II · Día -15 a -2</div>
+              <div class="phase-card-title">Sincronización y Escudo</div>
+              <div class="phase-card-sub">DAI temprana, manifiesto 48h y bitácora eximente BCV.</div>
+            </button>
+            <button type="button" onclick="goToPhase(2)" class="phase-pill-card">
+              <div class="phase-kicker">Fase III · Día -2 al Arribo</div>
+              <div class="phase-card-title">Riesgo y Selectividad</div>
+              <div class="phase-card-sub">Examen preliminar 48h y -40% canal rojo injustificado.</div>
+            </button>
+            <button type="button" onclick="goToPhase(3)" class="phase-pill-card">
+              <div class="phase-kicker phase-kicker-teal">Fase IV · Arribo a Día +5</div>
+              <div class="phase-card-title">Despacho y Guía TRS</div>
+              <div class="phase-card-sub">Mesa SENIAT-Bolipuertos, DUA en 5 días y estadía &lt;48h.</div>
+            </button>
+          </div>
+        </article>
+
+        <!-- Fila 4: Conclusiones + Referencias -->
+        <div class="grid-2">
+          <article class="impact-dark-card">
+            <div class="flex-between mb-2">
+              <span class="kicker-gold kicker-light" style="font-size: 1rem;">Conclusiones Clave</span>
+              <span class="phase-actors-chip" style="font-size: 0.85rem;">Beneficio Regional</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+              <div>
+                <p class="impact-lead" style="margin-bottom: 0.35rem; font-size: 0.8rem;"><strong style="color:#E8CC88;">Dimensión 1.</strong></p>
+                <ul class="impact-sub" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Retraso documental previo</li>
+                  <li>Disponibilidad comercial irregular</li>
+                </ul>
+              </div>
+              <div>
+                <p class="impact-lead" style="margin-bottom: 0.35rem; font-size: 0.80rem;"><strong style="color:#E8CC88;">Dimensión 2.</strong></p>
+                <ul class="impact-sub" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Alto riesgo sancionatorio</li>
+                  <li>Transmisión informática tardía</li>
+                </ul>
+              </div>
+              <div>
+                <p class="impact-lead" style="margin-bottom: 0.35rem; font-size: 0.8rem;"><strong style="color:#E8CC88;">Dimensión 3.</strong></p>
+                <ul class="impact-sub" style="margin: 0; padding-left: 1.2rem;">
+                  <li>Factibilidad operativa demostrada</li>
+                  <li>Gestión preventiva estructurada</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="exec-card card-accent-gold">
+            <div class="card-header-row">
+              <div class="card-title-wrap">
+                <span class="gold-dot" aria-hidden="true"></span>
+                <h3 class="card-heading">Referencias Principales</h3>
+              </div>
+              <span class="badge-tag">Sustento APA 7</span>
+            </div>
+            <ol class="ref-list">
+              <li>
+                <strong>Asamblea Nacional Constituyente (2020).</strong> <em>Decreto Constituyente de Reforma de la Ley Orgánica de Aduanas</em>. Gaceta Oficial N.° 6.507 Extraordinario.
+              </li>
+              <li>
+                <strong>Basaldúa, R. (2007).</strong> La aduana: como concepto y funciones esenciales y contingentes. <em>Revista de Estudios Aduaneros</em>, (18), 37–54.
+              </li>
+              <li>
+                <strong>Organización Mundial de Aduanas [OMA] (2020).</strong> <em>Convenio de Kyoto Revisado para la simplificación y armonización de los regímenes aduaneros</em>. OMA.
+              </li>
+              <li>
+                <strong>Martínez, M. y Vivas, A. (2022).</strong> <em>Guía de modalidad de proyecto factible: Etapas, propuesta, ejecución y evaluación</em>. Universidad Miguel de Cervantes.
+              </li>
+            </ol>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- VISTA 2: PROPUESTA OPERATIVA INTERACTIVA (CAPÍTULO IV)               -->
+    <!-- ==================================================================== -->
+    <section id="view-propuesta" class="view-panel" role="tabpanel" aria-labelledby="tab-propuesta">
+      <div class="stack-gap">
+
+        <div class="flex-end-between">
+          <div>
+            <span class="kicker-gold">Vista 02 · Capítulo IV · Proyecto Factible</span>
+            <h2 class="font-editorial view-title">Modelo Operativo de Gestión Preventiva para la DAI</h2>
+          </div>
+          <div class="flex-wrap-gap no-print">
+            <button type="button" id="btn-mode-focus" class="dim-tab active" onclick="setProposalMode('focus')">Enfoque por Fase</button>
+            <button type="button" id="btn-mode-matrix" class="dim-tab" onclick="setProposalMode('matrix')">Matriz Completa</button>
+          </div>
+        </div>
+
+        <!-- 1. Factibilidad Institucional -->
+        <div>
+          <div class="card-title-wrap mb-2">
+            <span class="gold-dot" aria-hidden="true"></span>
+            <h3 class="card-heading">1. Análisis de Factibilidad Institucional</h3>
+          </div>
+          <div class="grid-4">
+            <div class="exec-card exec-card-compact card-top-navy">
+              <div class="mini-lbl">Factibilidad Técnica</div>
+              <p class="box-text" style="font-size:13px;">
+                SENIAT y agencias ya poseen infraestructura conectada a <strong>SIDUNEA World</strong> con módulos activos para DAI, manifiestos y selectividad. Solo requiere listas de prevalidación.
+              </p>
+            </div>
+            <div class="exec-card exec-card-compact card-top-blue">
+              <div class="mini-lbl">Factibilidad Operativa</div>
+              <p class="box-text" style="font-size:13px;">
+                Ejecutable con los <strong>12 roles vigentes</strong> de la muestra censal (SENIAT, Resguardo, agentes y enlace con Bolipuertos), sin crear dependencias burocráticas nuevas.
+              </p>
+            </div>
+            <div class="exec-card exec-card-compact card-top-gold">
+              <div class="mini-lbl">Factibilidad Económica</div>
+              <p class="box-text" style="font-size:13px;">
+                <strong>Cero inversión extraordinaria</strong> en licencias o equipos. Genera ahorro directo evitando multas de 50× tipo de cambio BCV y sobrecostos de almacenaje portuario.
+              </p>
+            </div>
+            <div class="exec-card exec-card-compact card-top-teal">
+              <div class="mini-lbl mini-lbl-teal">Factibilidad Legal</div>
+              <p class="box-text" style="font-size:13px;">
+                Respaldo pleno en la <strong>LOA (2020)</strong> (arts. 20, 40–47, 157, 168 y 177), RLOA (1991), R-SIDUNEA (2004), Convenio de Kyoto Revisado y AFC de la OMC.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Explorador de las 4 Fases Operativas -->
+        <div>
+          <div class="flex-between mb-2">
+            <div class="card-title-wrap">
+              <span class="gold-dot" aria-hidden="true"></span>
+              <h3 class="card-heading">2. Arquitectura Operativa: Fases, Lineamientos y Metas SMART</h3>
+            </div>
+            <span class="section-subtitle no-print">Atajo: teclas ← / → o deslizar en táctil</span>
+          </div>
+
+          <!-- Modo Enfoque -->
+          <div id="proposal-focus-container" class="stack-gap">
+            <div class="grid-4" id="phase-tabs"></div>
+            <div id="phase-detail-card" class="phase-detail-panel"></div>
+            <div class="flex-between no-print">
+              <button type="button" class="action-pill" onclick="stepPhase(-1)">← Fase Anterior</button>
+              <span id="phase-counter" class="kicker-gold" style="color:#526178;">Fase 1 de 4</span>
+              <button type="button" class="action-pill" onclick="stepPhase(1)">Siguiente Fase →</button>
+            </div>
+          </div>
+
+          <!-- Modo Matriz Completa -->
+          <div id="proposal-matrix-container" class="grid-2" style="display:none;"></div>
+        </div>
+
+        <!-- 3. Comparativa Antes vs Después -->
+        <article class="exec-card card-accent-gold">
+          <div class="card-header-row">
+            <div class="card-title-wrap">
+              <span class="gold-dot" aria-hidden="true"></span>
+              <h3 class="card-heading">3. Transformación Operativa y Generación de Valor</h3>
+            </div>
+            <span class="badge-tag">Antes vs. Después</span>
+          </div>
+          <div class="grid-2">
+            <div class="compare-before">
+              <div class="mini-lbl mini-lbl-danger mb-2">Situación Actual (Gestión Reactiva)</div>
+              <ul class="bullet-list" style="color:#4A2525;">
+                <li>Solo <strong>20,8%</strong> tramita permisología dentro del plazo legal de 25 días hábiles.</li>
+                <li>Registro en SIDUNEA World al límite (<strong>58,3%</strong> Algunas Veces), vulnerable a caídas.</li>
+                <li><strong>79,2%</strong> de los operadores expuestos a multas automáticas de 50× tipo de cambio BCV.</li>
+                <li>Direccionamiento excesivo a canal rojo (<strong>37,5%</strong> Siempre) que satura patios en Bolipuertos.</li>
+              </ul>
+            </div>
+            <div class="compare-after">
+              <div class="mini-lbl mini-lbl-teal mb-2">Con el Modelo Propuesto (Gobernanza Preventiva)</div>
+              <ul class="bullet-list" style="color:#163D3A;">
+                <li><strong>95%</strong> de despachos con permisología vigente y expediente auditado al Día -16.</li>
+                <li><strong>90%</strong> de transmisiones DAI completadas antes del Día -5 y <strong>0% multas</strong> con bitácora eximente.</li>
+                <li><strong>100%</strong> de exámenes preliminares a 48h del atraque y <strong>-40%</strong> en canal rojo injustificado.</li>
+                <li>Estadía portuaria promedio <strong>menor a 48 horas</strong> con mesa conjunta SENIAT-Bolipuertos y guía TRS OMA.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Cierre Estratégico -->
+        <article class="impact-dark-card">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span class="kicker-gold kicker-light mb-1">Impacto Estratégico Regional</span>
+              <h3 class="font-editorial m-0 mb-2" style="font-size:20px; color:#FFFFFF;">
+                Certeza tributaria, fluidez portuaria y competitividad para el Estado Zulia
+              </h3>
+              <p class="impact-sub">
+                La integración secuencial de las cuatro fases elimina bloqueos documentales antes del embarque, resguarda el patrimonio de agencias e importadores frente a sanciones indexadas al BCV y reduce tarifas de almacenaje que impactan el costo final de los bienes en la región.
+              </p>
+            </div>
+            <div class="impact-box-side">
+              <div class="mini-lbl kicker-light mb-2">4 Objetivos Específicos de la Propuesta</div>
+              <ul class="bullet-list" style="color:#E2EAF5; font-size:13px;">
+                <li>Garantizar la <strong>prevalidación temprana</strong> de facturas, B/L y permisos antes del embarque.</li>
+                <li>Fortalecer la <strong>sincronización electrónica</strong> en SIDUNEA World para mitigar sanciones.</li>
+                <li>Impulsar <strong>perfiles de riesgo preventivos</strong> que racionalicen la asignación al canal rojo.</li>
+                <li>Adoptar una <strong>mesa operativa conjunta</strong> SENIAT–Agentes–Bolipuertos con medición TRS.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- PIE DE PÁGINA                                                          -->
+  <!-- ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container flex-between">
+      <span><strong>Reinaldo Andrés Rodríguez Habib</strong> · Trabajo Especial de Grado · I.U.T. READIC-UNIR (Noviembre 2026)</span>
+      <span>Aduana Principal de Maracaibo, Estado Zulia · Documento HTML Interactivo Autónomo</span>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: PERFIL DEL AUTOR (ESTÉTICA DE SU CURRÍCULO)                   -->
+  <!-- ====================================================================== -->
+  <div id="profile-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" onclick="handleModalBackdrop(event, 'profile-modal-backdrop')">
+    <div class="profile-modal">
+      <aside class="profile-sidebar">
+        <div style="text-align:center; margin-bottom:20px;">
+          <div class="profile-avatar-lg">RR</div>
+          <span class="kicker-gold kicker-light">Candidato a T.S.U.</span>
+          <div style="color:#FFFFFF; font-weight:600; font-size:12.5px; margin-top:4px;">Comercio Exterior · UNIR</div>
+        </div>
+
+        <span class="kicker-gold kicker-light mb-2">Contacto</span>
+        <div class="stack-sm mb-3">
+          <button type="button" class="contact-btn" onclick="copyText('+58 424-6487208', 'Teléfono copiado al portapapeles')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>+58 424-6487208</span>
+          </button>
+          <button type="button" class="contact-btn" onclick="copyText('reinaldoandreshabib@gmail.com', 'Correo copiado al portapapeles')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>reinaldoandreshabib@gmail.com</span>
+          </button>
+          <div class="contact-btn" style="cursor:default;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Maracaibo, Estado Zulia, Venezuela</span>
+          </div>
+        </div>
+
+        <span class="kicker-gold kicker-light mb-1">Idiomas</span>
+        <div style="font-size:12.5px; color:#FFFFFF; font-weight:600;">
+          Español <span style="color:#9FB2CD; font-weight:400;">· Nativo</span>
+        </div>
+      </aside>
+
+      <div class="profile-body">
+        <div class="flex-between mb-3" style="align-items:flex-start;">
+          <div>
+            <h3 id="profile-modal-title" class="font-editorial m-0" style="font-size:23px; color:#0B1730; line-height:1.2;">
+              Reinaldo Andrés Rodríguez Habib
+            </h3>
+            <span class="kicker-gold mt-1">Estudiante de Comercio Exterior</span>
+          </div>
+          <button type="button" class="close-btn" onclick="closeModal('profile-modal-backdrop')" aria-label="Cerrar ventana">✕</button>
+        </div>
+
+        <div class="card-title-wrap mt-3 mb-1">
+          <span class="gold-dot" aria-hidden="true"></span>
+          <span class="font-editorial" style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#0B1730;">Perfil Profesional</span>
+        </div>
+        <p class="body-p">
+          Estudiante de Comercio Exterior en el Instituto Universitario de Tecnología READIC-UNIR, con facilidad para comunicarse y expresar sus ideas ante un público. Participó en charlas, debates y conversatorios en el desarrollo del servicio comunitario, fortaleciendo su oratoria y trabajo en equipo. Orientado a aportar soluciones prácticas en gestión aduanera preventiva y logística marítima internacional.
+        </p>
+
+        <div class="card-title-wrap mt-3 mb-2">
+          <span class="gold-dot" aria-hidden="true"></span>
+          <span class="font-editorial" style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#0B1730;">Formación Académica</span>
+        </div>
+        <div style="padding-left:12px; border-left:2px solid #DCE3EE; margin-bottom:16px;">
+          <div class="mb-2">
+            <div style="font-weight:700; color:#0B1730; font-size:14px;">T.S.U. en Comercio Exterior</div>
+            <div style="font-size:12px; color:#526178;">I.U.T. READIC-UNIR · En curso (Defensa Noviembre 2026)</div>
+          </div>
+          <div>
+            <div style="font-weight:700; color:#0B1730; font-size:14px;">Bachillerato</div>
+            <div style="font-size:12px; color:#526178;">U.E.P. Coronel Miguel Antonio Vázquez · 2024</div>
+          </div>
+        </div>
+
+        <div class="info-box-control" style="font-size:12.5px;">
+          <strong>Línea de Investigación del TEG:</strong> Gestión Gubernamental Aduanera · Sublínea: Tramitaciones, Sustanciación y Archivo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: CENTRO DE IMPRESIÓN, PDF Y EXPORTACIÓN OFFLINE                -->
+  <!-- ====================================================================== -->
+  <div id="print-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="print-modal-title" onclick="handleModalBackdrop(event, 'print-modal-backdrop')">
+    <div class="print-modal">
+      <div class="print-modal-head">
+        <div>
+          <span class="kicker-gold kicker-light">Impresión y Respaldo Portátil</span>
+          <h3 id="print-modal-title" class="font-editorial m-0 mt-1" style="font-size:18px; color:#FFFFFF;">
+            Imprimir o Guardar en PDF
+          </h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('print-modal-backdrop')" aria-label="Cerrar ventana">✕</button>
+      </div>
+
+      <div class="print-modal-body">
+        <p class="body-p" style="font-size:13px;">
+          Seleccione qué desea imprimir o guardar como PDF desde el diálogo de impresión de su navegador:
+        </p>
+
+        <button type="button" class="print-option-btn" onclick="executePrint('current')">
+          <div class="mini-lbl">Opción 1 · Rápida</div>
+          <div class="mini-val" id="print-current-label">Imprimir / Guardar PDF de la vista actual</div>
+          <div style="font-size:12px; color:#526178; margin-top:3px;">
+            Mantiene los colores institucionales y ajusta las tarjetas automáticamente a la hoja.
+          </div>
+        </button>
+
+        <button type="button" class="print-option-btn" onclick="executePrint('all')">
+          <div class="mini-lbl mini-lbl-teal">Opción 2 · Dossier Completo</div>
+          <div class="mini-val">Imprimir / Guardar PDF completo (Póster + Propuesta con las 4 fases)</div>
+          <div style="font-size:12px; color:#526178; margin-top:3px;">
+            Expande ambas vistas y todas las fases en matriz para entregar o archivar el expediente completo.
+          </div>
+        </button>
+
+        <button type="button" class="action-pill action-pill-gold" style="width:100%;" onclick="downloadOfflineCopy()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Descargar copia HTML lista para usar sin internet</span>
+        </button>
+
+        <!-- Mensaje automático de ayuda si el entorno de vista previa bloquea window.print() -->
+        <div id="print-fallback-box" class="print-fallback-box">
+          <strong>¿No se abrió la ventana de impresión?</strong><br>
+          Algunos entornos de vista previa integrada bloquean la impresión directa por seguridad. Para imprimir o guardar en PDF sin bloqueos:
+          <ol style="margin:6px 0 0 0; padding-left:18px;">
+            <li>Haga clic en <strong>“Descargar copia HTML lista para usar sin internet”</strong> arriba.</li>
+            <li>Abra el archivo descargado directamente en Chrome, Edge, Firefox o Safari (funciona sin Wi-Fi).</li>
+            <li>Presione <strong>Ctrl + P</strong> (Windows) o <strong>Cmd + P</strong> (Mac) y elija <em>Guardar como PDF</em> activando <em>Gráficos de fondo</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- ====================================================================== -->
+  <!-- LÓGICA INTERACTIVA 100% COMPATIBLE CON EQUIPOS BÁSICOS (ES5 SEGURO)    -->
+  <!-- ====================================================================== -->
+  <script>
+    /* Datos reales del diagnóstico censal (n=12, Tablas 5, 9, 13 y 14 del TEG) */
+    var DIAGNOSTIC_DATA = {
+      global: {
+        note: '<strong>Síntesis Global (Variable DAI):</strong> 31,9% Siempre · 50,0% Algunas Veces · 18,1% Nunca. La operatividad intermitente respalda el diseño del modelo preventivo (75,0% de apoyo a protocolo conjunto SENIAT–Bolipuertos–Agentes).',
+        items: [
+          { label: 'Dim 1 · Requerimientos Documentales Previos', s: 30.6, av: 52.8, n: 16.7 },
+          { label: 'Dim 2 · Requerimientos Operativos Legales (Crítica)', s: 26.4, av: 51.4, n: 22.2 },
+          { label: 'Dim 3 · Componentes del Modelo Operativo', s: 38.9, av: 45.8, n: 15.3 },
+          { label: 'Consenso protocolo conjunto (Ítem 18)', s: 75.0, av: 25.0, n: 0.0 }
+        ]
+      },
+      dim1: {
+        note: '<strong>Dimensión 1 (30,6% Siempre):</strong> Persisten demoras de proveedores en facturas definitivas, liberación tardía del B/L y registros al límite en SIDUNEA World por intermitencias técnicas.',
+        items: [
+          { label: 'Ind. 1 · Disponibilidad de facturas definitivas', s: 37.5, av: 45.8, n: 16.7 },
+          { label: 'Ind. 2 · Transmisión de documentos de embarque (B/L)', s: 29.2, av: 54.2, n: 16.7 },
+          { label: 'Ind. 3 · Oportunidad en el registro informático (SIDUNEA)', s: 25.0, av: 58.3, n: 16.7 }
+        ]
+      },
+      dim2: {
+        note: '<strong>Dimensión 2 (26,4% Siempre · Mayor vulnerabilidad):</strong> La asincronía ministerial de 25 días hábiles y el rigor punitivo exponen al 79,2% de los operadores a sanciones de 50× tipo de cambio BCV.',
+        items: [
+          { label: 'Ind. 4 · Gestión previa de permisología (Art. 45 LOA)', s: 20.8, av: 54.2, n: 25.0 },
+          { label: 'Ind. 5 · Adecuación a lapsos legales (5 días hábiles)', s: 37.5, av: 45.8, n: 16.7 },
+          { label: 'Ind. 6 · Mitigación de riesgos sancionatorios', s: 20.8, av: 54.2, n: 25.0 }
+        ]
+      },
+      dim3: {
+        note: '<strong>Dimensión 3 (38,9% Siempre · Alta viabilidad):</strong> Existe fuerte respaldo operativo para calibrar perfiles en SIDUNEA World, reducir el canal rojo masivo y coordinar retiros en Bolipuertos.',
+        items: [
+          { label: 'Ind. 7 · Parametrización de perfiles preventivos', s: 29.2, av: 54.2, n: 16.7 },
+          { label: 'Ind. 8 · Selectividad de aforo físico (Canal Rojo)', s: 37.5, av: 45.8, n: 16.7 },
+          { label: 'Ind. 9 · Celeridad en despacho portuario', s: 50.0, av: 37.5, n: 12.5 }
+        ]
+      }
+    };
+
+    /* Arquitectura completa de las 4 Fases Operativas (Capítulo IV del TEG) */
+    var PHASES_DATA = [
+      {
+        code: 'FASE I',
+        shortTitle: 'Prevalidación y Permisología',
+        fullTitle: 'Prevalidación Documental y Permisología Temprana',
+        timeline: 'Día -30 a Día -16 (previo al ETA)',
+        actors: 'Importadores y Agentes de Aduanas',
+        legal: 'Art. 45 LOA (2020, p. 47); Art. 107 Reglamento LOA (1991, p. 24); Art. 3 Acuerdo sobre Facilitación del Comercio (OMC, 2017).',
+        gap: 'Permisología previa (20,8% Siempre / 25,0% Nunca) y recepción oportuna de facturas comerciales definitivas (37,5% Siempre).',
+        lines: [
+          { code: 'Lin. 1.1 · Alerta Temprana (Día -30)', text: 'Activar matriz digital previa para gestionar permisos sanitarios, fitosanitarios y licencias (SACS, INSAI, SENCAMER) con al menos 25 días hábiles de anticipación al embarque.' },
+          { code: 'Lin. 1.2 · Auditoría Documental (Día -20)', text: 'Cotejar borrador de conocimiento de embarque (B/L) frente a factura definitiva (o contrato/orden según Art. 107 RLOA) para validar clasificación arancelaria, valor FOB, flete y seguro.' }
+        ],
+        control: 'Expediente digital prevalidado y licencias ministeriales en estatus "Emitido y Conforme" antes de abrir la ventana informática.',
+        smart: 'Alcanzar el 95% de despachos con permisología vigente al Día -16 y 100% de expedientes auditados antes del Día -15.'
+      },
+      {
+        code: 'FASE II',
+        shortTitle: 'Sincronización y Escudo',
+        fullTitle: 'Sincronización Electrónica y Mitigación Sancionatoria',
+        timeline: 'Día -15 a Día -2 (previo al ETA)',
+        actors: 'Agentes de Aduanas y Empresas Porteadoras (Navieras)',
+        legal: 'Arts. 20, 41.2, 157, 165, 168 y 177.9 LOA (2020, pp. 45–61); principios de exclusión de culpabilidad del Código Orgánico Tributario.',
+        gap: 'Oportunidad informática en SIDUNEA World (25,0% Siempre / 58,3% Algunas Veces), manifiestos (33,3% Siempre) y mitigación sancionatoria (20,8% Siempre).',
+        lines: [
+          { code: 'Lin. 2.1 · Transmisión Escalonada (Días -15 a -5)', text: 'Registrar la DAI y cargar recaudos digitalizados en SIDUNEA World con margen preventivo, reservando los días -4 a -2 exclusivamente para contingencias o rectificaciones.' },
+          { code: 'Lin. 2.2 · Manifiesto y Bitácora (48h previas)', text: 'Monitorear la transmisión del manifiesto naviero a 48h del atraque (Art. 20 LOA) y asentar capturas horarias de caídas de plataforma para fundamentar eximentes de fuerza mayor.' }
+        ],
+        control: 'Comprobante digital de transmisión DAI en plazo legal y bitácora técnica de contingencias debidamente conformada.',
+        smart: 'Cero (0%) multas pecuniarias de 50× tipo de cambio BCV por extemporaneidad y 90% de DAI registradas antes del Día -5.'
+      },
+      {
+        code: 'FASE III',
+        shortTitle: 'Riesgo y Selectividad',
+        fullTitle: 'Gestión de Riesgo Preventiva y Selectividad Inteligente',
+        timeline: 'Día -2 al Arribo de la Motonave',
+        actors: 'SENIAT (División de Operaciones Aduaneras / Reconocimiento)',
+        legal: 'Arts. 44 y 46 LOA (2020, p. 47); Convenio de Kyoto Revisado (OMA, 2020, Caps. 3 y 6); Art. 7.4 AFC (OMC, 2017).',
+        gap: 'Parametrización de perfiles preventivos (29,2% Siempre) y saturación rutinaria en el aforo físico de canal rojo (37,5% Siempre).',
+        lines: [
+          { code: 'Lin. 3.1 · Examen Preliminar (48h previas)', text: 'Ejecutar auditoría electrónica en SIDUNEA World antes del atraque; ante inconsistencias formales menores, emitir requerimiento temprano al auxiliar para subsanar previo a la descarga.' },
+          { code: 'Lin. 3.2 · Calibración de Perfiles', text: 'Ponderar el historial fiscal del operador y naturaleza de la carga, priorizando canales verde y amarillo a cumplidores y reservando el canal rojo únicamente a alertas tributarias reales.' }
+        ],
+        control: 'Dictamen del examen preliminar informático y preasignación automatizada de canales de selectividad en sistema.',
+        smart: 'Reducir en 40% las asignaciones injustificadas a canal rojo y procesar el 100% de exámenes preliminares antes de la descarga.'
+      },
+      {
+        code: 'FASE IV',
+        shortTitle: 'Despacho y Guía TRS',
+        fullTitle: 'Despacho Coordinado Interinstitucional y Evaluación Continua',
+        timeline: 'Arribo hasta Día +5 hábil (Desaduanamiento)',
+        actors: 'SENIAT, Bolivariana de Puertos (Bolipuertos) y Agentes de Aduanas',
+        legal: 'Arts. 44, 47 y 177.9 LOA (2020, pp. 47–61); Art. 49 Reglamento SIDUNEA (2004); Guía de Medición del Tiempo de Despacho TRS (OMA, 2018).',
+        gap: 'Adecuación a lapsos legales de regularización (37,5% Siempre) y consolidación de la celeridad en despacho portuario (50,0% Siempre).',
+        lines: [
+          { code: 'Lin. 4.1 · Mesa de Enlace Conjunta', text: 'Asignar zonas de descarga directa a rubros esenciales, coordinar aforos inmediatos y consignar recaudos originales en 4 horas hábiles ante canal amarillo o rojo (Art. 49 R-SIDUNEA).' },
+          { code: 'Lin. 4.2 · Control DUA e Indicadores TRS', text: 'Activar alertas automatizadas para regularizar la DUA antes del 5.° día hábil (Art. 47 LOA) y medir mensualmente los tiempos reales desde atraque hasta levante bajo la guía TRS de la OMA.' }
+        ],
+        control: 'Pase de salida electrónico oportuno, DUA regularizada en plazo legal e informe mensual de tiempos logísticos TRS.',
+        smart: 'Reducir la estadía promedio en muelle a menos de 48 horas y garantizar el 100% de declaraciones regularizadas dentro del plazo legal.'
+      }
+    ];
+
+    var activeView = 'poster';
+    var activePhaseIndex = 0;
+    var proposalMode = 'focus';
+    var toastTimer = null;
+    var printTriggeredFlag = false;
+
+    /* Helper universal para asignar/quitar clases (evita fallos en navegadores básicos) */
+    function setClass(el, className, active) {
+      if (!el) return;
+      if (active) {
+        if (el.classList) { el.classList.add(className); }
+        else if (el.className.indexOf(className) === -1) { el.className += ' ' + className; }
+      } else {
+        if (el.classList) { el.classList.remove(className); }
+        else { el.className = el.className.replace(new RegExp('\\b' + className + '\\b', 'g'), ''); }
+      }
+    }
+
+    function formatPct(num) {
+      return num.toFixed(1).replace('.', ',') + '%';
+    }
+
+    function safeScrollTop() {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    /* Cambia entre Póster Científico y Propuesta Operativa */
+    function switchView(viewName) {
+      activeView = viewName;
+      var viewPoster = document.getElementById('view-poster');
+      var viewProp = document.getElementById('view-propuesta');
+      var tabPoster = document.getElementById('tab-poster');
+      var tabProp = document.getElementById('tab-propuesta');
+
+      setClass(viewPoster, 'active', viewName === 'poster');
+      setClass(viewProp, 'active', viewName === 'propuesta');
+      setClass(tabPoster, 'active', viewName === 'poster');
+      setClass(tabProp, 'active', viewName === 'propuesta');
+
+      tabPoster.setAttribute('aria-selected', viewName === 'poster' ? 'true' : 'false');
+      tabProp.setAttribute('aria-selected', viewName === 'propuesta' ? 'true' : 'false');
+
+      safeScrollTop();
+    }
+
+    /* Salta desde el resumen del Póster directamente a una fase específica */
+    function goToPhase(index) {
+      activePhaseIndex = index;
+      setProposalMode('focus');
+      switchView('propuesta');
+      renderPhaseTabs();
+      renderPhaseDetail(index);
+    }
+
+    /* Renderiza las barras horizontales apiladas del diagnóstico */
+    function renderDiagnostic(key, btnEl) {
+      var i, tabs, html = '';
+      if (btnEl) {
+        tabs = document.querySelectorAll('#view-poster .dim-tab');
+        for (i = 0; i < tabs.length; i++) {
+          setClass(tabs[i], 'active', false);
+        }
+        setClass(btnEl, 'active', true);
+      }
+
+      var data = DIAGNOSTIC_DATA[key];
+      var container = document.getElementById('diagnostic-bars');
+      var noteEl = document.getElementById('diagnostic-note');
+
+      for (i = 0; i < data.items.length; i++) {
+        var item = data.items[i];
+        html += ''
+          + '<div class="bar-row">'
+          + '  <div class="bar-header">'
+          + '    <span class="bar-name">' + item.label + '</span>'
+          + '    <span class="bar-nums">'
+          + '      <strong style="color:#0B1730;">' + formatPct(item.s) + '</strong> S · '
+          + '      <strong style="color:#9E7C3B;">' + formatPct(item.av) + '</strong> AV · '
+          + '      <strong style="color:#B94A48;">' + formatPct(item.n) + '</strong> N'
+          + '    </span>'
+          + '  </div>'
+          + '  <div class="bar-track" role="img" aria-label="' + item.label + ': ' + item.s + '% Siempre, ' + item.av + '% Algunas Veces, ' + item.n + '% Nunca">'
+          + '    <div class="bar-seg-s" style="width:' + item.s + '%;"></div>'
+          + '    <div class="bar-seg-av" style="width:' + item.av + '%;"></div>'
+          + '    <div class="bar-seg-n" style="width:' + item.n + '%;"></div>'
+          + '  </div>'
+          + '</div>';
+      }
+
+      container.innerHTML = html;
+      noteEl.innerHTML = data.note;
+    }
+
+    /* Renderiza los botones de las 4 fases */
+    function renderPhaseTabs() {
+      var container = document.getElementById('phase-tabs');
+      var html = '', i;
+      for (i = 0; i < PHASES_DATA.length; i++) {
+        var p = PHASES_DATA[i];
+        var shortTime = p.timeline.split('(')[0].replace(/\s+$/, '');
+        var isAct = (i === activePhaseIndex) ? ' active' : '';
+        html += ''
+          + '<button type="button" class="phase-pill-card' + isAct + '" onclick="selectPhase(' + i + ')">'
+          + '  <div class="phase-kicker">' + p.code + ' · ' + shortTime + '</div>'
+          + '  <div class="phase-card-title">' + p.shortTitle + '</div>'
+          + '  <div class="phase-card-sub">' + p.actors + '</div>'
+          + '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    /* Renderiza la ficha completa de la fase seleccionada */
+    function renderPhaseDetail(idx) {
+      var p = PHASES_DATA[idx];
+      var panel = document.getElementById('phase-detail-card');
+      var counter = document.getElementById('phase-counter');
+      counter.textContent = 'Fase ' + (idx + 1) + ' de ' + PHASES_DATA.length;
+
+      var linesHtml = '', j;
+      for (j = 0; j < p.lines.length; j++) {
+        linesHtml += ''
+          + '<div class="info-box-line">'
+          + '  <div class="mini-lbl mini-lbl-navy">' + p.lines[j].code + '</div>'
+          + '  <p class="box-text">' + p.lines[j].text + '</p>'
+          + '</div>';
+      }
+
+      panel.innerHTML = ''
+        + '<div class="phase-detail-banner">'
+        + '  <div>'
+        + '    <span class="kicker-gold kicker-light">' + p.code + ' · ' + p.timeline + '</span>'
+        + '    <h4 class="font-editorial phase-detail-title">' + p.fullTitle + '</h4>'
+        + '  </div>'
+        + '  <div class="phase-actors-chip">Responsables: ' + p.actors + '</div>'
+        + '</div>'
+        + '<div class="phase-detail-body">'
+        + '  <div class="grid-2">'
+        + '    <div class="info-box-neutral">'
+        + '      <div class="mini-lbl">Basamento Legal y Normativo</div>'
+        + '      <p class="box-text">' + p.legal + '</p>'
+        + '    </div>'
+        + '    <div class="info-box-warn">'
+        + '      <div class="mini-lbl mini-lbl-danger">Brecha Diagnóstica que Resuelve</div>'
+        + '      <p class="box-text">' + p.gap + '</p>'
+        + '    </div>'
+        + '  </div>'
+        + '  <div>'
+        + '    <div class="mini-lbl mini-lbl-navy mb-2">Lineamientos Operativos Verificables</div>'
+        + '    <div class="grid-2">' + linesHtml + '</div>'
+        + '  </div>'
+        + '  <div class="grid-2">'
+        + '    <div class="info-box-control">'
+        + '      <div class="mini-lbl mini-lbl-navy">Control y Entregable</div>'
+        + '      <p class="box-text">' + p.control + '</p>'
+        + '    </div>'
+        + '    <div class="info-box-smart">'
+        + '      <div class="mini-lbl mini-lbl-teal">Meta SMART Verificable</div>'
+        + '      <p class="box-text-teal">' + p.smart + '</p>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
+    }
+
+    /* Renderiza la vista de Matriz Completa (las 4 fases simultáneas) */
+    function renderProposalMatrix() {
+      var container = document.getElementById('proposal-matrix-container');
+      var html = '', i, j;
+      for (i = 0; i < PHASES_DATA.length; i++) {
+        var p = PHASES_DATA[i];
+        var linesHtml = '';
+        for (j = 0; j < p.lines.length; j++) {
+          linesHtml += '<p class="body-p" style="font-size:12.5px; margin-bottom:7px;"><strong>' + p.lines[j].code + ':</strong> ' + p.lines[j].text + '</p>';
+        }
+        html += ''
+          + '<article class="exec-card card-accent-left">'
+          + '  <div class="flex-between mb-2">'
+          + '    <span class="badge-tag">' + p.code + '</span>'
+          + '    <span style="font-size:12px; font-weight:700; color:#0F6A64;">' + p.timeline + '</span>'
+          + '  </div>'
+          + '  <h4 class="font-editorial m-0 mb-1" style="font-size:16px; color:#0B1730;">' + p.fullTitle + '</h4>'
+          + '  <div style="font-size:12px; color:#526178; margin-bottom:10px;"><strong>Actores:</strong> ' + p.actors + '</div>'
+          + '  <p class="body-p" style="font-size:12.5px; margin-bottom:7px;"><strong>Base Legal:</strong> ' + p.legal + '</p>'
+          + '  <p class="body-p" style="font-size:12.5px; margin-bottom:7px;"><strong style="color:#9A3412;">Brecha:</strong> ' + p.gap + '</p>'
+          + linesHtml
+          + '  <div style="margin-top:10px; padding-top:8px; border-top:1px solid #E9EEF5; font-size:12.5px; font-weight:700; color:#0F6A64;">'
+          + '    Meta SMART: ' + p.smart
+          + '  </div>'
+          + '</article>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectPhase(idx) {
+      activePhaseIndex = idx;
+      renderPhaseTabs();
+      renderPhaseDetail(idx);
+    }
+
+    function stepPhase(delta) {
+      var next = (activePhaseIndex + delta + PHASES_DATA.length) % PHASES_DATA.length;
+      selectPhase(next);
+    }
+
+    function setProposalMode(mode) {
+      proposalMode = mode;
+      document.getElementById('proposal-focus-container').style.display = (mode === 'focus') ? 'flex' : 'none';
+      document.getElementById('proposal-matrix-container').style.display = (mode === 'matrix') ? 'grid' : 'none';
+      setClass(document.getElementById('btn-mode-focus'), 'active', mode === 'focus');
+      setClass(document.getElementById('btn-mode-matrix'), 'active', mode === 'matrix');
+    }
+
+    /* ====================================================================== */
+    /* GESTIÓN DE MODALES (PERFIL E IMPRESIÓN / PDF ROBUSTA)                  */
+    /* ====================================================================== */
+    function openProfileModal() {
+      setClass(document.getElementById('profile-modal-backdrop'), 'open', true);
+    }
+
+    function openPrintModal() {
+      var lbl = document.getElementById('print-current-label');
+      lbl.textContent = (activeView === 'poster')
+        ? 'Imprimir / Guardar PDF: Póster Científico (vista actual)'
+        : 'Imprimir / Guardar PDF: Propuesta Operativa (vista actual)';
+      setClass(document.getElementById('print-fallback-box'), 'show', false);
+      setClass(document.getElementById('print-modal-backdrop'), 'open', true);
+    }
+
+    function closeModal(id) {
+      setClass(document.getElementById(id), 'open', false);
+    }
+
+    function handleModalBackdrop(e, id) {
+      if (e.target && e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    /* Ejecuta la impresión con detección de bloqueo en vistas previas / iframes */
+    function executePrint(scope) {
+      var body = document.body;
+      var fallbackBox = document.getElementById('print-fallback-box');
+
+      setClass(body, 'print-all-views', scope === 'all');
+      printTriggeredFlag = false;
+
+      showToast(scope === 'all' ? 'Preparando impresión del documento completo...' : 'Preparando impresión de la vista actual...');
+
+      /* Cerrar el modal un instante antes de invocar print para que no salga en pantalla */
+      closeModal('print-modal-backdrop');
+
+      setTimeout(function () {
+        var blocked = false;
+        try {
+          if (typeof window.print === 'function') {
+            window.print();
+          } else {
+            blocked = true;
+          }
+        } catch (err) {
+          blocked = true;
+        }
+
+        /* Si en 700ms no se disparó beforeprint ni hubo pausa de diálogo nativo, mostrar guía clara */
+        setTimeout(function () {
+          setClass(body, 'print-all-views', false);
+          if (blocked || !printTriggeredFlag) {
+            setClass(document.getElementById('print-modal-backdrop'), 'open', true);
+            setClass(fallbackBox, 'show', true);
+            showToast('Vista previa restringida: usa la guía o descarga el HTML offline.');
+          }
+        }, 700);
+      }, 160);
+    }
+
+    /* Descarga una copia exacta del documento HTML para abrir directo en cualquier PC sin Wi-Fi */
+    function downloadOfflineCopy() {
+      try {
+        var docClone = document.documentElement.cloneNode(true);
+        /* Limpiar estados temporales antes de exportar */
+        var modals = docClone.querySelectorAll('.modal-backdrop');
+        for (var i = 0; i < modals.length; i++) {
+          modals[i].className = 'modal-backdrop';
+        }
+        var toastEl = docClone.querySelector('#toast');
+        if (toastEl) { toastEl.className = 'toast-box'; }
+
+        var htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        var blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        var url = (window.URL || window.webkitURL).createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Defensa_Interactiva_DAI_Maracaibo_Offline.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          try { (window.URL || window.webkitURL).revokeObjectURL(url); } catch (e) {}
+        }, 1500);
+        showToast('Copia HTML descargada. Ábrela en tu navegador sin internet.');
+      } catch (err) {
+        showToast('Usa Guardar página (Ctrl + S) en tu navegador para conservarla offline.');
+      }
+    }
+
+    /* Copiado compatible con iframes y navegadores básicos sin usar alert() */
+    function copyText(text, message) {
+      try {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(message);
+      } catch (err) {
+        showToast(text);
+      }
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      setClass(el, 'show', true);
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function () {
+        setClass(el, 'show', false);
+      }, 3000);
+    }
+
+    /* Eventos nativos de impresión para confirmar cuando el diálogo sí abrió */
+    if (window.addEventListener) {
+      window.addEventListener('beforeprint', function () {
+        printTriggeredFlag = true;
+      });
+      window.addEventListener('afterprint', function () {
+        setClass(document.body, 'print-all-views', false);
+      });
+    }
+
+    /* Atajos de teclado prácticos durante la defensa */
+    document.addEventListener('keydown', function (e) {
+      var key = e.key || e.keyCode;
+      if (key === 'Escape' || key === 27) {
+        closeModal('profile-modal-backdrop');
+        closeModal('print-modal-backdrop');
+      }
+      if (key === '1') { switchView('poster'); }
+      if (key === '2') { switchView('propuesta'); }
+      if (activeView === 'propuesta' && proposalMode === 'focus') {
+        if (key === 'ArrowRight' || key === 39) { stepPhase(1); }
+        if (key === 'ArrowLeft' || key === 37) { stepPhase(-1); }
+      }
+    });
+
+    /* Soporte táctil (deslizar izquierda/derecha) para recorrer las 4 fases en teléfonos/tablets */
+    function initTouchSwipe() {
+      var panel = document.getElementById('phase-detail-card');
+      if (!panel) return;
+      var startX = 0;
+      panel.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+        }
+      }, false);
+      panel.addEventListener('touchend', function (e) {
+        if (e.changedTouches && e.changedTouches.length === 1) {
+          var diffX = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diffX) > 55) {
+            stepPhase(diffX < 0 ? 1 : -1);
+          }
+        }
+      }, false);
+    }
+
+    /* Inicialización segura */
+    function initApp() {
+      renderDiagnostic('global', null);
+      renderPhaseTabs();
+      renderPhaseDetail(0);
+      renderProposalMatrix();
+      initTouchSwipe();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SOCIO DIGITAL — Primeros Pasos</title>
+ <!-- 1. Ícono estándar (Resolución infinita para pestañas de navegador) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23010121'/%3E%3Crect x='32' y='32' width='448' height='448' rx='80' fill='none' stroke='%23C49849' stroke-width='24'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='900' font-size='220' fill='%23FFFFFF'%3ES%3Ctspan fill='%23C49849'%3ED%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+  <!-- 2. Ícono para la pantalla de inicio en Apple (iPhone / iPad) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23010121'/%3E%3Crect x='32' y='32' width='448' height='448' rx='80' fill='none' stroke='%23C49849' stroke-width='24'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='900' font-size='220' fill='%23FFFFFF'%3ES%3Ctspan fill='%23C49849'%3ED%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+  <!-- 3. Color temático para la barra del navegador en celulares -->
+  <meta name="theme-color" content="#010121">
+
+  <!-- 4. Web App Manifest integrado (Permite que Android la instale como App Nativa) -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Socio%20Digital%22%2C%22short_name%22%3A%22SocioDigital%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23010121%22%2C%22theme_color%22%3A%22%23010121%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%253E%253Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%2523010121%27%2F%253E%253Crect%20x%3D%2732%27%20y%3D%2732%27%20width%3D%27448%27%20height%3D%27448%27%20rx%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27%2523C49849%27%20stroke-width%3D%2724%27%2F%253E%253Ctext%20x%3D%2750%2525%27%20y%3D%2753%2525%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20font-family%3D%27system-ui%2C%20sans-serif%27%20font-weight%3D%27900%27%20font-size%3D%27220%27%20fill%3D%27%2523FFFFFF%27%253ES%253Ctspan%20fill%3D%27%2523C49849%27%253ED%253C%2Ftspan%253E%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"> 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#010121',     // Azul noche institucional
+              gold: '#C49849',     // Dorado acento / XP
+              beige: '#EDE8DF',    // Beige de contraste suave
+              gray: '#CED2D7',     // Gris claro para bordes
+              white: '#FFFFFF',
+              black: '#000000',
+              success: '#10B981',
+              error: '#EF4444'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            gold: '0 4px 15px rgba(196, 152, 73, 0.35)',
+            card: '0 4px 20px -2px rgba(1, 1, 33, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #010121;
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #EDE8DF; }
+    ::-webkit-scrollbar-thumb { background: #C49849; border-radius: 4px; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-brand-dark">
+
+  <!-- ================= CONTENEDOR RAÍZ DE LA APLICACIÓN ================= -->
+  <div id="app" class="w-full min-h-screen flex flex-col justify-between bg-brand-dark">
+    <!-- Renderizado dinámico mediante JavaScript Nativo -->
+  </div>
+
+  <!-- ================= MODAL PREMIUM ================= -->
+  <div id="premium-modal" class="fixed inset-0 z-50 bg-brand-dark/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-white border-2 border-brand-gold rounded-3xl p-6 max-w-md w-full text-center shadow-2xl space-y-4 fade-in">
+      <span class="text-5xl inline-block">🚀</span>
+      <span class="text-[10px] font-black text-brand-gold uppercase tracking-widest block">Evolución Digital</span>
+      <h3 id="premium-modal-title" class="text-base font-black text-brand-dark">Niveles Intermedio y Avanzado</h3>
+      <p class="text-xs text-brand-black/80 leading-relaxed">
+        Aquí comienza el siguiente nivel de tu evolución digital. Desbloquea la experiencia completa, flujos automatizados y agentes autónomos en la plataforma oficial de FATLA.
+      </p>
+      <a
+        href="https://hogwarts.fatla.education/2025/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block w-full bg-brand-gold hover:bg-brand-dark hover:text-brand-white text-brand-dark font-extrabold text-xs py-3.5 px-4 rounded-xl border-2 border-brand-dark shadow-gold uppercase tracking-wider transition text-center"
+      >
+        Ir a Desbloquear Nivel Premium
+      </a>
+      <button onclick="closePremiumModal()" class="text-xs text-brand-black/60 font-semibold block mx-auto pt-1 hover:text-brand-dark cursor-pointer">
+        Volver a la ruta
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. CAPA DE ALMACENAMIENTO SEGURO CON RECUPERACIÓN AUTOMÁTICA ---
+    const SafeStore = {
+      memory: {},
+      get: function(key) {
+        try {
+          const item = localStorage.getItem(key);
+          return item ? JSON.parse(item) : (this.memory[key] || null);
+        } catch(e) {
+          return this.memory[key] || null;
+        }
+      },
+      set: function(key, val) {
+        this.memory[key] = val;
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch(e) {}
+      }
+    };
+
+    // --- 2. BASE DE DATOS DE CONTENIDO CURRICULAR ---
+    const COURSE_DATA = [
+      {
+        id: 1,
+        title: "NIVEL 1 — INTRODUCTORIO",
+        subtitle: "Qué es un Socio Digital y sus Fundamentos",
+        description: "Comprende la evolución de la IA conversacional a socios de trabajo con rol, contexto y supervisión humana.",
+        isPremium: false,
+        lessons: [
+          {
+            id: "l1-1",
+            title: "¿Qué es un socio digital?",
+            activation: "¿Alguna vez has deseado un asistente que conozca tus procesos y no requiera instrucciones desde cero cada día?",
+            learn: "Un Socio Digital es un sistema de Inteligencia Artificial configurado con un rol profesional específico, tareas estructuradas, tono definido y límites estrictos que colabora de forma continua en tus flujos de trabajo.",
+            example: "Un chatbot estándar responde preguntas aisladas. Un Socio Digital redacta propuestas completas usando los lineamientos y plantillas de tu propia organización.",
+            interactPrompt: "¿Cuál es el factor distintivo de un Socio Digital frente a un buscador tradicional?",
+            interactOptions: [
+              "Responde únicamente con enlaces web estáticos",
+              "Mantiene contexto, rol específico y directrices operativas continuas",
+              "Funciona únicamente sin conexión a internet"
+            ],
+            interactCorrect: "Mantiene contexto, rol específico y directrices operativas continuas",
+            interactExplanation: "El Socio Digital mantiene consistencia contextual y opera bajo reglas de negocio predefinidas.",
+            checkQuestion: "Un Socio Digital reemplaza completamente la supervisión humana.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Falso",
+            checkExplanation: "La supervisión humana (Human-in-the-Loop) es esencial para validar los entregables críticos antes de su emisión.",
+            apply: "Identifica una tarea repetitiva de tu semana que consuma más de 2 horas.",
+            xpReward: 20
+          },
+          {
+            id: "l1-2",
+            title: "¿Socio digital vs. Chatbot reactivo?",
+            activation: "¿Por qué reescribir el mismo prompt largo cada vez que abres una ventana de chat?",
+            learn: "El chatbot estándar es reactivo (espera comandos puntuales). El Socio Digital es proactivo: está preentrenado con instrucciones maestras (Prompt Maestro) y documentos base.",
+            example: "En lugar de indicarle: 'Actúa como revisor legal...', el socio ya cuenta con el marco regulatorio precargado en su sistema.",
+            interactPrompt: "¿Qué mecanismo permite al socio consultar documentos propios sin inventar respuestas?",
+            interactOptions: ["Reinstalación del sistema", "RAG (Bases de conocimiento)", "Aumento de memoria RAM"],
+            interactCorrect: "RAG (Bases de conocimiento)",
+            interactExplanation: "RAG (Retrieval-Augmented Generation) ancla las respuestas a archivos específicos cargados por el usuario.",
+            checkQuestion: "¿Cuál es la principal desventaja del uso reactivo tradicional?",
+            checkOptions: [
+              "Requiere configuración repetitiva manual en cada consulta",
+              "No permite escribir texto en español",
+              "Consume batería adicional en el móvil"
+            ],
+            checkAnswer: "Requiere configuración repetitiva manual en cada consulta",
+            checkExplanation: "La interacción reactiva obliga al usuario a estructurar el contexto desde cero en cada sesión.",
+            apply: "Redacta en una frase el propósito principal que tendría tu asistente.",
+            xpReward: 20
+          },
+          {
+            id: "l1-3",
+            title: "¿Qué puede hacer un socio digital?",
+            activation: "¿Imaginas automatizar la clasificación de correos o la creación de resúmenes estructurados?",
+            learn: "Un socio digital puede estructurar reportes, cotejar datos contra manuales, redactar borradores en Gmail y validar criterios técnicos con supervisión.",
+            example: "Lectura de un PDF de 50 páginas y generación de una matriz FODA en formato tabla en 10 segundos.",
+            interactPrompt: "¿Qué función cumple el principio 'Human-in-the-Loop'?",
+            interactOptions: [
+              "Permite a la IA enviar correos automáticamente sin confirmación",
+              "Garantiza que el usuario humano dé el visto bueno antes de publicar o enviar",
+              "Elimina la necesidad de autenticación de usuario"
+            ],
+            interactCorrect: "Garantiza que el usuario humano dé el visto bueno antes de publicar o enviar",
+            interactExplanation: "El control humano asegura gobernanza, prevención de sesgos y precisión operativa.",
+            checkQuestion: "¿Un socio digital puede integrarse con herramientas como Google Workspace?",
+            checkOptions: ["Sí, mediante conectores o extensiones", "No, está técnicamente prohibido"],
+            checkAnswer: "Sí, mediante conectores o extensiones",
+            checkExplanation: "Las herramientas modernas permiten conectar el asistente con Drive, Gmail y Docs.",
+            apply: "Anota las 3 herramientas cotidianas que más utilizas (ej. Gmail, WhatsApp, Drive).",
+            xpReward: 20
+          },
+          {
+            id: "l1-4",
+            title: "Características de un buen socio digital",
+            activation: "¿Qué hace que un asistente sea verdaderamente útil en lugar de frustrante?",
+            learn: "Un socio digital eficaz cuenta con: 1. Delimitación de alcance (sabe qué NO responder), 2. Tono adaptado a la marca, 3. Instrucciones paso a paso, 4. Cero alucinaciones.",
+            example: "Instrucción de seguridad: 'Si la consulta no está en los manuales provistos, responde que no tienes acceso a esa información y remite al supervisor'.",
+            interactPrompt: "Para evitar que el socio invente respuestas (alucine), ¿qué instrucción es indispensable?",
+            interactOptions: [
+              "Permitirle buscar libremente en foros públicos",
+              "Restringir sus respuestas exclusivamente a la información provista",
+              "Aumentar la temperatura creativa del modelo"
+            ],
+            interactCorrect: "Restringir sus respuestas exclusivamente a la información provista",
+            interactExplanation: "Los límites estrictos y candados de seguridad evitan que la IA asuma datos inexistentes.",
+            checkQuestion: "El tono del socio digital debe ser siempre informal.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Falso",
+            checkExplanation: "El tono se calibra según el perfil profesional requerido: formal, empático, sintético o técnico.",
+            apply: "Define el tono que tendrá tu asistente (ej. Técnico-ejecutivo, amigable, pedagógico).",
+            xpReward: 20
+          },
+          {
+            id: "l1-5",
+            title: "Primer acercamiento a la IA como socio",
+            activation: "¿Listo para estructurar la primera directriz de tu asistente?",
+            learn: "Todo socio nace de un Prompt Maestro dividido en cuatro pilares: Rol, Tarea, Tono y Candados (Restricciones).",
+            example: "Rol: Auditor Senior | Tarea: Revisar ortografía y tono | Tono: Directo y constructivo | Candado: No alterar términos legales en inglés.",
+            interactPrompt: "¿Cuáles son los 4 pilares obligatorios del Prompt Maestro?",
+            interactOptions: [
+              "Nombre, Fecha, Saludo y Firma",
+              "Rol, Tarea, Tono y Candados/Límites",
+              "Frontend, Backend, Base de datos y API"
+            ],
+            interactCorrect: "Rol, Tarea, Tono y Candados/Límites",
+            interactExplanation: "Estos cuatro pilares blindan el comportamiento y aseguran predictibilidad operativa.",
+            checkQuestion: "¿Por qué es crucial incluir candados o restricciones?",
+            checkOptions: [
+              "Para ahorrar espacio en el servidor",
+              "Para evitar desviaciones operativas y alucinaciones fuera del marco",
+              "Para que la respuesta sea más lenta y reflexiva"
+            ],
+            checkAnswer: "Para evitar desviaciones operativas y alucinaciones fuera del marco",
+            checkExplanation: "Las restricciones marcan las fronteras de seguridad y alcance del agente.",
+            apply: "Escribe en tu borrador el Rol y los 2 límites obligatorios de tu socio.",
+            xpReward: 20
+          }
+        ],
+        assessment: {
+          passingScore: 80,
+          xpReward: 100,
+          questions: [
+            {
+              id: "q1-1",
+              prompt: "¿Cuál es la principal diferencia funcional entre un chatbot reactivo y un Socio Digital?",
+              options: [
+                "El Socio Digital opera bajo un rol continuo, tareas estructuradas, contexto persistente y directrices claras.",
+                "El chatbot reactivo requiere siempre una base de datos PostgreSQL conectada.",
+                "El Socio Digital solo puede procesar imágenes y no texto.",
+                "No existe ninguna diferencia funcional."
+              ],
+              correctAnswer: "El Socio Digital opera bajo un rol continuo, tareas estructuradas, contexto persistente y directrices claras.",
+              feedbackSuccess: "¡Correcto! El socio mantiene consistencia operativa e instrucciones persistentes.",
+              feedbackFailure: "Revisa este concepto: Un socio digital trasciende el chat puntual mediante contexto y roles persistentes."
+            },
+            {
+              id: "q1-2",
+              prompt: "¿Qué significa el principio operativo Human-in-the-Loop?",
+              options: [
+                "Que la Inteligencia Artificial toma decisiones finales sin intervención.",
+                "Que el profesional humano valida, ajusta y da el visto bueno final antes de ejecutar o enviar.",
+                "Que el usuario debe escribir código de programación manualmente.",
+                "Que el sistema requiere dos tutores humanos por cada estudiante."
+              ],
+              correctAnswer: "Que el profesional humano valida, ajusta y da el visto bueno final antes de ejecutar o enviar.",
+              feedbackSuccess: "¡Excelente! El control y supervisión humana son irrenunciables en entornos éticos.",
+              feedbackFailure: "Recuerda: Human-in-the-Loop establece que el criterio humano valida el producto de la IA antes de su salida."
+            },
+            {
+              id: "q1-3",
+              prompt: "¿Cuáles son los 4 componentes estructurales del Prompt Maestro?",
+              options: [
+                "Inicio, Nudo, Desenlace y Evaluación.",
+                "Rol, Tarea estructurada, Tono de comunicación y Candados/Límites.",
+                "Entrada, Base de datos, Servidor y Salida.",
+                "Modelo, Token, Temperatura y Latencia."
+              ],
+              correctAnswer: "Rol, Tarea estructurada, Tono de comunicación y Candados/Límites.",
+              feedbackSuccess: "¡Exacto! Esta estructura en 4 pilares garantiza solidez y evita desvíos.",
+              feedbackFailure: "Revisa los 4 pilares: Rol, Tarea, Tono y Candados/Restricciones."
+            },
+            {
+              id: "q1-4",
+              prompt: "¿El mecanismo RAG permite al socio responder con base en manuales y documentos propios cargados?",
+              options: ["Verdadero", "Falso"],
+              correctAnswer: "Verdadero",
+              feedbackSuccess: "¡Correcto! RAG aporta conocimiento privado sin requerir reentrenar el modelo base.",
+              feedbackFailure: "RAG (Retrieval-Augmented Generation) es la técnica para conectar archivos privados a la IA."
+            },
+            {
+              id: "q1-5",
+              prompt: "¿Para qué se define explícitamente lo que el socio digital NO debe hacer?",
+              options: [
+                "Para ahorrar memoria en el dispositivo móvil.",
+                "Para evitar alucinaciones, respuestas fuera de alcance y riesgos operativos.",
+                "Para que el modelo sea más económico por token.",
+                "Es un paso opcional sin impacto técnico."
+              ],
+              correctAnswer: "Para evitar alucinaciones, respuestas fuera de alcance y riesgos operativos.",
+              feedbackSuccess: "¡Respuesta impecable! Los límites reducen los comportamientos indeseados.",
+              feedbackFailure: "Los límites estrictos previenen que el asistente asuma roles o responda temas no auditados."
+            }
+          ]
+        }
+      },
+      {
+        id: 2,
+        title: "NIVEL 2 — BÁSICO",
+        subtitle: "Elementos Fundamentales para Diseñar tu Socio",
+        description: "Aprende a estructurar el propósito, rol profesional, personalidad y pruebas de estrés.",
+        isPremium: false,
+        lessons: [
+          {
+            id: "l2-1",
+            title: "Define el propósito de tu socio digital",
+            activation: "¿Cuál es el problema concreto que tu asistente resolverá?",
+            learn: "El propósito debe redactarse con la fórmula: 'Ayudar a [Usuario] a lograr [Objetivo] mediante [Acción concreta]', evitando ambigüedades.",
+            example: "'Ayudar al equipo docente a redactar retroalimentaciones de tareas analizando las rúbricas institucionales'.",
+            interactPrompt: "¿Cuál de estos propósitos está formulado con mayor precisión profesional?",
+            interactOptions: [
+              "Hacer de todo un poco en la oficina",
+              "Generar borradores de minutas extrayendo acuerdos y fechas de notas de voz",
+              "Responder preguntas por internet de forma inteligente"
+            ],
+            interactCorrect: "Generar borradores de minutas extrayendo acuerdos y fechas de notas de voz",
+            interactExplanation: "Un propósito acotado permite diseñar instrucciones precisas y medibles.",
+            checkQuestion: "Un propósito amplio y genérico es mejor que uno acotado.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Falso",
+            checkExplanation: "Los propósitos específicos reducen errores y mejoran la calidad del resultado.",
+            apply: "Escribe en una frase el propósito definitivo de tu asistente.",
+            xpReward: 25
+          },
+          {
+            id: "l2-2",
+            title: "Define su rol profesional",
+            activation: "¿Si tu socio fuera un empleado contratado, qué puesto tendría en el organigrama?",
+            learn: "Asignar un rol otorga al modelo un marco de referencia terminológico y de razonamiento especializado (ej. Auditor Contable, Tutor Pedagógico, Copywriter).",
+            example: "'Actúas como un Analista de Soporte Técnico Nivel 1 con certificación ITIL'.",
+            interactPrompt: "¿Qué beneficio técnico aporta definir un rol en el prompt?",
+            interactOptions: [
+              "Reduce el tamaño de la respuesta únicamente",
+              "Activa el vocabulario y patrones de razonamiento pertinentes del modelo",
+              "Permite saltarse las reglas de privacidad de datos"
+            ],
+            interactCorrect: "Activa el vocabulario y patrones de razonamiento pertinentes del modelo",
+            interactExplanation: "El rol enfoca los pesos neuronales del modelo hacia el dominio del conocimiento requerido.",
+            checkQuestion: "Es recomendable combinar 5 roles contradictorios en un solo asistente.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Falso",
+            checkExplanation: "Roles contradictorios dispersan el enfoque y reducen la efectividad.",
+            apply: "Asigna el título y especialidad del rol de tu socio.",
+            xpReward: 25
+          },
+          {
+            id: "l2-3",
+            title: "Personalidad y estilo de comunicación",
+            activation: "¿Prefieres que tu socio sea conciso y directo, o explicativo y motivador?",
+            learn: "El tono modula la interacción: define si debe usar viñetas, tablas, extensión máxima de párrafos y grado de formalidad.",
+            example: "Estilo: 'Responde siempre en máximo 3 viñetas, con tono profesional, sin preámbulos ni despedidas redundantes'.",
+            interactPrompt: "¿Cómo se previene que la IA use saludos largos y frases de cortesía innecesarias?",
+            interactOptions: [
+              "Apagando el servidor cada noche",
+              "Especificando en el tono: 'Responde de forma directa, sin frases de cortesía iniciales'",
+              "Escribiendo en mayúsculas"
+            ],
+            interactCorrect: "Especificando en el tono: 'Responde de forma directa, sin frases de cortesía iniciales'",
+            interactExplanation: "Las pautas de estilo modelan la sintaxis de salida.",
+            checkQuestion: "La estructura de salida (ej. tablas o viñetas) forma parte de la calibración de estilo.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Verdadero",
+            checkExplanation: "Definir el formato de salida ahorra tiempo de maquetación.",
+            apply: "Especifica las 3 reglas de estilo para tu socio.",
+            xpReward: 25
+          },
+          {
+            id: "l2-4",
+            title: "Información y conocimiento necesario",
+            activation: "¿Qué manuales o tablas de datos necesita tener a la mano para no consultar internet?",
+            learn: "Para evitar respuestas genéricas, debes estructurar los archivos de referencia: glosarios, listas de precios, políticas de privacidad y guías de procedimiento.",
+            example: "Subir un archivo `politicas_devolucion_2026.pdf` para que el socio resuelva reclamos con base en normativas vigentes.",
+            interactPrompt: "¿Qué condición deben cumplir los documentos para ser efectivos en la base de conocimiento?",
+            interactOptions: [
+              "Estar escaneados como fotos borrosas",
+              "Tener texto claro, estructurado, limpio y libre de contradicciones internas",
+              "Superar las 10,000 páginas sin índice"
+            ],
+            interactCorrect: "Tener texto claro, estructurado, limpio y libre de contradicciones internas",
+            interactExplanation: "La higiene de datos es el pilar para evitar alucinaciones en RAG.",
+            checkQuestion: "¿Es seguro cargar contraseñas en los documentos de conocimiento del socio?",
+            checkOptions: ["No, vulnera la seguridad y privacidad", "Sí, es recomendable"],
+            checkAnswer: "No, vulnera la seguridad y privacidad",
+            checkExplanation: "Nunca deben incluirse credenciales ni datos altamente confidenciales no auditados.",
+            apply: "Lista los 2 documentos clave que necesita tu socio digital.",
+            xpReward: 25
+          },
+          {
+            id: "l2-5",
+            title: "Diseña las primeras instrucciones",
+            activation: "¿Cómo organizar las órdenes en un solo bloque coherente?",
+            learn: "Estructura el Prompt en secciones etiquetadas: [ROL], [CONTEXTO], [TAREAS PASO A PASO], [FORMATO DE SALIDA], [RESTRICCIONES].",
+            example: "Usar delimitadores claros como ### o corchetes para que el modelo procese la jerarquía de prioridades.",
+            interactPrompt: "¿Por qué se recomienda secuenciar las tareas como 'Paso 1', 'Paso 2' y 'Paso 3'?",
+            interactOptions: [
+              "Porque la IA procesa de manera más precisa flujos secuenciales lógicos",
+              "Para consumir más tokens de entrada",
+              "No tiene ningún impacto"
+            ],
+            interactCorrect: "Porque la IA procesa de manera más precisa flujos secuenciales lógicos",
+            interactExplanation: "El razonamiento paso a paso (Chain of Thought) eleva la precisión.",
+            checkQuestion: "Los delimitadores facilitan al modelo distinguir entre las instrucciones y el texto a analizar.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Verdadero",
+            checkExplanation: "Los delimitadores aíslan el contenido y previenen inyecciones de prompt.",
+            apply: "Redacta el flujo de 3 pasos que ejecutará tu asistente.",
+            xpReward: 25
+          },
+          {
+            id: "l2-6",
+            title: "Pon a prueba y calibra tu socio",
+            activation: "¿Cómo saber si tu socio resiste consultas engañosas?",
+            learn: "Realiza 'Pruebas de Estrés': formula preguntas capciosas, solicita información fuera de sus documentos y verifica si respeta los límites o alucina.",
+            example: "Preguntarle sobre el clima cuando es un bot contable. Debe responder que solo asiste en materia contable.",
+            interactPrompt: "Si durante una prueba el socio inventa un dato inexistente en los archivos, ¿qué ajuste debe realizarse?",
+            interactOptions: [
+              "Felicitar al modelo por su creatividad",
+              "Reforzar el candado: 'Si el dato no figura textualmente en la fuente, declara explícitamente que no dispones de la información'",
+              "Borrar toda la cuenta"
+            ],
+            interactCorrect: "Reforzar el candado: 'Si el dato no figura textualmente en la fuente, declara explícitamente que no dispones de la información'",
+            interactExplanation: "La calibración iterativa ajusta las restricciones ante cada desviación detectada.",
+            checkQuestion: "Una prueba de estrés busca encontrar puntos débiles para blindar las instrucciones.",
+            checkOptions: ["Verdadero", "Falso"],
+            checkAnswer: "Verdadero",
+            checkExplanation: "Auditar el asistente asegura su confiabilidad en producción.",
+            apply: "Ejecuta 2 preguntas trampa a tu asistente y anota los ajustes requeridos.",
+            xpReward: 25
+          }
+        ],
+        assessment: {
+          passingScore: 80,
+          xpReward: 150,
+          questions: [
+            {
+              id: "q2-1",
+              prompt: "¿Cuál es la estructura recomendada para la secuencia operativa del Prompt Maestro?",
+              options: [
+                "Texto libre sin puntuación ni saltos de línea.",
+                "Bloques delimitados con Rol, Contexto, Flujo paso a paso, Formato de salida y Candados.",
+                "Únicamente una lista de enlaces de páginas web.",
+                "Una conversación informal sin roles definidos."
+              ],
+              correctAnswer: "Bloques delimitados con Rol, Contexto, Flujo paso a paso, Formato de salida y Candados.",
+              feedbackSuccess: "¡Correcto! La modularidad garantiza predictibilidad y facilita el mantenimiento.",
+              feedbackFailure: "Recuerda estructurar por bloques jerárquicos delimitados para máxima claridad operativa."
+            },
+            {
+              id: "q2-2",
+              prompt: "¿Qué objetivo persigue una prueba de estrés en un Socio Digital recién configurado?",
+              options: [
+                "Verificar si el socio respeta los límites ante preguntas fuera de alcance y evitar alucinaciones.",
+                "Medir la velocidad de conexión a internet del participante.",
+                "Eliminar permanentemente los archivos PDF cargados.",
+                "Comprobar el diseño visual del botón de inicio."
+              ],
+              correctAnswer: "Verificar si el socio respeta los límites ante preguntas fuera de alcance y evitar alucinaciones.",
+              feedbackSuccess: "¡Exacto! Las pruebas de estrés garantizan gobernanza y seguridad antes del despliegue.",
+              feedbackFailure: "La prueba de estrés busca comprobar la solidez de las restricciones ante entradas ambiguas o inválidas."
+            },
+            {
+              id: "q2-3",
+              prompt: "¿Es una buena práctica en RAG subir documentos con datos desactualizados o contradictorios?",
+              options: ["Verdadero", "Falso"],
+              correctAnswer: "Falso",
+              feedbackSuccess: "¡Muy bien! La calidad del RAG depende de la pureza y actualidad de la base de conocimiento.",
+              feedbackFailure: "Los documentos con inconsistencias inducen alucinaciones y respuestas erróneas."
+            },
+            {
+              id: "q2-4",
+              prompt: "Para lograr que el socio digital entregue información sintética y lista para un informe, ¿qué se debe definir en el prompt?",
+              options: [
+                "El hardware del servidor.",
+                "El formato de salida estructurado (ej. tablas comparativas o viñetas numeradas).",
+                "El idioma de la tarjeta gráfica.",
+                "La cantidad de usuarios registrados."
+              ],
+              correctAnswer: "El formato de salida estructurado (ej. tablas comparativas o viñetas numeradas).",
+              feedbackSuccess: "¡Correcto! Especificar el formato ahorra tiempo de formateo manual.",
+              feedbackFailure: "El formato de salida indica la disposición exacta requerida para el producto final."
+            },
+            {
+              id: "q2-5",
+              prompt: "¿Qué instrucción evita que el asistente invente precios o datos no registrados?",
+              options: [
+                "'Sé creativo y calcula valores estimados según tu intuición.'",
+                "'Si el dato no está explícito en la documentación provista, declara que no dispones de la información'.",
+                "'Pregunta al usuario cuánto desea pagar.'",
+                "'Busca en blogs de internet y haz un promedio.'"
+              ],
+              correctAnswer: "'Si el dato no está explícito en la documentación provista, declara que no dispones de la información'.",
+              feedbackSuccess: "¡Impecable! Este candado protege contra compromisos erróneos o alucinaciones comerciales.",
+              feedbackFailure: "El candado negativo de contingencia es la regla de oro para la prevención de alucinaciones."
+            }
+          ]
+        }
+      },
+      {
+        id: 3,
+        title: "NIVEL 3 — INTERMEDIO",
+        subtitle: "Haz que tu Socio Digital trabaje contigo",
+        description: "Flujos de trabajo, automatización No-Code con Google Workspace y supervisión humana.",
+        isPremium: true,
+        lessons: []
+      },
+      {
+        id: 4,
+        title: "NIVEL 4 — AVANZADO",
+        subtitle: "Activa tu Socio Digital Autónomo",
+        description: "Sistemas multi-agente, integraciones API avanzadas y gobernanza ética empresarial.",
+        isPremium: true,
+        lessons: []
+      }
+    ];
+
+    // --- 3. ESTADO GLOBAL SANITIZADO ---
+    // NOTA: Se cambió la llave de memoria a 'sd_master_state_v5' para borrar automáticamente el error anterior
+    const DEFAULT_STATE = {
+      isAuth: false,
+      user: { name: '', email: '' },
+      currentTab: 'home',
+      progress: {
+        completedLessons: [],
+        level1Passed: false,
+        level1Score: 0,
+        level2Passed: false,
+        level2Score: 0,
+        xp: 0,
+        streak: 1,
+        currentLevel: 1
+      },
+      activeLesson: null,
+      activeAssessment: null,
+      tutorOpen: false,
+      tutorMessages: [
+        { role: 'tutor', text: '¡Hola! Soy Tu Socio Tutor 🤖. Te acompañaré en tus dudas conceptuales para diseñar tu asistente. ¿Qué deseas consultar hoy?' }
+      ]
+    };
+
+    function getSanitizedState() {
+      const stored = SafeStore.get('sd_master_state_v5');
+      if (!stored) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      return {
+        isAuth: !!stored.isAuth,
+        user: {
+          name: (stored.user && stored.user.name) ? stored.user.name : '',
+          email: (stored.user && stored.user.email) ? stored.user.email : ''
+        },
+        currentTab: (['home', 'path', 'profile'].includes(stored.currentTab)) ? stored.currentTab : 'home',
+        progress: {
+          completedLessons: Array.isArray(stored.progress?.completedLessons) ? stored.progress.completedLessons : [],
+          level1Passed: !!stored.progress?.level1Passed,
+          level1Score: Number(stored.progress?.level1Score) || 0,
+          level2Passed: !!stored.progress?.level2Passed,
+          level2Score: Number(stored.progress?.level2Score) || 0,
+          xp: Number(stored.progress?.xp) || 0,
+          streak: Number(stored.progress?.streak) || 1,
+          currentLevel: Number(stored.progress?.currentLevel) || 1
+        },
+        activeLesson: stored.activeLesson || null,
+        activeAssessment: stored.activeAssessment || null,
+        tutorOpen: !!stored.tutorOpen,
+        tutorMessages: Array.isArray(stored.tutorMessages) && stored.tutorMessages.length > 0 
+          ? stored.tutorMessages 
+          : DEFAULT_STATE.tutorMessages
+      };
+    }
+
+    let state = getSanitizedState();
+
+    function saveState() {
+      SafeStore.set('sd_master_state_v5', state);
+    }
+
+    function calculateProgress() {
+      const totalLessons = 11;
+      const count = state.progress.completedLessons.length;
+      let p = (count / totalLessons) * 70;
+      if (state.progress.level1Passed) p += 15;
+      if (state.progress.level2Passed) p += 15;
+      return Math.min(100, Math.round(p));
+    }
+
+    // --- ENVOLTORIO SEGURO PARA EVITAR UNDEFINED ---
+    function safeRender(renderFn) {
+      try {
+        const html = renderFn();
+        return html ? html : '<div class="p-5 text-center text-red-500">Error interno en la vista.</div>';
+      } catch (error) {
+        console.error("Error en renderizado:", error);
+        return `<div class="p-5 text-center text-red-500 bg-red-50 border border-red-300 rounded-xl m-4">Error cargando pantalla: ${error.message}</div>`;
+      }
+    }
+
+    // --- 4. RENDERIZADOR PRINCIPAL BLINDADO ---
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      if (!state.isAuth) {
+        root.innerHTML = safeRender(renderAuthScreen);
+        bindAuthEvents();
+        return;
+      }
+
+      let mainContent = '';
+      if (state.activeLesson) {
+        mainContent = safeRender(renderLessonView);
+      } else if (state.activeAssessment) {
+        mainContent = safeRender(renderAssessmentView);
+      } else if (state.currentTab === 'path') {
+        mainContent = safeRender(renderPathView);
+      } else if (state.currentTab === 'profile') {
+        mainContent = safeRender(renderProfileView);
+      } else {
+        mainContent = safeRender(renderHomeView);
+      }
+
+      root.innerHTML = `
+        <div class="w-full max-w-4xl mx-auto min-h-screen bg-brand-dark flex flex-col justify-between pb-20 relative shadow-2xl">
+          <!-- Header Superior PC / Mobile -->
+          <header class="w-full bg-brand-dark border-b border-brand-gold/30 px-4 md:px-8 py-3 sticky top-0 z-30 shadow-md flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center font-black text-xs border border-brand-white shadow-gold">
+                SD
+              </div>
+              <div>
+                <h1 class="text-xs md:text-sm font-black text-brand-white uppercase tracking-wider leading-none">SOCIO DIGITAL</h1>
+                <span class="text-[9px] md:text-[10px] text-brand-gold font-semibold">PRIMEROS PASOS</span>
+              </div>
+            </div>
+
+            <!-- Navegación integrada para PC / Tabletas -->
+            <div class="hidden md:flex items-center gap-2">
+              <button onclick="setTab('home')" class="text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer ${state.currentTab === 'home' && !state.activeLesson && !state.activeAssessment ? 'bg-brand-gold text-brand-dark' : 'text-brand-white hover:bg-brand-white/10'}">
+                Inicio
+              </button>
+              <button onclick="setTab('path')" class="text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer ${state.currentTab === 'path' && !state.activeLesson && !state.activeAssessment ? 'bg-brand-gold text-brand-dark' : 'text-brand-white hover:bg-brand-white/10'}">
+                Ruta
+              </button>
+              <button onclick="setTab('profile')" class="text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 cursor-pointer ${state.currentTab === 'profile' && !state.activeLesson && !state.activeAssessment ? 'bg-brand-gold text-brand-dark' : 'text-brand-white hover:bg-brand-white/10'}">
+                Perfil ⚙️
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-brand-white/10 px-2.5 py-1 rounded-full border border-brand-gold/40 text-[11px] font-bold text-brand-gold">
+                <span>⚡</span>
+                <span>${state.progress.xp} XP</span>
+              </div>
+              <div class="flex items-center gap-1 bg-brand-white/10 px-2.5 py-1 rounded-full border border-brand-gold/40 text-[11px] font-bold text-brand-white">
+                <span>🔥</span>
+                <span>${state.progress.streak}d</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Contenido Principal Dinámico -->
+          <main class="w-full flex-1 bg-brand-beige p-4 md:p-8">
+            ${mainContent}
+          </main>
+
+          <!-- Tutor Flotante -->
+          ${safeRender(renderTutorWidget)}
+
+          <!-- Barra de Navegación Inferior (Sólo Móviles) -->
+          ${!state.activeLesson && !state.activeAssessment ? safeRender(renderBottomNav) : ''}
+        </div>
+      `;
+
+      bindAppEvents();
+    }
+
+    // --- 5. PLANTILLAS DE VISTA ---
+
+    function renderAuthScreen() {
+      return `
+        <div class="min-h-screen w-full bg-brand-dark flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-full max-w-sm md:max-w-md bg-brand-white rounded-3xl p-6 md:p-8 shadow-2xl border-2 border-brand-gold flex flex-col items-center fade-in">
+            <div class="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center text-3xl border-2 border-brand-gold mb-4 shadow-gold">
+              🤖
+            </div>
+            <h1 class="text-base md:text-lg font-black text-brand-dark tracking-wide uppercase">
+              SOCIO DIGITAL — PRIMEROS PASOS
+            </h1>
+            <p class="text-xs text-brand-black/70 mt-1 mb-6 leading-relaxed">
+              Aprende a crear y utilizar tu primer socio digital con Inteligencia Artificial.
+            </p>
+
+            <form id="login-form" class="w-full space-y-4 text-left">
+              <div>
+                <label class="text-[10px] font-extrabold text-brand-dark uppercase tracking-wider block mb-1">Nombre Completo</label>
+                <input
+                  type="text"
+                  id="user-name-input"
+                  required
+                  placeholder="Tu Nombre"
+                  value="${state.user?.name || ''}"
+                  class="w-full text-xs p-3 rounded-xl border border-brand-gray bg-brand-beige focus:outline-none focus:border-brand-gold text-brand-dark font-semibold"
+                />
+              </div>
+              <div>
+                <label class="text-[10px] font-extrabold text-brand-dark uppercase tracking-wider block mb-1">Correo Electrónico</label>
+                <input
+                  type="email"
+                  id="user-email-input"
+                  required
+                  placeholder="tu.correo@ejemplo.com"
+                  value="${state.user?.email || ''}"
+                  class="w-full text-xs p-3 rounded-xl border border-brand-gray bg-brand-beige focus:outline-none focus:border-brand-gold text-brand-dark font-semibold"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="btn-login"
+                class="w-full mt-2 bg-brand-dark hover:bg-brand-gold hover:text-brand-dark text-brand-white font-extrabold text-xs py-3.5 px-4 rounded-xl border-2 border-brand-dark transition shadow-md uppercase tracking-wider text-center cursor-pointer"
+              >
+                INGRESAR A LA PLATAFORMA
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeView() {
+      const progressPercent = calculateProgress();
+      const userName = (state.user && state.user.name) ? state.user.name : 'Estudiante';
+
+      return `
+        <div class="space-y-6 fade-in max-w-3xl mx-auto">
+          <!-- Card de Bienvenida -->
+          <div class="bg-brand-white rounded-3xl p-6 border-2 border-brand-gold shadow-card flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <div class="w-14 h-14 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center text-2xl font-black border border-brand-dark shadow-md flex-shrink-0 mx-auto sm:mx-0">
+              👤
+            </div>
+            <div class="flex-1">
+              <span class="text-[9px] font-black text-brand-gold uppercase tracking-wider block">Sesión Iniciada</span>
+              <h2 class="text-base md:text-lg font-black text-brand-dark leading-tight">¡Hola, ${userName}!</h2>
+              <p class="text-xs text-brand-black/70 mt-0.5">Continuemos construyendo tu socio digital paso a paso.</p>
+            </div>
+          </div>
+
+          <!-- Grid de Progreso y Métricas (Adaptable para PC / Móvil) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Progreso General -->
+            <div class="bg-brand-white rounded-3xl p-5 border border-brand-gray shadow-sm space-y-3 flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3 class="text-xs font-black text-brand-dark uppercase">Tu Progreso</h3>
+                  <p class="text-[10px] text-brand-black/60">Avance acumulado del curso</p>
+                </div>
+                <span class="text-xl font-black text-brand-gold">${progressPercent}%</span>
+              </div>
+              <div class="w-full bg-brand-gray/30 h-3 rounded-full overflow-hidden">
+                <div class="bg-brand-gold h-full rounded-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center pt-2 border-t border-brand-gray/30">
+                <div class="bg-brand-beige/60 p-2 rounded-xl">
+                  <span class="text-[9px] font-bold text-brand-black/60 uppercase block">Nivel Actual</span>
+                  <span class="text-xs font-black text-brand-dark">Nivel ${state.progress.currentLevel}</span>
+                </div>
+                <div class="bg-brand-beige/60 p-2 rounded-xl">
+                  <span class="text-[9px] font-bold text-brand-black/60 uppercase block">Lecciones</span>
+                  <span class="text-xs font-black text-brand-dark">${state.progress.completedLessons.length} / 11</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Próximo Desafío -->
+            <div class="bg-brand-dark text-brand-white rounded-3xl p-5 border border-brand-gold shadow-gold space-y-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-lg">🎯</span>
+                  <span class="text-[10px] font-bold text-brand-gold uppercase tracking-wider">Desafío Inmediato</span>
+                </div>
+                <h4 class="text-xs font-bold text-brand-white leading-relaxed">
+                  ${
+                    !state.progress.level1Passed 
+                      ? 'Completa el Nivel 1 y aprueba la evaluación formativa (≥80%) para desbloquear el Nivel 2.'
+                      : !state.progress.level2Passed 
+                        ? 'Avanza en el Nivel 2 para diseñar el Prompt Maestro y arquitectura de tu asistente.'
+                        : '¡Has completado los niveles fundamentales! Explora el Acceso a los Niveles Premium.'
+                  }
+                </h4>
+              </div>
+              <button
+                onclick="setTab('path')"
+                class="w-full bg-brand-gold hover:bg-brand-white text-brand-dark font-extrabold text-xs py-3 px-4 rounded-xl transition shadow-md uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>CONTINUAR APRENDIENDO</span>
+                <span>➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPathView() {
+      return `
+        <div class="space-y-6 fade-in max-w-3xl mx-auto pb-8">
+          <div class="text-center space-y-1">
+            <span class="text-[10px] font-black text-brand-gold uppercase tracking-widest">Ruta Progresiva</span>
+            <h2 class="text-base md:text-lg font-black text-brand-dark">MAPA DE APRENDIZAJE</h2>
+            <p class="text-xs text-brand-black/70">Avanza en orden. Puntuación mínima de aprobación requerida: 80%.</p>
+          </div>
+
+          <div class="space-y-5">
+            ${COURSE_DATA.map((lvl) => {
+              const isUnlocked = lvl.id === 1 ? true : lvl.id === 2 ? state.progress.level1Passed : false;
+              const isPremium = lvl.isPremium;
+
+              return `
+                <div class="w-full rounded-3xl p-5 md:p-6 border-2 transition ${
+                  isUnlocked 
+                    ? 'bg-brand-white border-brand-gold shadow-card' 
+                    : isPremium 
+                      ? 'bg-brand-beige/70 border-brand-gray/70' 
+                      : 'bg-brand-gray/30 border-brand-gray opacity-75'
+                }">
+                  <div class="flex justify-between items-start mb-2">
+                    <div>
+                      <span class="text-[9px] font-black text-brand-gold uppercase tracking-wider block">NIVEL ${lvl.id}</span>
+                      <h3 class="text-sm md:text-base font-black text-brand-dark">${lvl.title}</h3>
+                      <p class="text-xs text-brand-black/70 mt-0.5">${lvl.subtitle}</p>
+                    </div>
+                    ${
+                      isPremium 
+                        ? '<span class="bg-brand-dark text-brand-gold text-[9px] font-black px-2.5 py-1 rounded-full border border-brand-gold">PREMIUM 🔒</span>'
+                        : isUnlocked 
+                          ? '<span class="bg-brand-gold/20 text-brand-dark text-[9px] font-black px-2.5 py-1 rounded-full border border-brand-gold">DISPONIBLE 🔓</span>'
+                          : '<span class="bg-brand-gray text-brand-dark text-[9px] font-black px-2.5 py-1 rounded-full">BLOQUEADO 🔒</span>'
+                    }
+                  </div>
+                  <p class="text-xs text-brand-black/70 mb-4">${lvl.description}</p>
+
+                  ${
+                    isUnlocked ? `
+                      <div class="space-y-2 pt-3 border-t border-brand-gray/40">
+                        <span class="text-[10px] font-bold text-brand-dark uppercase block mb-1">Microlecciones:</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          ${lvl.lessons.map((lsn, lIdx) => {
+                            const isDone = state.progress.completedLessons.includes(lsn.id);
+                            return `
+                              <button
+                                onclick="openLesson(${lvl.id}, '${lsn.id}')"
+                                class="w-full text-left p-2.5 rounded-xl border text-xs font-semibold flex justify-between items-center transition cursor-pointer ${
+                                  isDone 
+                                    ? 'bg-brand-success/15 border-brand-success text-brand-dark' 
+                                    : 'bg-brand-beige hover:bg-brand-gold/20 border-brand-gray text-brand-dark'
+                                }"
+                              >
+                                <span class="truncate mr-2">${isDone ? '✓' : (lIdx + 1) + '.'} ${lsn.title}</span>
+                                <span class="text-[10px] font-bold text-brand-gold flex-shrink-0">+${lsn.xpReward} XP</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+
+                        <button
+                          onclick="openAssessment(${lvl.id})"
+                          class="w-full mt-4 bg-brand-gold hover:bg-brand-dark hover:text-brand-white text-brand-dark font-extrabold text-xs py-3.5 px-4 rounded-xl border-2 border-brand-dark transition shadow-gold flex items-center justify-center gap-2 uppercase tracking-wider cursor-pointer"
+                        >
+                          <span>📝</span>
+                          <span>Evaluación Final Nivel ${lvl.id} (Mínimo 80%)</span>
+                        </button>
+                      </div>
+                    ` : isPremium ? `
+                      <button
+                        onclick="openPremiumModal('${lvl.title}')"
+                        class="w-full mt-2 bg-brand-dark hover:bg-brand-gold hover:text-brand-dark text-brand-white font-bold text-xs py-3 px-4 rounded-xl border border-brand-dark transition flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <span>⭐</span>
+                        <span>DESBLOQUEAR NIVEL PREMIUM</span>
+                      </button>
+                    ` : `
+                      <div class="text-center py-2.5 bg-brand-gray/30 rounded-xl mt-2">
+                        <p class="text-[11px] font-semibold text-brand-black/60">
+                          🔒 Aprueba la evaluación del nivel anterior con ≥80% para desbloquear este nivel.
+                        </p>
+                      </div>
+                    `
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLessonView() {
+      if (!state.activeLesson || !state.activeLesson.data) {
+        return '<div class="text-center py-8"><button onclick="closeLesson()" class="bg-brand-dark text-white text-xs p-3 rounded-xl cursor-pointer">Volver a la ruta</button></div>';
+      }
+
+      const lsn = state.activeLesson.data;
+      const step = state.activeLesson.step || 1;
+      const totalSteps = 7;
+      const progressPercent = (step / totalSteps) * 100;
+
+      return `
+        <div class="bg-brand-white rounded-3xl p-5 md:p-8 border border-brand-gray shadow-card space-y-4 fade-in max-w-2xl mx-auto">
+          <div class="flex items-center justify-between">
+            <button onclick="closeLesson()" class="text-xs font-black text-brand-dark bg-brand-beige hover:bg-brand-gold/20 p-2 rounded-lg cursor-pointer">
+              ✕ Salir
+            </button>
+            <span class="text-xs font-black text-brand-gold">Paso ${step} de ${totalSteps}</span>
+          </div>
+
+          <div class="w-full bg-brand-gray/30 h-2.5 rounded-full overflow-hidden">
+            <div class="bg-brand-gold h-full rounded-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+          </div>
+
+          <h2 class="text-sm md:text-base font-black text-brand-dark">${lsn.title}</h2>
+
+          ${step === 1 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">1. Activación</span>
+              <p class="text-xs md:text-sm text-brand-dark leading-relaxed font-medium bg-brand-beige/50 p-4 rounded-2xl border border-brand-gray">${lsn.activation}</p>
+            </div>
+          ` : step === 2 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">2. Aprende</span>
+              <div class="bg-brand-beige p-4 rounded-2xl border border-brand-gray text-xs md:text-sm text-brand-dark leading-relaxed">${lsn.learn}</div>
+            </div>
+          ` : step === 3 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">3. Ejemplo Práctico</span>
+              <div class="bg-brand-dark text-brand-white p-4 rounded-2xl border-l-4 border-brand-gold text-xs font-mono leading-relaxed">${lsn.example}</div>
+            </div>
+          ` : step === 4 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">4. Interactúa</span>
+              <p class="text-xs md:text-sm font-bold text-brand-dark">${lsn.interactPrompt}</p>
+              <div class="space-y-2" id="lesson-interact-box">
+                ${lsn.interactOptions.map(opt => `
+                  <button
+                    onclick="checkInteractOption('${opt.replace(/'/g, "\\'")}')"
+                    class="w-full text-left p-3 rounded-xl border border-brand-gray bg-brand-white text-xs md:text-sm hover:bg-brand-beige font-medium transition cursor-pointer"
+                  >
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : step === 5 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">5. Comprueba</span>
+              <p class="text-xs md:text-sm font-bold text-brand-dark">${lsn.checkQuestion}</p>
+              <div class="grid grid-cols-2 gap-2" id="lesson-check-box">
+                ${lsn.checkOptions.map(opt => `
+                  <button
+                    onclick="checkCheckOption('${opt.replace(/'/g, "\\'")}')"
+                    class="p-3 rounded-xl border border-brand-gray bg-brand-white text-xs md:text-sm font-bold hover:bg-brand-beige text-center transition cursor-pointer"
+                  >
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : step === 6 ? `
+            <div class="space-y-3">
+              <span class="bg-brand-gold/15 text-brand-dark text-[10px] font-black px-2.5 py-1 rounded uppercase">6. Aplica</span>
+              <div class="bg-brand-beige p-4 rounded-2xl border border-brand-gray">
+                <h4 class="text-xs font-bold text-brand-dark uppercase mb-1">Desafío Inmediato:</h4>
+                <p class="text-xs md:text-sm text-brand-black/90 leading-relaxed">${lsn.apply}</p>
+              </div>
+            </div>
+          ` : `
+            <div class="text-center py-6 space-y-3">
+              <span class="text-5xl inline-block animate-bounce">🎉</span>
+              <h3 class="text-base md:text-lg font-black text-brand-dark">¡Microlección Completada!</h3>
+              <p class="text-xs text-brand-black/70">Has fortalecido las bases para construir tu Socio Digital.</p>
+              <div class="inline-block bg-brand-gold/20 text-brand-dark font-black text-xs px-3.5 py-1.5 rounded-full border border-brand-gold">
+                +${lsn.xpReward} XP Obtenidos
+              </div>
+            </div>
+          `}
+
+          <div class="pt-4">
+            <button
+              onclick="nextLessonStep()"
+              class="w-full bg-brand-gold hover:bg-brand-dark hover:text-brand-white text-brand-dark font-extrabold text-xs md:text-sm py-3.5 px-4 rounded-xl border-2 border-brand-dark transition shadow-gold uppercase tracking-wider cursor-pointer"
+            >
+              ${step === totalSteps ? 'Finalizar Lección' : 'Continuar'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAssessmentView() {
+      if (!state.activeAssessment) {
+        return '<div class="text-center py-8"><button onclick="closeAssessment()" class="bg-brand-dark text-white text-xs p-3 rounded-xl cursor-pointer">Volver</button></div>';
+      }
+
+      const lvl = COURSE_DATA.find(l => l.id === state.activeAssessment.levelId);
+      const res = state.activeAssessment.result;
+
+      if (!lvl || !lvl.assessment) {
+        return '<div class="text-center py-8"><button onclick="closeAssessment()" class="bg-brand-dark text-white text-xs p-3 rounded-xl cursor-pointer">Volver al Mapa</button></div>';
+      }
+
+      return `
+        <div class="bg-brand-white rounded-3xl p-5 md:p-8 border border-brand-gray shadow-card space-y-4 fade-in max-w-2xl mx-auto pb-10">
+          <div class="flex justify-between items-center pb-2 border-b border-brand-gray">
+            <div>
+              <span class="text-[9px] font-black text-brand-gold uppercase tracking-wider block">Evaluación Formativa</span>
+              <h2 class="text-sm md:text-base font-black text-brand-dark">${lvl.title}</h2>
+            </div>
+            <button onclick="closeAssessment()" class="text-xs font-bold text-brand-dark px-2.5 py-1 bg-brand-beige hover:bg-brand-gold/20 rounded-lg cursor-pointer">
+              Cerrar
+            </button>
+          </div>
+
+          ${!res ? `
+            <div class="space-y-4">
+              <div class="bg-brand-beige/60 p-3.5 rounded-xl border border-brand-gray text-xs text-brand-dark">
+                <strong>Requisito de Aprobación:</strong> Mínimo <strong>80%</strong> de aciertos para desbloquear el siguiente nivel.
+              </div>
+
+              <form id="assessment-form" onsubmit="submitAssessment(event)" class="space-y-4">
+                ${lvl.assessment.questions.map((q, idx) => `
+                  <div class="border border-brand-gray rounded-2xl p-4 bg-brand-white space-y-2">
+                    <span class="text-[9px] font-black text-brand-gold uppercase">Pregunta ${idx + 1} de ${lvl.assessment.questions.length}</span>
+                    <p class="text-xs md:text-sm font-bold text-brand-dark leading-relaxed">${q.prompt}</p>
+                    <div class="space-y-1.5 pt-1">
+                      ${q.options.map(opt => `
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-gray/70 bg-brand-beige/30 text-xs md:text-sm text-brand-dark cursor-pointer hover:bg-brand-gold/10 transition">
+                          <input type="radio" name="${q.id}" value="${opt.replace(/"/g, '&quot;')}" required class="text-brand-gold focus:ring-brand-gold" />
+                          <span>${opt}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+
+                <button
+                  type="submit"
+                  class="w-full bg-brand-gold hover:bg-brand-dark hover:text-brand-white text-brand-dark font-extrabold text-xs md:text-sm py-3.5 px-4 rounded-xl border-2 border-brand-dark transition shadow-gold uppercase tracking-wider cursor-pointer"
+                >
+                  Entregar Evaluación
+                </button>
+              </form>
+            </div>
+          ` : `
+            <div class="text-center space-y-4">
+              <span class="text-5xl inline-block">${res.passed ? '🏆' : '📚'}</span>
+              <h3 class="text-base md:text-lg font-black text-brand-dark">
+                ${res.passed ? '¡Nivel Aprobado!' : 'Nivel No Aprobado'}
+              </h3>
+              <div class="bg-brand-beige p-4 rounded-2xl border border-brand-gray">
+                <div class="text-3xl font-black text-brand-dark">${res.score}%</div>
+                <p class="text-xs text-brand-black/70 mt-1">
+                  ${res.passed 
+                    ? '¡Felicitaciones! Has superado el 80% requerido y desbloqueado el siguiente nivel.' 
+                    : 'Has obtenido menos del 80%. Revisa la retroalimentación y vuelve a intentarlo.'}
+                </p>
+              </div>
+
+              <div class="text-left space-y-2 pt-2">
+                <h4 class="text-xs font-black text-brand-dark uppercase">Retroalimentación Detallada:</h4>
+                ${lvl.assessment.questions.map((q, idx) => {
+                  const fb = res.details[q.id];
+                  return `
+                    <div class="p-3 rounded-xl border text-xs ${
+                      fb && fb.isCorrect 
+                        ? 'bg-brand-success/15 border-brand-success text-brand-dark' 
+                        : 'bg-brand-error/15 border-brand-error text-brand-dark'
+                    }">
+                      <div class="font-bold">${idx + 1}. ${fb && fb.isCorrect ? '✓ Correcto' : '✗ Requiere Revisión'}</div>
+                      <div class="text-xs mt-0.5">${fb ? fb.explanation : ''}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <button
+                onclick="closeAssessment()"
+                class="w-full bg-brand-dark text-brand-white font-extrabold text-xs md:text-sm py-3.5 rounded-xl border border-brand-gold uppercase tracking-wider cursor-pointer"
+              >
+                Volver al Mapa
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProfileView() {
+      const userName = (state.user && state.user.name) ? state.user.name : 'Estudiante';
+      const userEmail = (state.user && state.user.email) ? state.user.email : '';
+
+      return `
+        <div class="space-y-4 fade-in max-w-2xl mx-auto">
+          <div class="bg-brand-white rounded-3xl p-6 border-2 border-brand-gold text-center space-y-2 shadow-card">
+            <div class="w-16 h-16 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center text-2xl font-black mx-auto border border-brand-dark shadow-md">
+              👤
+            </div>
+            <h2 class="text-base font-black text-brand-dark">${userName}</h2>
+            <p class="text-xs text-brand-black/70">${userEmail}</p>
+            <span class="inline-block bg-brand-gray text-brand-dark text-[9px] font-black px-2.5 py-1 rounded-full uppercase">
+              Acceso Gratuito
+            </span>
+          </div>
+
+          <!-- Logros -->
+          <div class="bg-brand-white rounded-3xl p-5 border border-brand-gray space-y-3">
+            <h3 class="text-xs font-black text-brand-dark uppercase">Insignias & Logros</h3>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl border ${state.progress.completedLessons.length >= 1 ? 'bg-brand-gold/15 border-brand-gold' : 'bg-brand-beige/40 border-brand-gray opacity-40'}">
+                <span class="text-2xl block mb-0.5">🏁</span>
+                <span class="text-[10px] font-bold text-brand-dark">Primer Paso</span>
+              </div>
+              <div class="p-3 rounded-2xl border ${state.progress.level1Passed ? 'bg-brand-gold/15 border-brand-gold' : 'bg-brand-beige/40 border-brand-gray opacity-40'}">
+                <span class="text-2xl block mb-0.5">🛡️</span>
+                <span class="text-[10px] font-bold text-brand-dark">Nivel 1</span>
+              </div>
+              <div class="p-3 rounded-2xl border ${state.progress.level2Passed ? 'bg-brand-gold/15 border-brand-gold' : 'bg-brand-beige/40 border-brand-gray opacity-40'}">
+                <span class="text-2xl block mb-0.5">🌟</span>
+                <span class="text-[10px] font-bold text-brand-dark">Nivel 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones de cuenta -->
+          <div class="bg-brand-white rounded-3xl p-5 border border-brand-gray space-y-2">
+            <a
+              href="https://hogwarts.fatla.education/2025/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full text-left p-3 rounded-xl bg-brand-beige hover:bg-brand-gold/20 text-xs font-bold text-brand-dark flex justify-between items-center transition"
+            >
+              <span>Acceso a los Niveles Premium</span>
+              <span>⭐</span>
+            </a>
+            <button
+              onclick="resetProgress()"
+              class="w-full text-left p-3 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600 flex justify-between items-center transition cursor-pointer"
+            >
+              <span>Reiniciar Progreso de Aprendizaje</span>
+              <span>🔄</span>
+            </button>
+            <button
+              onclick="logout()"
+              class="w-full text-left p-3 rounded-xl bg-brand-dark text-brand-white text-xs font-bold flex justify-between items-center transition cursor-pointer"
+            >
+              <span>Cerrar Sesión</span>
+              <span>🚪</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTutorWidget() {
+      return `
+        <!-- Botón Flotante Permanente -->
+        <button
+          onclick="toggleTutor()"
+          class="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-40 bg-brand-gold text-brand-dark p-3.5 rounded-full border-2 border-brand-dark shadow-gold flex items-center gap-2 font-black text-xs hover:scale-105 transition cursor-pointer"
+        >
+          <span class="text-xl">🤖</span>
+          <span class="font-bold">Tutor IA</span>
+        </button>
+
+        <!-- Ventana de Chat del Tutor -->
+        ${state.tutorOpen ? `
+          <div class="fixed bottom-24 md:bottom-24 right-4 md:right-8 w-[92vw] sm:w-80 md:w-96 max-w-sm h-96 bg-brand-white border-2 border-brand-gold rounded-3xl shadow-2xl z-50 flex flex-col overflow-hidden fade-in">
+            <div class="bg-brand-dark p-3 text-brand-white flex justify-between items-center border-b border-brand-gold">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🤖</span>
+                <div>
+                  <h4 class="text-xs font-bold">Tu Socio Tutor</h4>
+                  <span class="text-[9px] text-brand-gold">${state.activeAssessment ? 'Modo Protección de Examen 🛡️' : 'En línea'}</span>
+                </div>
+              </div>
+              <button onclick="toggleTutor()" class="text-brand-gray hover:text-brand-white text-xs font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex-1 p-3 overflow-y-auto space-y-2 bg-brand-beige/30 text-xs" id="tutor-msg-container">
+              ${(state.tutorMessages || []).map(m => `
+                <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[85%] p-2.5 rounded-2xl ${
+                    m.role === 'user' 
+                      ? 'bg-brand-dark text-brand-white rounded-br-none' 
+                      : 'bg-brand-white text-brand-dark border border-brand-gray rounded-bl-none shadow-sm'
+                  }">
+                    ${m.text}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="sendTutorMessage(event)" class="p-2 bg-brand-white border-t border-brand-gray flex gap-2">
+              <input
+                type="text"
+                id="tutor-input"
+                placeholder="Pregunta algo al tutor..."
+                class="flex-1 text-xs p-2 bg-brand-beige rounded-xl border border-brand-gray outline-none focus:border-brand-gold text-brand-dark font-medium"
+                required
+              />
+              <button type="submit" class="bg-brand-gold text-brand-dark px-3 rounded-xl font-bold text-xs cursor-pointer hover:bg-brand-dark hover:text-white transition">
+                ➤
+              </button>
+            </form>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderBottomNav() {
+      return `
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-brand-white border-t border-brand-gray flex items-center justify-around z-40 max-w-md mx-auto shadow-lg">
+          <button
+            onclick="setTab('home')"
+            class="flex flex-col items-center justify-center w-16 transition cursor-pointer ${state.currentTab === 'home' ? 'text-brand-gold font-black' : 'text-brand-dark/60 font-medium'}"
+          >
+            <span class="text-xl">🏠</span>
+            <span class="text-[10px]">Inicio</span>
+          </button>
+          <button
+            onclick="setTab('path')"
+            class="flex flex-col items-center justify-center w-16 transition cursor-pointer ${state.currentTab === 'path' ? 'text-brand-gold font-black' : 'text-brand-dark/60 font-medium'}"
+          >
+            <span class="text-xl">🗺️</span>
+            <span class="text-[10px]">Ruta</span>
+          </button>
+          <button
+            onclick="setTab('profile')"
+            class="flex flex-col items-center justify-center w-16 transition cursor-pointer ${state.currentTab === 'profile' ? 'text-brand-gold font-black' : 'text-brand-dark/60 font-medium'}"
+          >
+            <span class="text-xl">👤</span>
+            <span class="text-[10px]">Perfil</span>
+          </button>
+        </nav>
+      `;
+    }
+
+    // --- 6. CONTROLADORES DE EVENTOS ---
+
+    function bindAuthEvents() {
+      const form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('user-name-input');
+          const emailInput = document.getElementById('user-email-input');
+          
+          const name = nameInput ? nameInput.value.trim() : '';
+          const email = emailInput ? emailInput.value.trim() : '';
+          
+          if (!name || !email) return;
+
+          state.isAuth = true;
+          state.user = { name, email };
+          state.currentTab = 'home';
+          saveState();
+          render();
+        });
+      }
+    }
+
+    function bindAppEvents() {
+      const msgBox = document.getElementById('tutor-msg-container');
+      if (msgBox) {
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+    }
+
+    function setTab(tab) {
+      state.currentTab = tab;
+      state.activeLesson = null;
+      state.activeAssessment = null;
+      saveState();
+      render();
+    }
+
+    function openLesson(levelId, lessonId) {
+      const lvl = COURSE_DATA.find(l => l.id === levelId);
+      if (!lvl) return;
+      const lsn = lvl.lessons.find(l => l.id === lessonId);
+      if (!lsn) return;
+      state.activeLesson = { levelId, lessonId, data: lsn, step: 1 };
+      render();
+    }
+
+    function nextLessonStep() {
+      if (!state.activeLesson) return;
+      if (state.activeLesson.step < 7) {
+        state.activeLesson.step++;
+        render();
+      } else {
+        const lsnId = state.activeLesson.lessonId;
+        const xp = state.activeLesson.data?.xpReward || 20;
+        if (!state.progress.completedLessons.includes(lsnId)) {
+          state.progress.completedLessons.push(lsnId);
+          state.progress.xp += xp;
+        }
+        state.activeLesson = null;
+        saveState();
+        render();
+      }
+    }
+
+    function closeLesson() {
+      state.activeLesson = null;
+      render();
+    }
+
+    function checkInteractOption(opt) {
+      if (!state.activeLesson || !state.activeLesson.data) return;
+      const lsn = state.activeLesson.data;
+      const isCorrect = opt === lsn.interactCorrect;
+      const box = document.getElementById('lesson-interact-box');
+      if (box) {
+        box.innerHTML = `
+          <div class="p-3 rounded-xl text-xs md:text-sm ${isCorrect ? 'bg-brand-success/15 border border-brand-success' : 'bg-brand-error/15 border border-brand-error'} text-brand-dark">
+            <div class="font-bold mb-1">${isCorrect ? '✓ ¡Correcto!' : 'Revisa este concepto:'}</div>
+            <div>${lsn.interactExplanation}</div>
+          </div>
+        `;
+      }
+    }
+
+    function checkCheckOption(opt) {
+      if (!state.activeLesson || !state.activeLesson.data) return;
+      const lsn = state.activeLesson.data;
+      const isCorrect = opt === lsn.checkAnswer;
+      const box = document.getElementById('lesson-check-box');
+      if (box) {
+        box.innerHTML = `
+          <div class="col-span-2 p-3 rounded-xl text-xs md:text-sm bg-brand-beige border border-brand-gray text-brand-dark">
+            <div class="font-bold mb-1">${isCorrect ? '✓ ¡Verificación Exitosa!' : 'Retroalimentación:'}</div>
+            <div>${lsn.checkExplanation}</div>
+          </div>
+        `;
+      }
+    }
+
+    function openAssessment(levelId) {
+      state.activeAssessment = { levelId, result: null };
+      render();
+    }
+
+    function submitAssessment(e) {
+      e.preventDefault();
+      if (!state.activeAssessment) return;
+      const form = document.getElementById('assessment-form');
+      if (!form) return;
+      const formData = new FormData(form);
+      const lvl = COURSE_DATA.find(l => l.id === state.activeAssessment.levelId);
+      if (!lvl || !lvl.assessment) return;
+      
+      let correct = 0;
+      const details = {};
+
+      lvl.assessment.questions.forEach(q => {
+        const selected = formData.get(q.id);
+        const isCorrect = selected === q.correctAnswer;
+        if (isCorrect) correct++;
+        details[q.id] = {
+          isCorrect,
+          explanation: isCorrect ? q.feedbackSuccess : q.feedbackFailure
+        };
+      });
+
+      const score = Math.round((correct / lvl.assessment.questions.length) * 100);
+      const passed = score >= lvl.assessment.passingScore;
+
+      if (passed) {
+        if (lvl.id === 1) {
+          state.progress.level1Passed = true;
+          state.progress.level1Score = Math.max(score, state.progress.level1Score);
+          state.progress.currentLevel = Math.max(2, state.progress.currentLevel);
+        } else if (lvl.id === 2) {
+          state.progress.level2Passed = true;
+          state.progress.level2Score = Math.max(score, state.progress.level2Score);
+        }
+        state.progress.xp += lvl.assessment.xpReward;
+      } else {
+        state.progress.xp += 10;
+      }
+
+      state.activeAssessment.result = { score, passed, details };
+      saveState();
+      render();
+    }
+
+    function closeAssessment() {
+      state.activeAssessment = null;
+      render();
+    }
+
+    function toggleTutor() {
+      state.tutorOpen = !state.tutorOpen;
+      render();
+    }
+
+    function sendTutorMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('tutor-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.tutorMessages.push({ role: 'user', text });
+      input.value = '';
+      render();
+
+      const lower = text.toLowerCase();
+      const isAskingAnswer = lower.includes("respuesta") || lower.includes("opcion") || lower.includes("cual es la") || lower.includes("solucion");
+
+      setTimeout(() => {
+        let reply = "Para estructurar un buen socio digital, recuerda definir los 4 pilares: Rol, Tarea, Tono y Candados. ¿Cómo aplicarías esto en tu caso?";
+
+        if (state.activeAssessment && isAskingAnswer) {
+          reply = "No puedo darte directamente la respuesta de la evaluación, pero puedo ayudarte a analizar el concepto para que puedas resolverla por ti mismo. ¿Qué parte del enunciado te genera duda?";
+        } else if (lower.includes("prompt") || lower.includes("pilar")) {
+          reply = "El Prompt Maestro actúa como el cerebro operativo de tu socio. Un pilar esencial son los Candados, que le impiden al asistente alucinar o inventar respuestas.";
+        } else if (lower.includes("rag") || lower.includes("archivo") || lower.includes("documento")) {
+          reply = "RAG (Generación Aumentada por Recuperación) permite que el socio consulte manuales y PDFs privados sin necesidad de reentrenar el modelo.";
+        } else if (lower.includes("humano") || lower.includes("loop")) {
+          reply = "El principio 'Human-in-the-Loop' establece que la IA prepara los borradores, pero tú siempre tienes la última palabra y el control de envío.";
+        }
+
+        state.tutorMessages.push({ role: 'tutor', text: reply });
+        saveState();
+        render();
+      }, 700);
+    }
+
+    function openPremiumModal(title) {
+      const modalTitle = document.getElementById('premium-modal-title');
+      if (modalTitle) modalTitle.innerText = title || 'Nivel Premium';
+      const modal = document.getElementById('premium-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closePremiumModal() {
+      const modal = document.getElementById('premium-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function resetProgress() {
+      if (confirm('¿Deseas reiniciar tu progreso de aprendizaje?')) {
+        state.progress = {
+          completedLessons: [],
+          level1Passed: false,
+          level1Score: 0,
+          level2Passed: false,
+          level2Score: 0,
+          xp: 0,
+          streak: 1,
+          currentLevel: 1
+        };
+        saveState();
+        render();
+      }
+    }
+
+    function logout() {
+      state.isAuth = false;
+      saveState();
+      render();
+    }
+
+    // Inicialización de la aplicación
+    render();
+  </script>
+</body>
+</html>

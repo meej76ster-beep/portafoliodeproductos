@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 2030 | El Nuevo Rol Docente y Autoevaluación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0f9ff', 500: '#0284c7', 600: '#026d9e', 900: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between antialiased">
+
+    <header class="w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 sticky top-0 z-20 shadow-xs">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="bg-brand-500 text-white font-extrabold text-xs px-2 py-1 rounded-md tracking-wider">AULA 2030</span>
+                <h1 class="font-bold text-sm tracking-tight text-slate-800 dark:text-slate-200">Rol Docente & IA</h1>
+            </div>
+            <div class="text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-slate-800 px-2.5 py-1 rounded-full">
+                Laboratorio Interactivo 🧠
+            </div>
+        </div>
+    </header>
+
+    <nav class="w-full max-w-md mx-auto px-4 pt-3 flex space-x-1 bg-transparent">
+        <button onclick="switchTab('resumen')" id="btn-resumen" class="flex-1 py-2 text-xs font-bold rounded-xl transition bg-brand-500 text-white shadow-xs">Resumen</button>
+        <button onclick="switchTab('tarjetas')" id="btn-tarjetas" class="flex-1 py-2 text-xs font-bold rounded-xl transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tarjetas</button>
+        <button onclick="switchTab('autoeval')" id="btn-autoeval" class="flex-1 py-2 text-xs font-bold rounded-xl transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Autoevaluación</button>
+    </nav>
+
+    <main class="w-full max-w-md mx-auto p-4 flex-1 flex flex-col justify-center my-auto">
+        
+        <section id="view-resumen" class="space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider bg-brand-50 dark:bg-brand-950/50 px-2 py-0.5 rounded">Resumen Ejecutivo</span>
+                <h2 class="text-base font-bold mt-2 text-slate-900 dark:text-white">Del Transmisor al Diseñador de Experiencias</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                    En el ecosistema del <strong>Aula 2030</strong>, la IA asume la operativa teórica mientras el docente evoluciona hacia un facilitador de indagación crítica y verificación humana.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3">
+                <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-full bg-brand-50 dark:bg-slate-800 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold text-xs shrink-0">1</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Poda Tecnopedagógica:</strong> Adiós al texto masivo y al "Síndrome del Aula Rellena". Transición hacia matrices ejecutivas cortas.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-full bg-brand-50 dark:bg-slate-800 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold text-xs shrink-0">2</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400"><strong>IA como Socio Digital:</strong> Uso de Prompts Maestros para guiar al alumno en la interrogación autónoma y detección de sesgos.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 rounded-full bg-brand-50 dark:bg-slate-800 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold text-xs shrink-0">3</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Evaluación Auténtica:</strong> Cero PDFs pesados. Validación de Artefactos Vivos y microdefensas sintéticas en video corto.</p>
+                </div>
+            </div>
+
+            <button onclick="switchTab('tarjetas')" class="w-full bg-brand-500 hover:bg-brand-600 active:scale-[0.98] transition text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-sm flex items-center justify-center space-x-2">
+                <span>Explorar Tarjetas Didácticas</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </section>
+
+        <section id="view-tarjetas" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded">Tarjetas Interactivas</span>
+                <h2 class="text-base font-bold mt-2 text-slate-900 dark:text-white">Competencias Clave Docentes</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    Toca cada tarjeta para descubrir el cambio metodológico.
+                </p>
+            </div>
+
+            <!-- Flashcards Carousel / Stack -->
+            <div id="flashcard-container" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs text-center min-h-[190px] flex flex-col justify-between cursor-pointer select-none transition hover:border-brand-500" onclick="flipCard()">
+                <div>
+                    <span id="card-tag" class="text-[10px] uppercase font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-slate-800 px-2.5 py-1 rounded-full">Tarjeta 1 de 3</span>
+                    <h3 id="card-title" class="text-sm font-bold mt-3 text-slate-900 dark:text-white">1. Poda Tecnopedagógica</h3>
+                    <p id="card-content" class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                        Capacidad para eliminar bloques teóricos masivos y estructurar matrices ejecutivas de alto impacto visual y cognitivo.
+                    </p>
+                </div>
+                <div class="text-[10px] text-slate-400 dark:text-slate-500 mt-4 font-medium">
+                    🔄 Toca para alternar concepto / aplicación práctica
+                </div>
+            </div>
+
+            <div class="flex space-x-2">
+                <button onclick="prevCard()" class="w-1/2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 text-slate-700 dark:text-slate-300 font-bold py-3 px-3 rounded-xl text-xs transition">
+                    ← Anterior
+                </button>
+                <button onclick="nextCard()" class="w-1/2 bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-3 rounded-xl text-xs transition shadow-md">
+                    Siguiente →
+                </button>
+            </div>
+
+            <button onclick="switchTab('autoeval')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-sm flex items-center justify-center space-x-2">
+                <span>Ir a la Autoevaluación</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </section>
+
+        <section id="view-autoeval" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded">Autoevaluación & Reporte</span>
+                <h2 class="text-base font-bold mt-2 text-slate-900 dark:text-white">Verificación Humana del Webinar</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    Responde las 3 preguntas clave para enviar tu evidencia directamente a WhatsApp (+54 3781400468).
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        1. ¿Cómo defines tu nuevo rol ante la IA (transmisor vs. diseñador de experiencias)?
+                    </label>
+                    <textarea id="q1" rows="2" placeholder="Escribe tu reflexión..." 
+                        class="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-slate-100 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        2. ¿Qué estrategia aplicarás para evitar el 'Síndrome del Aula Rellena'?
+                    </label>
+                    <textarea id="q2" rows="2" placeholder="Escribe tu propuesta..." 
+                        class="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-slate-100 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        3. ¿Cómo aseguras la verificación humana y auditoría crítica en tus estudiantes?
+                    </label>
+                    <textarea id="q3" rows="2" placeholder="Escribe tu método..." 
+                        class="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-slate-100 resize-none"></textarea>
+                </div>
+            </div>
+
+            <button onclick="sendToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-sm flex items-center justify-center space-x-2">
+                <span>Enviar Respuestas a WhatsApp 📱</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="w-full text-center py-3 text-[10px] text-slate-400 dark:text-slate-600 border-t border-slate-100 dark:border-slate-900">
+        Aula 2030 • El Nuevo Rol Docente en la Era de la IA
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            document.getElementById('view-resumen').classList.add('hidden');
+            document.getElementById('view-tarjetas').classList.add('hidden');
+            document.getElementById('view-autoeval').classList.add('hidden');
+            
+            document.getElementById('btn-resumen').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            document.getElementById('btn-tarjetas').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            document.getElementById('btn-autoeval').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+
+            if (tab === 'resumen') {
+                document.getElementById('view-resumen').classList.remove('hidden');
+                document.getElementById('btn-resumen').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-brand-500 text-white shadow-xs';
+            } else if (tab === 'tarjetas') {
+                document.getElementById('view-tarjetas').classList.remove('hidden');
+                document.getElementById('btn-tarjetas').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-brand-500 text-white shadow-xs';
+            } else if (tab === 'autoeval') {
+                document.getElementById('view-autoeval').classList.remove('hidden');
+                document.getElementById('btn-autoeval').className = 'flex-1 py-2 text-xs font-bold rounded-xl transition bg-brand-500 text-white shadow-xs';
+            }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Flashcards Logic
+        const cards = [
+            {
+                tag: "Tarjeta 1 de 3",
+                title: "1. Poda Tecnopedagógica",
+                front: "Capacidad para eliminar bloques teóricos masivos y estructurar matrices ejecutivas de alto impacto visual y cognitivo.",
+                back: "Aplicación: Sustituir lecturas de más de 300 palabras por tablas sintéticas, nodos visuales y Prompts Maestros."
+            },
+            {
+                tag: "Tarjeta 2 de 3",
+                title: "2. IA como Socio Digital",
+                front: "El docente delega tareas operativas e instrumentales en modelos LLM para focalizarse en la mentoría empática y juicio ético.",
+                back: "Aplicación: Entrenar al estudiante para interrogar activamente a la IA y detectar alucinaciones y sesgos."
+            },
+            {
+                tag: "Tarjeta 3 de 3",
+                title: "3. Evaluación y Verificación Humana",
+                front: "Erradicación de la burocracia de informes en PDF y capturas estáticas hacia la validación de Artefactos Vivos y microdefensas.",
+                back: "Aplicación: Calificar cómo el alumno audita y corrige críticamente a la máquina mediante Share Links y videos de 2 minutos."
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let isFlipped = false;
+
+        function updateCard() {
+            isFlipped = false;
+            const card = cards[currentCardIndex];
+            document.getElementById('card-tag').textContent = card.tag;
+            document.getElementById('card-title').textContent = card.title;
+            document.getElementById('card-content').textContent = card.front;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            const card = cards[currentCardIndex];
+            document.getElementById('card-content').textContent = isFlipped ? card.back : card.front;
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % cards.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + cards.length) % cards.length;
+            updateCard();
+        }
+
+        function sendToWhatsApp() {
+            const r1 = document.getElementById('q1').value.trim() || 'Sin registrar';
+            const r2 = document.getElementById('q2').value.trim() || 'Sin registrar';
+            const r3 = document.getElementById('q3').value.trim() || 'Sin registrar';
+
+            const message = `🧠 *AUTOEVALUACIÓN | AULA 2030*\n` +
+                            `🎓 *Tema:* El Nuevo Rol Docente y la IA\n\n` +
+                            `1️⃣ *Rol Docente (Transmisor vs Diseñador):*\n_${r1}_\n\n` +
+                            `2️⃣ *Estrategia contra Aula Rellena:*\n_${r2}_\n\n` +
+                            `3️⃣ *Verificación Humana y Auditoría:*\n_${r3}_\n\n` +
+                            `✨ *Verificación completada con éxito.*`;
+
+            const phone = "543781400468";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

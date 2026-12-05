@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Curso 1 · IA Agéntica Aplicada</title>
+  <style>html,body{margin:0;padding:18px;background:#F8FAFC;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box;}</style>
+</head>
+<body>
+<!-- ==========================================================================
+     RECURSO HTML · PANTALLA 2A: DASHBOARD DEL CURSO 1 (v1 · DEFINITIVO)
+     Programa: Especialización en IA Agéntica Aplicada (AYP Business School & Aprende y Prospera LatAm)
+     Ubicación: Fase 1 (70% Base General) · Curso 1 (Semanas 1–3)
+     Base documental: Guion_Tecnico_Pantalla2A_Curso1 [VALIDADO] + Plantilla_Maestra_Moodle_AYP_v1.0
+     Modo A: Embebido en Moodle (Atto / TinyMCE) · Sin JS · Vacuna Moodle · WCAG 2.2 AA
+     INSTRUCCIÓN DE MONTAJE:
+       Reemplaza cada href="#" por la URL real en Moodle (Dashboard Principal, Sesiones 1 a 6,
+       Subida de Entregable, Plantilla de Matriz, Grabaciones del Curso 1, Foro de Consultas y Curso 2).
+=========================================================================== -->
+<div class="ayp-curso1-p2a" dir="ltr" lang="es" style="box-sizing: border-box !important; width: 100% !important; max-width: 960px !important; margin: 0 auto !important; background-color: #FAF6EB !important; color: #1E293B !important; font-family: 'Open Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important; font-size: 16px !important; line-height: 1.6 !important; border: 1px solid #DFD7C4 !important; border-radius: 16px !important; overflow: hidden !important;">
+
+    <!-- Reglas mínimas encapsuladas para foco accesible (:focus-visible) y hover; todo el layout y color viven en línea (Vacuna Moodle) -->
+    <style>
+        .ayp-curso1-p2a, .ayp-curso1-p2a * { box-sizing: border-box !important; }
+        .ayp-curso1-p2a a:focus-visible, .ayp-curso1-p2a summary:focus-visible { outline: 3px solid #1E3A8A !important; outline-offset: 2px !important; }
+        .ayp-curso1-p2a a:hover { filter: brightness(0.95) !important; }
+    </style>
+
+    <!-- CONTENEDOR INTERIOR -->
+    <div style="box-sizing: border-box !important; padding: 20px !important;">
+
+        <!-- ============================================================
+             BLOQUE 1 · BARRA DE RETORNO Y PANEL DE ACCESIBILIDAD (COMP-01)
+        ============================================================= -->
+        <nav aria-label="Navegación de retorno y accesibilidad del Curso 1" style="box-sizing: border-box !important; margin: 0 0 22px 0 !important;">
+            <div style="box-sizing: border-box !important; margin: 0 0 12px 0 !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important;">
+                <a href="#" style="box-sizing: border-box !important; display: inline-block !important; padding: 8px 16px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; font-size: 14px !important; font-weight: 700 !important; text-decoration: none !important;">
+                    ← Volver al Dashboard Principal
+                </a>
+                <span style="display: inline-block !important; padding: 5px 12px !important; background-color: #FFFFFF !important; color: #1E293B !important; border: 1px solid #DFD7C4 !important; border-radius: 999px !important; font-size: 12px !important; font-weight: 700 !important;">
+                    Fase 1 (70% Base) · Curso 1 de 6 · Semanas 1–3
+                </span>
+            </div>
+
+            <details style="box-sizing: border-box !important; margin: 0 !important; background-color: #FFFFFF !important; border: 2px solid #14A2D8 !important; border-radius: 12px !important; overflow: hidden !important;">
+                <summary style="box-sizing: border-box !important; padding: 14px 18px !important; background-color: #14A2D8 !important; color: #1E293B !important; font-weight: 700 !important; font-size: 15px !important; line-height: 1.4 !important; cursor: pointer !important; text-align: center !important;">
+                    <span aria-hidden="true" style="margin-right: 8px !important;">♿</span>Guía de Accesibilidad y Navegación del Curso 1
+                </summary>
+                <div style="box-sizing: border-box !important; padding: 18px 20px !important; background-color: #FFFFFF !important; color: #1E293B !important;">
+                    <p style="margin: 0 0 12px 0 !important; font-size: 15px !important; line-height: 1.6 !important; color: #1E293B !important;">
+                        <strong>Estás en el tablero central del Curso 1.</strong> Desde aquí accedes a las 6 sesiones, las analogías clave, la Consola DSC y tu entregable del curso:
+                    </p>
+                    <ul style="margin: 0 0 14px 0 !important; padding-left: 20px !important; font-size: 15px !important; line-height: 1.7 !important; color: #1E293B !important;">
+                        <li style="margin-bottom: 6px !important;"><strong>Navegación por teclado:</strong> Usa <strong>Tab</strong> para desplazarte entre tarjetas y desplegables, y <strong>Enter</strong> o <strong>Espacio</strong> para abrir cada recurso.</li>
+                        <li style="margin-bottom: 6px !important;"><strong>Tamaño de lectura:</strong> Presiona <strong>Ctrl</strong> (o <strong>Cmd</strong> en Mac) junto con <strong>+</strong> para ampliar el texto.</li>
+                        <li style="margin-bottom: 0 !important;"><strong>Ruta del curso:</strong> Avanzarás por 3 bloques temáticos (6 sesiones) hasta completar tu <strong>Mapa de Oportunidades Agénticas</strong>.</li>
+                    </ul>
+                    <div style="margin: 0 !important; text-align: center !important;">
+                        <a href="#ayp-sesiones-c1" style="display: inline-block !important; padding: 8px 16px !important; background-color: #FAF6EB !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; font-weight: 700 !important; font-size: 14px !important; text-decoration: underline !important;">
+                            Ir directamente a las 6 Sesiones del Curso 1
+                        </a>
+                    </div>
+                </div>
+            </details>
+        </nav>
+
+        <!-- ============================================================
+             BLOQUE 2 · ENCABEZADO EJECUTIVO DEL CURSO 1 Y ALCANCE (COMP-02)
+        ============================================================= -->
+        <header style="box-sizing: border-box !important; margin: 0 0 24px 0 !important; background-color: #FFFFFF !important; border: 1px solid #CBD5E1 !important; border-radius: 14px !important; overflow: hidden !important;">
+            <!-- Blasón Ejecutivo AYP Business School -->
+            <div style="box-sizing: border-box !important; padding: 26px 22px !important; background-color: #1E3A8A !important; color: #FFFFFF !important; text-align: center !important; border-bottom: 4px solid #FDB813 !important;">
+                <p style="margin: 0 0 8px 0 !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 1.2px !important; text-transform: uppercase !important; color: #FDB813 !important;">
+                    FASE 1 · BASE GENERAL (70%) · CURSO 1 · SEMANAS 1 A 3
+                </p>
+                <h2 style="margin: 0 0 8px 0 !important; font-size: 26px !important; font-weight: 800 !important; line-height: 1.25 !important; color: #FFFFFF !important;">
+                    El Cambio de Paradigma: De la IA como Asistente a la IA como Agente
+                </h2>
+                <p style="margin: 0 0 12px 0 !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #FFFFFF !important;">
+                    Del chatbot que responde al agente que percibe, razona, actúa y se autocorrige
+                </p>
+                <p style="margin: 0 auto !important; max-width: 760px !important; font-size: 15px !important; line-height: 1.6 !important; color: #F1F5F9 !important;">
+                    Adquiere el lenguaje y el criterio ejecutivo —sin matemática ni código— para detectar procesos donde un agente genera valor real y separar las oportunidades viables del <em>agent washing</em>.
+                </p>
+            </div>
+
+            <!-- 3 Tarjetas de Síntesis del Curso (Flexbox 3 columnas sin huecos) -->
+            <div role="region" aria-label="Síntesis del Curso 1" style="box-sizing: border-box !important; padding: 18px !important; background-color: #FFFFFF !important; display: flex !important; flex-wrap: wrap !important; gap: 14px !important; align-items: stretch !important;">
+                <div style="box-sizing: border-box !important; flex: 1 1 240px !important; min-width: 220px !important; padding: 14px 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #14A2D8 !important; border-radius: 10px !important;">
+                    <span style="display: block !important; margin: 0 0 4px 0 !important; font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; color: #1E3A8A !important;">
+                        <span aria-hidden="true" style="margin-right: 6px !important;">⏱️</span>Duración y Ritmo
+                    </span>
+                    <p style="margin: 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: #1E293B !important;">
+                        <strong>18 Horas en 3 Semanas</strong> (9 h sincrónicas en vivo por Zoom + 9 h asincrónicas en Moodle; 6 h/semana).
+                    </p>
+                </div>
+
+                <div style="box-sizing: border-box !important; flex: 1 1 240px !important; min-width: 220px !important; padding: 14px 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #FDB813 !important; border-radius: 10px !important;">
+                    <span style="display: block !important; margin: 0 0 4px 0 !important; font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; color: #1E3A8A !important;">
+                        <span aria-hidden="true" style="margin-right: 6px !important;">🎯</span>Resultado Observable
+                    </span>
+                    <p style="margin: 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: #1E293B !important;">
+                        <strong>Prioriza 5 procesos agentizables</strong> con criterios de valor, factibilidad y riesgo, y defiende tu caso #1 en un <em>pitch</em> de 3 minutos.
+                    </p>
+                </div>
+
+                <div style="box-sizing: border-box !important; flex: 1 1 240px !important; min-width: 220px !important; padding: 14px 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #A5CF38 !important; border-radius: 10px !important;">
+                    <span style="display: block !important; margin: 0 0 4px 0 !important; font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; color: #1E3A8A !important;">
+                        <span aria-hidden="true" style="margin-right: 6px !important;">🗺️</span>Entregable del Curso
+                    </span>
+                    <p style="margin: 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: #1E293B !important;">
+                        <strong>Mapa de Oportunidades Agénticas</strong> (Matriz Impacto/Esfuerzo + nivel de autonomía y control humano DSC).
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================================
+             BLOQUE 3 · BRÚJULA CONCEPTUAL INTERACTIVA (CONTRASTE 2x1 + ACORDEONES 2x1)
+        ============================================================= -->
+        <section aria-label="Brújula Conceptual del Curso 1" style="box-sizing: border-box !important; margin: 0 0 24px 0 !important; background-color: #FFFFFF !important; border: 1px solid #CBD5E1 !important; border-radius: 14px !important; overflow: hidden !important;">
+            <div style="box-sizing: border-box !important; padding: 14px 20px !important; background-color: #14A2D8 !important; border-bottom: 1px solid #0E7490 !important;">
+                <h3 style="margin: 0 !important; font-size: 18px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #1E293B !important;">
+                    <span aria-hidden="true" style="margin-right: 8px !important;">🧭</span>Brújula Conceptual del Curso 1 (Sin Matemática, Sin Código)
+                </h3>
+            </div>
+
+            <div style="box-sizing: border-box !important; padding: 18px !important;">
+                <!-- Tarjetas de Contraste (Flexbox 2 columnas exactas) -->
+                <div style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 14px !important; align-items: stretch !important; margin-bottom: 16px !important;">
+                    <article style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; padding: 16px 18px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #4D8EB5 !important; border-radius: 10px !important;">
+                        <h4 style="margin: 0 0 6px 0 !important; font-size: 15px !important; font-weight: 800 !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 6px !important;">💬</span>IA Generativa Tradicional (Chatbot)
+                        </h4>
+                        <p style="margin: 0 !important; font-size: 14px !important; line-height: 1.55 !important; color: #334155 !important;">
+                            Responde a un <em>prompt</em> puntual generando texto o imágenes. Requiere que tú copies, pegues y ejecutes cada paso en tus sistemas. Ideal para redactar borradores, no para operar procesos completos.
+                        </p>
+                    </article>
+
+                    <article style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; padding: 16px 18px !important; background-color: #FAF6EB !important; border: 1px solid #14A2D8 !important; border-top: 4px solid #14A2D8 !important; border-radius: 10px !important;">
+                        <h4 style="margin: 0 0 6px 0 !important; font-size: 15px !important; font-weight: 800 !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 6px !important;">🤖</span>IA Agéntica (Ciclo ReAct)
+                        </h4>
+                        <p style="margin: 0 !important; font-size: 14px !important; line-height: 1.55 !important; color: #1E293B !important;">
+                            Percibe un evento, <strong>razona</strong> un plan con un LLM, <strong>actúa</strong> usando herramientas (CRM, correo, hojas de cálculo), <strong>observa</strong> el resultado y se autocorrige bajo guardarraíles humanos.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- 2 Acordeones Pareados (align-items: flex-start evita deformación vertical) -->
+                <div style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 12px !important; align-items: flex-start !important;">
+                    <details style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #1E3A8A !important; border-radius: 10px !important; overflow: hidden !important;">
+                        <summary style="box-sizing: border-box !important; padding: 13px 16px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 14px !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 8px !important;">📖</span>Glosario Ejecutivo Rápido (9 términos que todo líder domina)
+                        </summary>
+                        <div style="box-sizing: border-box !important; padding: 14px 16px !important; background-color: #FFFFFF !important; border-top: 1px solid #DFD7C4 !important; font-size: 14px !important; line-height: 1.55 !important; color: #334155 !important;">
+                            <ul style="margin: 0 !important; padding-left: 18px !important;">
+                                <li style="margin-bottom: 5px !important;"><strong>Prompt:</strong> Instrucción precisa que guía al modelo.</li>
+                                <li style="margin-bottom: 5px !important;"><strong>Contexto:</strong> Ventana de información activa que el agente «tiene sobre la mesa».</li>
+                                <li style="margin-bottom: 5px !important;"><strong>Tokens:</strong> Unidades de texto con las que se procesa y factura el uso del LLM.</li>
+                                <li style="margin-bottom: 5px !important;"><strong>Alucinación:</strong> Respuesta plausible pero falsa que exige verificación humana.</li>
+                                <li style="margin-bottom: 5px !important;"><strong>Embeddings:</strong> Traducción numérica del significado para buscar información por sentido.</li>
+                                <li style="margin-bottom: 5px !important;"><strong>RAG:</strong> Consulta a documentos propios de la empresa para fundamentar respuestas.</li>
+                                <li style="margin-bottom: 5px !important;"><strong>Fine-tuning:</strong> Ajuste especializado de un modelo con ejemplos propios.</li>
+                                <li style="margin-bottom: 0 !important;"><strong>Herramientas y Conectores:</strong> Las «manos» del agente para leer o ejecutar acciones en software externo.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #FDB813 !important; border-radius: 10px !important; overflow: hidden !important;">
+                        <summary style="box-sizing: border-box !important; padding: 13px 16px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 14px !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 8px !important;">⚖️</span>Consola DSC Aplicada al Curso 1 (Uso Responsable de IA)
+                        </summary>
+                        <div style="box-sizing: border-box !important; padding: 14px 16px !important; background-color: #FFFFFF !important; border-top: 1px solid #DFD7C4 !important; font-size: 14px !important; line-height: 1.55 !important; color: #334155 !important;">
+                            <p style="margin: 0 0 8px 0 !important;">
+                                <strong style="color: #1E3A8A !important;">Delegar a la IA:</strong> Lluvia de ideas inicial de procesos candidatos, analogías explicativas y verificación de definiciones del glosario.
+                            </p>
+                            <p style="margin: 0 0 8px 0 !important;">
+                                <strong style="color: #1E3A8A !important;">Supervisar con criterio crítico:</strong> Calidad de los datos digitales disponibles, detección de <em>agent washing</em>, costos de error y sesgos en la estimación de valor.
+                            </p>
+                            <p style="margin: 0 !important;">
+                                <strong style="color: #1E3A8A !important;">Conservar en manos humanas:</strong> Selección estratégica de los 5 procesos prioritarios, definición del nivel de autonomía aceptable y defensa ejecutiva del <em>pitch</em> de 3 minutos.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             BLOQUE 4 · MAPA DE LAS 6 SESIONES DEL CURSO 1 (COMP-04 — RETÍCULA 3+3 EXACTA)
+        ============================================================= -->
+        <section id="ayp-sesiones-c1" aria-label="Ruta de Aprendizaje del Curso 1: 6 Sesiones" style="box-sizing: border-box !important; margin: 0 0 24px 0 !important; background-color: #FFFFFF !important; border: 1px solid #CBD5E1 !important; border-radius: 14px !important; overflow: hidden !important;">
+            <div style="box-sizing: border-box !important; padding: 14px 20px !important; background-color: #14A2D8 !important; border-bottom: 1px solid #0E7490 !important;">
+                <h3 style="margin: 0 !important; font-size: 18px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #1E293B !important;">
+                    <span aria-hidden="true" style="margin-right: 8px !important;">📚</span>Ruta de Aprendizaje del Curso 1: 3 Bloques · 6 Sesiones Aplicadas
+                </h3>
+            </div>
+
+            <div style="box-sizing: border-box !important; padding: 18px !important;">
+                <!-- 6 Tarjetas en Flexbox 3+3 Exacto (Fila 1: Sesiones 1–3 · Fila 2: Sesiones 4–6 · Cero huecos) -->
+                <div role="list" style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 14px !important; align-items: stretch !important;">
+
+                    <!-- Sesión 1 (Bloque A) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #1E3A8A !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #1E3A8A !important; color: #FFFFFF !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 700 !important;">Bloque A · Sesión 1</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 1</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                De Chatbots a Agentes: Generar vs. Ejecutar
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> Escala de autonomía (sugerir → recomendar → aprobar → ejecutar), anatomía ReAct y demo comparativa en vivo.
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #1E3A8A !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Video corto + cuestionario «¿Asistente o agente?» (10 casos de negocio).
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #14A2D8 !important; color: #1E293B !important; border: 2px solid #0E7490 !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 800 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 1
+                        </a>
+                    </article>
+
+                    <!-- Sesión 2 (Bloque A) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #1E3A8A !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #1E3A8A !important; color: #FFFFFF !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 700 !important;">Bloque A · Sesión 2</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 1</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                Arquitecturas y Casos Reales (vs. Agent Washing)
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> Agente único, <em>workflow</em> y multiagente; casos reales globales y LATAM; cómo detectar promesas infladas.
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #1E3A8A !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Lectura de caso empresarial + foro «Un agente con el que ya interactúo como cliente».
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 2
+                        </a>
+                    </article>
+
+                    <!-- Sesión 3 (Bloque B) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #14A2D8 !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #14A2D8 !important; color: #1E293B !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 800 !important;">Bloque B · Sesión 3</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 2</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                La Línea de Tiempo de la IA y el LLM como Cerebro
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> ML, Deep Learning, IA Generativa e IA Agéntica con analogías directivas; modelos grandes vs. pequeños.
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #14A2D8 !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Clasificar 8 herramientas actuales de tu organización según el tipo de IA que emplean.
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 3
+                        </a>
+                    </article>
+
+                    <!-- Sesión 4 (Bloque B) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #14A2D8 !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #14A2D8 !important; color: #1E293B !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 800 !important;">Bloque B · Sesión 4</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 2</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                El Lenguaje del Líder y por qué Fallan los Agentes
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> Glosario ejecutivo aplicado, 4 causas raíz de falla y práctica de especificación (rol, objetivo, reglas, límites y escalamiento).
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #14A2D8 !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Construir tu glosario personal con un ejemplo propio por cada término.
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 4
+                        </a>
+                    </article>
+
+                    <!-- Sesión 5 (Bloque C) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #FDB813 !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #FDB813 !important; color: #1E293B !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 800 !important;">Bloque C · Sesión 5</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 3</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                Metodología para Identificar Procesos «Agentizables»
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> Criterios de volumen, datos no estructurados y <em>tool-switching</em>; recorrido por áreas y 4 palancas de valor.
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #FDB813 !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Inventario inicial de 10 procesos candidatos en la plantilla oficial del curso.
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 5
+                        </a>
+                    </article>
+
+                    <!-- Sesión 6 (Bloque C) -->
+                    <article role="listitem" style="box-sizing: border-box !important; flex: 1 1 260px !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #FDB813 !important; border-radius: 10px !important;">
+                        <div>
+                            <div style="display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; margin-bottom: 8px !important;">
+                                <span style="padding: 3px 9px !important; background-color: #FDB813 !important; color: #1E293B !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 800 !important;">Bloque C · Sesión 6</span>
+                                <span style="font-size: 12px !important; font-weight: 700 !important; color: #334155 !important;">Semana 3</span>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0 !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #1E293B !important;">
+                                Taller de Priorización y Pitch Ejecutivo (3 min)
+                            </h4>
+                            <p style="margin: 0 0 8px 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                <strong>En vivo:</strong> Matriz Impacto/Esfuerzo (valor, factibilidad y riesgo), revisión entre pares y defensa de tu proceso #1.
+                            </p>
+                            <p style="margin: 0 0 14px 0 !important; padding: 8px 10px !important; background-color: #FFFFFF !important; border: 1px solid #DFD7C4 !important; border-left: 3px solid #FDB813 !important; border-radius: 6px !important; font-size: 12px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                <strong>Asincrónico:</strong> Ajustar y subir tu entregable final Mapa de Oportunidades Agénticas.
+                            </p>
+                        </div>
+                        <a href="#" style="box-sizing: border-box !important; display: block !important; width: 100% !important; padding: 10px 12px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; text-align: center !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important;">
+                            Ingresar a Sesión 6
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             BLOQUE 5 · CAJA DE HERRAMIENTAS Y ENTREGABLE DEL CURSO 1 (COMP-04 / COMP-06)
+        ============================================================= -->
+        <section aria-label="Caja de Herramientas y Entregable del Curso 1" style="box-sizing: border-box !important; margin: 0 0 24px 0 !important; background-color: #FFFFFF !important; border: 1px solid #CBD5E1 !important; border-radius: 14px !important; overflow: hidden !important;">
+            <div style="box-sizing: border-box !important; padding: 14px 20px !important; background-color: #A5CF38 !important; border-bottom: 1px solid #84A926 !important;">
+                <h3 style="margin: 0 !important; font-size: 18px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #1E293B !important;">
+                    <span aria-hidden="true" style="margin-right: 8px !important;">🛠️</span>Caja de Herramientas y Entregable del Curso 1
+                </h3>
+            </div>
+
+            <div style="box-sizing: border-box !important; padding: 18px !important;">
+                <!-- Tarjeta Dorada Destacada a Ancho Completo -->
+                <article style="box-sizing: border-box !important; margin: 0 0 16px 0 !important; padding: 20px !important; background-color: #FAF6EB !important; border: 2px solid #FDB813 !important; border-top: 5px solid #FDB813 !important; border-radius: 10px !important;">
+                    <span style="display: inline-block !important; margin: 0 0 8px 0 !important; padding: 4px 12px !important; background-color: #FDB813 !important; color: #1E293B !important; border-radius: 999px !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.3px !important;">
+                        <span aria-hidden="true" style="margin-right: 4px !important;">🏆</span>ENTREGABLE OBLIGATORIO · CIERRE SEMANA 3 · ALIMENTA TU PORTAFOLIO Y EL CURSO 6
+                    </span>
+                    <h4 style="margin: 0 0 8px 0 !important; font-size: 19px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #1E3A8A !important;">
+                        Mapa de Oportunidades Agénticas (Mínimo 5 Procesos Priorizados)
+                    </h4>
+                    <p style="margin: 0 0 16px 0 !important; font-size: 14px !important; line-height: 1.6 !important; color: #1E293B !important;">
+                        Selecciona 5 procesos reales de tu empresa o de un sector objetivo (transferible al portafolio de empleabilidad), evalúa su <strong>Impacto/Valor</strong> (horas liberadas, ciclo, errores evitados o ingresos) frente a su <strong>Esfuerzo/Factibilidad y Riesgo</strong>, define el <strong>nivel de autonomía + límite humano DSC</strong> de cada uno y prepara tu <em>pitch</em> de 3 minutos sobre el proceso #1.
+                    </p>
+                    <div style="display: flex !important; flex-wrap: wrap !important; gap: 12px !important; align-items: center !important;">
+                        <a href="#" style="box-sizing: border-box !important; display: inline-block !important; padding: 12px 22px !important; background-color: #FDB813 !important; color: #1E293B !important; border: 2px solid #B77900 !important; border-radius: 8px !important; font-size: 14px !important; font-weight: 800 !important; text-decoration: none !important; text-align: center !important;">
+                            Subir mi Entregable del Curso 1
+                        </a>
+                        <a href="#" style="box-sizing: border-box !important; display: inline-block !important; padding: 12px 20px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; font-size: 14px !important; font-weight: 700 !important; text-decoration: none !important; text-align: center !important;">
+                            Descargar Plantilla de Matriz
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2 Acordeones de Apoyo (Retícula 2x1 con align-items: flex-start) -->
+                <div style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 12px !important; align-items: flex-start !important;">
+                    <details style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #14A2D8 !important; border-radius: 10px !important; overflow: hidden !important;">
+                        <summary style="box-sizing: border-box !important; padding: 13px 16px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 14px !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 8px !important;">📐</span>Guía rápida: Los 4 Cuadrantes de la Matriz Impacto / Esfuerzo
+                        </summary>
+                        <div style="box-sizing: border-box !important; padding: 14px 16px !important; background-color: #FFFFFF !important; border-top: 1px solid #DFD7C4 !important; font-size: 14px !important; line-height: 1.55 !important; color: #334155 !important;">
+                            <ul style="margin: 0 !important; padding-left: 18px !important;">
+                                <li style="margin-bottom: 6px !important;"><strong>Quick Wins (Alto Impacto / Bajo Esfuerzo-Riesgo):</strong> Prioridad #1 para piloto inmediato en los Cursos 2 y 3.</li>
+                                <li style="margin-bottom: 6px !important;"><strong>Proyectos Estratégicos (Alto Impacto / Alto Esfuerzo-Riesgo):</strong> Requieren plan por fases, patrocinio directivo y gobernanza reforzada.</li>
+                                <li style="margin-bottom: 6px !important;"><strong>Automatizaciones Menores (Bajo Impacto / Bajo Esfuerzo):</strong> Útiles como práctica rápida si sobra capacidad.</li>
+                                <li style="margin-bottom: 0 !important;"><strong>Descarte o Reingeniería Previa (Bajo Impacto / Alto Esfuerzo-Riesgo):</strong> No automatizar el desorden; simplificar el proceso humano primero.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-left: 5px solid #1E3A8A !important; border-radius: 10px !important; overflow: hidden !important;">
+                        <summary style="box-sizing: border-box !important; padding: 13px 16px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 14px !important; color: #1E3A8A !important;">
+                            <span aria-hidden="true" style="margin-right: 8px !important;">📋</span>Ver Rúbrica de Evaluación del Entregable (4 niveles)
+                        </summary>
+                        <div style="box-sizing: border-box !important; padding: 14px 16px !important; background-color: #FFFFFF !important; border-top: 1px solid #DFD7C4 !important; font-size: 13px !important; line-height: 1.5 !important; color: #1E293B !important;">
+                            <p style="margin: 0 0 12px 0 !important; padding: 10px 12px !important; background-color: #FAF6EB !important; border-left: 4px solid #FDB813 !important; border-radius: 6px !important; font-size: 13px !important; color: #1E293B !important;">
+                                <strong>Pregunta de autoevaluación previa:</strong> «Si el proceso #1 que elegiste en tu matriz fallara mañana en producción, ¿cuál sería el límite humano (Consola DSC) que evitaría un impacto financiero o reputacional para tu organización?»
+                            </p>
+                            <div style="box-sizing: border-box !important; width: 100% !important; overflow-x: auto !important; border: 1px solid #DFD7C4 !important; border-radius: 8px !important;">
+                                <table style="width: 100% !important; min-width: 420px !important; border-collapse: collapse !important; background-color: #FFFFFF !important; font-size: 13px !important; line-height: 1.45 !important; color: #1E293B !important;">
+                                    <thead>
+                                        <tr style="background-color: #1E3A8A !important; color: #FFFFFF !important; text-align: left !important;">
+                                            <th scope="col" style="padding: 9px 10px !important; font-weight: 800 !important; border-bottom: 2px solid #FDB813 !important;">Nivel</th>
+                                            <th scope="col" style="padding: 9px 10px !important; font-weight: 800 !important; border-bottom: 2px solid #FDB813 !important;">Criterio observable</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="background-color: #FAF6EB !important;">
+                                            <td style="padding: 9px 10px !important; font-weight: 800 !important; color: #1E3A8A !important; border-bottom: 1px solid #DFD7C4 !important;">4 · Destacado</td>
+                                            <td style="padding: 9px 10px !important; border-bottom: 1px solid #DFD7C4 !important;">Prioriza 5 o más procesos con datos no estructurados y valor cuantificable, ubica con rigor su Quick Win (Impacto/Esfuerzo y Riesgo), explicita la Consola DSC y sustenta su proceso #1 en 3 minutos con claridad ejecutiva.</td>
+                                        </tr>
+                                        <tr style="background-color: #FFFFFF !important;">
+                                            <td style="padding: 9px 10px !important; font-weight: 800 !important; color: #1E3A8A !important; border-bottom: 1px solid #DFD7C4 !important;">3 · Logrado</td>
+                                            <td style="padding: 9px 10px !important; border-bottom: 1px solid #DFD7C4 !important;">Prioriza 5 procesos aplicables usando valor, factibilidad y riesgo, asigna niveles de autonomía coherentes y presenta su caso #1 cumpliendo tiempo y estructura del pitch.</td>
+                                        </tr>
+                                        <tr style="background-color: #FAF6EB !important;">
+                                            <td style="padding: 9px 10px !important; font-weight: 800 !important; color: #1E3A8A !important; border-bottom: 1px solid #DFD7C4 !important;">2 · En desarrollo</td>
+                                            <td style="padding: 9px 10px !important; border-bottom: 1px solid #DFD7C4 !important;">Lista procesos candidatos con descripciones generales o confundiendo chatbots/RPA con agentes, con valor impreciso o sin controles humanos claros.</td>
+                                        </tr>
+                                        <tr style="background-color: #FFFFFF !important;">
+                                            <td style="padding: 9px 10px !important; font-weight: 800 !important; color: #1E3A8A !important;">1 · Inicial</td>
+                                            <td style="padding: 9px 10px !important;">Entrega un listado incompleto (menos de 5 procesos) sin matriz de priorización ni vinculación con criterios de aplicabilidad al negocio.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             BLOQUE 6 · CIERRE, SOPORTE Y CONTINUIDAD HACIA EL CURSO 2 (COMP-05 / COMP-07)
+        ============================================================= -->
+        <section aria-label="Acompañamiento y Continuidad del Curso 1" style="box-sizing: border-box !important; margin: 0 0 22px 0 !important; background-color: #FFFFFF !important; border: 1px solid #CBD5E1 !important; border-radius: 14px !important; overflow: hidden !important;">
+            <div style="box-sizing: border-box !important; padding: 14px 20px !important; background-color: #1E3A8A !important; border-bottom: 4px solid #FDB813 !important;">
+                <h3 style="margin: 0 !important; font-size: 18px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #FFFFFF !important;">
+                    <span aria-hidden="true" style="margin-right: 8px !important;">🚀</span>Acompañamiento y Continuidad de tu Ruta
+                </h3>
+            </div>
+
+            <div style="box-sizing: border-box !important; padding: 18px !important;">
+                <!-- 2 Tarjetas Operativas de Soporte (Flexbox 2x1 exacto) -->
+                <div style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 14px !important; align-items: stretch !important; margin-bottom: 20px !important;">
+                    <article style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px 18px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #14A2D8 !important; border-radius: 10px !important;">
+                        <div>
+                            <h4 style="margin: 0 0 6px 0 !important; font-size: 15px !important; font-weight: 800 !important; color: #1E3A8A !important;">
+                                <span aria-hidden="true" style="margin-right: 6px !important;">🎥</span>Grabaciones y Recursos Complementarios
+                            </h4>
+                            <p style="margin: 0 0 12px 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                Repasa las sesiones en vivo de Zoom, lecturas cortas y demos de arquitectura ReAct cuando lo necesites.
+                            </p>
+                        </div>
+                        <a href="#" style="font-size: 14px !important; font-weight: 700 !important; color: #1E3A8A !important; text-decoration: underline !important;">
+                            Ver Grabaciones del Curso 1 →
+                        </a>
+                    </article>
+
+                    <article style="box-sizing: border-box !important; flex: 1 1 44% !important; min-width: 240px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; padding: 16px 18px !important; background-color: #FAF6EB !important; border: 1px solid #DFD7C4 !important; border-top: 4px solid #A5CF38 !important; border-radius: 10px !important;">
+                        <div>
+                            <h4 style="margin: 0 0 6px 0 !important; font-size: 15px !important; font-weight: 800 !important; color: #1E3A8A !important;">
+                                <span aria-hidden="true" style="margin-right: 6px !important;">💬</span>Dudas del Curso y Revisión entre Pares
+                            </h4>
+                            <p style="margin: 0 0 12px 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: #334155 !important;">
+                                Comparte avances de tu matriz de oportunidades o resuelve dudas técnicas con tu cohorte y mentores.
+                            </p>
+                        </div>
+                        <a href="#" style="font-size: 14px !important; font-weight: 700 !important; color: #1E3A8A !important; text-decoration: underline !important;">
+                            Ir al Foro de Consultas y Comunidad →
+                        </a>
+                    </article>
+                </div>
+
+                <!-- Barra Equilibrada de Botones de Continuidad -->
+                <div style="box-sizing: border-box !important; display: flex !important; flex-wrap: wrap !important; gap: 12px !important; align-items: center !important; justify-content: center !important;">
+                    <a href="#" style="box-sizing: border-box !important; display: inline-block !important; padding: 12px 22px !important; background-color: #1E3A8A !important; color: #FFFFFF !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; font-size: 14px !important; font-weight: 700 !important; text-decoration: none !important; text-align: center !important;">
+                        Continuar al Curso 2: El Stack del Líder Orquestador →
+                    </a>
+                    <a href="#" style="box-sizing: border-box !important; display: inline-block !important; padding: 12px 20px !important; background-color: #FFFFFF !important; color: #1E3A8A !important; border: 2px solid #1E3A8A !important; border-radius: 8px !important; font-size: 14px !important; font-weight: 700 !important; text-decoration: none !important; text-align: center !important;">
+                        ← Volver al Dashboard Principal
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PIE DE PÁGINA INSTITUCIONAL (COMP-07)
+        ============================================================= -->
+        <footer style="box-sizing: border-box !important; text-align: center !important; padding: 10px 8px 4px 8px !important; border-top: 1px solid #DFD7C4 !important;">
+            <p style="margin: 0 0 4px 0 !important; font-size: 13px !important; font-weight: 700 !important; color: #1E293B !important;">
+                Especialización en IA Agéntica Aplicada · Fase 1 (70% Base) · Curso 1 (Semanas 1–3)
+            </p>
+            <p style="margin: 0 0 4px 0 !important; font-size: 13px !important; color: #334155 !important;">
+                AYP Business School Corp. &amp; Aprende y Prospera LatAm — «Una comunidad que empodera»
+            </p>
+            <p style="margin: 0 !important; font-size: 12px !important; color: #334155 !important;">
+                Interfaz diseñada bajo criterios de accesibilidad WCAG 2.2 Nivel AA.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- FRANJA INFERIOR BICOLOR INSTITUCIONAL (25% Amarillo Mostaza / 75% Azul Cian · Protegida con &nbsp; contra purga de Moodle) -->
+    <div aria-hidden="true" style="box-sizing: border-box !important; width: 100% !important; height: 14px !important; line-height: 14px !important; font-size: 1px !important; background: linear-gradient(90deg, #FDB813 0%, #FDB813 25%, #14A2D8 25%, #14A2D8 100%) !important;">&nbsp;</div>
+
+</div>
+
+</body>
+</html>

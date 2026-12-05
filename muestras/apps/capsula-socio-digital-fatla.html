@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cápsula Interactiva: Diseña tu Socio Digital — FATLA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fatla: {
+              blue: '#010121',
+              gold: '#C49849',
+              lightgold: '#E5C07B',
+              gray: '#CED2D7',
+              beige: '#EDE8DF',
+              darkgray: '#1E2330'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #010121;
+      color: #EDE8DF;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #010121;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C49849;
+      border-radius: 4px;
+    }
+
+    /* Glassmorphic elements */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(196, 152, 73, 0.25);
+    }
+
+    .glass-card-active {
+      background: rgba(196, 152, 73, 0.12);
+      border: 1px solid #C49849;
+    }
+
+    /* Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF 0%, #C49849 50%, #EDE8DF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Pulse Gold Animation */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 15px rgba(196, 152, 73, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(196, 152, 73, 0.7); }
+    }
+    .glow-gold {
+      animation: pulseGold 3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-fatla-gold selection:text-fatla-blue">
+
+  <!-- TOP HEADER & NAVBAR -->
+  <header class="sticky top-0 z-40 bg-fatla-blue/95 backdrop-blur-md border-b border-fatla-gold/30 px-4 py-3 shadow-lg">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-fatla-gold to-yellow-200 flex items-center justify-center shadow-md text-fatla-blue font-extrabold text-xl">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-fatla-gold block">FATLA</span>
+          <h1 class="text-sm md:text-base font-bold text-white tracking-wide leading-tight">Diseña tu Socio Digital</h1>
+        </div>
+      </div>
+
+      <!-- Right Action Bar & Progress -->
+      <div class="flex items-center gap-3">
+        <!-- Progress Bar Indicator -->
+        <div class="hidden sm:flex flex-col items-end mr-2">
+          <div class="text-xs font-semibold text-fatla-gray">Progreso global</div>
+          <div class="flex items-center gap-2">
+            <div class="w-28 bg-white/10 h-2 rounded-full overflow-hidden border border-white/10">
+              <div id="globalProgressBar" class="bg-gradient-to-r from-fatla-gold to-yellow-300 h-full w-0 transition-all duration-500"></div>
+            </div>
+            <span id="globalProgressText" class="text-xs font-bold text-fatla-gold">0%</span>
+          </div>
+        </div>
+
+        <!-- Tutor WhatsApp Quick Link -->
+        <a id="tutorHeaderBtn" href="https://wa.me/593900000000?text=Hola%20Tutor,%20tengo%20una%20consulta%20sobre%20el%20curso%20Socio%20Digital" target="_blank" rel="noopener noreferrer" 
+           class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-md">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span class="hidden md:inline">Tutor WhatsApp</span>
+        </a>
+
+        <!-- Config Button -->
+        <button onclick="openConfigModal()" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-fatla-gray hover:text-white flex items-center justify-center transition" title="Configuración de Administrador">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <!-- Navigation Drawer Trigger -->
+        <button onclick="toggleMobileNav()" class="md:hidden w-9 h-9 rounded-lg bg-fatla-gold/20 border border-fatla-gold text-fatla-gold flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Progress Bar -->
+    <div class="sm:hidden w-full bg-white/10 h-1 mt-2 rounded-full overflow-hidden">
+      <div id="globalProgressBarMobile" class="bg-fatla-gold h-full w-0 transition-all duration-300"></div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS (DESKTOP) -->
+  <nav class="bg-fatla-darkgray/80 border-b border-fatla-gold/20 hidden md:block">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 text-xs font-semibold overflow-x-auto">
+      <button onclick="switchTab('intro')" id="tab-intro" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-fatla-gold text-fatla-gold">
+        <i class="fa-solid fa-compass"></i> 1. Inicio
+      </button>
+      <button onclick="switchTab('mod1')" id="tab-mod1" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-transparent text-fatla-gray hover:text-white">
+        <i class="fa-solid fa-lightbulb"></i> Módulo 1: Reto & Conceptos
+      </button>
+      <button onclick="switchTab('mod2')" id="tab-mod2" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-transparent text-fatla-gray hover:text-white">
+        <i class="fa-solid fa-sliders"></i> Módulo 2: Prompt Maestro
+      </button>
+      <button onclick="switchTab('mod3')" id="tab-mod3" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-transparent text-fatla-gray hover:text-white">
+        <i class="fa-solid fa-rocket"></i> Módulo 3: Aplicación Real
+      </button>
+      <button onclick="switchTab('sim')" id="tab-sim" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-transparent text-fatla-gray hover:text-white bg-fatla-gold/10 rounded-t-lg">
+        <i class="fa-solid fa-microchip text-fatla-gold"></i> Simulador GPT
+      </button>
+      <button onclick="switchTab('eval')" id="tab-eval" class="nav-tab py-3 px-4 flex items-center gap-2 border-b-2 border-transparent text-fatla-gray hover:text-white">
+        <i class="fa-solid fa-award"></i> Evaluación & Cierre
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobileDrawer" class="fixed inset-0 bg-fatla-blue/95 z-50 flex flex-col p-6 hidden">
+    <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-bars-staggered text-fatla-gold"></i>
+        <span class="font-bold text-white">Menú de Navegación</span>
+      </div>
+      <button onclick="toggleMobileNav()" class="text-fatla-gray hover:text-white p-2">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    <div class="flex flex-col gap-3 font-medium text-sm">
+      <button onclick="switchTab('intro'); toggleMobileNav()" class="p-3 rounded-xl bg-white/5 hover:bg-fatla-gold/20 text-left flex items-center gap-3">
+        <i class="fa-solid fa-compass text-fatla-gold"></i> Inicio & Presentación
+      </button>
+      <button onclick="switchTab('mod1'); toggleMobileNav()" class="p-3 rounded-xl bg-white/5 hover:bg-fatla-gold/20 text-left flex items-center gap-3">
+        <i class="fa-solid fa-lightbulb text-fatla-gold"></i> Módulo 1: Descubre tu Reto
+      </button>
+      <button onclick="switchTab('mod2'); toggleMobileNav()" class="p-3 rounded-xl bg-white/5 hover:bg-fatla-gold/20 text-left flex items-center gap-3">
+        <i class="fa-solid fa-sliders text-fatla-gold"></i> Módulo 2: Prompt Maestro
+      </button>
+      <button onclick="switchTab('mod3'); toggleMobileNav()" class="p-3 rounded-xl bg-white/5 hover:bg-fatla-gold/20 text-left flex items-center gap-3">
+        <i class="fa-solid fa-rocket text-fatla-gold"></i> Módulo 3: Experiencia Real
+      </button>
+      <button onclick="switchTab('sim'); toggleMobileNav()" class="p-3 rounded-xl bg-fatla-gold/20 text-left flex items-center gap-3 text-fatla-gold font-bold">
+        <i class="fa-solid fa-microchip"></i> Simulador Interactivo GPT/Gem
+      </button>
+      <button onclick="switchTab('eval'); toggleMobileNav()" class="p-3 rounded-xl bg-white/5 hover:bg-fatla-gold/20 text-left flex items-center gap-3">
+        <i class="fa-solid fa-award text-fatla-gold"></i> Evaluación & Certificación
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-grow">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: INICIO Y BIENVENIDA -->
+    <!-- ========================================== -->
+    <section id="sec-intro" class="tab-content block space-y-6">
+      
+      <!-- Hero Banner -->
+      <div class="glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden glow-gold">
+        <div class="absolute -right-10 -bottom-10 opacity-10 text-fatla-gold text-9xl pointer-events-none">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="max-w-2xl">
+          <span class="px-3 py-1 rounded-full bg-fatla-gold/20 text-fatla-gold text-xs font-extrabold uppercase tracking-wider mb-4 inline-block border border-fatla-gold/30">
+            Cápsula de Microlearning • 40 Horas
+          </span>
+          <h2 class="text-2xl md:text-4xl font-black text-white leading-tight mb-4">
+            Diseña tu <span class="text-gold-gradient">Socio Digital</span>
+          </h2>
+          <p class="text-fatla-gray text-sm md:text-base leading-relaxed mb-6">
+            Aprende a transformar tareas repetitivas en soluciones inteligentes. Construye tu propio asistente o agente de IA personalizado (GPT o Gem) utilizando un Prompt Maestro estructurado.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('mod1')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-fatla-gold to-yellow-600 hover:from-yellow-500 hover:to-fatla-gold text-fatla-blue font-extrabold text-sm shadow-lg flex items-center gap-2 transition transform active:scale-95">
+              <span>Iniciar Recorrido</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button onclick="switchTab('sim')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 flex items-center gap-2 transition">
+              <i class="fa-solid fa-laptop-code text-fatla-gold"></i>
+              <span>Ir al Simulador GPT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Modules Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card p-5 rounded-xl border-l-4 border-l-fatla-gold">
+          <div class="text-fatla-gold text-xl font-bold mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-bullseye"></i> Aprendizaje Práctico
+          </div>
+          <p class="text-xs text-fatla-gray">Pasa de la teoría a la acción con guías cortas, simulador interactivo y casos aplicables.</p>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl border-l-4 border-l-emerald-500">
+          <div class="text-emerald-400 text-xl font-bold mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-microchip"></i> GPTs & Gems
+          </div>
+          <p class="text-xs text-fatla-gray">Aprende a configurar tu asistente en ChatGPT Plus o Google Gemini de forma guiada.</p>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl border-l-4 border-l-blue-500">
+          <div class="text-blue-400 text-xl font-bold mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-certificate"></i> Certificación
+          </div>
+          <p class="text-xs text-fatla-gray">Completa las actividades y demuestra tu dominio con la evaluación final acumulativa.</p>
+        </div>
+      </div>
+
+      <!-- Course Structure Timeline -->
+      <div class="glass-card p-6 rounded-2xl">
+        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-route text-fatla-gold"></i> Ruta del Participante
+        </h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-fatla-gold transition cursor-pointer" onclick="switchTab('mod1')">
+            <span class="text-xs font-bold text-fatla-gold uppercase">Sesión 1</span>
+            <h4 class="font-bold text-white text-sm my-1">Descubre tu Reto</h4>
+            <p class="text-xs text-fatla-gray">Asistentes vs. Agentes y detección de necesidades repetitivas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-fatla-gold transition cursor-pointer" onclick="switchTab('mod2')">
+            <span class="text-xs font-bold text-fatla-gold uppercase">Sesión 2</span>
+            <h4 class="font-bold text-white text-sm my-1">Prompt Maestro</h4>
+            <p class="text-xs text-fatla-gray">Estructura en 4 pilares y prueba en el simulador interactivo.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-fatla-gold transition cursor-pointer" onclick="switchTab('mod3')">
+            <span class="text-xs font-bold text-fatla-gold uppercase">Sesión 3</span>
+            <h4 class="font-bold text-white text-sm my-1">Experiencia Real</h4>
+            <p class="text-xs text-fatla-gray">Aplica tu socio digital en tu entorno real de trabajo o estudio.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-fatla-gold transition cursor-pointer" onclick="switchTab('eval')">
+            <span class="text-xs font-bold text-fatla-gold uppercase">Sesión 4</span>
+            <h4 class="font-bold text-white text-sm my-1">Socializa & Evalúa</h4>
+            <p class="text-xs text-fatla-gray">Evaluación final, pitch de presentación y certificación.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: MÓDULO 1 - RETO & CONCEPTOS -->
+    <!-- ========================================== -->
+    <section id="sec-mod1" class="tab-content hidden space-y-6">
+      
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-fatla-gold">
+        <span class="text-xs font-extrabold uppercase text-fatla-gold">Módulo 1</span>
+        <h2 class="text-2xl font-black text-white mt-1 mb-2">Descubre tu reto y define tu socio digital</h2>
+        <p class="text-xs md:text-sm text-fatla-gray">Comprende qué es un GPT/Gem y determina en qué área de tu cotidianidad puedes ahorrar más tiempo.</p>
+      </div>
+
+      <!-- Comparative: Asistente vs Agente -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card p-5 rounded-xl border border-blue-500/30">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-comment-dots"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base">Asistente de IA</h3>
+              <span class="text-xs text-blue-300">Trabaja bajo demanda</span>
+            </div>
+          </div>
+          <ul class="text-xs text-fatla-gray space-y-2 list-disc list-inside">
+            <li>Responde puntualmente a tus comandos inmediatos.</li>
+            <li>Redacta correos, resume textos o responde preguntas directas.</li>
+            <li>Depende de tu instrucción constante paso a paso.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl border border-fatla-gold/40">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-fatla-gold/20 text-fatla-gold flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base">Agente de IA</h3>
+              <span class="text-xs text-fatla-gold">Autónomo y en cadena</span>
+            </div>
+          </div>
+          <ul class="text-xs text-fatla-gray space-y-2 list-disc list-inside">
+            <li>Toma decisiones autónomas según reglas predefinidas.</li>
+            <li>Ejecuta tareas encadenadas (ej. leer correo &rarr; extraer datos &rarr; actualizar Excel &rarr; responder).</li>
+            <li>Se integra con herramientas externas (Zapier, Make, WhatsApp).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Tool: Calculadora de Retorno de Tiempo -->
+      <div class="glass-card p-6 rounded-2xl bg-fatla-darkgray/50">
+        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-fatla-gold"></i> Calculadora de Impacto & Ahorro de Tiempo
+        </h3>
+        <p class="text-xs text-fatla-gray mb-4">Calcula cuántas horas al año puedes liberar al crear un Socio Digital para una tarea repetitiva.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">Nombre de la tarea repetitiva</label>
+            <input id="calcTask" type="text" placeholder="Ej. Redacción de informes semanales" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">Horas dedicadas a la semana</label>
+            <input id="calcHours" type="number" min="1" max="40" value="4" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">Personas afectadas / beneficiadas</label>
+            <input id="calcPeople" type="number" min="1" max="100" value="5" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none">
+          </div>
+        </div>
+
+        <button onclick="calculateTimeSaver()" class="px-4 py-2 rounded-lg bg-fatla-gold hover:bg-yellow-500 text-fatla-blue font-bold text-xs flex items-center gap-2 transition">
+          <i class="fa-solid fa-chart-line"></i> Calcular Ahorro Potencial
+        </button>
+
+        <div id="calcResult" class="hidden mt-4 p-4 rounded-xl bg-fatla-gold/10 border border-fatla-gold text-xs text-white">
+          <!-- Dynamic results injected via JS -->
+        </div>
+      </div>
+
+      <!-- Checkpoint Mark Button -->
+      <div class="flex justify-end">
+        <button onclick="markModuleComplete('mod1')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Completar Módulo 1 y Avanzar</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: MÓDULO 2 - PROMPT MAESTRO -->
+    <!-- ========================================== -->
+    <section id="sec-mod2" class="tab-content hidden space-y-6">
+      
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-fatla-gold">
+        <span class="text-xs font-extrabold uppercase text-fatla-gold">Módulo 2</span>
+        <h2 class="text-2xl font-black text-white mt-1 mb-2">Estructura del Prompt Maestro</h2>
+        <p class="text-xs md:text-sm text-fatla-gray">Para que un socio digital actúe como un verdadero experto, tus instrucciones deben incluir cuatro pilares indispensables.</p>
+      </div>
+
+      <!-- The 4 Pillars of a Master Prompt -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="glass-card p-4 rounded-xl border-t-4 border-t-amber-400">
+          <span class="text-amber-400 font-extrabold text-xs block mb-1">Pilar 1</span>
+          <h4 class="font-bold text-white text-sm mb-1">Rol & Especialidad</h4>
+          <p class="text-xs text-fatla-gray">¿Quién es? Define su entidad e identidad profesional (ej. "Eres un auditor financiero senior").</p>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border-t-4 border-t-blue-400">
+          <span class="text-blue-400 font-extrabold text-xs block mb-1">Pilar 2</span>
+          <h4 class="font-bold text-white text-sm mb-1">Tarea Principal</h4>
+          <p class="text-xs text-fatla-gray">¿Qué hace? Especifica el objetivo preciso (ej. "Sintetizar actas en 5 puntos de acción").</p>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border-t-4 border-t-emerald-400">
+          <span class="text-emerald-400 font-extrabold text-xs block mb-1">Pilar 3</span>
+          <h4 class="font-bold text-white text-sm mb-1">Tono & Personalidad</h4>
+          <p class="text-xs text-fatla-gray">¿Cómo comunica? Estilo de respuesta (ej. "Directo, técnico, libre de comentarios subjetivos").</p>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border-t-4 border-t-purple-400">
+          <span class="text-purple-400 font-extrabold text-xs block mb-1">Pilar 4</span>
+          <h4 class="font-bold text-white text-sm mb-1">Límites & Restricciones</h4>
+          <p class="text-xs text-fatla-gray">¿Qué NO debe hacer? Reglas de contención (ej. "No supongas datos, máximo 150 palabras").</p>
+        </div>
+
+      </div>
+
+      <!-- Example Prompt Box -->
+      <div class="glass-card p-5 rounded-2xl bg-black/40 border border-fatla-gold/30">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-bold text-fatla-gold uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-code"></i> Ejemplo de Prompt Maestro Completo
+          </span>
+          <button onclick="copyExamplePrompt()" class="text-xs text-fatla-gray hover:text-white bg-white/10 px-2 py-1 rounded transition flex items-center gap-1">
+            <i class="fa-solid fa-copy"></i> Copiar
+          </button>
+        </div>
+        <p id="examplePromptText" class="text-xs text-gray-300 font-mono leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10">
+          "Eres un <strong class="text-amber-300">asistente personal de liderazgo ejecutivo</strong>. Tu principal objetivo es <strong class="text-blue-300">ayudarme a generar resúmenes ejecutivos de reuniones</strong>. Cuando te proporcione un texto o acta, debes sintetizar la información en un máximo de <strong class="text-emerald-300">5 puntos clave</strong>, identificando las decisiones tomadas y las tareas pendientes. Tu tono debe ser <strong class="text-purple-300">formal, conciso y profesional</strong>. No incluyas comentarios subjetivos ni especulaciones. Siempre que termines una respuesta, pregúntame: '¿Necesitas que prepare la versión para enviar por correo?'"
+        </p>
+      </div>
+
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="switchTab('mod3')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-fatla-gold to-yellow-600 hover:from-yellow-500 hover:to-fatla-gold text-fatla-blue font-extrabold text-xs flex items-center gap-2 shadow">
+          <i class="fa-solid fa-rocket"></i> Ir a Módulo 3 (Aplicación Real)
+        </button>
+
+        <button onclick="markModuleComplete('mod2')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Completar Módulo 2</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: MÓDULO 3 - APLICACIÓN REAL & TENDENCIAS -->
+    <!-- ========================================== -->
+    <section id="sec-mod3" class="tab-content hidden space-y-6">
+      
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-fatla-gold">
+        <span class="text-xs font-extrabold uppercase text-fatla-gold">Módulo 3</span>
+        <h2 class="text-2xl font-black text-white mt-1 mb-2">Usa tu socio digital en una experiencia real</h2>
+        <p class="text-xs md:text-sm text-fatla-gray">Conecta tu GPT o Gem con tus plataformas cotidianas (WhatsApp, Google Docs, Moodle) y conoce las tendencias de automatización.</p>
+      </div>
+
+      <!-- Application Scenarios -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="glass-card p-5 rounded-xl border border-white/10 hover:border-fatla-gold transition">
+          <div class="text-fatla-gold text-2xl mb-2"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3 class="font-bold text-white text-sm mb-1">Ámbito Académico</h3>
+          <p class="text-xs text-fatla-gray leading-relaxed">
+            Retroalimentación automatizada de borradores, revisión de formato APA, generación de rúbricas y actividades personalizadas.
+          </p>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl border border-white/10 hover:border-fatla-gold transition">
+          <div class="text-fatla-gold text-2xl mb-2"><i class="fa-solid fa-briefcase"></i></div>
+          <h3 class="font-bold text-white text-sm mb-1">Ámbito Administrativo</h3>
+          <p class="text-xs text-fatla-gray leading-relaxed">
+            Sintetización de minutas de reunión, respuesta a correos recurrentes, ordenamiento de gastos e informes periódicos.
+          </p>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl border border-white/10 hover:border-fatla-gold transition">
+          <div class="text-fatla-gold text-2xl mb-2"><i class="fa-solid fa-comments"></i></div>
+          <h3 class="font-bold text-white text-sm mb-1">Atención & WhatsApp</h3>
+          <p class="text-xs text-fatla-gray leading-relaxed">
+            Atención a preguntas frecuentes (FAQ) en canales comunitarios o soporte directo a participantes sin demoras.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Tendencias de Automatización e IA -->
+      <div class="glass-card p-6 rounded-2xl bg-fatla-darkgray/60">
+        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-fatla-gold"></i> Tendencias de Automatización (2026+)
+        </h3>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-fatla-gold/20 text-fatla-gold flex items-center justify-center font-bold flex-shrink-0">1</div>
+            <div>
+              <h4 class="font-bold text-white mb-0.5">Integración No-Code / Low-Code</h4>
+              <p class="text-fatla-gray">Conexión directa entre GPTs/Gems y herramientas como Make, Zapier o N8N para desencadenar flujos automáticos sin escribir líneas de código.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-fatla-gold/20 text-fatla-gold flex items-center justify-center font-bold flex-shrink-0">2</div>
+            <div>
+              <h4 class="font-bold text-white mb-0.5">Sistemas Multi-Agente Autónomos</h4>
+              <p class="text-fatla-gray">Redes de agentes de IA donde un agente investiga, otro redacta, un tercero audita el resultado y el cuarto publica o envía el correo.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-fatla-gold/20 text-fatla-gold flex items-center justify-center font-bold flex-shrink-0">3</div>
+            <div>
+              <h4 class="font-bold text-white mb-0.5">Bases de Conocimiento Propias (RAG)</h4>
+              <p class="text-fatla-gray">Subir manuales, reglamentos o bases de datos PDF para que tu socio digital responda exclusivamente con la normativa oficial de tu institución.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bitácora de Registro de Experiencia Real -->
+      <div class="glass-card p-6 rounded-2xl">
+        <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-book-bookmark text-fatla-gold"></i> Bitácora de Registro de tu Experiencia Real
+        </h3>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">¿En qué escenario aplicaste tu socio digital en esta sesión?</label>
+            <input id="logScenario" type="text" placeholder="Ej. Redacción de informe mensual de área" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">¿Qué ajuste tuviste que hacerle al Prompt Maestro tras la prueba real?</label>
+            <textarea id="logAdjustment" rows="2" placeholder="Ej. Tuve que agregar un límite de palabras y especificar que usara viñetas" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none"></textarea>
+          </div>
+          <button onclick="saveLogEntry()" class="px-4 py-2 rounded-lg bg-fatla-gold hover:bg-yellow-500 text-fatla-blue font-bold text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-floppy-disk"></i> Guardar Bitácora en Progreso
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="markModuleComplete('mod3')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Completar Módulo 3 y Probar en Simulador</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: SIMULADOR INTERACTIVO GPT/GEM -->
+    <!-- ========================================== -->
+    <section id="sec-sim" class="tab-content hidden space-y-6">
+      
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-fatla-gold bg-gradient-to-r from-fatla-gold/10 to-transparent">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-fatla-gold">Simulador Interactivo</span>
+            <h2 class="text-2xl font-black text-white mt-1">Laboratorio de Pruebas para tu Socio Digital</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/40">
+            <i class="fa-solid fa-circle text-[10px] animate-pulse mr-1"></i> Entorno Activo
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Form Builder -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="glass-card p-5 rounded-xl space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/10 pb-2">
+              <i class="fa-solid fa-pen-to-square text-fatla-gold"></i> Configura tu Prompt Maestro
+            </h3>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">1. Nombre de tu Socio Digital</label>
+              <input id="simName" type="text" value="DocuBot" placeholder="Ej. CopiLoto, DocuBot, ProfeAsistente" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" oninput="updateSimulatedPrompt()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">2. Rol y Especialidad (¿Quién es?)</label>
+              <input id="simRole" type="text" value="un consultor experto en optimización de procesos" placeholder="Ej. especialista en gestión de proyectos" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" oninput="updateSimulatedPrompt()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">3. Tarea Principal (¿Qué hace?)</label>
+              <textarea id="simTask" rows="2" placeholder="Ej. Analizar textos cargados y resumir los 3 hallazgos clave" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" oninput="updateSimulatedPrompt()">analizar la información del usuario y sintetizarla en un máximo de 3 recomendaciones accionables.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">4. Tono y Personalidad</label>
+              <select id="simTone" class="w-full px-3 py-2 rounded-lg bg-fatla-darkgray border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" onchange="updateSimulatedPrompt()">
+                <option value="formal, profesional y conciso">Formal, profesional y conciso</option>
+                <option value="amigable, motivador y cercano">Amigable, motivador y cercano</option>
+                <option value="técnico, estricto y analítico">Técnico, estricto y analítico</option>
+                <option value="creativo e innovador">Creativo e innovador</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">5. Límites y Restricciones ("No hagas esto")</label>
+              <input id="simLimits" type="text" value="No inventes datos no provistos. Respuestas breves menores a 120 palabras." class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" oninput="updateSimulatedPrompt()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-fatla-gray mb-1">6. Pregunta de activación / cierre</label>
+              <input id="simClosing" type="text" value="¿Te gustaría que adapte esto a un formato de presentación?" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" oninput="updateSimulatedPrompt()">
+            </div>
+
+            <button onclick="copyGeneratedPrompt()" class="w-full py-2.5 rounded-lg bg-fatla-gold hover:bg-yellow-500 text-fatla-blue font-extrabold text-xs flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-copy"></i> Copiar Prompt Maestro Formateado
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Chat Playground -->
+        <div class="lg:col-span-6 flex flex-col h-[520px] glass-card rounded-xl overflow-hidden border border-fatla-gold/30">
+          
+          <!-- Chat Header -->
+          <div class="bg-fatla-blue/90 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+              <span id="chatBotHeaderName" class="font-bold text-white text-xs">DocuBot</span>
+              <span class="text-[10px] bg-white/10 text-fatla-gold px-2 py-0.5 rounded">Simulación en vivo</span>
+            </div>
+            <button onclick="resetChat()" class="text-xs text-fatla-gray hover:text-white" title="Reiniciar chat">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+
+          <!-- Chat History -->
+          <div id="chatHistory" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs bg-black/20">
+            <!-- Initial System Message -->
+            <div class="bg-fatla-gold/10 border border-fatla-gold/30 p-3 rounded-xl text-fatla-gray">
+              <p class="font-bold text-fatla-gold mb-1">⚡ Configuración del Bot cargada:</p>
+              <p id="chatPromptPreview" class="italic font-mono text-[11px] text-gray-300">
+                Escribiendo instrucción maestro...
+              </p>
+            </div>
+
+            <div class="flex items-start gap-2">
+              <div class="w-7 h-7 rounded-full bg-fatla-gold text-fatla-blue font-bold flex items-center justify-center text-xs flex-shrink-0">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="bg-white/10 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-white">
+                <p id="botWelcomeMsg">¡Hola! Soy tu socio digital. ¿En qué tarea podemos trabajar hoy?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Test Presets -->
+          <div class="p-2 bg-white/5 border-t border-white/10 flex items-center gap-1 overflow-x-auto text-[10px]">
+            <span class="text-fatla-gray px-1 font-semibold flex-shrink-0">Probar:</span>
+            <button onclick="sendPresetQuery('Aquí está el resumen de la reunión: Acordamos lanzar el proyecto el lunes, asignar 2 desarrolladores y hacer seguimiento los viernes.')" class="bg-white/10 hover:bg-fatla-gold/20 text-gray-200 px-2 py-1 rounded-full whitespace-nowrap">
+              Probar Acta de Reunión
+            </button>
+            <button onclick="sendPresetQuery('Necesito redactar un correo solicitando informe de presupuesto a administración.')" class="bg-white/10 hover:bg-fatla-gold/20 text-gray-200 px-2 py-1 rounded-full whitespace-nowrap">
+              Probar Solicitud de Correo
+            </button>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="p-3 bg-fatla-blue border-t border-white/10 flex items-center gap-2">
+            <input id="chatInput" type="text" placeholder="Escribe un mensaje o tarea para probar tu bot..." class="flex-grow px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-fatla-gold outline-none" onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()" class="w-9 h-9 rounded-lg bg-fatla-gold text-fatla-blue font-bold flex items-center justify-center hover:bg-yellow-500 transition">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="switchTab('eval')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition shadow">
+          <span>Ir a Evaluación & Cierre</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: EVALUACIÓN, SOCIALIZACIÓN Y CIERRE -->
+    <!-- ========================================== -->
+    <section id="sec-eval" class="tab-content hidden space-y-6">
+      
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-fatla-gold">
+        <span class="text-xs font-extrabold uppercase text-fatla-gold">Módulo 4 & Cierre</span>
+        <h2 class="text-2xl font-black text-white mt-1 mb-2">Evaluación Final & Pitch de Presentación</h2>
+        <p class="text-xs md:text-sm text-fatla-gray">Demuestra tus aprendizajes en este cuestionario interactivo de 5 preguntas y genera el guion para presentar a tu Socio Digital.</p>
+      </div>
+
+      <!-- Generator: Guión de Audio Pitch (30 seg) -->
+      <div class="glass-card p-5 rounded-xl space-y-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2 border-b border-white/10 pb-2">
+          <i class="fa-solid fa-bullhorn text-fatla-gold"></i> Generador de Guion de Presentación (Pitch de 30s)
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">Nombre del Socio</label>
+            <input id="pitchName" type="text" value="CopiLoto" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs outline-none" oninput="updatePitchScript()">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fatla-gray mb-1">Principal Beneficio</label>
+            <input id="pitchBenefit" type="text" value="ahorrar 4 horas semanales organizando tareas" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs outline-none" oninput="updatePitchScript()">
+          </div>
+        </div>
+
+        <div class="p-3 bg-black/40 rounded-xl border border-fatla-gold/30">
+          <span class="text-[10px] uppercase font-bold text-fatla-gold block mb-1">Guion de Voz sugerido:</span>
+          <p id="pitchScriptOutput" class="text-xs text-gray-200 italic">
+            "¡Hola! Soy CopiLoto, tu nuevo socio digital. Fui diseñado para ayudarte a ahorrar 4 horas semanales organizando tareas sin estrés. ¡Pruébame y transformemos tu rutina!"
+          </p>
+        </div>
+      </div>
+
+      <!-- 5-Question Quiz Card -->
+      <div class="glass-card p-6 rounded-2xl space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-fatla-gold"></i> Cuestionario de Comprobación de Aprendizaje
+          </h3>
+          <span class="text-xs text-fatla-gray font-mono">Puntaje mínimo: 80% (4/5)</span>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quizContainer" class="space-y-6">
+          
+          <!-- Q1 -->
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-bold text-xs text-white">1. ¿Cuál es la diferencia fundamental entre un Asistente de IA y un Agente de IA?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q1" value="a" class="accent-fatla-gold">
+                <span>a) El asistente es gratuito y el agente siempre es pagado.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q1" value="b" class="accent-fatla-gold">
+                <span>b) El asistente responde bajo demanda inmediata; el agente ejecuta procesos encadenados de forma más autónoma.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q1" value="c" class="accent-fatla-gold">
+                <span>c) No existe diferencia, son términos idénticos.</span>
+              </label>
+            </div>
+            <div id="q1Feedback" class="hidden text-[11px] p-2 rounded mt-2"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-bold text-xs text-white">2. ¿Cuáles son los 4 pilares esenciales que debe incluir la estructura de un Prompt Maestro?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q2" value="a" class="accent-fatla-gold">
+                <span>a) Nombre, Apellido, Correo y Contraseña.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q2" value="b" class="accent-fatla-gold">
+                <span>b) Rol/Especialidad, Tarea principal, Tono/Personalidad y Límites/Restricciones.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q2" value="c" class="accent-fatla-gold">
+                <span>c) Código HTML, CSS, JavaScript y Servidor.</span>
+              </label>
+            </div>
+            <div id="q2Feedback" class="hidden text-[11px] p-2 rounded mt-2"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-bold text-xs text-white">3. ¿Por qué es crucial definir "Límites y Restricciones" en tu Socio Digital?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q3" value="a" class="accent-fatla-gold">
+                <span>a) Para evitar respuestas vagas, extensas, alucinaciones de datos o conductas no deseadas.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q3" value="b" class="accent-fatla-gold">
+                <span>b) Para hacer que la IA responda más lento.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q3" value="c" class="accent-fatla-gold">
+                <span>c) Es opcional y no aporta ningún valor técnico.</span>
+              </label>
+            </div>
+            <div id="q3Feedback" class="hidden text-[11px] p-2 rounded mt-2"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-bold text-xs text-white">4. Si tu Socio Digital responde de forma muy informal cuando requerías profesionalismo, ¿qué pilar debes ajustar?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q4" value="a" class="accent-fatla-gold">
+                <span>a) Tono de Comunicación y Personalidad.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q4" value="b" class="accent-fatla-gold">
+                <span>b) Borrar la IA y empezar de cero en otra plataforma.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q4" value="c" class="accent-fatla-gold">
+                <span>c) Aumentar la memoria RAM del ordenador.</span>
+              </label>
+            </div>
+            <div id="q4Feedback" class="hidden text-[11px] p-2 rounded mt-2"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-bold text-xs text-white">5. En las tendencias actuales de automatización, ¿qué beneficio ofrece conectar un socio digital a un flujo sin código (No-Code)?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q5" value="a" class="accent-fatla-gold">
+                <span>a) Permite integrar el socio con WhatsApp, planillas y correos para ejecutar tareas de extremo a extremo sin programar.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q5" value="b" class="accent-fatla-gold">
+                <span>b) Reemplaza por completo la necesidad de energía eléctrica.</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded hover:bg-white/5 cursor-pointer">
+                <input type="radio" name="q5" value="c" class="accent-fatla-gold">
+                <span>c) Sirve únicamente para generar imágenes artísticas.</span>
+              </label>
+            </div>
+            <div id="q5Feedback" class="hidden text-[11px] p-2 rounded mt-2"></div>
+          </div>
+
+        </div>
+
+        <button onclick="evaluateQuiz()" class="w-full py-3 rounded-xl bg-gradient-to-r from-fatla-gold to-yellow-600 hover:from-yellow-500 hover:to-fatla-gold text-fatla-blue font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-check-double"></i> Evaluarme y Obtener Resultados
+        </button>
+
+        <!-- Quiz Final Result Box -->
+        <div id="quizResultBox" class="hidden p-6 rounded-2xl bg-black/50 border border-fatla-gold text-center space-y-4">
+          <div id="quizBadgeIcon" class="w-16 h-16 rounded-full bg-fatla-gold/20 text-fatla-gold text-3xl flex items-center justify-center mx-auto border border-fatla-gold">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div>
+            <h4 id="quizScoreTitle" class="text-xl font-black text-white">¡Puntaje Obtenido!</h4>
+            <p id="quizScoreDetail" class="text-xs text-fatla-gray mt-1">Has respondido correctamente 5 de 5 preguntas (100%).</p>
+          </div>
+
+          <div id="certificateBox" class="hidden p-4 rounded-xl bg-fatla-gold/10 border border-fatla-gold text-left space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-fatla-gold uppercase tracking-wider">Certificado de Finalización FATLA</span>
+              <i class="fa-solid fa-ribbon text-fatla-gold text-lg"></i>
+            </div>
+            <p class="text-xs text-white">Se acredita que has completado satisfactoriamente la cápsula interactiva <strong>"Diseña tu Socio Digital — Tendencias de Automatización"</strong> (40 horas equivalentes).</p>
+            <button onclick="downloadSummaryCard()" class="px-3 py-1.5 rounded bg-fatla-gold text-fatla-blue font-bold text-xs flex items-center gap-1 hover:bg-yellow-500 transition">
+              <i class="fa-solid fa-download"></i> Descargar Ficha de Logro (Text)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- CONFIGURATION MODAL (ADMIN / TUTOR) -->
+  <div id="configModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card w-full max-w-md p-6 rounded-2xl border border-fatla-gold space-y-4 relative">
+      <button onclick="closeConfigModal()" class="absolute top-4 right-4 text-fatla-gray hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-fatla-gold border-b border-white/10 pb-3">
+        <i class="fa-solid fa-shield-halved text-xl"></i>
+        <h3 class="font-bold text-white text-base">Configuración de Tutor / Moodle</h3>
+      </div>
+
+      <!-- PIN Verification step -->
+      <div id="configPinStep" class="space-y-3">
+        <p class="text-xs text-fatla-gray">Para modificar los parámetros del tutor, ingresa el PIN de protección (PIN por defecto: <code class="text-fatla-gold">fatla2026</code>):</p>
+        <input id="configPinInput" type="password" placeholder="PIN de Seguridad" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs outline-none focus:border-fatla-gold">
+        <button onclick="verifyConfigPin()" class="w-full py-2 rounded-lg bg-fatla-gold text-fatla-blue font-bold text-xs hover:bg-yellow-500 transition">
+          Verificar Acceso
+        </button>
+      </div>
+
+      <!-- Settings fields (hidden initially) -->
+      <div id="configFieldsStep" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-fatla-gray mb-1">Número de WhatsApp del Tutor (con código país)</label>
+          <input id="cfgPhone" type="text" value="593900000000" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-fatla-gray mb-1">Nombre del Tutor/a</label>
+          <input id="cfgTutorName" type="text" value="Tutor FATLA" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs outline-none">
+        </div>
+
+        <button onclick="saveAdminSettings()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+          Guardar Cambios
+        </button>
+
+        <button onclick="resetAllProgress()" class="w-full py-2 rounded-lg bg-red-600/30 hover:bg-red-600/50 text-red-300 font-bold text-xs border border-red-500/30 transition mt-2">
+          Reiniciar Todo el Progreso del Estudiante
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON (MOBILE & DESKTOP) -->
+  <a id="tutorFloatBtn" href="https://wa.me/593900000000?text=Hola%20Tutor,%20tengo%20una%20consulta%20sobre%20el%20curso%20Socio%20Digital" target="_blank" rel="noopener noreferrer" 
+     class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition duration-300 glow-gold" title="Contactar Tutor vía WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="bg-fatla-blue border-t border-fatla-gold/20 py-4 px-4 text-center text-xs text-fatla-gray">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-fatla-gold">FATLA</span>
+        <span>&copy; 2026 Cápsula Interactiva de Microlearning</span>
+      </div>
+      <div class="flex gap-4">
+        <span>40 Horas Lectivas</span>
+        <span>&bull;</span>
+        <span>Moodle Responsive Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // State management & LocalStorage persistence
+    const DEFAULT_PIN = "fatla2026";
+    let userProgress = {
+      mod1: false,
+      mod2: false,
+      mod3: false,
+      eval: false,
+      quizScore: 0,
+      logScenario: '',
+      logAdjustment: ''
+    };
+
+    let adminSettings = {
+      phone: "593900000000",
+      tutorName: "Tutor FATLA"
+    };
+
+    window.onload = function() {
+      loadSavedState();
+      updateSimulatedPrompt();
+      updatePitchScript();
+      calculateProgress();
+    };
+
+    // TAB SWITCHING LOGIC
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('border-fatla-gold', 'text-fatla-gold');
+        el.classList.add('border-transparent', 'text-fatla-gray');
+      });
+
+      const targetSec = document.getElementById(`sec-${tabId}`);
+      if(targetSec) targetSec.classList.remove('hidden');
+
+      const targetTab = document.getElementById(`tab-${tabId}`);
+      if(targetTab) {
+        targetTab.classList.remove('border-transparent', 'text-fatla-gray');
+        targetTab.classList.add('border-fatla-gold', 'text-fatla-gold');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // CALCULATOR: TIME SAVER
+    function calculateTimeSaver() {
+      const task = document.getElementById('calcTask').value || "Tarea Repetitiva";
+      const hours = parseFloat(document.getElementById('calcHours').value) || 0;
+      const people = parseInt(document.getElementById('calcPeople').value) || 1;
+
+      const annualHoursSingle = hours * 48; // 48 weeks/year
+      const totalAnnualHours = annualHoursSingle * people;
+      const estimatedSavings = Math.round(totalAnnualHours * 0.70); // 70% automated saving
+
+      const resDiv = document.getElementById('calcResult');
+      resDiv.classList.remove('hidden');
+      resDiv.innerHTML = `
+        <div class="font-bold text-fatla-gold text-sm mb-1">
+          <i class="fa-solid fa-chart-pie"></i> Diagnóstico para "${task}":
+        </div>
+        <p>Actualmente esta tarea consume <strong>${annualHoursSingle} horas/año</strong> por persona (<strong>${totalAnnualHours} horas/año</strong> en total para ${people} personas).</p>
+        <p class="mt-1 text-emerald-300 font-semibold">
+          ✨ Con tu Socio Digital puedes ahorrar aproximadamente <strong>${estimatedSavings} horas al año</strong> (${Math.round(estimatedSavings / 8)} días laborables completos recuperados).
+        </p>
+      `;
+    }
+
+    // MODULE COMPLETION CHECK
+    function markModuleComplete(modKey) {
+      userProgress[modKey] = true;
+      saveState();
+      calculateProgress();
+
+      confetti({
+        particleCount: 50,
+        spread: 60,
+        origin: { y: 0.8 }
+      });
+
+      if(modKey === 'mod1') switchTab('mod2');
+      else if(modKey === 'mod2') switchTab('mod3');
+      else if(modKey === 'mod3') switchTab('sim');
+    }
+
+    function calculateProgress() {
+      let completed = 0;
+      if (userProgress.mod1) completed += 25;
+      if (userProgress.mod2) completed += 25;
+      if (userProgress.mod3) completed += 25;
+      if (userProgress.eval) completed += 25;
+
+      document.getElementById('globalProgressBar').style.width = completed + '%';
+      document.getElementById('globalProgressBarMobile').style.width = completed + '%';
+      document.getElementById('globalProgressText').innerText = completed + '%';
+    }
+
+    // PROMPT SIMULATOR & GENERATOR
+    function updateSimulatedPrompt() {
+      const name = document.getElementById('simName').value || 'Socio Digital';
+      const role = document.getElementById('simRole').value || 'un asistente experto';
+      const task = document.getElementById('simTask').value || 'ayudar en tareas generales';
+      const tone = document.getElementById('simTone').value;
+      const limits = document.getElementById('simLimits').value || 'Respuestas concisas.';
+      const closing = document.getElementById('simClosing').value || '¿Deseas profundizar en algún punto?';
+
+      document.getElementById('chatBotHeaderName').innerText = name;
+      document.getElementById('botWelcomeMsg').innerText = `¡Hola! Soy ${name}. Estoy configurado como ${role} para ayudarte a ${task}. ¿Cómo empezamos?`;
+
+      const formattedPrompt = `Eres ${name}, ${role}. Tu objetivo principal es ${task}. Tu tono de comunicación debe ser ${tone}. Restricciones: ${limits}. Siempre que termines tu respuesta, pregunta: "${closing}".`;
+      
+      document.getElementById('chatPromptPreview').innerText = `"${formattedPrompt}"`;
+    }
+
+    function copyGeneratedPrompt() {
+      const name = document.getElementById('simName').value || 'Socio Digital';
+      const role = document.getElementById('simRole').value || 'un asistente experto';
+      const task = document.getElementById('simTask').value || 'ayudar en tareas generales';
+      const tone = document.getElementById('simTone').value;
+      const limits = document.getElementById('simLimits').value;
+      const closing = document.getElementById('simClosing').value || '¿Deseas profundizar en algún punto?';
+
+      const textToCopy = `PROMPT MAESTRO:\nEres ${name}, ${role}.\nTu tarea principal es ${task}.\nTu tono de comunicación debe ser ${tone}.\nLímites y Restricciones: ${limits}.\nPregunta de cierre: Siempre que termines una respuesta, incluye: "${closing}".`;
+
+      copyToClipboard(textToCopy, "Prompt Maestro copiado al portapapeles listo para usar en ChatGPT o Gemini.");
+    }
+
+    function copyExamplePrompt() {
+      const txt = document.getElementById('examplePromptText').innerText;
+      copyToClipboard(txt, "Ejemplo de Prompt Maestro copiado.");
+    }
+
+    // CHAT SIMULATION PLAYGROUND LOGIC
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const query = input.value.trim();
+      if(!query) return;
+
+      appendUserMessage(query);
+      input.value = '';
+
+      // Simulate Bot Response with dynamic role/tone logic
+      setTimeout(() => {
+        generateBotSimulatedResponse(query);
+      }, 600);
+    }
+
+    function sendPresetQuery(txt) {
+      appendUserMessage(txt);
+      setTimeout(() => {
+        generateBotSimulatedResponse(txt);
+      }, 600);
+    }
+
+    function appendUserMessage(msg) {
+      const history = document.getElementById('chatHistory');
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex items-start justify-end gap-2';
+      userDiv.innerHTML = `
+        <div class="bg-fatla-gold text-fatla-blue p-3 rounded-2xl rounded-tr-none max-w-[85%] font-medium">
+          <p>${escapeHtml(msg)}</p>
+        </div>
+        <div class="w-7 h-7 rounded-full bg-white/20 text-white font-bold flex items-center justify-center text-xs flex-shrink-0">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      `;
+      history.appendChild(userDiv);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function generateBotSimulatedResponse(userText) {
+      const name = document.getElementById('simName').value || 'Socio Digital';
+      const role = document.getElementById('simRole').value || 'asistente';
+      const tone = document.getElementById('simTone').value;
+      const closing = document.getElementById('simClosing').value || '¿Necesitas algo más?';
+
+      let responseContent = `He procesado tu solicitud desde mi rol de **${role}**. `;
+
+      if(userText.toLowerCase().includes('acta') || userText.toLowerCase().includes('reunión')) {
+        responseContent += `Sintetizando tu informe en 3 puntos clave:\n1. Objetivo principal alineado.\n2. Asignación de responsabilidades concretada.\n3. Seguimiento programado.`;
+      } else if(userText.toLowerCase().includes('correo')) {
+        responseContent += `Aquí tienes el borrador directo:\n"Estimado equipo, solicito amablemente el reporte presupuestario correspondiente al área para revisión anual."`;
+      } else {
+        responseContent += `He estructurado tu indicación aplicando un tono **${tone}**. La tarea ha sido optimizada para ahorrar tiempo en tu flujo de trabajo.`;
+      }
+
+      responseContent += `\n\n_${closing}_`;
+
+      const history = document.getElementById('chatHistory');
+      const botDiv = document.createElement('div');
+      botDiv.className = 'flex items-start gap-2';
+      botDiv.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-fatla-gold text-fatla-blue font-bold flex items-center justify-center text-xs flex-shrink-0">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="bg-white/10 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-white">
+          <p class="whitespace-pre-line">${escapeHtml(responseContent)}</p>
+        </div>
+      `;
+      history.appendChild(botDiv);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function resetChat() {
+      const history = document.getElementById('chatHistory');
+      history.innerHTML = `
+        <div class="bg-fatla-gold/10 border border-fatla-gold/30 p-3 rounded-xl text-fatla-gray">
+          <p class="font-bold text-fatla-gold mb-1">⚡ Configuración del Bot reiniciada:</p>
+          <p id="chatPromptPreview" class="italic font-mono text-[11px] text-gray-300"></p>
+        </div>
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-full bg-fatla-gold text-fatla-blue font-bold flex items-center justify-center text-xs flex-shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-white/10 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-white">
+            <p id="botWelcomeMsg">¡Chat reiniciado! ¿En qué otra tarea te ayudo?</p>
+          </div>
+        </div>
+      `;
+      updateSimulatedPrompt();
+    }
+
+    // PITCH SCRIPT GENERATOR
+    function updatePitchScript() {
+      const name = document.getElementById('pitchName').value || 'CopiLoto';
+      const benefit = document.getElementById('pitchBenefit').value || 'optimizar tareas cotidianas';
+
+      document.getElementById('pitchScriptOutput').innerText = `"¡Hola a todos! Les presento a ${name}, mi socio digital diseñado en el programa FATLA. Su función principal es ayudarme a ${benefit}. Gracias a su prompt maestro estructurado, reduce tiempos repetitivos y mejora mi productividad diaria."`;
+    }
+
+    function saveLogEntry() {
+      userProgress.logScenario = document.getElementById('logScenario').value;
+      userProgress.logAdjustment = document.getElementById('logAdjustment').value;
+      saveState();
+      alert("Bitácora de la experiencia real guardada exitosamente.");
+    }
+
+    // QUIZ EVALUATION LOGIC
+    function evaluateQuiz() {
+      const answers = { q1: 'b', q2: 'b', q3: 'a', q4: 'a', q5: 'a' };
+      let correctCount = 0;
+
+      for (let i = 1; i <= 5; i++) {
+        const qName = `q${i}`;
+        const selected = document.querySelector(`input[name="${qName}"]:checked`);
+        const feedbackDiv = document.getElementById(`${qName}Feedback`);
+
+        feedbackDiv.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-red-500/20', 'text-red-300');
+
+        if (selected && selected.value === answers[qName]) {
+          correctCount++;
+          feedbackDiv.classList.add('bg-emerald-500/20', 'text-emerald-300');
+          feedbackDiv.innerText = "✓ ¡Correcto!";
+        } else {
+          feedbackDiv.classList.add('bg-red-500/20', 'text-red-300');
+          feedbackDiv.innerText = `✗ Incumplido. La opción correcta es (${answers[qName].toUpperCase()}).`;
+        }
+      }
+
+      const percentage = (correctCount / 5) * 100;
+      userProgress.quizScore = percentage;
+
+      const resultBox = document.getElementById('quizResultBox');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('quizScoreTitle').innerText = percentage >= 80 ? '🎉 ¡Felicidades! Has Aprobado' : '⚠️ Revisa tus Respuestas';
+      document.getElementById('quizScoreDetail').innerText = `Has obtenido ${correctCount} de 5 respuestas correctas (${percentage}%).`;
+
+      if (percentage >= 80) {
+        userProgress.eval = true;
+        saveState();
+        calculateProgress();
+
+        document.getElementById('certificateBox').classList.remove('hidden');
+
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      } else {
+        document.getElementById('certificateBox').classList.add('hidden');
+      }
+
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function downloadSummaryCard() {
+      const textContent = `
+=====================================================
+FATLA - CENTRO DE CAPACITACIÓN CONTINUA
+CERTIFICADO Y FICHA DE LOGRO DE SOCIO DIGITAL
+=====================================================
+Curso: Diseña tu Socio Digital — Tendencias de Automatización
+Horas Equivalentes: 40 Horas
+Estado: APROBADO (${userProgress.quizScore}%)
+
+DATOS DEL SOCIO DIGITAL DISEÑADO:
+- Nombre: ${document.getElementById('simName').value || 'DocuBot'}
+- Rol: ${document.getElementById('simRole').value || 'Asistente'}
+- Tarea Principal: ${document.getElementById('simTask').value || 'Optimización'}
+
+BITÁCORA DE APLICACIÓN REAL:
+- Escenario: ${userProgress.logScenario || 'Ámbito Profesional'}
+- Ajustes aplicados: ${userProgress.logAdjustment || 'Límites de extensión'}
+=====================================================
+`     ;
+
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Ficha_Socio_Digital_FATLA.txt';
+      a.click();
+    }
+
+    // CONFIG MODAL & TUTOR LOGIC
+    function openConfigModal() {
+      document.getElementById('configModal').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModal').classList.add('hidden');
+    }
+
+    function verifyConfigPin() {
+      const pin = document.getElementById('configPinInput').value;
+      if (pin === DEFAULT_PIN) {
+        document.getElementById('configPinStep').classList.add('hidden');
+        document.getElementById('configFieldsStep').classList.remove('hidden');
+      } else {
+        alert("PIN incorrecto. Intenta con fatla2026");
+      }
+    }
+
+    function saveAdminSettings() {
+      adminSettings.phone = document.getElementById('cfgPhone').value;
+      adminSettings.tutorName = document.getElementById('cfgTutorName').value;
+
+      const waUrl = `https://wa.me/${adminSettings.phone}?text=Hola%20${encodeURIComponent(adminSettings.tutorName)},%20tengo%20una%20consulta%20sobre%20el%20curso%20Socio%20Digital`;
+      
+      document.getElementById('tutorHeaderBtn').href = waUrl;
+      document.getElementById('tutorFloatBtn').href = waUrl;
+
+      alert("Configuración de tutor actualizada correctamente.");
+      closeConfigModal();
+    }
+
+    function resetAllProgress() {
+      if (confirm("¿Estás seguro de reiniciar todo tu avance?")) {
+        localStorage.removeItem('fatla_socio_digital_state');
+        location.reload();
+      }
+    }
+
+    // HELPERS & STORAGE
+    function saveState() {
+      localStorage.setItem('fatla_socio_digital_state', JSON.stringify(userProgress));
+    }
+
+    function loadSavedState() {
+      const saved = localStorage.getItem('fatla_socio_digital_state');
+      if (saved) {
+        try {
+          userProgress = JSON.parse(saved);
+          if (userProgress.logScenario) document.getElementById('logScenario').value = userProgress.logScenario;
+          if (userProgress.logAdjustment) document.getElementById('logAdjustment').value = userProgress.logAdjustment;
+        } catch(e) {}
+      }
+    }
+
+    function copyToClipboard(text, msg) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      alert(msg);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>

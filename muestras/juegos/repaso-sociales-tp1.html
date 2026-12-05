@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso Ciencias Sociales 6to Grado - TP1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos base y animaciones (Lo que no se puede hacer inline) */
+        body { 
+            margin: 0; padding: 0; box-sizing: border-box; background-color: #f9f6fa;
+        }
+        * { box-sizing: border-box; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Efecto 3D para Flashcards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card.flipped .transform-style-3d { transform: rotateY(180deg); }
+
+        /* Animaciones del Juego */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(141, 182, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(141, 182, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(141, 182, 0, 0); }
+        }
+        .correct-match { animation: pulse-green 1s; background-color: #8DB600 !important; color: white !important; border-color: #8DB600 !important; }
+        
+        /* Botones generales interactivos */
+        .btn-hover:hover { opacity: 0.9; transform: scale(1.02); transition: all 0.2s; }
+        .btn-hover:active { transform: scale(0.98); }
+        .disabled-btn { opacity: 0.4; cursor: not-allowed; }
+        
+        /* Ocultar scrollbar visualmente pero permitir scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body style="font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 10px; background-color: #f3e8f3;">
+
+    <div style="width: 100%; max-width: 900px; background-color: #ffffff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; flex-direction: column; height: 95vh; max-height: 850px; border: 4px solid #C8A2C8; overflow: hidden; position: relative;">
+        
+        <!-- Header -->
+        <header style="background-color: #C8A2C8; color: #ffffff; padding: 16px 24px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 10; flex-shrink: 0;">
+            <h1 style="margin: 0; font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 800; letter-spacing: -0.5px;">
+                Ciencias Sociales - 6to Grado
+            </h1>
+            <p style="margin: 4px 0 0 0; font-size: clamp(0.85rem, 3vw, 1rem); font-weight: 600; opacity: 0.9;">Trabajo Pr&aacute;ctico N&deg;1 - Segundo Cuatrimestre</p>
+        </header>
+
+        <!-- Contenedor Principal Dinámico -->
+        <main style="flex: 1; overflow-y: auto; padding: 20px; position: relative; background-color: #ffffff;" class="no-scrollbar">
+            
+            <!-- VISTA 1: INICIO -->
+            <div id="view-home" class="fade-in" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
+                <div style="background-color: rgba(200, 162, 200, 0.15); padding: 30px; border-radius: 20px; max-width: 600px; width: 100%;">
+                    <h2 style="color: #6a3e6a; font-size: 1.5rem; margin-top: 0; margin-bottom: 16px; font-weight: 800;">&iexcl;Bienvenidos al Repaso Integral!</h2>
+                    <p style="color: #4a4a4a; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px;">
+                        En esta c&aacute;psula de estudio de nivel 6to grado profundizaremos en cuatro ejes fundamentales de nuestra historia, geograf&iacute;a y sociedad:
+                    </p>
+                    <div style="text-align: left; background-color: #ffffff; padding: 20px; border-radius: 15px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
+                        <p style="margin: 8px 0; color: #333;"><strong style="color: #8DB600;">&bull; Gral. San Mart&iacute;n:</strong> El estratega del Cruce de los Andes.</p>
+                        <p style="margin: 8px 0; color: #333;"><strong style="color: #8DB600;">&bull; Ley 1420 (Sarmiento):</strong> Educaci&oacute;n com&uacute;n, laica, gratuita y obligatoria.</p>
+                        <p style="margin: 8px 0; color: #333;"><strong style="color: #8DB600;">&bull; Econom&iacute;a:</strong> Sectores productivos y clasificaci&oacute;n de recursos naturales.</p>
+                        <p style="margin: 8px 0; color: #333;"><strong style="color: #8DB600;">&bull; Migraciones:</strong> La Gran Inmigraci&oacute;n europea y los desplazamientos internos.</p>
+                    </div>
+                    <button onclick="navigate(1)" class="btn-hover" style="background-color: #8DB600; color: white; border: none; padding: 14px 32px; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(141, 182, 0, 0.4);">
+                        &iexcl;Empezar a Estudiar!
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: TARJETAS (FLASHCARDS) -->
+            <div id="view-flashcards" class="fade-in" style="display: none; flex-direction: column; height: 100%;">
+                <h2 style="color: #6a3e6a; font-size: 1.5rem; text-align: center; margin-top: 0; margin-bottom: 8px;">Tarjetas de Estudio Ampliadas</h2>
+                <p style="text-align: center; color: #777; font-size: 0.9rem; margin-bottom: 20px;">Toca la tarjeta para leer. Usa el bot&oacute;n para escuchar la explicaci&oacute;n completa.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; padding-bottom: 20px;">
+                    
+                    <!-- Tarjeta 1 -->
+                    <div class="flip-card perspective-1000" style="height: 250px;">
+                        <div class="transform-style-3d" style="position: relative; width: 100%; height: 100%; border-radius: 16px; cursor: pointer;" onclick="this.parentElement.classList.toggle('flipped')">
+                            <!-- Frente -->
+                            <div class="backface-hidden" style="position: absolute; width: 100%; height: 100%; background-color: #C8A2C8; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; padding: 15px;">
+                                <span style="font-size: 3rem; margin-bottom: 10px;">&#127943;</span>
+                                <h3 style="font-size: 1.3rem; font-weight: bold; margin: 0; text-align: center;">Gral. Jos&eacute; de San Mart&iacute;n</h3>
+                                <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">(Toca para girar)</p>
+                            </div>
+                            <!-- Dorso -->
+                            <div class="backface-hidden rotate-y-180" style="position: absolute; width: 100%; height: 100%; background-color: #ffffff; border: 3px solid #C8A2C8; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 16px; padding: 15px; text-align: left;">
+                                <div style="overflow-y: auto; flex: 1; margin-bottom: 10px;" class="no-scrollbar">
+                                    <p id="tts-text-1" style="color: #333; font-size: 0.9rem; line-height: 1.4; margin: 0;">
+                                        <strong>Pol&iacute;tico y Militar:</strong> Recordamos su paso a la inmortalidad el 17 de agosto. Como Gobernador de Cuyo, ide&oacute; una estrategia continental. En 1817 concret&oacute; la gran haza&ntilde;a del Cruce de los Andes, logrando asegurar la independencia de Argentina, Chile y Per&uacute; del Imperio Espa&ntilde;ol.
+                                    </p>
+                                </div>
+                                <button onclick="event.stopPropagation(); playTTS('tts-text-1')" class="btn-hover" style="background-color: #f0e6f0; color: #6a3e6a; border: 1px solid #C8A2C8; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.85rem; width: 100%;">
+                                    &#128266; Escuchar Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="flip-card perspective-1000" style="height: 250px;">
+                        <div class="transform-style-3d" style="position: relative; width: 100%; height: 100%; border-radius: 16px; cursor: pointer;" onclick="this.parentElement.classList.toggle('flipped')">
+                            <div class="backface-hidden" style="position: absolute; width: 100%; height: 100%; background-color: #8DB600; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; padding: 15px;">
+                                <span style="font-size: 3rem; margin-bottom: 10px;">&#128202;</span>
+                                <h3 style="font-size: 1.3rem; font-weight: bold; margin: 0; text-align: center;">Recursos y Econom&iacute;a</h3>
+                                <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">(Toca para girar)</p>
+                            </div>
+                            <div class="backface-hidden rotate-y-180" style="position: absolute; width: 100%; height: 100%; background-color: #ffffff; border: 3px solid #8DB600; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 16px; padding: 15px; text-align: left;">
+                                <div style="overflow-y: auto; flex: 1; margin-bottom: 10px;" class="no-scrollbar">
+                                    <p id="tts-text-2" style="color: #333; font-size: 0.9rem; line-height: 1.4; margin: 0;">
+                                        <strong>Recursos:</strong> Renovables (suelo, flora), No Renovables (petr&oacute;leo) e Inagotables (sol, viento).<br><br><strong>Sectores:</strong> <em>Primario</em> extrae materia prima (agro, miner&iacute;a). <em>Secundario</em> fabrica y transforma (industrias). <em>Terciario</em> brinda servicios (transporte, salud, comercio).
+                                    </p>
+                                </div>
+                                <button onclick="event.stopPropagation(); playTTS('tts-text-2')" class="btn-hover" style="background-color: #f4fae6; color: #5a7500; border: 1px solid #8DB600; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.85rem; width: 100%;">
+                                    &#128266; Escuchar Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="flip-card perspective-1000" style="height: 250px;">
+                        <div class="transform-style-3d" style="position: relative; width: 100%; height: 100%; border-radius: 16px; cursor: pointer;" onclick="this.parentElement.classList.toggle('flipped')">
+                            <div class="backface-hidden" style="position: absolute; width: 100%; height: 100%; background-color: #C8A2C8; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; padding: 15px;">
+                                <span style="font-size: 3rem; margin-bottom: 10px;">&#127979;</span>
+                                <h3 style="font-size: 1.3rem; font-weight: bold; margin: 0; text-align: center;">Sarmiento y la Ley 1420</h3>
+                                <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">(Toca para girar)</p>
+                            </div>
+                            <div class="backface-hidden rotate-y-180" style="position: absolute; width: 100%; height: 100%; background-color: #ffffff; border: 3px solid #C8A2C8; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 16px; padding: 15px; text-align: left;">
+                                <div style="overflow-y: auto; flex: 1; margin-bottom: 10px;" class="no-scrollbar">
+                                    <p id="tts-text-3" style="color: #333; font-size: 0.9rem; line-height: 1.4; margin: 0;">
+                                        <strong>D&iacute;a del Maestro (11 de Septiembre):</strong> Sarmiento, presidente (1868-1874), fund&oacute; las Escuelas Normales para capacitar docentes. Sus ideas inspiraron la Ley 1420 (1884), que garantiz&oacute; una educaci&oacute;n <em>com&uacute;n, laica, gratuita y obligatoria</em>, clave para unificar a la naci&oacute;n.
+                                    </p>
+                                </div>
+                                <button onclick="event.stopPropagation(); playTTS('tts-text-3')" class="btn-hover" style="background-color: #f0e6f0; color: #6a3e6a; border: 1px solid #C8A2C8; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.85rem; width: 100%;">
+                                    &#128266; Escuchar Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4 -->
+                    <div class="flip-card perspective-1000" style="height: 250px;">
+                        <div class="transform-style-3d" style="position: relative; width: 100%; height: 100%; border-radius: 16px; cursor: pointer;" onclick="this.parentElement.classList.toggle('flipped')">
+                            <div class="backface-hidden" style="position: absolute; width: 100%; height: 100%; background-color: #8DB600; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; padding: 15px;">
+                                <span style="font-size: 3rem; margin-bottom: 10px;">&#128674;</span>
+                                <h3 style="font-size: 1.3rem; font-weight: bold; margin: 0; text-align: center;">Las Migraciones</h3>
+                                <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">(Toca para girar)</p>
+                            </div>
+                            <div class="backface-hidden rotate-y-180" style="position: absolute; width: 100%; height: 100%; background-color: #ffffff; border: 3px solid #8DB600; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 16px; padding: 15px; text-align: left;">
+                                <div style="overflow-y: auto; flex: 1; margin-bottom: 10px;" class="no-scrollbar">
+                                    <p id="tts-text-4" style="color: #333; font-size: 0.9rem; line-height: 1.4; margin: 0;">
+                                        <strong>&iquest;Por qu&eacute; migramos?</strong> Las personas se mudan buscando mejores oportunidades laborales, para estudiar, o para escapar de guerras y crisis econ&oacute;micas.<br><br><strong>Tipos:</strong> <em>Migraci&oacute;n Interna:</em> dentro del mismo pa&iacute;s (ej. mudarse del campo a la ciudad para trabajar en una f&aacute;brica). <em>Migraci&oacute;n Externa:</em> al cruzar las fronteras hacia otro pa&iacute;s.<br><br><strong>Caso hist&oacute;rico:</strong> La Gran Inmigraci&oacute;n europea (1880-1914) fue una masiva migraci&oacute;n externa hacia Argentina.
+                                    </p>
+                                </div>
+                                <button onclick="event.stopPropagation(); playTTS('tts-text-4')" class="btn-hover" style="background-color: #f4fae6; color: #5a7500; border: 1px solid #8DB600; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.85rem; width: 100%;">
+                                    &#128266; Escuchar Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 3: JUEGO (UNIR CONCEPTOS) -->
+            <div id="view-game" class="fade-in" style="display: none; flex-direction: column; height: 100%;">
+                <h2 style="color: #6a3e6a; font-size: 1.5rem; text-align: center; margin-top: 0; margin-bottom: 8px;">Juego: Conectando Ideas</h2>
+                <p style="text-align: center; color: #777; font-size: 0.9rem; margin-bottom: 15px;">Empareja el t&eacute;rmino con su definici&oacute;n tocando uno de cada lado.</p>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: flex-start; max-width: 800px; margin: 0 auto; width: 100%;">
+                    <!-- Columna Izquierda (Términos) -->
+                    <div id="game-terms" style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 250px;"></div>
+                    <!-- Columna Derecha (Definiciones) -->
+                    <div id="game-defs" style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 250px;"></div>
+                </div>
+                <div id="game-message" style="text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.1rem; color: #5a7500; min-height: 24px;"></div>
+            </div>
+
+            <!-- VISTA 4: CUESTIONARIO (20 PREGUNTAS) -->
+            <div id="view-quiz" class="fade-in" style="display: none; flex-direction: column; height: 100%;">
+                
+                <div id="quiz-header" style="text-align: center; margin-bottom: 15px;">
+                    <h2 style="color: #6a3e6a; font-size: 1.5rem; margin-top: 0; margin-bottom: 5px;">Evaluaci&oacute;n Final - 6to Grado</h2>
+                    <p style="color: #777; font-size: 0.85rem; margin: 0;">20 preguntas para demostrar lo aprendido.</p>
+                    
+                    <!-- Barra de Progreso -->
+                    <div style="width: 100%; max-width: 500px; background-color: #e5e5e5; border-radius: 10px; height: 8px; margin: 15px auto 0;">
+                        <div id="quiz-progress" style="background-color: #8DB600; height: 100%; border-radius: 10px; width: 0%; transition: width 0.3s ease;"></div>
+                    </div>
+                </div>
+                
+                <div id="quiz-container" style="max-width: 600px; margin: 0 auto; width: 100%; padding-bottom: 20px;">
+                    <!-- Preguntas generadas por JS -->
+                </div>
+                
+                <div id="quiz-results" class="fade-in" style="display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%;">
+                    <span style="font-size: 4rem; margin-bottom: 10px;" id="result-emoji">&#127942;</span>
+                    <h3 style="color: #8DB600; font-size: 2rem; margin: 0 0 10px 0;" id="result-title">&iexcl;Evaluaci&oacute;n Completada!</h3>
+                    <p style="color: #333; font-size: 1.2rem; margin-bottom: 20px;" id="quiz-score-text"></p>
+                    
+                    <!-- Desglose por temas -->
+                    <div style="background-color: #f9f9f9; border: 2px solid #e0e0e0; border-radius: 15px; padding: 20px; width: 100%; max-width: 400px; text-align: left; margin-bottom: 25px;">
+                        <h4 style="margin-top: 0; color: #6a3e6a; border-bottom: 1px solid #ccc; padding-bottom: 8px;">Aciertos por Tema:</h4>
+                        <p style="margin: 5px 0;">&#127943; San Mart&iacute;n: <span id="score-cat-0" style="font-weight:bold;">0</span> / 5</p>
+                        <p style="margin: 5px 0;">&#127979; Sarmiento: <span id="score-cat-1" style="font-weight:bold;">0</span> / 5</p>
+                        <p style="margin: 5px 0;">&#128202; Econom&iacute;a: <span id="score-cat-2" style="font-weight:bold;">0</span> / 5</p>
+                        <p style="margin: 5px 0;">&#128674; Migraciones: <span id="score-cat-3" style="font-weight:bold;">0</span> / 5</p>
+                    </div>
+
+                    <button onclick="resetApp()" class="btn-hover" style="background-color: #C8A2C8; color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer;">
+                        Volver al Men&uacute; Principal
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Navegación Inferior Fija -->
+        <footer style="background-color: #f4f4f4; padding: 12px 20px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+            <button onclick="navigate(-1)" id="btn-prev" class="btn-hover" style="padding: 10px 20px; border-radius: 12px; font-weight: bold; border: none; background-color: #a0a0a0; color: white; cursor: pointer;">
+                &larr; Atr&aacute;s
+            </button>
+            <button onclick="goToHome()" id="btn-home" class="btn-hover" style="padding: 10px 20px; border-radius: 12px; font-weight: bold; border: none; background-color: #C8A2C8; color: white; cursor: pointer;">
+                Men&uacute;
+            </button>
+            <button onclick="navigate(1)" id="btn-next" class="btn-hover" style="padding: 10px 20px; border-radius: 12px; font-weight: bold; border: none; background-color: #8DB600; color: white; cursor: pointer;">
+                Siguiente &rarr;
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // --- NAVEGACIÓN Y ESTADO ---
+        const views = ['view-home', 'view-flashcards', 'view-game', 'view-quiz'];
+        let currentIndex = 0;
+
+        function updateNavigation() {
+            // Detener audios al cambiar de pantalla
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            
+            views.forEach((viewId, index) => {
+                const el = document.getElementById(viewId);
+                if (index === currentIndex) {
+                    el.style.display = 'flex';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+
+            // Lógica botones navegación
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+
+            if (currentIndex === 0) {
+                btnPrev.classList.add('disabled-btn');
+                btnPrev.disabled = true;
+            } else {
+                btnPrev.classList.remove('disabled-btn');
+                btnPrev.disabled = false;
+            }
+            
+            if (currentIndex === views.length - 1) {
+                btnNext.classList.add('disabled-btn');
+                btnNext.disabled = true;
+            } else {
+                btnNext.classList.remove('disabled-btn');
+                btnNext.disabled = false;
+            }
+
+            // Inicializadores Lazy
+            if(views[currentIndex] === 'view-game' && !gameInitialized) initGame();
+            if(views[currentIndex] === 'view-quiz' && !quizInitialized) initQuiz();
+        }
+
+        function navigate(step) {
+            const newIndex = currentIndex + step;
+            if (newIndex >= 0 && newIndex < views.length) {
+                currentIndex = newIndex;
+                updateNavigation();
+            }
+        }
+
+        function goToHome() {
+            currentIndex = 0;
+            updateNavigation();
+        }
+
+        // --- AUDIO TEXT-TO-SPEECH NATIVO ---
+        let synth = window.speechSynthesis;
+        function playTTS(elementId) {
+            if (!synth) {
+                alert("Tu navegador no soporta lectura en voz alta.");
+                return;
+            }
+            
+            // Cancelar reproducciones actuales
+            synth.cancel();
+            
+            // Extraer texto plano sin etiquetas HTML
+            const textEl = document.getElementById(elementId);
+            const textToSpeak = textEl.innerText || textEl.textContent;
+
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'es-ES'; // Español general para mayor compatibilidad
+            utterance.rate = 0.9;     // Un poco más lento para mejor comprensión
+            utterance.pitch = 1;
+            
+            synth.speak(utterance);
+        }
+
+        // --- LÓGICA DEL JUEGO (Unir Conceptos 6to) ---
+        let gameInitialized = false;
+        let selectedTerm = null;
+        let matchedCount = 0;
+
+        const gameData = [
+            { id: 1, term: "Sector Terciario", def: "Actividades de servicios, como transporte, salud y comercio." },
+            { id: 2, term: "Conventillo", def: "Vivienda colectiva donde se instalaban los inmigrantes hacinados." },
+            { id: 3, term: "Gobernador de Cuyo", def: "Cargo estrat\u00E9gico de San Mart\u00EDn para organizar el Cruce de los Andes." },
+            { id: 4, term: "Escuelas Normales", def: "Instituciones creadas por Sarmiento para formar a los futuros maestros." },
+            { id: 5, term: "Recurso No Renovable", def: "Elemento natural que tarda millones de a\u00F1os en formarse, como el petr\u00F3leo." }
+        ];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initGame() {
+            const termsContainer = document.getElementById('game-terms');
+            const defsContainer = document.getElementById('game-defs');
+            termsContainer.innerHTML = '';
+            defsContainer.innerHTML = '';
+            matchedCount = 0;
+            document.getElementById('game-message').innerText = '';
+
+            const terms = shuffleArray([...gameData]);
+            const defs = shuffleArray([...gameData]);
+
+            const baseBtnStyle = "padding: 12px; background-color: #fff; border: 2px solid #C8A2C8; border-radius: 12px; cursor: pointer; text-align: center; font-size: 0.9rem; font-family: inherit; color: #333; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);";
+
+            terms.forEach(item => {
+                const btn = document.createElement('button');
+                btn.style.cssText = baseBtnStyle + " font-weight: bold;";
+                btn.className = 'term-btn btn-hover';
+                btn.innerText = item.term;
+                btn.dataset.id = item.id;
+                btn.onclick = () => selectTerm(btn, item.id);
+                termsContainer.appendChild(btn);
+            });
+
+            defs.forEach(item => {
+                const btn = document.createElement('button');
+                btn.style.cssText = baseBtnStyle + " text-align: left;";
+                btn.className = 'def-btn btn-hover';
+                btn.innerText = item.def;
+                btn.dataset.id = item.id;
+                btn.onclick = () => selectDef(btn, item.id);
+                defsContainer.appendChild(btn);
+            });
+
+            gameInitialized = true;
+        }
+
+        function selectTerm(btn, id) {
+            if (btn.style.backgroundColor === 'rgb(141, 182, 0)' || btn.style.backgroundColor === '#8DB600') return; // Si ya está correcto, ignora
+            
+            document.querySelectorAll('.term-btn').forEach(b => {
+                if(b.style.backgroundColor !== 'rgb(141, 182, 0)' && b.style.backgroundColor !== '#8DB600') {
+                    b.style.borderColor = '#C8A2C8';
+                    b.style.transform = 'scale(1)';
+                }
+            });
+            btn.style.borderColor = '#8DB600';
+            btn.style.transform = 'scale(1.05)';
+            selectedTerm = { btn, id };
+            document.getElementById('game-message').innerText = 'Busca su definici\u00F3n en la derecha...';
+        }
+
+        function selectDef(btn, id) {
+            if (btn.style.backgroundColor === 'rgb(141, 182, 0)' || btn.style.backgroundColor === '#8DB600') return;
+            
+            if (!selectedTerm) {
+                document.getElementById('game-message').innerText = '\u00A1Toca un concepto de la izquierda primero!';
+                return;
+            }
+
+            if (selectedTerm.id === id) {
+                // Correcto
+                selectedTerm.btn.style.backgroundColor = '#8DB600';
+                selectedTerm.btn.style.color = '#fff';
+                selectedTerm.btn.style.borderColor = '#8DB600';
+                selectedTerm.btn.classList.add('correct-match');
+
+                btn.style.backgroundColor = '#8DB600';
+                btn.style.color = '#fff';
+                btn.style.borderColor = '#8DB600';
+                btn.classList.add('correct-match');
+
+                document.getElementById('game-message').innerText = '\u00A1Correcto! Excelente asociaci\u00F3n.';
+                selectedTerm = null;
+                matchedCount++;
+
+                if (matchedCount === gameData.length) {
+                    setTimeout(() => {
+                        document.getElementById('game-message').innerText = '\u00A1Misi\u00F3n Cumplida! Ve al Siguiente Reto.';
+                    }, 500);
+                }
+            } else {
+                // Incorrecto
+                document.getElementById('game-message').innerText = 'No es correcto. \u00A1Intenta otra vez!';
+                selectedTerm.btn.style.borderColor = '#C8A2C8';
+                selectedTerm.btn.style.transform = 'scale(1)';
+                selectedTerm = null;
+            }
+        }
+
+        // --- LÓGICA CUESTIONARIO (20 PREGUNTAS) ---
+        let quizInitialized = false;
+        let currentQuestion = 0;
+        // Puntuaciones: [San Martin, Sarmiento, Economia, Migraciones]
+        let scores = [0, 0, 0, 0]; 
+
+        const quizData = [
+            // TEMA 0: SAN MARTIN
+            { cat: 0, q: "&iquest;Qu&eacute; cargo pol&iacute;tico asumi&oacute; San Mart&iacute;n en 1814 para preparar el Cruce de los Andes?", opts: ["Gobernador de Buenos Aires", "Gobernador de Cuyo", "Presidente de Argentina"], ans: 1 },
+            { cat: 0, q: "&iquest;Cu&aacute;l era el objetivo principal del Plan Continental de San Mart&iacute;n?", opts: ["Asegurar la independencia de Sudam&eacute;rica", "Conquistar territorios de Brasil", "Crear una nueva capital"], ans: 0 },
+            { cat: 0, q: "Adem&aacute;s de Argentina, &iquest;qu&eacute; otras dos naciones liber&oacute; San Mart&iacute;n?", opts: ["Uruguay y Paraguay", "Bolivia y Ecuador", "Chile y Per&uacute;"], ans: 2 },
+            { cat: 0, q: "&iquest;En qu&eacute; a&ntilde;o hist&oacute;rico se inici&oacute; el Cruce de la Cordillera de los Andes?", opts: ["1810", "1816", "1817"], ans: 2 },
+            { cat: 0, q: "&iquest;Por qu&eacute; conmemoramos a San Mart&iacute;n el 17 de agosto?", opts: ["Por la fecha de su nacimiento", "Por la fecha de su fallecimiento (paso a la inmortalidad)", "Por la fecha del Combate de San Lorenzo"], ans: 1 },
+            
+            // TEMA 1: SARMIENTO Y EDUCACION
+            { cat: 1, q: "&iquest;Qu&eacute; gran ley educativa se sancion&oacute; bas&aacute;ndose en las ideas de Sarmiento?", opts: ["Ley de Residencia", "Ley 1420", "Ley S&aacute;enz Pe&ntilde;a"], ans: 1 },
+            { cat: 1, q: "Seg&uacute;n la Ley 1420, la educaci&oacute;n primaria deb&iacute;a ser...", opts: ["Exclusiva y arancelada", "Optativa y religiosa", "Com&uacute;n, laica, gratuita y obligatoria"], ans: 2 },
+            { cat: 1, q: "&iquest;Qu&eacute; tipo de instituciones fund&oacute; Sarmiento para formar nuevos maestros?", opts: ["Escuelas Normales", "Academias Militares", "Universidades T&eacute;cnicas"], ans: 0 },
+            { cat: 1, q: "&iquest;En qu&eacute; per&iacute;odo fue Presidente de la Naci&oacute;n Domingo F. Sarmiento?", opts: ["1868 - 1874", "1880 - 1886", "1810 - 1815"], ans: 0 },
+            { cat: 1, q: "El D&iacute;a del Maestro se celebra el 11 de septiembre en conmemoraci&oacute;n de...", opts: ["La inauguraci&oacute;n de la primera escuela", "El fallecimiento de Sarmiento en 1888", "La sanci&oacute;n de la Ley 1420"], ans: 1 },
+
+            // TEMA 2: ECONOMÍA Y RECURSOS
+            { cat: 2, q: "&iquest;A qu&eacute; sector de la econom&iacute;a pertenece la agricultura y la miner&iacute;a?", opts: ["Sector Terciario", "Sector Secundario", "Sector Primario"], ans: 2 },
+            { cat: 2, q: "&iquest;C&oacute;mo se clasifican los recursos naturales que tardan millones de a&ntilde;os en formarse (como el petr&oacute;leo)?", opts: ["Inagotables", "No Renovables", "Renovables"], ans: 1 },
+            { cat: 2, q: "La industria automotriz y las f&aacute;bricas pertenecen al sector...", opts: ["Primario", "Secundario", "Terciario"], ans: 1 },
+            { cat: 2, q: "El comercio, la educaci&oacute;n, la salud y el turismo integran el...", opts: ["Sector Primario", "Sector Terciario", "Sector Cuaternario"], ans: 1 },
+            { cat: 2, q: "Un bosque es un recurso renovable siempre y cuando...", opts: ["Se tale completamente en un a&ntilde;o", "Se utilice respetando su tiempo natural de regeneraci&oacute;n", "No se utilice para nada"], ans: 1 },
+
+            // TEMA 3: MIGRACIONES (ENFOQUE CASOS PRÁCTICOS)
+            { cat: 3, q: "&iquest;Cu&aacute;l es una de las principales razones por las que las personas deciden migrar de su lugar de origen?", opts: ["Para hacer turismo de corta duraci&oacute;n", "Por motivos laborales, estudios o para buscar una mejor calidad de vida", "Exclusivamente porque no les gusta el clima local"], ans: 1 },
+            { cat: 3, q: "Caso pr&aacute;ctico: Si una familia se muda desde el campo chaque&ntilde;o hacia la ciudad de Rosario buscando trabajo en industrias, es un ejemplo de...", opts: ["Migraci&oacute;n Externa", "Turismo Rural", "Migraci&oacute;n Interna"], ans: 2 },
+            { cat: 3, q: "&iquest;A qu&eacute; llamamos espec&iacute;ficamente Migraci&oacute;n Externa o Internacional?", opts: ["Cuando las personas se mudan cruzando las fronteras pol&iacute;ticas hacia otro pa&iacute;s", "Cuando las personas se mudan de provincia dentro de Argentina", "Cuando las personas viajan al exterior por vacaciones y regresan"], ans: 0 },
+            { cat: 3, q: "A la persona que abandona su lugar de origen se la llama _____, y cuando llega a instalarse en su nuevo destino se la llama _____.", opts: ["Turista / Residente", "Emigrante / Inmigrante", "Inmigrante / Emigrante"], ans: 1 },
+            { cat: 3, q: "La llegada masiva de italianos y espa&ntilde;oles a Argentina entre 1880 y 1914 escapando de la pobreza europea es un ejemplo hist&oacute;rico de...", opts: ["Migraci&oacute;n interna estacional", "Migraci&oacute;n externa (La Gran Inmigraci&oacute;n)", "Migraci&oacute;n golondrina urbana"], ans: 1 }
+        ];
+
+        const catNames = ["San Mart\u00EDn", "Sarmiento", "Econom\u00EDa", "Migraciones"];
+
+        function initQuiz() {
+            currentQuestion = 0;
+            scores = [0, 0, 0, 0];
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-header').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'block';
+            renderQuestion();
+            quizInitialized = true;
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-container');
+            const qData = quizData[currentQuestion];
+            
+            // Update Progress
+            const progressPct = (currentQuestion / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = progressPct + '%';
+
+            let html = `
+                <div style="background-color: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                        <span style="font-size: 0.8rem; font-weight: bold; color: #888; text-transform: uppercase;">Pregunta ${currentQuestion + 1} de ${quizData.length}</span>
+                        <span style="font-size: 0.8rem; font-weight: bold; background-color: rgba(200, 162, 200, 0.2); color: #6a3e6a; padding: 4px 10px; border-radius: 12px;">${catNames[qData.cat]}</span>
+                    </div>
+                    <h3 style="font-size: 1.2rem; color: #333; margin-bottom: 20px; line-height: 1.4;">${qData.q}</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+            `;
+
+            qData.opts.forEach((opt, index) => {
+                html += `
+                    <button onclick="answerQuestion(${index})" class="btn-hover" style="text-align: left; padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; background-color: #fcfcfc; color: #444; font-size: 1rem; cursor: pointer; transition: all 0.2s;">
+                        ${opt}
+                    </button>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function answerQuestion(selectedIndex) {
+            const qData = quizData[currentQuestion];
+            
+            if (selectedIndex === qData.ans) {
+                scores[qData.cat]++;
+            }
+
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                renderQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-progress').style.width = '100%';
+            document.getElementById('quiz-header').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'none';
+            
+            const totalScore = scores.reduce((a, b) => a + b, 0);
+            
+            // Actualizar textos
+            document.getElementById('score-cat-0').innerText = scores[0];
+            document.getElementById('score-cat-1').innerText = scores[1];
+            document.getElementById('score-cat-2').innerText = scores[2];
+            document.getElementById('score-cat-3').innerText = scores[3];
+            
+            document.getElementById('quiz-score-text').innerHTML = `Has logrado <strong>${totalScore} de ${quizData.length}</strong> respuestas correctas.`;
+            
+            const titleEl = document.getElementById('result-title');
+            const emojiEl = document.getElementById('result-emoji');
+            
+            if(totalScore >= 18) {
+                titleEl.innerText = "\u00A1Desempe\u00F1o Sobresaliente!";
+                titleEl.style.color = "#8DB600";
+                emojiEl.innerHTML = "&#127942;"; // Copa
+            } else if (totalScore >= 13) {
+                titleEl.innerText = "\u00A1Muy Buen Trabajo!";
+                titleEl.style.color = "#C8A2C8";
+                emojiEl.innerHTML = "&#128079;"; // Aplausos
+            } else {
+                titleEl.innerText = "\u00A1Es necesario seguir repasando!";
+                titleEl.style.color = "#d9534f";
+                emojiEl.innerHTML = "&#128218;"; // Libros
+            }
+
+            document.getElementById('quiz-results').style.display = 'flex';
+        }
+
+        function resetApp() {
+            gameInitialized = false;
+            quizInitialized = false;
+            goToHome();
+        }
+
+        // Inicializar la app al cargar
+        updateNavigation();
+    </script>
+</body>
+</html>

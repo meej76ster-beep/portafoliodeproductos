@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Certificado de Tecnicatura (A4 Horizontal)</title>
+    <!-- Tailwind CSS para el diseño de la interfaz -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Librería html2pdf para la exportación a PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        /* Estilos específicos ajustados a formato A4 Horizontal (Ratio 1.414) */
+        .certificado-wrapper {
+            width: 842px;
+            height: 595px;
+            background-color: #FFFFFF; /* Fondo blanco limpio para resaltar colores */
+            position: relative;
+            box-sizing: border-box;
+            padding: 32px;
+            border: 14px solid #7BB11D; /* Verde Lima */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+
+        .certificado-inner {
+            border: 2px solid #F0A100; /* Amarillo Naranja / Dorado */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            padding: 15px 40px; /* Padding superior e inferior ajustado a 15px */
+            box-sizing: border-box;
+        }
+
+        .cert-header {
+            width: 100%;
+        }
+
+        .cert-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            color: #5C2066; /* Púrpura / Morado */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .cert-subtitle {
+            font-family: 'Georgia', serif;
+            font-size: 1.15rem;
+            color: #F0A100; /* Amarillo Naranja / Dorado */
+        }
+
+        .cert-name {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            color: #26A3C8; /* Azul Turquesa */
+            margin: 10px 0;
+            border-bottom: 2px solid #E10078; /* Rosa Fucsia */
+            padding-bottom: 4px;
+            width: 85%;
+            font-style: italic;
+            min-height: 55px; /* Previene saltos cuando está vacío */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-body {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.05rem;
+            color: #333;
+            line-height: 1.6;
+            padding: 0 15px;
+        }
+
+        .cert-dates {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95rem;
+            color: #5C2066; /* Púrpura / Morado */
+            margin-top: 5px;
+        }
+
+        .cert-signature-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .cert-signature {
+            border-top: 1.5px solid #7BB11D; /* Verde Lima */
+            padding-top: 8px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #333;
+            width: 260px;
+        }
+
+        /* Contenedor con scroll para pantallas más reducidas */
+        .preview-container {
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans text-gray-800">
+
+    <!-- Encabezado del Dashboard -->
+    <header class="bg-[#7BB11D] text-white p-6 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <h1 class="text-2xl font-bold tracking-wider">Sistema de Certificados - Velas Artesanales</h1>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto p-6 mt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Panel de Control (Izquierda) -->
+            <div class="bg-white p-6 rounded-xl shadow-lg h-fit">
+                <h2 class="text-xl font-bold text-[#5C2066] mb-6 border-b pb-2">Panel de Emisión</h2>
+                
+                <div class="mb-6">
+                    <label for="nombreParticipante" class="block text-sm font-semibold text-gray-700 mb-2">Nombre del Participante:</label>
+                    <input 
+                        type="text" 
+                        id="nombreParticipante" 
+                        placeholder="Ej. María Gómez" 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F0A100] focus:border-[#F0A100] outline-none transition-colors"
+                        oninput="actualizarCertificado()"
+                    >
+                    <p class="text-xs text-gray-500 mt-2">El nombre se actualizará automáticamente en la vista previa.</p>
+                </div>
+
+                <!-- Botón de Descarga arriba -->
+                <button 
+                    onclick="generarPDF()" 
+                    class="w-full bg-[#E10078] hover:opacity-90 text-white font-bold py-3 px-4 rounded-lg shadow transition-colors flex items-center justify-center gap-2 mb-6"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Descargar Certificado (PDF A4)
+                </button>
+
+                <div class="p-4 bg-[#F0A100]/10 rounded-lg border border-[#F0A100]/30 text-[#5C2066] text-sm">
+                    <strong>Datos preconfigurados:</strong>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>Inicio: Marzo 2026</li>
+                        <li>Fin: Diciembre 2026</li>
+                        <li>Firma: Prof. Maria Esther Espinoza</li>
+                        <li>Formato: A4 Horizontal</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Área de Vista Previa (Derecha) -->
+            <div class="w-full">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-[#5C2066] mb-6 border-b pb-2">Vista Previa (Formato A4)</h2>
+                    
+                    <div class="preview-container flex justify-center">
+                        
+                        <!-- ESTE ES EL ELEMENTO QUE SE EXPORTARÁ A PDF (A4 HORIZONTAL) -->
+                        <div id="certificado-contenedor" class="certificado-wrapper">
+                            <div class="certificado-inner">
+                                <div class="cert-header">
+                                    <h1 class="cert-title">Certificado de Finalización</h1>
+                                    <p class="cert-subtitle">Otorgado con gran orgullo a</p>
+                                </div>
+                                
+                                <div id="displayNombre" class="cert-name" style="color: #cbd5e1;">
+                                    Nombre del Estudiante
+                                </div>
+                                
+                                <div class="cert-body">
+                                    <p>Por haber finalizado con éxito el primer año de la</p>
+                                    <p class="font-bold text-[#5C2066] my-1">
+                                        "Tecnicatura de velas artesanales con enfoque en inteligencia emocional"
+                                    </p>
+                                    <p>demostrando dedicación, creatividad y compromiso.</p>
+                                </div>
+                                
+                                <div class="cert-dates">
+                                    Fecha de inicio: <strong>Marzo 2026</strong> &nbsp;|&nbsp; Fecha de finalización: <strong>Diciembre 2026</strong>
+                                </div>
+                                
+                                <div class="cert-signature-container">
+                                    <div class="cert-signature">
+                                        Profesora Maria Esther Espinoza
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN DEL CERTIFICADO -->
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Lógica de la aplicación -->
+    <script>
+        // Función para actualizar el nombre en tiempo real
+        function actualizarCertificado() {
+            const input = document.getElementById('nombreParticipante').value;
+            const display = document.getElementById('displayNombre');
+            
+            if (input.trim() === '') {
+                display.textContent = 'Nombre del Estudiante';
+                display.style.color = '#cbd5e1'; // Gris tenue por defecto
+            } else {
+                display.textContent = input;
+                display.style.color = '#26A3C8'; // Azul Turquesa cuando escribe
+            }
+        }
+
+        // Función para generar y descargar el archivo PDF en formato A4 Horizontal
+        function generarPDF() {
+            const elemento = document.getElementById('certificado-contenedor');
+            
+            const nombreParticipante = document.getElementById('nombreParticipante').value.trim();
+            const nombreArchivo = nombreParticipante 
+                ? `Certificado_${nombreParticipante.replace(/\s+/g, '_')}.pdf` 
+                : 'Certificado_Velas_Artesanales.pdf';
+            
+            // Configuración ajustada a formato A4 estándar en milímetros (297mm x 210mm)
+            const opciones = {
+                margin:       0,
+                filename:     nombreArchivo,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, // Alta definición para impresión
+                    logging: false, 
+                    dpi: 300, 
+                    letterRendering: true,
+                    useCORS: true
+                },
+                jsPDF:        { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'landscape' 
+                }
+            };
+
+            const boton = document.querySelector('button');
+            const textoOriginal = boton.innerHTML;
+            boton.innerHTML = 'Generando PDF A4...';
+            boton.disabled = true;
+            boton.classList.add('opacity-75', 'cursor-not-allowed');
+
+            html2pdf().set(opciones).from(elemento).save().then(() => {
+                boton.innerHTML = textoOriginal;
+                boton.disabled = false;
+                boton.classList.remove('opacity-75', 'cursor-not-allowed');
+            });
+        }
+    </script>
+</body>
+</html>

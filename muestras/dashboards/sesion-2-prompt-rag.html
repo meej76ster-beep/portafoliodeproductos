@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesi&oacute;n 2 - Prompt Maestro y Bases de Conocimiento (RAG)</title>
+</head>
+<body style="margin: 0; padding: 10px; background-color: #f4f6f9; font-family: 'Segoe UI', Arial, Helvetica, sans-serif;">
+
+    <!-- ================= CONTENEDOR PRINCIPAL FATLA MOODLE ================= -->
+    <div class="fatla-moodle-container" style="font-family: 'Segoe UI', Arial, Helvetica, sans-serif; background-color: #FFFFFF !important; color: #010121; max-width: 900px; margin: 15px auto; padding: 0; border-radius: 20px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(1, 1, 33, 0.08); border: 1px solid #CED2D7; overflow: hidden; position: relative;" bis_skin_checked="1">
+
+        <!-- ================= 1. BANNER DE CABECERA DE LA SESI&Oacute;N 2 ================= -->
+        <div style="width: 100%; background-color: #010121; position: relative; min-height: 180px; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid #C49849; overflow: hidden; text-align: center;" bis_skin_checked="1">
+            
+            <!-- OPCI&Oacute;N A: Para colocar una imagen de banner propia, descomenta la siguiente l&iacute;nea: -->
+            <!-- <img src="https://tu-dominio.com/ruta-a-tu-imagen-sesion2.jpg" alt="Sesi&oacute;n 2 Socio Digital" style="width: 100%; height: auto; max-height: 240px; object-fit: cover; display: block;" /> -->
+
+            <!-- OPCI&Oacute;N B: Encabezado visual estilizado con paleta FATLA -->
+            <div style="padding: 28px 20px; text-align: center; color: #FFFFFF; width: 100%; background: radial-gradient(circle at 50% 50%, rgba(196, 152, 73, 0.28) 0%, rgba(1, 1, 33, 0.96) 100%); box-sizing: border-box;" bis_skin_checked="1">
+                <div style="font-size: 11px; font-weight: 800; color: #C49849; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;" bis_skin_checked="1">
+                    SOCIO DIGITAL + PLUS &bull; SESI&Oacute;N 2
+                </div>
+                <h1 style="font-size: 22px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 1px; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.2;">
+                    Prompt Maestro y Bases de Conocimiento (RAG)
+                </h1>
+                <p style="font-size: 13px; color: #CED2D7; margin: 0; max-width: 680px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.4;">
+                    Dise&ntilde;a la estructura l&oacute;gica de tu asistente y nutre su memoria con documentos propios para garantizar respuestas de alta precisi&oacute;n y sin alucinaciones.
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= 2. CUERPO DEL DASHBOARD DE LA SESI&Oacute;N ================= -->
+        <div style="padding: 25px 20px 30px 20px; background-color: #FFFFFF; border-radius: 0 0 20px 20px; box-sizing: border-box;" bis_skin_checked="1">
+
+            <!-- BARRA DE NAVEGACI&Oacute;N Y BADGE PACIE -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; width: 100%; border-bottom: 1px solid #EDE8DF; padding-bottom: 12px;" bis_skin_checked="1">
+                
+                <a href="https://sophia.fatla.academy/2025/course/view.php?id=XXX" style="background-color: #EDE8DF; color: #010121 !important; text-decoration: none; padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #CED2D7; transition: all 0.2s ease;" onmouseover="this.style.backgroundColor='#C49849'; this.style.color='#010121';" onmouseout="this.style.backgroundColor='#EDE8DF'; this.style.color='#010121';">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#010121" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; stroke: #010121; fill: none; display: inline-block;">
+                        <line x1="19" y1="12" x2="5" y2="12" stroke="#010121"></line>
+                        <polyline points="12 19 5 12 12 5" stroke="#010121"></polyline>
+                    </svg>
+                    <span>Volver al Dashboard Principal</span>
+                </a>
+
+                <div style="background-color: #010121; color: #C49849 !important; font-size: 10.5px; font-weight: 800; padding: 5px 14px; border-radius: 12px; border: 1px solid #C49849; letter-spacing: 0.5px;" bis_skin_checked="1">
+                    M&Oacute;DULO 2 &bull; 3 TEMAS &bull; 1 ACTIVIDAD
+                </div>
+            </div>
+
+            <!-- OBJETIVO PEDAG&Oacute;GICO DESTACADO -->
+            <div style="background-color: #EDE8DF; border-left: 5px solid #C49849; border-radius: 12px; padding: 16px 20px; margin-bottom: 25px; box-shadow: 0 3px 10px rgba(0,0,0,0.03);" bis_skin_checked="1">
+                <h3 style="margin: 0 0 6px 0; font-size: 14.5px; font-weight: 800; color: #010121; text-transform: uppercase;">
+                    &bull; Objetivo de la Sesi&oacute;n
+                </h3>
+                <p style="margin: 0; font-size: 12.5px; color: #333333; line-height: 1.5;">
+                    Dise&ntilde;ar la estructura l&oacute;gica del socio digital (<strong>Prompt Maestro</strong>) e implementar bases de conocimiento privadas (<strong>RAG</strong>) utilizando documentos propios, para garantizar respuestas de alta precisi&oacute;n, personalizadas y libres de alucinaciones de contenido.
+                </p>
+            </div>
+
+            <!-- T&Iacute;TULO SECCI&Oacute;N TEMAS -->
+            <div style="text-align: center; margin-bottom: 18px;" bis_skin_checked="1">
+                <h2 style="font-size: 15px; font-weight: 800; color: #010121; text-transform: uppercase; margin: 0 0 4px 0; letter-spacing: 1px;">
+                    Temas de Estudio de la Sesi&oacute;n 2
+                </h2>
+                <div style="font-size: 11.5px; color: #666666; font-weight: 600;">
+                    Presiona cada bot&oacute;n para ingresar al recurso de aprendizaje interactivo
+                </div>
+            </div>
+
+            <!-- ================= 3. BOTONES DE LOS 3 TEMAS (DISTRIBUIDOS EQUILIBRADAMENTE) ================= -->
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 860px; margin: 0 auto 28px auto;" bis_skin_checked="1">
+
+                <!-- BOT&Oacute;N TEMA 1 -->
+                <a href="https://sophia.fatla.academy/2025/mod/page/view.php?id=1010" style="background-color: #EDE8DF; border: 1.5px solid #CED2D7; border-radius: 16px; padding: 20px 16px; text-align: center; text-decoration: none; color: #010121; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 195px; flex: 1 1 240px; max-width: 270px; min-width: 220px; box-sizing: border-box; transition: all 0.3s ease; position: relative;" onmouseover="this.style.transform='translateY(-4px)'; this.style.borderColor='#C49849'; this.style.backgroundColor='#FFFFFF'; this.style.boxShadow='0 10px 22px rgba(1, 1, 33, 0.12)';" onmouseout="this.style.transform='translateY(0px)'; this.style.borderColor='#CED2D7'; this.style.backgroundColor='#EDE8DF'; this.style.boxShadow='none';">
+                    <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #010121; border: 2px solid #C49849; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #C49849; box-shadow: 0 3px 8px rgba(1, 1, 33, 0.18);" bis_skin_checked="1">
+                        <!-- Icono SVG: Prompt Maestro / Pilares / Documento estructurado -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C49849" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px; stroke: #C49849; fill: none; display: block;">
+                            <path d="M 14 2 H 6 a 2 2 0 0 0 -2 2 v 16 a 2 2 0 0 0 2 2 h 12 a 2 2 0 0 0 2 -2 V 8 z" stroke="#C49849"></path>
+                            <polyline points="14 2 14 8 20 8" stroke="#C49849"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="#C49849"></line>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="#C49849"></line>
+                            <polyline points="10 9 9 9 8 9" stroke="#C49849"></polyline>
+                        </svg>
+                    </div>
+                    <div style="font-size: 11px; font-weight: 800; color: #C49849 !important; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;" bis_skin_checked="1">Tema 1</div>
+                    <div style="font-size: 13.5px; font-weight: 800; color: #010121 !important; text-transform: uppercase; margin-bottom: 6px; line-height: 1.25;" bis_skin_checked="1">Los 4 Pilares del Prompt Maestro</div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #444444 !important; line-height: 1.35; margin-bottom: 12px; flex-grow: 1; display: flex; align-items: center; justify-content: center;" bis_skin_checked="1">
+                        Configuraci&oacute;n de Rol Profesional, Tareas paso a paso, Tono y Candados de seguridad.
+                    </div>
+                    <div style="font-size: 10px; font-weight: 800; color: #010121 !important; background-color: #CED2D7; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; border: 1px solid #CED2D7;" bis_skin_checked="1">
+                        Ver Estructura
+                    </div>
+                </a>
+
+                <!-- BOT&Oacute;N TEMA 2 (SIN "TEMA PLUS") -->
+                <a href="https://sophia.fatla.academy/2025/mod/page/view.php?id=1011" style="background-color: #EDE8DF; border: 1.5px solid #CED2D7; border-radius: 16px; padding: 20px 16px; text-align: center; text-decoration: none; color: #010121; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 195px; flex: 1 1 240px; max-width: 270px; min-width: 220px; box-sizing: border-box; transition: all 0.3s ease; position: relative;" onmouseover="this.style.transform='translateY(-4px)'; this.style.borderColor='#C49849'; this.style.backgroundColor='#FFFFFF'; this.style.boxShadow='0 10px 22px rgba(1, 1, 33, 0.12)';" onmouseout="this.style.transform='translateY(0px)'; this.style.borderColor='#CED2D7'; this.style.backgroundColor='#EDE8DF'; this.style.boxShadow='none';">
+                    <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #010121; border: 2px solid #C49849; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #C49849; box-shadow: 0 3px 8px rgba(1, 1, 33, 0.18);" bis_skin_checked="1">
+                        <!-- Icono SVG: RAG / Base de Datos / Conocimiento Privado -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C49849" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px; stroke: #C49849; fill: none; display: block;">
+                            <ellipse cx="12" cy="5" rx="9" ry="3" stroke="#C49849"></ellipse>
+                            <path d="M 21 12 c 0 1.66 -4 3 -9 3 s -9 -1.34 -9 -3" stroke="#C49849"></path>
+                            <path d="M 3 5 v 14 c 0 1.66 4 3 9 3 s 9 -1.34 9 -3 V 5" stroke="#C49849"></path>
+                        </svg>
+                    </div>
+                    <div style="font-size: 11px; font-weight: 800; color: #C49849 !important; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;" bis_skin_checked="1">Tema 2</div>
+                    <div style="font-size: 13.5px; font-weight: 800; color: #010121 !important; text-transform: uppercase; margin-bottom: 6px; line-height: 1.25;" bis_skin_checked="1">Bases de Conocimiento Privadas (RAG)</div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #444444 !important; line-height: 1.35; margin-bottom: 12px; flex-grow: 1; display: flex; align-items: center; justify-content: center;" bis_skin_checked="1">
+                        Carga e integraci&oacute;n de documentos propios (PDF, TXT) para respaldar las respuestas de tu asistente.
+                    </div>
+                    <div style="font-size: 10px; font-weight: 800; color: #010121 !important; background-color: #CED2D7; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; border: 1px solid #CED2D7;" bis_skin_checked="1">
+                        Ver Gu&iacute;a RAG
+                    </div>
+                </a>
+
+                <!-- BOT&Oacute;N TEMA 3 -->
+                <a href="https://sophia.fatla.academy/2025/mod/page/view.php?id=1012" style="background-color: #EDE8DF; border: 1.5px solid #CED2D7; border-radius: 16px; padding: 20px 16px; text-align: center; text-decoration: none; color: #010121; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 195px; flex: 1 1 240px; max-width: 270px; min-width: 220px; box-sizing: border-box; transition: all 0.3s ease; position: relative;" onmouseover="this.style.transform='translateY(-4px)'; this.style.borderColor='#C49849'; this.style.backgroundColor='#FFFFFF'; this.style.boxShadow='0 10px 22px rgba(1, 1, 33, 0.12)';" onmouseout="this.style.transform='translateY(0px)'; this.style.borderColor='#CED2D7'; this.style.backgroundColor='#EDE8DF'; this.style.boxShadow='none';">
+                    <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #010121; border: 2px solid #C49849; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #C49849; box-shadow: 0 3px 8px rgba(1, 1, 33, 0.18);" bis_skin_checked="1">
+                        <!-- Icono SVG: Prueba de Estrés / Auditoría / Check y Rayo -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C49849" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px; stroke: #C49849; fill: none; display: block;">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="#C49849"></polygon>
+                        </svg>
+                    </div>
+                    <div style="font-size: 11px; font-weight: 800; color: #C49849 !important; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;" bis_skin_checked="1">Tema 3</div>
+                    <div style="font-size: 13.5px; font-weight: 800; color: #010121 !important; text-transform: uppercase; margin-bottom: 6px; line-height: 1.25;" bis_skin_checked="1">Pruebas de Estr&eacute;s y Calibraci&oacute;n</div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #444444 !important; line-height: 1.35; margin-bottom: 12px; flex-grow: 1; display: flex; align-items: center; justify-content: center;" bis_skin_checked="1">
+                        Evaluaci&oacute;n de precisi&oacute;n entre pares, detecci&oacute;n de alucinaciones y ajuste fino de candados.
+                    </div>
+                    <div style="font-size: 10px; font-weight: 800; color: #010121 !important; background-color: #CED2D7; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; border: 1px solid #CED2D7;" bis_skin_checked="1">
+                        Ver Calibraci&oacute;n
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- SEPARADOR ESTILIZADO CON GRADIENTE DORADO -->
+            <hr style="height: 2px; background: linear-gradient(90deg, transparent 0%, #C49849 50%, transparent 100%); margin: 25px 0; border: none;" />
+
+            <!-- ================= 4. RECURSOS Y ACTIVIDADES PACIE DE LA SESI&Oacute;N 2 ================= -->
+            <div style="background-color: #FFFFFF; border: 1.5px solid #CED2D7; border-radius: 16px; padding: 20px; margin-bottom: 25px;" bis_skin_checked="1">
+                <h3 style="margin: 0 0 15px 0; font-size: 14px; font-weight: 800; color: #010121; text-transform: uppercase; text-align: center; letter-spacing: 0.5px;">
+                    Actividades y Recursos Mlearning de la Sesi&oacute;n 2
+                </h3>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;" bis_skin_checked="1">
+
+                    <!-- ACTIVIDAD 1: VIDEO TUTORIAL RAG -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background-color: #EDE8DF; padding: 12px 16px; border-radius: 12px; border: 1px solid #CED2D7;" bis_skin_checked="1">
+                        <div style="display: flex; align-items: center; gap: 12px;" bis_skin_checked="1">
+                            <span style="font-size: 20px;">🎥</span>
+                            <div bis_skin_checked="1">
+                                <div style="font-size: 12.5px; font-weight: 800; color: #010121;">Video Tutorial Mlearning (5 min)</div>
+                                <div style="font-size: 11px; color: #555555;">"Configuraci&oacute;n de RAG y Prompt Maestro desde tu dispositivo m&oacute;vil"</div>
+                            </div>
+                        </div>
+                        <a href="https://sophia.fatla.academy/2025/mod/page/view.php?id=1013" target="_blank" style="background-color: #010121; color: #FFFFFF !important; text-decoration: none; padding: 6px 14px; border-radius: 15px; font-size: 11px; font-weight: 700; border: 1px solid #C49849;">Ver Video</a>
+                    </div>
+
+                    <!-- ACTIVIDAD 2: PRUEBA DE ESTRÉS ENTRE PARES -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background-color: #EDE8DF; padding: 12px 16px; border-radius: 12px; border: 1px solid #CED2D7;" bis_skin_checked="1">
+                        <div style="display: flex; align-items: center; gap: 12px;" bis_skin_checked="1">
+                            <span style="font-size: 20px;">⚡</span>
+                            <div bis_skin_checked="1">
+                                <div style="font-size: 12.5px; font-weight: 800; color: #010121;">Prueba de Estr&eacute;s de Conocimiento</div>
+                                <div style="font-size: 11px; color: #555555;">Pon a prueba los asistentes de 2 compa&ntilde;eros con preguntas trampa</div>
+                            </div>
+                        </div>
+                        <a href="https://sophia.fatla.academy/2025/mod/forum/view.php?id=1014" target="_blank" style="background-color: #010121; color: #FFFFFF !important; text-decoration: none; padding: 6px 14px; border-radius: 15px; font-size: 11px; font-weight: 700; border: 1px solid #C49849;">Participar</a>
+                    </div>
+
+                    <!-- ACTIVIDAD 3: ENTREGABLE DE CONFIGURACIÓN MOODLE -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background-color: #010121; padding: 14px 16px; border-radius: 12px; border: 1.5px solid #C49849;" bis_skin_checked="1">
+                        <div style="display: flex; align-items: center; gap: 12px;" bis_skin_checked="1">
+                            <span style="font-size: 22px;">⚙️</span>
+                            <div bis_skin_checked="1">
+                                <div style="font-size: 13px; font-weight: 800; color: #FFFFFF;">Entregable 2: Registro de Configuraci&oacute;n del Socio Digital</div>
+                                <div style="font-size: 11px; color: #C49849;">Sube en Moodle tu Prompt Maestro completo y el enlace p&uacute;blico a tu GPT/Gem</div>
+                            </div>
+                        </div>
+                        <a href="https://sophia.fatla.academy/2025/mod/assign/view.php?id=1015" target="_blank" style="background-color: #C49849; color: #010121 !important; text-decoration: none; padding: 7px 16px; border-radius: 15px; font-size: 11px; font-weight: 800; border: 1px solid #FFFFFF;">Entregar Tarea</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= 5. BOT&Oacute;N DE INTERACCI&Oacute;N WHATSAPP ================= -->
+            <div style="text-align: center; margin-bottom: 25px;" bis_skin_checked="1">
+                <a href="https://chat.whatsapp.com/TU_ENLACE_AQUI" target="_blank" style="background-color: #25D366; color: #FFFFFF !important; text-decoration: none; padding: 12px 24px; border-radius: 25px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1EBE5D; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.backgroundColor='#1EBE5D'; this.style.transform='translateY(-2px)';" onmouseout="this.style.backgroundColor='#25D366'; this.style.transform='translateY(0px)';">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; stroke: #FFFFFF; fill: none; display: inline-block;">
+                        <path d="M 21 11.5 a 8.38 8.38 0 0 1 -0.9 3.8 a 8.5 8.5 0 0 1 -7.6 4.7 a 8.38 8.38 0 0 1 -3.8 -0.9 L 3 21 l 1.9 -5.7 a 8.38 8.38 0 0 1 -0.9 -3.8 a 8.5 8.5 0 0 1 4.7 -7.6 a 8.38 8.38 0 0 1 3.8 -0.9 h 0.5 a 8.48 8.48 0 0 1 8 8 v 0.5 z" stroke="#FFFFFF"></path>
+                    </svg>
+                    <span>Interact&uacute;a en la Comunidad WhatsApp de la Sesi&oacute;n 2</span>
+                </a>
+            </div>
+
+            <!-- ================= 6. PIE DE P&Aacute;GINA OBLIGATORIO ================= -->
+            <div style="border-top: 1px solid #CED2D7; padding-top: 15px; text-align: center; font-size: 11px; color: #666666; font-weight: 600;" bis_skin_checked="1">
+                <p style="margin: 0; letter-spacing: 0.5px;">Dise&ntilde;a tu socio digital (actualizaci&oacute;n) / Basado en el modelo PACIE</p>
+            </div>
+
+        </div><!-- Cierre body -->
+
+    </div><!-- Cierre fatla-moodle-container -->
+
+</body>
+</html>

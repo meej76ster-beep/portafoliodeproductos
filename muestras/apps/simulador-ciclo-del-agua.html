@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Viaje de una gota | Simulador del ciclo del agua</title>
+<style>
+:root{
+  --ink:#18324b; --muted:#52677a; --blue:#176b9b; --sky:#eaf6fc;
+  --green:#2f765c; --sand:#fff7e7; --line:#c9dce8; --white:#fff;
+  --focus:#a34d00; --shadow:0 8px 24px rgba(24,50,75,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:linear-gradient(115deg,#dff3ff,#f4fbff 58%,#e8f5ed);padding:24px 18px 20px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#286484}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:.35rem 0}
+.subtitle{max-width:760px;color:#36566e;margin:.55rem 0 0}
+main{max-width:1050px;margin:22px auto;padding:0 16px 42px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);margin:16px 0;box-shadow:var(--shadow)}
+h2{font-size:1.3rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:0 0 7px}
+p{margin:.45rem 0 .8rem}
+.small{font-size:.9rem;color:var(--muted)}
+.pill{display:inline-block;border-radius:99px;background:#e5f3fa;padding:4px 10px;font-size:.82rem;font-weight:700;color:#245b79}
+button,.choice{font:inherit}
+button{border:0;border-radius:11px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:#e8f1f6;color:var(--ink);border:1px solid var(--line)}
+button.ghost{background:white;color:var(--blue);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.choice:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.progress{height:9px;background:#e5eef3;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:#398c70;transition:width .25s}
+.scene{background:linear-gradient(#eaf8ff 0 62%,#e9f2d9 62%);border:1px solid #b9d8e8;border-radius:16px;overflow:hidden}
+.scene svg{width:100%;height:auto;display:block;min-height:190px}
+.scene-caption{padding:8px 13px;background:#fff;font-size:.9rem;color:var(--muted)}
+.stage-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+@media(max-width:700px){.stage-list{grid-template-columns:repeat(2,1fr)}}
+.stage{background:#f4f9fc;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;color:var(--ink);min-height:75px}
+.stage[aria-pressed="true"]{border:2px solid var(--blue);background:#eaf6fc}
+.stage b{display:block}
+.stage span{font-size:.82rem;color:var(--muted)}
+.question{padding:14px;background:#f5f9fb;border-radius:12px;margin:12px 0}
+.options{display:grid;gap:8px;margin-top:8px}
+.choice{display:block;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer}
+.choice[aria-pressed="true"]{border:2px solid var(--blue);background:#edf7fc}
+.feedback{padding:12px;border-left:4px solid #8aaec1;background:#f2f8fb;border-radius:8px;margin-top:10px}
+.feedback.good{border-color:#398c70;background:#eff8f2}
+.feedback.warn{border-color:#bd8731;background:#fff8e9}
+.hint{background:var(--sand);border:1px solid #ead9b6;padding:12px;border-radius:10px;margin-top:10px}
+.hidden{display:none!important}
+input[type="range"]{width:100%;accent-color:var(--blue)}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.term{padding:10px;background:#f5f9fb;border-radius:10px}
+.term b{display:block}
+.notice{background:#fff8e9;border:1px solid #ead9b6;border-radius:12px;padding:13px}
+footer{color:var(--muted);font-size:.86rem;text-align:center;padding:10px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Ciencias · Explorar, imaginar y explicar</div>
+  <h1>💧 Viaje de una gota</h1>
+  <p class="subtitle">Un simulador para descubrir cómo el agua se mueve entre el cielo, la tierra, los ríos y el mar. Tu misión no es adivinar: es observar, proponer ideas y explicar tus razones.</p>
+ </div>
+</header>
+<main>
+ <section class="panel" aria-labelledby="start-title">
+  <span class="pill">20–30 minutos · 8 a 10 años</span>
+  <h2 id="start-title">Antes de comenzar: piensa como explorador o exploradora</h2>
+  <p>Imagina una gota de lluvia que cae sobre una montaña de Venezuela. ¿Qué podría pasar con ella después?</p>
+  <div class="question">
+   <h3>Tu primera hipótesis</h3>
+   <div class="options" id="hypothesis">
+    <button class="choice" data-value="rio" aria-pressed="false">Puede correr por la tierra hasta un río.</button>
+    <button class="choice" data-value="aire" aria-pressed="false">Puede llegar al aire en forma de vapor.</button>
+    <button class="choice" data-value="suelo" aria-pressed="false">Puede entrar en el suelo.</button>
+    <button class="choice" data-value="varias" aria-pressed="false">¡Podrían ocurrir varias de estas cosas!</button>
+   </div>
+   <p class="small">No hay que elegir una respuesta perfecta. Primero registra lo que piensas y luego comprueba qué observas.</p>
+   <div id="hypFeedback" class="feedback hidden" aria-live="polite"></div>
+  </div>
+  <div class="progress" aria-label="Progreso de la experiencia"><span id="progressBar"></span></div>
+  <p class="small" id="progressText">Exploración 1 de 4</p>
+ </section>
+
+ <section class="panel" aria-labelledby="explore-title">
+  <h2 id="explore-title">1. Explora el recorrido del agua</h2>
+  <p>Selecciona cada etapa. Observa qué ocurre y piensa: ¿qué hace que el agua cambie o se mueva?</p>
+  <div class="scene">
+   <svg viewBox="0 0 800 310" role="img" aria-labelledby="svgTitle svgDesc">
+    <title id="svgTitle">Paisaje simplificado con montaña, río, mar, sol y nube</title>
+    <desc id="svgDesc">El agua puede evaporarse, formar nubes, caer como precipitación, correr por la superficie o infiltrarse en el suelo.</desc>
+    <circle cx="690" cy="48" r="29" fill="#f5c64d"/>
+    <g fill="#fff" stroke="#aacbdc" stroke-width="2">
+     <ellipse cx="380" cy="78" rx="65" ry="24"/><ellipse cx="425" cy="69" rx="45" ry="32"/><ellipse cx="463" cy="82" rx="48" ry="22"/>
+    </g>
+    <path d="M0 225 L160 85 L275 225 L370 145 L500 235 L800 235 L800 310 L0 310Z" fill="#8ebc87"/>
+    <path d="M118 124 L160 85 L198 134 L175 125 L160 139 L146 122Z" fill="#fff"/>
+    <path d="M275 225 Q350 240 400 225 T530 245 T650 245 L800 255 L800 310 L275 310Z" fill="#54a9d1"/>
+    <path d="M0 270 Q80 250 150 270 T290 270" fill="none" stroke="#3b91bd" stroke-width="7"/>
+    <path d="M160 175 Q205 200 260 226" fill="none" stroke="#3b91bd" stroke-width="7"/>
+    <path d="M375 103 L375 155 M425 105 L425 155 M475 103 L475 155" stroke="#398fc0" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 9"/>
+    <path d="M345 190 Q330 160 350 137 M520 215 Q545 180 535 150" fill="none" stroke="#398c70" stroke-width="4" stroke-dasharray="5 7"/>
+    <g fill="#18324b" font-size="16" font-weight="700">
+     <text x="22" y="295">Tierra</text><text x="160" y="245">Río</text><text x="675" y="290">Mar</text><text x="650" y="95">Sol</text><text x="390" y="35">Nube</text>
+    </g>
+    <g fill="#176b9b" font-size="13" font-weight="700"><text x="285" y="130">↑ vapor</text><text x="485" y="135">↓ lluvia</text></g>
+   </svg>
+   <div class="scene-caption">Paisaje ilustrativo: no está a escala. Las flechas representan procesos posibles, no una ruta única que toda gota deba seguir.</div>
+  </div>
+  <div class="stage-list" id="stages">
+   <button class="stage" data-stage="evap" aria-pressed="true"><b>☀️ Evaporación</b><span>El agua pasa al aire.</span></button>
+   <button class="stage" data-stage="cond" aria-pressed="false"><b>☁️ Condensación</b><span>Se forman gotitas o cristales.</span></button>
+   <button class="stage" data-stage="prec" aria-pressed="false"><b>🌧️ Precipitación</b><span>El agua cae de las nubes.</span></button>
+   <button class="stage" data-stage="run" aria-pressed="false"><b>🏞️ Escorrentía</b><span>El agua corre por la superficie.</span></button>
+   <button class="stage" data-stage="inf" aria-pressed="false"><b>🌱 Infiltración</b><span>El agua entra en el suelo.</span></button>
+  </div>
+  <div class="feedback" id="stageInfo" aria-live="polite">
+   <h3>☀️ Evaporación</h3>
+   El Sol calienta el agua de mares, ríos, lagunas y charcos. Parte del agua líquida se transforma en vapor de agua, que se mezcla con el aire. El vapor no se ve como una nube.
+  </div>
+  <div class="button-row">
+   <button class="secondary" id="prevStage">← Etapa anterior</button>
+   <button id="nextStage">Siguiente etapa →</button>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">2. Prueba una idea: ¿qué pasa si cambia el calor?</h2>
+  <p>Desliza el control para imaginar un día con menos o más energía del Sol. Este modelo es cualitativo: no calcula temperaturas ni cantidades reales.</p>
+  <label for="sunLevel"><b>Energía del Sol en este modelo</b></label>
+  <input id="sunLevel" type="range" min="1" max="5" value="3" step="1">
+  <div class="range-labels"><span>Menos energía</span><span>Más energía</span></div>
+  <div class="feedback" id="sunFeedback" aria-live="polite">Con una energía intermedia, puede ocurrir evaporación. La rapidez también depende del viento, la humedad y otras condiciones.</div>
+  <div class="question">
+   <h3>Predice antes de revelar la pista</h3>
+   <p>Si el Sol aporta más energía, ¿qué esperarías que ocurra con la evaporación, manteniendo las demás condiciones parecidas?</p>
+   <div class="options" id="sunChoices">
+    <button class="choice" data-value="sube" aria-pressed="false">En general, puede aumentar.</button>
+    <button class="choice" data-value="igual" aria-pressed="false">Siempre queda exactamente igual.</button>
+    <button class="choice" data-value="para" aria-pressed="false">Se detiene por completo.</button>
+   </div>
+   <button class="ghost" id="sunHint">Mostrar pista 1</button>
+   <div id="sunHintText" class="hint hidden" aria-live="polite">Pista 1: piensa en un charco al Sol y otro a la sombra. ¿Cuál suele secarse antes si las demás condiciones son parecidas?</div>
+   <div id="sunResult" class="feedback hidden" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="challenge-title">
+  <h2 id="challenge-title">3. Resuelve el desafío de la gota venezolana</h2>
+  <p>Una gota cae durante una lluvia en una zona montañosa de Venezuela. Parte del agua llega a un riachuelo; otra parte entra en el suelo. Más tarde, el agua de una superficie expuesta al Sol puede evaporarse.</p>
+  <div class="question">
+   <h3>¿Cuál explicación conecta mejor lo que observaste?</h3>
+   <div class="options" id="challengeChoices">
+    <button class="choice" data-value="a" aria-pressed="false">Toda el agua debe pasar por las cinco etapas, siempre en el mismo orden.</button>
+    <button class="choice" data-value="b" aria-pressed="false">El agua puede seguir caminos distintos: correr, infiltrarse o evaporarse, entre otros.</button>
+    <button class="choice" data-value="c" aria-pressed="false">Las nubes están hechas de vapor visible, como humo.</button>
+   </div>
+   <button class="ghost" id="challengeHint">Mostrar pista 1</button>
+   <div id="challengeHintText" class="hint hidden" aria-live="polite">Pista 1: vuelve a mirar las dos rutas de la gota: una llega al riachuelo y otra entra en el suelo. ¿Son iguales?</div>
+   <div id="challengeResult" class="feedback hidden" aria-live="polite"></div>
+  </div>
+  <div class="question">
+   <h3>Ahora explica con tus palabras</h3>
+   <label for="explain"><b>¿Cómo puede volver al aire una parte del agua? ¿Qué evidencia del simulador apoya tu explicación?</b></label>
+   <textarea id="explain" rows="4" style="width:100%;padding:10px;border:1px solid #a9c4d3;border-radius:10px;font:inherit" placeholder="Escribe o dicta tu explicación aquí. No incluyas datos personales."></textarea>
+   <p class="small">Puedes responder oralmente a una persona adulta si prefieres no escribir. Tu texto se queda en esta página y no se envía a ningún sitio.</p>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="transfer-title">
+  <h2 id="transfer-title">4. Lleva la idea a otro lugar</h2>
+  <p>Piensa en un patio, una plaza, una playa o una comunidad venezolana después de la lluvia.</p>
+  <div class="question">
+   <h3>¿Qué podría pasar con un charco después de varias horas de Sol?</h3>
+   <div class="options" id="transferChoices">
+    <button class="choice" data-value="evap" aria-pressed="false">Parte del agua puede evaporarse; otra puede infiltrarse o escurrir.</button>
+    <button class="choice" data-value="desaparece" aria-pressed="false">El agua desaparece sin transformarse ni moverse.</button>
+    <button class="choice" data-value="nube" aria-pressed="false">El charco se convierte directamente en una nube.</button>
+   </div>
+   <div id="transferFeedback" class="feedback hidden" aria-live="polite"></div>
+  </div>
+  <div class="question">
+   <h3>Una pregunta para debatir</h3>
+   <p>El dibujo muestra una nube y flechas sencillas. ¿Qué detalles importantes de la naturaleza deja fuera? ¿Podría hacerte pensar que todas las gotas recorren exactamente el mismo camino? Explica un límite del modelo.</p>
+   <label for="limit"><b>Mi observación sobre el límite del modelo</b></label>
+   <textarea id="limit" rows="3" style="width:100%;padding:10px;border:1px solid #a9c4d3;border-radius:10px;font:inherit" placeholder="Por ejemplo: el dibujo no muestra..."></textarea>
+  </div>
+  <div class="button-row">
+   <button id="summaryBtn">Ver mi resumen de exploración</button>
+   <button class="secondary" id="resetBtn">Reiniciar simulador</button>
+  </div>
+  <div id="summary" class="feedback hidden" aria-live="polite"></div>
+ </section>
+
+ <section class="panel" aria-labelledby="glossary-title">
+  <h2 id="glossary-title">Palabras clave</h2>
+  <div class="glossary">
+   <div class="term"><b>Evaporación</b>El agua líquida pasa a vapor de agua.</div>
+   <div class="term"><b>Condensación</b>El vapor se enfría y forma gotitas de agua o cristales de hielo.</div>
+   <div class="term"><b>Precipitación</b>Agua que cae de las nubes como lluvia, nieve o granizo.</div>
+   <div class="term"><b>Escorrentía</b>Agua que se desplaza sobre el terreno hacia zonas más bajas, ríos o lagos.</div>
+   <div class="term"><b>Infiltración</b>Parte del agua penetra en el suelo.</div>
+   <div class="term"><b>Transpiración</b>Las plantas liberan vapor de agua al aire.</div>
+  </div>
+ </section>
+
+ <section class="panel notice" aria-labelledby="limits-title">
+  <h2 id="limits-title">🔎 Importante: ¿qué puede y qué no puede mostrar este simulador?</h2>
+  <ul>
+   <li>Es un modelo educativo simplificado, no una predicción meteorológica ni una representación a escala.</li>
+   <li>El ciclo del agua no es una fila rígida de cinco pasos. El agua puede tomar rutas diferentes y algunos procesos ocurren al mismo tiempo.</li>
+   <li>Las nubes se forman por pequeñas gotas de agua y/o cristales de hielo; el vapor de agua es invisible.</li>
+   <li>El Sol aporta energía y la gravedad ayuda a que el agua caiga y fluya. La evaporación también depende de temperatura, viento, humedad y superficie.</li>
+   <li>El modelo no representa todos los reservorios ni procesos: agua subterránea profunda, nieve y hielo, transpiración, cambios de estado detallados y circulación atmosférica.</li>
+  </ul>
+  <p><b>Transparencia:</b> recurso prototipado con apoyo de inteligencia artificial. Requiere curaduría, validación disciplinar y adecuación por parte del/de la docente, quien conserva la autoría pedagógica responsable, el propósito curricular y todo juicio evaluativo.</p>
+  <p><b>Privacidad:</b> no solicita nombres, cuentas ni correos. Las respuestas se mantienen localmente mientras la página está abierta; al recargar o cerrar, pueden perderse.</p>
+ </section>
+ <footer>Explora con curiosidad. Una buena explicación cuenta qué piensas y qué observación te ayudó a pensarlo.</footer>
+</main>
+<script>
+(function(){
+ const stages=[
+  {id:"evap",title:"☀️ Evaporación",text:"El Sol calienta el agua de mares, ríos, lagunas y charcos. Parte del agua líquida se transforma en vapor de agua, que se mezcla con el aire. El vapor no se ve como una nube."},
+  {id:"cond",title:"☁️ Condensación",text:"Cuando el aire húmedo se enfría, el vapor de agua puede condensarse y formar diminutas gotas de agua o cristales de hielo. Muchos de ellos juntos forman las nubes. Las nubes no son vapor visible."},
+  {id:"prec",title:"🌧️ Precipitación",text:"Cuando las gotas o cristales crecen y las condiciones lo permiten, pueden caer por gravedad. La precipitación puede ser lluvia, nieve o granizo, según las condiciones del aire."},
+  {id:"run",title:"🏞️ Escorrentía",text:"Parte del agua se desplaza por la superficie del terreno y puede llegar a quebradas, ríos, lagos o al mar. La pendiente, el tipo de suelo y la vegetación influyen en cuánto corre."},
+  {id:"inf",title:"🌱 Infiltración",text:"Otra parte del agua penetra en el suelo y puede alimentar la humedad del suelo y las reservas de agua subterránea. No toda el agua se infiltra: depende del suelo, su humedad y otros factores."}
+ ];
+ let stageIndex=0, hint1=0, hint2=0;
+ const $=id=>document.getElementById(id);
+ function progress(n){$("progressBar").style.width=(n*25)+"%";$("progressText").textContent="Exploración "+n+" de 4";}
+ function choose(containerId,button){
+  $(containerId).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+ }
+ function showStage(i){
+  stageIndex=(i+stages.length)%stages.length;
+  const s=stages[stageIndex]; $("stageInfo").innerHTML="<h3>"+s.title+"</h3><p>"+s.text+"</p>";
+  $("stages").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===stageIndex)));
+  $("prevStage").disabled=stageIndex===0; $("nextStage").disabled=stageIndex===stages.length-1;
+ }
+ $("stages").querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>showStage(i)));
+ $("prevStage").addEventListener("click",()=>showStage(stageIndex-1));
+ $("nextStage").addEventListener("click",()=>showStage(stageIndex+1));
+ $("hypothesis").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  choose("hypothesis",b); $("hypFeedback").classList.remove("hidden");
+  $("hypFeedback").textContent="Hipótesis registrada en esta página. Mientras exploras, busca evidencias para confirmarla, ampliarla o cambiarla.";
+  progress(2);
+ }));
+ $("sunLevel").addEventListener("input",e=>{
+  const v=Number(e.target.value);
+  const msgs=["Con menos energía solar, la evaporación suele ser más lenta, aunque no necesariamente se detiene.",
+  "Con poca energía solar, puede haber evaporación; influyen también el viento y la humedad.",
+  "Con energía intermedia, puede ocurrir evaporación. La rapidez depende de varias condiciones.",
+  "Con más energía solar, suele favorecerse la evaporación si las demás condiciones son parecidas.",
+  "Con mayor energía solar, suele aumentar la evaporación si hay agua disponible y las demás condiciones son parecidas."];
+  $("sunFeedback").textContent=msgs[v-1];
+ });
+ $("sunChoices").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  choose("sunChoices",b); $("sunResult").classList.remove("hidden");
+  if(b.dataset.value==="sube"){
+   $("sunResult").className="feedback good"; $("sunResult").textContent="Tu elección coincide con la tendencia general: más energía puede favorecer la evaporación. Recuerda que no es el único factor.";
+  }else{
+   $("sunResult").className="feedback warn"; $("sunResult").textContent="Revisa tu hipótesis. Pista: el calor puede facilitar que más moléculas de agua pasen al estado gaseoso. ¿Qué ocurría con el charco al Sol?";
+  }
+  progress(3);
+ }));
+ $("sunHint").addEventListener("click",()=>{$("sunHintText").classList.remove("hidden");$("sunHint").textContent="Pista mostrada";});
+ $("challengeChoices").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  choose("challengeChoices",b); $("challengeResult").classList.remove("hidden");
+  if(b.dataset.value==="b"){
+   $("challengeResult").className="feedback good"; $("challengeResult").textContent="La explicación es consistente con el modelo: el agua sigue rutas diferentes. Ahora justifica por qué las otras dos opciones son simplificaciones o errores.";
+  }else{
+   $("challengeResult").className="feedback warn"; $("challengeResult").textContent="Vuelve a observar las dos rutas. Pista: el agua no tiene que pasar por cada proceso en una secuencia idéntica. Y recuerda: el vapor de agua es invisible.";
+  }
+  progress(4);
+ }));
+ $("challengeHint").addEventListener("click",()=>{$("challengeHintText").classList.remove("hidden");$("challengeHint").textContent="Pista mostrada";});
+ $("transferChoices").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  choose("transferChoices",b); $("transferFeedback").classList.remove("hidden");
+  if(b.dataset.value==="evap"){
+   $("transferFeedback").className="feedback good"; $("transferFeedback").textContent="Buena explicación: describe más de una ruta posible. La proporción de agua que se evapora, infiltra o escurre depende de las condiciones del lugar.";
+  }else{
+   $("transferFeedback").className="feedback warn"; $("transferFeedback").textContent="Piensa en los procesos que exploraste: el agua puede cambiar de estado o desplazarse. No desaparece mágicamente ni se convierte directamente en nube.";
+  }
+ }));
+ $("summaryBtn").addEventListener("click",()=>{
+  const hyp=$("hypothesis").querySelector('[aria-pressed="true"]');
+  const sun=$("sunChoices").querySelector('[aria-pressed="true"]');
+  const ch=$("challengeChoices").querySelector('[aria-pressed="true"]');
+  const tr=$("transferChoices").querySelector('[aria-pressed="true"]');
+  const explain=$("explain").value.trim(), limit=$("limit").value.trim();
+  $("summary").classList.remove("hidden");
+  $("summary").innerHTML="<h3>Tu recorrido de aprendizaje</h3><ul>"+
+   "<li>Hipótesis inicial: "+(hyp?"seleccionada":"aún no seleccionada")+".</li>"+
+   "<li>Predicción sobre el Sol: "+(sun?"seleccionada":"aún no seleccionada")+".</li>"+
+   "<li>Desafío de las rutas del agua: "+(ch?"respondido":"aún sin responder")+".</li>"+
+   "<li>Transferencia a otro lugar: "+(tr?"respondida":"aún sin responder")+".</li>"+
+   "<li>Explicación propia: "+(explain?"escrita":"pendiente; también puedes explicarla oralmente")+".</li>"+
+   "<li>Límite identificado: "+(limit?"registrado":"pendiente")+".</li></ul>"+
+   "<p><b>Para conversar:</b> ¿Qué evidencia te hizo mantener o cambiar tu hipótesis? ¿Qué no puede demostrar este dibujo?</p>"+
+   "<p class='small'>Este resumen no es una nota ni una evaluación automática. El/la docente interpreta las explicaciones y decide cómo acompañar el aprendizaje.</p>";
+  $("summary").scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+ $("resetBtn").addEventListener("click",()=>{
+  if(!confirm("¿Quieres reiniciar la experiencia? Se borrarán las respuestas escritas en esta página."))return;
+  document.querySelectorAll(".options button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  ["hypFeedback","sunHintText","sunResult","challengeHintText","challengeResult","transferFeedback","summary"].forEach(id=>$(id).classList.add("hidden"));
+  $("explain").value="";$("limit").value="";$("sunLevel").value=3;
+  $("sunFeedback").textContent="Con una energía intermedia, puede ocurrir evaporación. La rapidez también depende del viento, la humedad y otras condiciones.";
+  $("sunHint").textContent="Mostrar pista 1";$("challengeHint").textContent="Mostrar pista 1";
+  hint1=0;hint2=0;showStage(0);progress(1);
+ });
+ showStage(0);progress(1);
+})();
+</script>
+</body>
+</html>

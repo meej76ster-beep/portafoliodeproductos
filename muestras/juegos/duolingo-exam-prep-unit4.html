@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Prep: Unit 4 - The Festival</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        duogreen: { DEFAULT: '#58CC02', dark: '#58A700', light: '#D7FFB8' },
+                        duopurple: { DEFAULT: '#8931EF', dark: '#6B23C0', light: '#E8D6FF' },
+                        duoturquoise: { DEFAULT: '#00C4CC', dark: '#00A3A9', light: '#D6FBFF' },
+                        duofuchsia: { DEFAULT: '#FF007F', dark: '#CC0066', light: '#FFD6EB' },
+                        duogray: { DEFAULT: '#E5E5E5', dark: '#AFAFAF' },
+                        duotext: '#4B4B4B'
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFFFFF;
+            color: #4B4B4B;
+            touch-action: manipulation;
+        }
+
+        /* Botones 3D estilo Duolingo */
+        .btn-3d {
+            transition: all 0.1s ease;
+            position: relative;
+        }
+        
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .btn-primary {
+            background-color: #58CC02;
+            border-bottom: 4px solid #58A700;
+            color: white;
+        }
+        .btn-primary:active:not(:disabled) {
+            border-bottom-width: 0px;
+            margin-top: 4px;
+        }
+        .btn-primary:disabled {
+            background-color: #E5E5E5;
+            border-bottom: 4px solid #AFAFAF;
+            color: #AFAFAF;
+            cursor: not-allowed;
+        }
+
+        .btn-fuchsia {
+            background-color: #FF007F;
+            border-bottom: 4px solid #CC0066;
+            color: white;
+        }
+        .btn-fuchsia:active:not(:disabled) {
+            border-bottom-width: 0px;
+            margin-top: 4px;
+        }
+
+        /* Opciones de respuesta */
+        .option-btn {
+            background-color: white;
+            border: 2px solid #E5E5E5;
+            border-bottom: 4px solid #E5E5E5;
+            color: #4B4B4B;
+        }
+        .option-btn:hover:not(.selected):not(:disabled) {
+            background-color: #F7F7F7;
+        }
+        .option-btn.selected {
+            border-color: #00C4CC;
+            background-color: #D6FBFF;
+            color: #00A3A9;
+        }
+        .option-btn.correct {
+            border-color: #58CC02;
+            background-color: #D7FFB8;
+            color: #58A700;
+        }
+        .option-btn.incorrect {
+            border-color: #FF007F;
+            background-color: #FFD6EB;
+            color: #CC0066;
+        }
+
+        /* Barra de progreso */
+        .progress-bar-bg {
+            background-color: #E5E5E5;
+            border-radius: 999px;
+            height: 16px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background-color: #58CC02;
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 25%;
+            left: 10px;
+            right: 10px;
+            height: 25%;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+        }
+
+        /* Banner de retroalimentación inferior */
+        #feedback-banner {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(100%);
+        }
+        #feedback-banner.show {
+            transform: translateY(0);
+        }
+        
+        .mascot-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            width: 100%;
+            height: 320px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 4px solid #E5E5E5;
+            border-bottom-width: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .flip-card-front {
+            background-color: white;
+        }
+        .flip-card-back {
+            background-color: #F7F7F7;
+            transform: rotateY(180deg);
+            border-color: #00C4CC;
+            border-bottom-color: #00A3A9;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <div id="start-screen" class="flex-1 flex flex-col items-center justify-center p-6 text-center z-10 absolute inset-0 bg-white">
+        <div class="text-8xl mb-6 mascot-bounce">🦉</div>
+        <h1 class="text-4xl font-extrabold text-duopurple mb-4">Unit 4: The Festival</h1>
+        <p class="text-lg text-duotext mb-8 max-w-md font-bold">Entrenamiento intensivo. Estudia la teoría y luego supera la misión.</p>
+        
+        <div class="flex flex-col gap-4 w-full max-w-sm">
+            <button onclick="showFlashcards()" class="btn-3d btn-fuchsia w-full py-4 rounded-2xl text-xl font-bold uppercase tracking-wider">
+                📚 Tarjetas de Estudio
+            </button>
+            <button onclick="startGame()" class="btn-3d btn-primary w-full py-4 rounded-2xl text-xl font-bold uppercase tracking-wider">
+                🎮 ¡Empezar Misión!
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Tarjetas Didácticas -->
+    <div id="flashcards-screen" class="hidden flex-1 flex flex-col h-full relative bg-white z-20 absolute inset-0">
+        <header class="flex items-center justify-between px-4 py-6 md:px-8 max-w-3xl w-full mx-auto border-b-2 border-duogray">
+            <button onclick="goHome()" class="text-duogray-dark hover:text-duotext text-2xl font-bold">
+                ✕
+            </button>
+            <div class="font-bold text-duotext text-lg uppercase tracking-wide">Tarjetas Didácticas</div>
+            <div class="w-6"></div> <!-- Spacer -->
+        </header>
+        
+        <main class="flex-1 flex flex-col items-center justify-center px-6 pb-20 w-full max-w-md mx-auto">
+            <div class="w-full flex justify-between text-duotext font-bold mb-4">
+                <span id="fc-category" class="uppercase text-sm tracking-widest text-duoturquoise">Grammar</span>
+                <span id="fc-counter" class="text-sm">1/10</span>
+            </div>
+            
+            <div class="flip-card" id="flashcard" onclick="flipCard()">
+                <div class="flip-card-inner" id="flashcard-inner">
+                    <div class="flip-card-front">
+                        <h3 id="fc-front-text" class="text-2xl font-extrabold text-duotext">Front Text</h3>
+                        <p class="text-sm text-duogray-dark mt-8 uppercase font-bold tracking-widest text-center w-full absolute bottom-4">Toca para voltear 🔄</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <p id="fc-back-text" class="text-lg font-bold text-duotext leading-relaxed">Back Text</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-4 w-full mt-8">
+                <button onclick="prevCard()" class="btn-3d flex-1 py-3 rounded-2xl text-lg font-bold uppercase tracking-wider bg-white border-2 border-duogray border-b-4 text-duotext">
+                    Anterior
+                </button>
+                <button onclick="nextCard()" class="btn-3d flex-1 py-3 rounded-2xl text-lg font-bold uppercase tracking-wider bg-duoturquoise border-b-4 border-duoturquoise-dark text-white">
+                    Siguiente
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <div id="game-screen" class="hidden flex-1 flex flex-col h-full relative">
+        
+        <!-- Cabecera: Progreso y Vidas -->
+        <header class="flex items-center px-4 py-6 md:px-8 max-w-3xl w-full mx-auto">
+            <button onclick="location.reload()" class="text-duogray-dark hover:text-duotext text-2xl font-bold mr-4">
+                ✕
+            </button>
+            <div class="progress-bar-bg">
+                <div id="progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="ml-4 text-duofuchsia font-extrabold text-xl flex items-center">
+                ❤️ <span id="hearts-count" class="ml-1">5</span>
+            </div>
+        </header>
+
+        <!-- Área de Contenido Principal -->
+        <main class="flex-1 overflow-y-auto px-4 pb-32 max-w-2xl w-full mx-auto flex flex-col justify-center">
+            <div id="category-badge" class="inline-block px-3 py-1 rounded-lg text-sm font-bold uppercase tracking-wide mb-4 w-max">
+                <!-- Categoría inyectada por JS -->
+            </div>
+            <h2 id="question-title" class="text-2xl md:text-3xl font-extrabold mb-8 text-duotext leading-tight">
+                <!-- Título inyectado por JS -->
+            </h2>
+            
+            <div id="options-container" class="grid grid-cols-1 gap-4">
+                <!-- Opciones inyectadas por JS -->
+            </div>
+        </main>
+
+        <!-- Pie de página / Área de acción -->
+        <footer class="fixed bottom-0 left-0 w-full border-t-2 border-duogray bg-white z-20">
+            <div class="max-w-4xl mx-auto px-4 py-4 md:py-6 flex justify-between items-center h-24 md:h-32">
+                <button id="check-btn" onclick="checkAnswer()" disabled class="btn-3d btn-primary w-full py-3 md:py-4 rounded-2xl text-lg md:text-xl font-bold uppercase tracking-wider ml-auto md:w-48">
+                    Comprobar
+                </button>
+            </div>
+        </footer>
+
+        <!-- Banner de Retroalimentación (Correcto/Incorrecto) -->
+        <div id="feedback-banner" class="fixed bottom-0 left-0 w-full z-30 flex flex-col justify-center px-4 py-6 h-32 md:h-40">
+            <div class="max-w-4xl mx-auto w-full flex justify-between items-center">
+                <div class="flex flex-col">
+                    <div id="feedback-icon-text" class="flex items-center text-2xl font-extrabold mb-2">
+                        <!-- Icono y texto inyectado por JS -->
+                    </div>
+                    <div id="feedback-translation" class="text-base md:text-lg font-bold opacity-90 hidden">
+                        <!-- Traducción inyectada por JS -->
+                    </div>
+                </div>
+                <button id="continue-btn" onclick="nextQuestion()" class="btn-3d w-full max-w-[150px] md:max-w-[200px] py-3 md:py-4 rounded-2xl text-lg md:text-xl font-bold uppercase tracking-wider">
+                    Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Fin -->
+    <div id="end-screen" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center z-10 absolute inset-0 bg-white">
+        <div id="end-icon" class="text-8xl mb-6">🏆</div>
+        <h1 id="end-title" class="text-4xl font-extrabold text-duoturquoise mb-2">¡Lección completada!</h1>
+        <p id="end-subtitle" class="text-xl text-duotext mb-8 font-bold">Has dominado la Unidad 4.</p>
+        
+        <div class="flex gap-4 mb-8">
+            <div class="bg-duoturquoise-light border-2 border-duoturquoise rounded-xl p-4 min-w-[120px]">
+                <div class="text-duoturquoise font-extrabold text-sm uppercase">Puntaje</div>
+                <div id="final-score" class="text-3xl font-extrabold text-duoturquoise-dark">100%</div>
+            </div>
+        </div>
+
+        <button onclick="location.reload()" class="btn-3d btn-primary w-full max-w-sm py-4 rounded-2xl text-xl font-bold uppercase tracking-wider">
+            Volver a practicar
+        </button>
+    </div>
+
+    <script>
+        // Base de datos de preguntas basada en el PDF de la Unidad 4
+        const questions = [
+            {
+                category: 'Grammar',
+                categoryColor: 'bg-duopurple-light text-duopurple-dark',
+                question: 'Completa con el verbo correcto en pasado:',
+                subtitle: 'Last weekend, we ______ lots of colorful kites at the festival.',
+                options: ['seed', 'saw', 'see', 'seeing'],
+                correctIndex: 1,
+                translation: 'El fin de semana pasado, vimos muchas cometas coloridas en el festival.'
+            },
+            {
+                category: 'Grammar',
+                categoryColor: 'bg-duopurple-light text-duopurple-dark',
+                question: '¿Cuál es la forma correcta para negar en pasado?',
+                subtitle: 'I _______ drink water. I drank hot chocolate.',
+                options: ["don't", "wasn't", "didn't", "not"],
+                correctIndex: 2,
+                translation: 'No bebí agua. Bebí chocolate caliente.'
+            },
+            {
+                category: 'Vocabulary',
+                categoryColor: 'bg-duoturquoise-light text-duoturquoise-dark',
+                question: 'Make o Do? Elige la opción correcta:',
+                subtitle: 'Before leaving, I have to ______ my bed.',
+                options: ['make', 'do'],
+                correctIndex: 0,
+                translation: 'Creation/Construction: Make my bed (Hacer mi cama).'
+            },
+            {
+                category: 'Reading',
+                categoryColor: 'bg-duofuchsia-light text-duofuchsia-dark',
+                question: 'Historia del Cine: ¿Quiénes inventaron la primera cámara de cine en 1895?',
+                subtitle: '',
+                options: ['Directores de Hollywood', 'Los hermanos Lumière', 'Amelia y Josie', 'Actores de teatro'],
+                correctIndex: 1,
+                translation: 'Two French brothers called Louis and Auguste Lumière invented a movie camera.'
+            },
+            {
+                category: 'Grammar',
+                categoryColor: 'bg-duopurple-light text-duopurple-dark',
+                question: 'Forma la pregunta correctamente en pasado:',
+                subtitle: '______ you go to the music festival?',
+                options: ['Do', 'Are', 'Were', 'Did'],
+                correctIndex: 3,
+                translation: 'Para preguntas en pasado simple usamos el auxiliar DID.'
+            },
+            {
+                category: 'Vocabulary',
+                categoryColor: 'bg-duoturquoise-light text-duoturquoise-dark',
+                question: 'Make o Do? Elige la opción correcta:',
+                subtitle: 'She always helps to ______ the dishes after dinner.',
+                options: ['make', 'do'],
+                correctIndex: 1,
+                translation: 'Work/Jobs/Chores: Do the dishes (Lavar los platos).'
+            },
+            {
+                category: 'Time',
+                categoryColor: 'bg-duogreen-light text-duogreen-dark',
+                question: '¿Qué significa la expresión de tiempo "the day before yesterday"?',
+                subtitle: '',
+                options: ['Ayer', 'Hace una semana', 'Anteayer (Hace 2 días)', 'Pasado mañana'],
+                correctIndex: 2,
+                translation: 'The day before yesterday = Anteayer'
+            },
+            {
+                category: 'Culture',
+                categoryColor: 'bg-duofuchsia-light text-duofuchsia-dark',
+                question: 'Cultura: En Jamaica, ¿Qué son los "doctor birds"?',
+                subtitle: '',
+                options: ['Doctores del hospital', 'Un tipo de picaflor (hummingbird)', 'Un baile tradicional', 'Músicos de reggae'],
+                correctIndex: 1,
+                translation: 'Doctor birds son colibríes/picaflores coloridos y son el ave nacional de Jamaica.'
+            },
+            {
+                category: 'Grammar',
+                categoryColor: 'bg-duopurple-light text-duopurple-dark',
+                question: 'Selecciona el verbo irregular en pasado:',
+                subtitle: 'It was cold. I ______ a coat and a hat all day.',
+                options: ['weared', 'wear', 'wore', 'wearing'],
+                correctIndex: 2,
+                translation: 'Hacía frío. Usé un abrigo y un sombrero todo el día (Wear -> Wore).'
+            },
+            {
+                category: 'Culture',
+                categoryColor: 'bg-duofuchsia-light text-duofuchsia-dark',
+                question: 'Cultura: ¿Qué es el "ackee" en Jamaica?',
+                subtitle: '',
+                options: ['Una fruta que sabe a queso', 'Una banda famosa', 'Un animal', 'Un tipo de cometa'],
+                correctIndex: 0,
+                translation: 'Ackee is a red fruit. It\'s savory and tastes like cheese.'
+            }
+        ];
+
+        // Variables de Estado
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hearts = 5;
+        let selectedOptionIndex = null;
+        let isAnswered = false;
+
+        // Elementos del DOM
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const endScreen = document.getElementById('end-screen');
+        const questionTitle = document.getElementById('question-title');
+        const optionsContainer = document.getElementById('options-container');
+        const checkBtn = document.getElementById('check-btn');
+        const feedbackBanner = document.getElementById('feedback-banner');
+        const feedbackIconText = document.getElementById('feedback-icon-text');
+        const feedbackTranslation = document.getElementById('feedback-translation');
+        const continueBtn = document.getElementById('continue-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const heartsCount = document.getElementById('hearts-count');
+        const categoryBadge = document.getElementById('category-badge');
+
+        // --- LÓGICA DE TARJETAS DIDÁCTICAS ---
+        const flashcardsData = [
+            { category: 'Vocabulario', color: 'text-duopurple', front: 'Verbos Irregulares (Pág. 1)<br><br>Parte 1:<br>go, meet, see', back: '<b>go</b> ➔ went (ir)<br><b>meet</b> ➔ met (conocer/reunirse)<br><b>see</b> ➔ saw (ver)' },
+            { category: 'Vocabulario', color: 'text-duopurple', front: 'Verbos Irregulares (Pág. 1)<br><br>Parte 2:<br>wear, buy, drink', back: '<b>wear</b> ➔ wore (vestir/usar)<br><b>buy</b> ➔ bought (comprar)<br><b>drink</b> ➔ drank (beber)' },
+            { category: 'Vocabulario', color: 'text-duopurple', front: 'Verbos Irregulares (Pág. 1)<br><br>Parte 3:<br>have, make, sing, take', back: '<b>have</b> ➔ had (tener)<br><b>make</b> ➔ made (hacer)<br><b>sing</b> ➔ sang (cantar)<br><b>take</b> ➔ took (tomar/sacar)' },
+            { category: 'Gramática', color: 'text-duoturquoise', front: 'Reglas del Pasado Simple<br><br><b>Uso de DIDN\'T</b> (Negación)', back: 'Sujeto + <b>didn\'t</b> + Verbo en forma base<br><br><i>Ej: We didn\'t fly a kite.<br>(No volamos una cometa).</i>' },
+            { category: 'Gramática', color: 'text-duoturquoise', front: 'Reglas del Pasado Simple<br><br><b>Uso de DID</b> (Pregunta)', back: '<b>Did</b> + Sujeto + Verbo en forma base?<br><br><i>Ej: Did you have a good weekend?</i>' },
+            { category: 'Writing', color: 'text-duofuchsia', front: 'Diferencia Make vs. Do (Pág. 8)<br><br>¿Cuándo usar <b>MAKE</b>?', back: 'Para <b>creación, construcción, comidas y bebidas</b>.<br><br><i>Ej: make a model, make a cake, make lunch, make a wish, make your bed.</i>' },
+            { category: 'Writing', color: 'text-duofuchsia', front: 'Diferencia Make vs. Do (Pág. 8)<br><br>¿Cuándo usar <b>DO</b>?', back: 'Para <b>trabajos, obligaciones, tareas y deportes</b>.<br><br><i>Ej: do my homework, do the dishes, do yoga, do my best.</i>' },
+            { category: 'Reading', color: 'text-duogreen', front: 'Historia del Cine<br><br><b>Hermanos Lumière</b>', back: 'Dos hermanos franceses que inventaron la <b>primera cámara de cine</b> en 1895.<br><br>Sus películas eran en blanco y negro y duraban 40 segundos.' },
+            { category: 'Cultura', color: 'text-duogreen', front: 'Curiosidades de Jamaica<br><br><b>Doctor birds</b> & <b>Ackee</b>', back: '<b>Doctor birds:</b> Colibríes coloridos (ave nacional). Tienen dos plumas largas en la cola.<br><br><b>Ackee:</b> Fruta roja salada que sabe a queso.' },
+            { category: 'Tips de Examen', color: 'text-duofuchsia', front: 'Claves prácticas para no caer en trampas 🚨', back: '¡Nunca pongas el verbo en pasado si usas el auxiliar!<br><br>✅ Correcto: <b>Did</b> you <b>go</b>?<br>❌ Incorrecto: <b>Did</b> you <b>went</b>?<br><br>Aplica para preguntas y negaciones.' }
+        ];
+
+        let currentCardIndex = 0;
+        const flashcardsScreen = document.getElementById('flashcards-screen');
+        const flashcardElement = document.getElementById('flashcard');
+        const fcCategory = document.getElementById('fc-category');
+        const fcCounter = document.getElementById('fc-counter');
+        const fcFrontText = document.getElementById('fc-front-text');
+        const fcBackText = document.getElementById('fc-back-text');
+
+        function showFlashcards() {
+            startScreen.classList.add('hidden');
+            flashcardsScreen.classList.remove('hidden');
+            currentCardIndex = 0;
+            loadFlashcard();
+        }
+
+        function loadFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            flashcardElement.classList.remove('flipped'); 
+            
+            setTimeout(() => {
+                fcCategory.textContent = card.category;
+                fcCategory.className = `uppercase text-sm tracking-widest font-extrabold ${card.color}`;
+                fcCounter.textContent = `${currentCardIndex + 1}/${flashcardsData.length}`;
+                
+                fcFrontText.innerHTML = card.front;
+                fcBackText.innerHTML = card.back;
+            }, 150);
+        }
+
+        function flipCard() {
+            flashcardElement.classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcardsData.length - 1) {
+                currentCardIndex++;
+                loadFlashcard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                loadFlashcard();
+            }
+        }
+
+        function goHome() {
+            flashcardsScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+        // --- FIN LÓGICA DE TARJETAS ---
+
+        function startGame() {
+            startScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            
+            // Barajar preguntas para mayor dinamismo
+            questions.sort(() => Math.random() - 0.5);
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            selectedOptionIndex = null;
+            checkBtn.disabled = true;
+            feedbackBanner.classList.remove('show');
+            
+            const currentQ = questions[currentQuestionIndex];
+            
+            // Actualizar UI
+            categoryBadge.className = `inline-block px-3 py-1 rounded-lg text-sm font-bold uppercase tracking-wide mb-4 w-max ${currentQ.categoryColor}`;
+            categoryBadge.textContent = currentQ.category;
+
+            questionTitle.innerHTML = `<span>${currentQ.question}</span><br><span class="text-xl mt-4 block font-medium">${currentQ.subtitle}</span>`;
+            
+            optionsContainer.innerHTML = '';
+            
+            // Renderizar opciones
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn btn-3d p-4 rounded-2xl text-lg font-bold w-full text-left transition-colors flex items-center';
+                btn.innerHTML = `<span class="inline-flex justify-center items-center w-8 h-8 text-sm text-duogray-dark border-2 border-duogray rounded-lg mr-3 font-extrabold">${index + 1}</span> ${opt}`;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            updateProgress();
+        }
+
+        function selectOption(index, btnElement) {
+            if (isAnswered) return;
+
+            selectedOptionIndex = index;
+            checkBtn.disabled = false;
+
+            // Remover clase selected de todos
+            Array.from(optionsContainer.children).forEach(child => {
+                child.classList.remove('selected');
+            });
+
+            // Añadir clase selected al clickeado
+            btnElement.classList.add('selected');
+        }
+
+        function checkAnswer() {
+            if (isAnswered || selectedOptionIndex === null) return;
+            isAnswered = true;
+            checkBtn.disabled = true;
+
+            const currentQ = questions[currentQuestionIndex];
+            const isCorrect = selectedOptionIndex === currentQ.correctIndex;
+            
+            const selectedBtn = optionsContainer.children[selectedOptionIndex];
+            const correctBtn = optionsContainer.children[currentQ.correctIndex];
+
+            // Deshabilitar todos los botones
+            Array.from(optionsContainer.children).forEach(child => {
+                child.disabled = true;
+            });
+
+            feedbackBanner.classList.add('show');
+            feedbackTranslation.classList.remove('hidden');
+            feedbackTranslation.textContent = currentQ.translation;
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.remove('selected');
+                selectedBtn.classList.add('correct');
+                
+                // Banner Correcto (Verde)
+                feedbackBanner.className = 'fixed bottom-0 left-0 w-full z-30 flex flex-col justify-center px-4 py-6 h-40 show bg-duogreen-light text-duogreen-dark border-t-2 border-duogreen';
+                feedbackIconText.innerHTML = '<span class="text-3xl mr-3">✔️</span> ¡Excelente!';
+                
+                continueBtn.className = 'btn-3d w-full max-w-[200px] py-4 rounded-2xl text-xl font-bold uppercase tracking-wider btn-primary';
+                
+            } else {
+                hearts--;
+                updateHearts();
+                
+                selectedBtn.classList.remove('selected');
+                selectedBtn.classList.add('incorrect');
+                correctBtn.classList.add('correct');
+                
+                // Banner Incorrecto (Fucsia)
+                feedbackBanner.className = 'fixed bottom-0 left-0 w-full z-30 flex flex-col justify-center px-4 py-6 h-40 show bg-duofuchsia-light text-duofuchsia-dark border-t-2 border-duofuchsia';
+                feedbackIconText.innerHTML = '<span class="text-3xl mr-3">❌</span> Solución correcta:';
+                feedbackTranslation.textContent = currentQ.options[currentQ.correctIndex] + " - " + currentQ.translation;
+                
+                continueBtn.className = 'btn-3d w-full max-w-[200px] py-4 rounded-2xl text-xl font-bold uppercase tracking-wider btn-fuchsia';
+
+                if (hearts === 0) {
+                     setTimeout(() => {
+                        endGame(false);
+                     }, 1500);
+                     return;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                endGame(true);
+            }
+        }
+
+        function updateProgress() {
+            const percentage = (currentQuestionIndex / questions.length) * 100;
+            progressFill.style.width = `${percentage}%`;
+        }
+
+        function updateHearts() {
+            heartsCount.textContent = hearts;
+        }
+
+        function endGame(completed) {
+            gameScreen.classList.add('hidden');
+            endScreen.classList.remove('hidden');
+            
+            const finalPercentage = Math.round((score / questions.length) * 100);
+            
+            if (completed) {
+                document.getElementById('final-score').textContent = `${finalPercentage}%`;
+                if(finalPercentage >= 80){
+                    document.getElementById('end-icon').textContent = '🏆';
+                    document.getElementById('end-title').textContent = '¡Lección completada!';
+                } else {
+                    document.getElementById('end-icon').textContent = '📚';
+                    document.getElementById('end-title').textContent = '¡Buen esfuerzo!';
+                    document.getElementById('end-subtitle').textContent = 'Sigue practicando para mejorar.';
+                }
+            } else {
+                document.getElementById('end-icon').textContent = '💔';
+                document.getElementById('end-title').textContent = "¡Te quedaste sin vidas!";
+                document.getElementById('end-title').classList.remove('text-duoturquoise');
+                document.getElementById('end-title').classList.add('text-duofuchsia');
+                document.getElementById('end-subtitle').textContent = "No te rindas, vuelve a intentarlo.";
+                document.getElementById('final-score').textContent = `Inténtalo de nuevo`;
+                document.getElementById('final-score').classList.add('text-duofuchsia-dark', 'text-xl');
+            }
+        }
+    </script>
+</body>
+</html>

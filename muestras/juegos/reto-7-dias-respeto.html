@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Conectando desde el Respeto</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        celeste: '#38bdf8', /* Tailwind sky-400 */
+                        celesteBorder: '#0284c7', /* Tailwind sky-600 */
+                        amarillo: '#facc15', /* Tailwind yellow-400 */
+                        amarilloBorder: '#ca8a04', /* Tailwind yellow-600 */
+                        grisClaro: '#f3f4f6', /* Tailwind gray-100 */
+                        grisMedio: '#e5e7eb', /* Tailwind gray-200 */
+                        grisBorde: '#d1d5db', /* Tailwind gray-300 */
+                        grisOscuro: '#9ca3af', /* Tailwind gray-400 */
+                        textoOscuro: '#1f2937', /* Tailwind gray-800 */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            /* Evitar scroll horizontal accidental en móviles */
+            overflow-x: hidden;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            
+            /* BLINDAJE ANTICOPIA: Evitar selección de texto */
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+
+        /* Ocultar scrollbar visualmente pero permitir scroll */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Animaciones para el Bottom Sheet */
+        .modal-enter {
+            transform: translateY(0);
+        }
+        
+        .modal-leave {
+            transform: translateY(100%);
+        }
+
+        /* Utilidad para ocultar el scrollbar en el modal */
+        .modal-content-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .modal-content-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Animaciones para el Bottom Sheet */
+        .modal-enter {
+            transform: translate(var(--tw-translate-x, 0), 0) !important;
+        }
+        
+        .modal-leave {
+            transform: translate(var(--tw-translate-x, 0), 100%) !important;
+        }
+
+        /* Animación de confeti (Escala y rebote) */
+        @keyframes bounceIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans text-textoOscuro antialiased flex flex-col min-h-screen relative">
+
+    <!-- Header Fijo (Sticky) -->
+    <header class="fixed top-0 left-0 w-full bg-white z-40 shadow-sm border-b-4 border-grisMedio">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
+            <!-- Logo Placeholder -->
+            <div class="w-12 h-12 bg-celeste border-2 border-celesteBorder rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <!-- Título -->
+            <div class="flex-1">
+                <h1 class="font-black text-lg leading-tight text-textoOscuro">Conectando desde el Respeto</h1>
+                <p class="text-[11px] text-grisOscuro font-bold uppercase tracking-widest mt-0.5">Reto de 7 Días</p>
+            </div>
+        </div>
+        
+        <!-- Barra de Progreso -->
+        <div class="w-full h-3 bg-grisClaro flex items-center relative border-t border-grisMedio">
+            <div id="progress-fill" class="h-full bg-celeste transition-all duration-700 ease-out w-0 relative border-r-2 border-celesteBorder">
+                <!-- Brillo de progreso -->
+                <div class="absolute top-0 right-0 bottom-0 left-0 bg-white/30"></div>
+            </div>
+            <div id="progress-text" class="absolute right-4 text-[10px] font-black text-grisOscuro transform -translate-y-5 bg-white px-3 py-0.5 rounded-full border-2 border-grisBorde shadow-sm z-10">0%</div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-md mx-auto w-full px-5 pt-[120px] pb-10 flex flex-col items-center">
+        
+        <!-- Mensaje de Bienvenida -->
+        <div class="bg-white border-4 border-grisBorde rounded-2xl p-5 mb-8 text-center shadow-sm relative w-full overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-celeste border-r-4 border-celesteBorder"></div>
+            <h2 class="text-xl font-black mb-2 text-textoOscuro uppercase tracking-wide">¡Tu Camino Empieza!</h2>
+            <p class="text-sm text-gray-600 leading-relaxed font-medium">
+                Completa este rompecabezas paso a paso para construir una comunicación más empática. 
+                <span class="font-black text-celeste block mt-2 text-base">Toca el Día 1 para iniciar 👇</span>
+            </p>
+        </div>
+
+        <!-- Contenedor del Mapa de Puzzle (Vertical) -->
+        <div id="puzzle-container" class="flex flex-col relative w-full w-full max-w-[340px] pb-10">
+            <!-- Las piezas se inyectarán aquí mediante JavaScript -->
+        </div>
+
+        <!-- Botón Referencias Bibliográficas -->
+        <button onclick="openReferences()" class="mt-4 bg-white border-4 border-grisBorde text-textoOscuro font-black py-4 px-6 rounded-2xl w-full flex items-center justify-center gap-2 hover:bg-grisClaro transition-colors active:scale-95">
+            <svg class="w-6 h-6 text-grisOscuro" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            Ver Referencias
+        </button>
+    </main>
+
+    <footer class="bg-grisMedio py-8 text-center w-full mt-auto border-t-4 border-grisBorde">
+        <div class="max-w-md mx-auto px-4">
+            <p class="text-sm text-textoOscuro font-black uppercase tracking-wide">Organización Crecer con Empatía</p>
+            <p class="text-xs text-gray-600 mt-2 font-semibold">Todos los derechos reservados &copy; <span id="current-year"></span></p>
+        </div>
+    </footer>
+
+    <!-- Backdrop oscuro -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-gray-900/80 z-[60] hidden transition-opacity duration-300 opacity-0 backdrop-blur-sm" onclick="closeAllModals()"></div>
+
+    <!-- Modal Detalle del Día (Bottom Sheet) -->
+    <div id="day-modal" class="fixed bottom-0 left-0 w-full h-[90vh] bg-white rounded-t-[40px] z-[70] transform modal-leave transition-transform duration-400 ease-out flex flex-col shadow-2xl md:max-w-md md:left-1/2 md:-translate-x-1/2 border-t-4 border-grisBorde">
+        
+        <!-- Handle arrastrable (visual) -->
+        <div class="w-full flex justify-center pt-3 pb-2 cursor-pointer" onclick="closeAllModals()">
+            <div class="w-16 h-2 bg-grisBorde rounded-full"></div>
+        </div>
+        
+        <!-- Botón Cerrar (X) -->
+        <button onclick="closeAllModals()" class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center bg-grisClaro border-2 border-grisBorde text-textoOscuro rounded-full hover:bg-grisMedio transition-colors z-10 active:scale-95">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <!-- Contenido desplazable del día -->
+        <div class="flex-1 modal-content-scroll overflow-y-auto px-6 pb-32 mt-2">
+            
+            <div class="mb-6">
+                <span id="modal-day-badge" class="inline-block bg-celeste border-2 border-celesteBorder text-white text-sm font-black px-4 py-1.5 rounded-lg mb-4 uppercase tracking-widest shadow-sm">...</span>
+                <h2 id="modal-title" class="text-3xl font-black text-textoOscuro leading-tight mb-4">...</h2>
+                <div class="bg-grisClaro border-2 border-grisBorde p-4 rounded-2xl flex items-start gap-3">
+                    <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center shrink-0 border border-grisBorde shadow-sm mt-0.5">
+                        <svg class="w-4 h-4 text-celeste" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-grisOscuro uppercase tracking-wider mb-0.5">Capítulo Abordado</p>
+                        <p id="modal-chapter-text" class="text-sm text-textoOscuro font-bold leading-snug">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Espacio para Microvideo (Formato Vertical 9:16 OBLIGATORIO) -->
+            <div id="modal-video-wrapper" class="w-full mb-8 flex justify-center">
+                <!-- El contenido del video se inyectará aquí mediante JavaScript -->
+            </div>
+
+            <!-- El Reto -->
+            <div class="mb-8">
+                <h3 class="text-xl font-black text-textoOscuro mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🎯</span> Tu Reto de Hoy
+                </h3>
+                <div class="bg-white border-4 border-celesteBorder p-5 rounded-2xl shadow-sm relative">
+                    <p id="modal-challenge" class="text-base text-textoOscuro leading-relaxed font-semibold"></p>
+                </div>
+            </div>
+
+            <!-- Frase Destacada -->
+            <blockquote class="relative bg-celeste/10 p-6 rounded-2xl border-4 border-celesteBorder">
+                <svg class="absolute top-4 left-4 w-10 h-10 text-celesteBorder opacity-20" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8c0-1.1.9-2 2-2V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-1.1.9-2 2-2V8z"></path></svg>
+                <p id="modal-quote" class="italic text-textoOscuro font-black text-lg relative z-10 pl-4 leading-snug text-center"></p>
+            </blockquote>
+        </div>
+
+        <!-- Botón fijo inferior para completar -->
+        <div class="absolute bottom-0 left-0 w-full bg-white p-5 border-t-4 border-grisBorde shadow-[0_-15px_30px_-15px_rgba(0,0,0,0.1)] rounded-b-[40px]">
+            <button id="btn-complete" onclick="toggleCurrentDay()" class="w-full py-4 rounded-2xl font-black text-lg transition-all duration-300 flex items-center justify-center gap-3 transform active:scale-95 shadow-sm">
+                <!-- El contenido del botón se inyecta por JS -->
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Referencias Bibliográficas -->
+    <div id="refs-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-white border-4 border-grisBorde rounded-3xl p-6 z-[70] shadow-2xl hidden opacity-0 transition-opacity duration-300">
+        <div class="w-14 h-14 bg-grisClaro border-2 border-grisBorde rounded-2xl flex items-center justify-center mb-5 text-textoOscuro">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+        </div>
+        <h3 class="text-2xl font-black text-textoOscuro mb-3">Referencias</h3>
+        <p class="text-base text-gray-700 mb-6 leading-relaxed font-medium">
+            Este reto interactivo está basado conceptualmente en los principios del libro 
+            <span class="font-black text-textoOscuro underline decoration-celeste decoration-4">"Cómo hablar para que los niños escuchen y cómo escuchar para que los niños hablen"</span>, 
+            escrito por Adele Faber y Elaine Mazlish.
+        </p>
+        <button onclick="closeAllModals()" class="w-full bg-grisClaro text-textoOscuro font-black py-4 rounded-xl border-4 border-grisBorde hover:bg-grisMedio transition-colors active:scale-95">
+            Entendido
+        </button>
+    </div>
+
+    <script>
+        // Datos exactos del reto proporcionados en el prompt
+        const challengeData = [
+            {
+                day: 1,
+                title: "El Espejo Emocional",
+                chapter: "Cómo ayudar a los niños a enfrentarse a sus sentimientos.",
+                challenge: "Abstente de dar consejos inmediatos o negar emociones. Escucha activamente y valida sentimientos (\"Oh\", \"Ya veo\", \"Pareces frustrado\"). Concede deseos imposibles en la imaginación.",
+                quote: "Cuando los niños se sienten bien, se comportan bien.",
+                videoUrl: "https://drive.google.com/file/d/1GEtIJEuRPeDCyFjMCBSA40BJNlKKfbnO/preview"
+            },
+            {
+                day: 2,
+                title: "La Comunicación Descriptiva",
+                chapter: "Cómo obtener cooperación.",
+                challenge: "En lugar de dar órdenes, describe lo que ves o da información (\"Los bloques pueden romperse si los pisamos\"). Usa la estrategia de \"Una sola palabra\" (\"¡La toalla!\") para evitar sermones.",
+                quote: "Describir el problema brinda la oportunidad de decirse a sí mismos lo que deben hacer."
+            },
+            {
+                day: 3,
+                title: "La Mesa de Resoluciones",
+                chapter: "Alternativas para el castigo.",
+                challenge: "Prohibidos los castigos y amenazas. Haz una \"lluvia de ideas\" para solucionar problemas juntos. Expresa tus sentimientos con mensajes \"Yo\" y busca acuerdos mutuos sin imposición.",
+                quote: "El castigo genera odio o sumisión; la resolución conjunta crea responsabilidad."
+            },
+            {
+                day: 4,
+                title: "El Vuelo de la Autonomía",
+                chapter: "Cómo fomentar la autonomía.",
+                challenge: "Permite que el niño tome decisiones significativas (ropa, tareas, cena). No respondas preguntas inmediatamente; motívalo a pensar (\"¿Tú qué crees?\") o a buscar recursos.",
+                quote: "La autonomía es permitir al niño ser dueño de su propio cuerpo y sus propias decisiones."
+            },
+            {
+                day: 5,
+                title: "El Detective de lo Positivo",
+                chapter: "Las alabanzas.",
+                challenge: "Elimina elogios evaluativos (\"¡Qué buen niño!\"). Sé un detective del esfuerzo y elogia describiendo exactamente lo que hizo bien.",
+                quote: "La alabanza descriptiva construye una autoestima basada en hechos, no en juicios."
+            },
+            {
+                day: 6,
+                title: "Rompiendo Etiquetas",
+                chapter: "Cómo liberar a los niños de la representación de papeles.",
+                challenge: "Identifica una etiqueta negativa (\"desordenado\", \"tímido\") y crea una situación donde el niño demuestre lo contrario. Confía en su capacidad y celebra el resultado.",
+                quote: "Ayuda al niño a verse a sí mismo bajo una nueva luz."
+            },
+            {
+                day: 7,
+                title: "La Cumbre Familiar",
+                chapter: "Cómo reunir todos estos conocimientos.",
+                challenge: "Realiza una breve reunión familiar. Compartan qué les gustó de la semana y qué fue difícil. Practica todas las habilidades: validación, cooperación y alabanza.",
+                quote: "El respeto mutuo es el cimiento de una familia conectada."
+            }
+        ];
+
+        let completedDays = [false, false, false, false, false, false, false];
+        let currentActiveDay = null;
+
+        // Renderizado del Rompecabezas Vertical Físico
+        function renderPuzzle() {
+            const container = document.getElementById('puzzle-container');
+            container.innerHTML = '';
+
+            // Posiciones horizontales de las pestañas (knobs) del rompecabezas para que parezcan entrelazadas
+            const knobPositions = ['30%', '70%', '40%', '60%', '30%', '70%', '50%'];
+
+            challengeData.forEach((day, index) => {
+                const isCompleted = completedDays[index];
+                const isLast = index === challengeData.length - 1;
+                
+                // Determinar paleta de colores de la pieza
+                let bgColor = 'bg-grisClaro';
+                let borderColor = 'border-grisBorde';
+                let textColor = 'text-textoOscuro';
+                let iconHTML = '';
+
+                if (isCompleted) {
+                    // Predomina el celeste para TODAS las piezas completadas
+                    bgColor = 'bg-celeste';
+                    borderColor = 'border-celesteBorder';
+                    textColor = 'text-white';
+                    
+                    iconHTML = `
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-white/60 bg-white/30 shrink-0">
+                            <svg class="w-5 h-5 ${textColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    `;
+                } else {
+                    iconHTML = `
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-grisOscuro/40 bg-white shrink-0">
+                            <svg class="w-4 h-4 text-grisOscuro" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
+                        </div>
+                    `;
+                }
+
+                // Cálculo de márgenes y z-index para el encastre perfecto
+                // Z-index controlado para evitar superponerse al Header (z-40) y Fondo Oscuro (z-60)
+                const zIndex = 20 - index;
+                // Margen negativo para que la pestaña de la pieza superior entre en el cuerpo de la inferior
+                const marginTop = index === 0 ? 'mt-0' : '-mt-3';
+                const knobLeft = knobPositions[index];
+
+                // Pestaña (Knob) que sobresale hacia abajo
+                let knobHTML = '';
+                if (!isLast) {
+                    knobHTML = `
+                        <!-- Círculo que forma la pestaña del rompecabezas -->
+                        <div class="absolute -bottom-[24px] w-12 h-12 rounded-full border-4 ${borderColor} ${bgColor} z-10"
+                             style="left: ${knobLeft}; transform: translateX(-50%); clip-path: inset(45% -10% -10% -10%);">
+                        </div>
+                        <!-- Parche interno para ocultar la línea del borde del contenedor padre y hacer la fusión fluida -->
+                        <div class="absolute bottom-0 w-8 h-2 ${bgColor} z-20"
+                             style="left: ${knobLeft}; transform: translateX(-50%);">
+                        </div>
+                    `;
+                }
+
+                // Construcción de la Pieza HTML
+                const pieceHTML = `
+                    <div onclick="openDayModal(${index})" 
+                         class="relative w-full h-[125px] flex items-center px-4 rounded-[28px] border-4 ${borderColor} ${bgColor} ${textColor} transition-transform active:scale-95 mx-auto ${marginTop}" 
+                         style="z-index: ${zIndex};">
+                         
+                         <!-- Contenedor del contenido (elevado en Z para no ser tapado por el parche del knob) -->
+                         <div class="flex-1 flex items-center gap-4 relative z-30 w-full">
+                             <!-- Número del Día -->
+                             <div class="w-14 h-14 shrink-0 rounded-2xl flex flex-col items-center justify-center bg-white/30 border-2 border-white/40 shadow-sm">
+                                 <span class="text-[10px] font-black uppercase tracking-widest opacity-90 leading-none mb-1">Día</span>
+                                 <span class="text-2xl font-black leading-none">${day.day}</span>
+                             </div>
+                             
+                             <!-- Título -->
+                             <div class="flex-1 pr-1 overflow-hidden">
+                                 <h3 class="font-black text-[15px] leading-tight mb-1 truncate">${day.title}</h3>
+                                 <p class="text-[12px] opacity-90 font-bold flex items-center gap-1">
+                                    ${isCompleted ? 'Logrado 🎉' : 'Toca para descubrir 👆'}
+                                 </p>
+                             </div>
+                             
+                             <!-- Icono -->
+                             ${iconHTML}
+                         </div>
+
+                         <!-- Pestaña del Rompecabezas -->
+                         ${knobHTML}
+                    </div>
+                `;
+                
+                container.innerHTML += pieceHTML;
+            });
+        }
+
+        function updateProgress() {
+            const completedCount = completedDays.filter(Boolean).length;
+            const percentage = Math.round((completedCount / challengeData.length) * 100);
+            
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            
+            const progressText = document.getElementById('progress-text');
+            progressText.innerText = `${percentage}%`;
+            
+            if (percentage > 0) {
+                progressText.classList.remove('text-grisOscuro', 'border-grisBorde');
+                progressText.classList.add('text-celesteBorder', 'border-celesteBorder');
+            } else {
+                progressText.classList.add('text-grisOscuro', 'border-grisBorde');
+                progressText.classList.remove('text-celesteBorder', 'border-celesteBorder');
+            }
+        }
+
+        function openDayModal(index) {
+            currentActiveDay = index;
+            const dayInfo = challengeData[index];
+            const isCompleted = completedDays[index];
+
+            // Rellenar contenido
+            document.getElementById('modal-day-badge').innerText = `Día ${dayInfo.day}`;
+            document.getElementById('modal-title').innerText = dayInfo.title;
+            document.getElementById('modal-chapter-text').innerText = dayInfo.chapter;
+            document.getElementById('modal-challenge').innerText = dayInfo.challenge;
+            document.getElementById('modal-quote').innerText = `"${dayInfo.quote}"`;
+
+            // Configurar Video
+            const videoWrapper = document.getElementById('modal-video-wrapper');
+            if (dayInfo.videoUrl) {
+                // Aseguramos que el link use el formato '/view' para que se abra perfectamente a pantalla completa
+                const watchUrl = dayInfo.videoUrl.includes('drive.google.com') 
+                    ? dayInfo.videoUrl.replace('/preview', '/view').replace('/view?usp=sharing', '/view') + '?usp=sharing'
+                    : dayInfo.videoUrl;
+
+                // Renderizamos un "Placeholder" interactivo en lugar del iframe problemático
+                videoWrapper.innerHTML = `
+                    <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="block w-[240px] aspect-[9/16] bg-grisClaro rounded-3xl overflow-hidden shadow-lg border-4 border-celesteBorder relative group active:scale-95 transition-transform flex flex-col items-center justify-center text-decoration-none">
+                        
+                        <!-- Fondo decorativo del Placeholder -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-celeste/60 to-celeste/20 z-0"></div>
+                        <svg class="absolute bottom-0 left-0 w-full h-1/2 text-celeste/30" fill="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 100,0 100,100"/></svg>
+                        
+                        <!-- Contenido central (Play Button) -->
+                        <div class="relative z-10 flex flex-col items-center justify-center p-4 w-full h-full bg-textoOscuro/30 backdrop-blur-[2px]">
+                            <!-- Botón Play -->
+                            <div class="w-20 h-20 bg-celeste border-4 border-white text-white rounded-full flex items-center justify-center shadow-xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-10 h-10 ml-2" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                            </div>
+                            
+                            <!-- Textos de llamada a la acción -->
+                            <h4 class="text-white font-black text-xl text-center leading-tight drop-shadow-md mb-3">Ver Video<br>del Reto</h4>
+                            <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border-2 border-grisBorde">
+                                <span class="text-textoOscuro text-[12px] font-black uppercase tracking-widest">Toca para abrir</span>
+                                <svg class="w-4 h-4 text-celesteBorder" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            } else {
+                // Si no hay video, renderizar el placeholder original
+                videoWrapper.innerHTML = `
+                    <div class="w-[240px] aspect-[9/16] bg-grisMedio rounded-3xl flex flex-col items-center justify-center border-4 border-dashed border-grisOscuro relative overflow-hidden group shadow-inner">
+                        <div class="w-16 h-16 bg-celeste border-4 border-celesteBorder text-white rounded-full flex items-center justify-center shadow-lg mb-4">
+                            <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
+                        </div>
+                        <span class="text-textoOscuro font-black text-base text-center">Espacio para Video</span>
+                        <span class="text-xs font-bold text-grisOscuro mt-2 bg-white px-3 py-1.5 rounded-lg border-2 border-grisBorde">Próximamente</span>
+                    </div>
+                `;
+            }
+
+            // Configurar botón "Completar"
+            const btn = document.getElementById('btn-complete');
+            if (isCompleted) {
+                btn.innerHTML = `
+                    <div class="w-7 h-7 bg-celeste rounded-full flex items-center justify-center border-2 border-celeste">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    Reto Completado
+                `;
+                btn.className = "w-full py-4 rounded-2xl font-black text-xl transition-all duration-300 flex items-center justify-center gap-3 transform active:scale-95 bg-white text-celesteBorder border-4 border-celesteBorder shadow-[0_4px_0_#0284c7]";
+            } else {
+                btn.innerHTML = `
+                    <div class="w-6 h-6 border-4 border-white rounded-md flex items-center justify-center bg-transparent"></div>
+                    Marcar como Logrado
+                `;
+                btn.className = "w-full py-4 rounded-2xl font-black text-xl transition-all duration-300 flex items-center justify-center gap-3 transform active:scale-95 bg-celeste text-white border-4 border-celesteBorder shadow-[0_4px_0_#0284c7] hover:brightness-105";
+            }
+
+            // Mostrar Modal
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modal-backdrop').classList.remove('opacity-0');
+                const modal = document.getElementById('day-modal');
+                modal.classList.remove('modal-leave');
+                modal.classList.add('modal-enter');
+            }, 10);
+        }
+
+        function toggleCurrentDay() {
+            if (currentActiveDay !== null) {
+                completedDays[currentActiveDay] = !completedDays[currentActiveDay];
+                
+                // Actualizar UI
+                renderPuzzle();
+                updateProgress();
+                
+                if (completedDays[currentActiveDay]) {
+                    // Refrescar el botón con animación
+                    openDayModal(currentActiveDay); 
+                    
+                    // Añadir una pequeña animación al contenedor del dashboard
+                    const container = document.getElementById('puzzle-container');
+                    container.classList.remove('animate-bounce-in');
+                    void container.offsetWidth; // trigger reflow
+                    container.classList.add('animate-bounce-in');
+
+                    // Cerrar modal automáticamente después de marcar como logrado
+                    setTimeout(() => {
+                        closeAllModals();
+                    }, 800);
+                } else {
+                    openDayModal(currentActiveDay);
+                }
+            }
+        }
+
+        function openReferences() {
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.getElementById('refs-modal').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('modal-backdrop').classList.remove('opacity-0');
+                document.getElementById('refs-modal').classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeAllModals() {
+            const dayModal = document.getElementById('day-modal');
+            dayModal.classList.remove('modal-enter');
+            dayModal.classList.add('modal-leave');
+
+            document.getElementById('modal-backdrop').classList.add('opacity-0');
+            document.getElementById('refs-modal').classList.add('opacity-0');
+            
+            setTimeout(() => {
+                document.getElementById('modal-backdrop').classList.add('hidden');
+                document.getElementById('refs-modal').classList.add('hidden');
+                currentActiveDay = null;
+            }, 300);
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            renderPuzzle();
+            updateProgress();
+        });
+
+        /* =========================================
+           BLINDAJE ANTICOPIA Y ANTIPLAGIO BÁSICO
+           ========================================= */
+        
+        // 1. Deshabilitar el clic derecho (Menú contextual)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // 2. Deshabilitar atajos de teclado para ver código o inspeccionar
+        document.addEventListener('keydown', (e) => {
+            // Prevenir F12 (Herramientas de desarrollador)
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+Shift+I / Cmd+Option+I (Herramientas de desarrollo)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i')) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+Shift+J / Cmd+Option+J (Consola)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'J' || e.key === 'j')) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+Shift+C / Cmd+Option+C (Inspector)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+U / Cmd+U (Ver código fuente)
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u')) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+S / Cmd+S (Guardar página)
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'S' || e.key === 's')) {
+                e.preventDefault();
+            }
+            // Prevenir Ctrl+P / Cmd+P (Imprimir)
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'P' || e.key === 'p')) {
+                e.preventDefault();
+            }
+        });
+
+        // 3. Evitar arrastrar elementos (imágenes, textos)
+        document.addEventListener('dragstart', event => event.preventDefault());
+
+    </script>
+</body>
+</html>

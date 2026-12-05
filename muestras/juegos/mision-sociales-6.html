@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misión Sociales 6.º grado</title>
+  <!-- Hoja de estilos de Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    /* Estilos básicos para la aplicación */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 2em;
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: #2d2d2d;
+    }
+
+    p {
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .menu {
+      margin: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .menu button {
+      padding: 10px 15px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .menu button:hover {
+      background: #45a049;
+    }
+
+    .quiz {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .answers button {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .answers button:hover {
+      background: #1976d2;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    #map {
+      height: 400px;
+      margin-top: 20px;
+      display: none;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .score-board {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Misión Sociales 6.º grado</div>
+    <p>
+      Selecciona un tema para comenzar el juego y responde las preguntas.
+      ¡Gana puntos y aprende!
+    </p>
+    <div id="score" class="score-board"></div>
+    <div class="menu">
+      <button onclick="startQuiz('efemerides')">Efemérides</button>
+      <button onclick="startQuiz('constitucion')">Constituciones</button>
+      <button onclick="startQuiz('meridianos')">Meridianos y Ecuador</button>
+      <button onclick="startQuiz('continentes')">Continentes y Océanos</button>
+      <button onclick="startQuiz('tropicos')">Círculos y Trópicos</button>
+      <button onclick="showMap()">Mapa interactivo</button>
+    </div>
+    <div id="quiz" class="quiz"></div>
+    <div id="result"></div>
+    <div id="map"></div>
+  </div>
+  <!-- Biblioteca Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /*
+     * Datos para las diferentes categorías de preguntas. Cada entrada
+     * incluye una pregunta, las posibles respuestas, la opción correcta
+     * (índice) y una breve explicación que se mostrará al final.
+     */
+    const quizzes = {
+      efemerides: [
+        {
+          question: "¿Qué se conmemora el 24 de marzo en Argentina?",
+          answers: [
+            "Día de la Independencia",
+            "Día del Trabajador",
+            "Día de la Memoria por la Verdad y la Justicia"
+          ],
+          correct: 2,
+          explanation:
+            "El 24 de marzo se recuerda el golpe de Estado de 1976 y se homenajea a las víctimas de la dictadura."
+        },
+        {
+          question: "¿Qué se conmemora el 2 de abril en Argentina?",
+          answers: [
+            "Día del Maestro",
+            "Día del Veterano y los Caídos en la Guerra de Malvinas",
+            "Día del Amigo"
+          ],
+          correct: 1,
+          explanation:
+            "El 2 de abril se recuerda el inicio de la Guerra de Malvinas en 1982 y se homenajea a los veteranos y caídos."
+        }
+      ],
+      constitucion: [
+        {
+          question: "¿En qué año se sancionó la primera Constitución Nacional Argentina?",
+          answers: ["1810", "1853", "1916"],
+          correct: 1,
+          explanation:
+            "La Constitución Nacional se sancionó en 1853 y organizó el Estado argentino."
+        },
+        {
+          question: "¿Qué reforma importante se realizó en la Constitución Nacional en 1994?",
+          answers: [
+            "La reelección presidencial inmediata",
+            "La incorporación de la Cámara de Senadores",
+            "La adopción del sistema unitario"
+          ],
+          correct: 0,
+          explanation:
+            "La reforma de 1994 permitió, entre otras cosas, la reelección presidencial por un período consecutivo."
+        },
+        {
+          question: "¿En qué se diferencia la Constitución Nacional de las Constituciones Provinciales?",
+          answers: [
+            "La Nacional organiza el gobierno de toda la nación y las Provinciales organizan cada provincia",
+            "No hay ninguna diferencia",
+            "Las provinciales tienen autoridad sobre la nacional"
+          ],
+          correct: 0,
+          explanation:
+            "La Constitución Nacional establece la organización general del país mientras que cada provincia tiene su propia constitución para asuntos internos."
+        }
+      ],
+      meridianos: [
+        {
+          question: "¿Qué línea imaginaria divide la Tierra en hemisferio norte y sur?",
+          answers: [
+            "El Meridiano de Greenwich",
+            "El Ecuador",
+            "El Trópico de Cáncer"
+          ],
+          correct: 1,
+          explanation:
+            "El Ecuador es la línea imaginaria que divide la Tierra en dos hemisferios: norte y sur."
+        },
+        {
+          question: "¿Qué meridiano se considera el meridiano 0°?",
+          answers: [
+            "Meridiano de Greenwich",
+            "Meridiano de París",
+            "Meridiano de Tokio"
+          ],
+          correct: 0,
+          explanation:
+            "El meridiano 0° es el de Greenwich, que sirve de referencia para la longitud."
+        }
+      ],
+      continentes: [
+        {
+          question: "¿Cuántos continentes se reconocen tradicionalmente?",
+          answers: ["5", "6", "7"],
+          correct: 2,
+          explanation:
+            "En muchas regiones del mundo se reconocen siete continentes: África, América, Asia, Europa, Oceanía, Antártida y a veces se considera América del Norte y del Sur como uno."
+        },
+        {
+          question: "¿Cuál es el océano más grande de la Tierra?",
+          answers: ["Océano Atlántico", "Océano Pacífico", "Océano Índico"],
+          correct: 1,
+          explanation: "El océano Pacífico es el más extenso de la Tierra."
+        }
+      ],
+      tropicos: [
+        {
+          question: "¿A qué latitud aproximadamente se encuentra el Trópico de Cáncer?",
+          answers: ["0°", "23,5° Norte", "66,5° Norte"],
+          correct: 1,
+          explanation: "El Trópico de Cáncer se sitúa a unos 23,5° de latitud norte."
+        },
+        {
+          question:
+            "¿Qué círculo imaginario delimita la región polar en el hemisferio sur?",
+          answers: [
+            "Círculo Polar Ártico",
+            "Círculo Polar Antártico",
+            "Trópico de Capricornio"
+          ],
+          correct: 1,
+          explanation:
+            "El Círculo Polar Antártico marca el límite de la región polar en el hemisferio sur."
+        }
+      ]
+    };
+
+    // Variables para el estado del juego
+    let currentQuiz = null;
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    /**
+     * Inicia el cuestionario para un tema determinado.
+     * @param {string} topic El nombre del tema seleccionado.
+     */
+    function startQuiz(topic) {
+      currentQuiz = quizzes[topic];
+      currentQuestionIndex = 0;
+      score = 0;
+      document.getElementById("score").textContent = "";
+      document.getElementById("result").textContent = "";
+      // Ocultar el mapa si se estaba mostrando
+      document.getElementById("map").style.display = "none";
+      displayQuestion();
+    }
+
+    /**
+     * Muestra la pregunta actual y las opciones de respuesta.
+     */
+    function displayQuestion() {
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = "";
+      if (!currentQuiz || currentQuestionIndex >= currentQuiz.length) {
+        // Final del juego
+        quizDiv.style.display = "none";
+        document.getElementById("result").textContent =
+          "¡Fin del juego! Obtuviste " +
+          score +
+          " puntos de " +
+          (currentQuiz ? currentQuiz.length : 0) +
+          ".";
+        document.getElementById("score").textContent = "";
+        return;
+      }
+      const q = currentQuiz[currentQuestionIndex];
+      const questionEl = document.createElement("div");
+      questionEl.className = "question";
+      questionEl.textContent = q.question;
+      quizDiv.appendChild(questionEl);
+
+      const answersDiv = document.createElement("div");
+      answersDiv.className = "answers";
+      q.answers.forEach((ans, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = ans;
+        btn.onclick = function () {
+          checkAnswer(idx);
+        };
+        answersDiv.appendChild(btn);
+      });
+      quizDiv.appendChild(answersDiv);
+      quizDiv.style.display = "block";
+      document.getElementById("score").textContent =
+        "Pregunta " +
+        (currentQuestionIndex + 1) +
+        " de " +
+        currentQuiz.length +
+        ". Puntos: " +
+        score;
+    }
+
+    /**
+     * Verifica la respuesta seleccionada por el usuario.
+     * @param {number} idx Índice de la respuesta seleccionada.
+     */
+    function checkAnswer(idx) {
+      const q = currentQuiz[currentQuestionIndex];
+      if (idx === q.correct) {
+        alert("¡Correcto!\n" + q.explanation);
+        score++;
+      } else {
+        alert("Incorrecto.\n" + q.explanation);
+      }
+      currentQuestionIndex++;
+      displayQuestion();
+    }
+
+    // Variables para inicializar el mapa solo una vez
+    let mapInitialized = false;
+
+    /**
+     * Muestra el mapa interactivo. Si aún no se ha inicializado, lo crea.
+     */
+    function showMap() {
+      // Ocultar cualquier cuestionario en curso
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").textContent = "";
+      document.getElementById("score").textContent = "";
+      const mapDiv = document.getElementById("map");
+      mapDiv.style.display = "block";
+      if (!mapInitialized) {
+        initMap();
+        mapInitialized = true;
+      }
+    }
+
+    /**
+     * Inicializa el mapa interactivo con Leaflet, dibuja líneas de referencia
+     * como el Ecuador, meridianos, trópicos y círculos polares, y coloca
+     * marcadores para continentes y océanos.
+     */
+    function initMap() {
+      const map = L.map("map").setView([0, 0], 2);
+
+      // Capa de mosaicos de OpenStreetMap
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org">OpenStreetMap</a> contributors',
+      }).addTo(map);
+
+      // Ecuador (0°)
+      L.polyline(
+        [
+          [0, -180],
+          [0, 180],
+        ],
+        { color: "red", weight: 2 }
+      )
+        .addTo(map)
+        .bindPopup("Ecuador (0°)");
+
+      // Meridiano de Greenwich (0°)
+      L.polyline(
+        [
+          [-90, 0],
+          [90, 0],
+        ],
+        { color: "blue", weight: 2 }
+      )
+        .addTo(map)
+        .bindPopup("Meridiano de Greenwich (0°)");
+
+      // Trópico de Cáncer (23,5° N)
+      L.polyline(
+        [
+          [23.5, -180],
+          [23.5, 180],
+        ],
+        { color: "green", weight: 2, dashArray: "5,5" }
+      )
+        .addTo(map)
+        .bindPopup("Trópico de Cáncer (23,5° N)");
+
+      // Trópico de Capricornio (23,5° S)
+      L.polyline(
+        [
+          [-23.5, -180],
+          [-23.5, 180],
+        ],
+        { color: "green", weight: 2, dashArray: "5,5" }
+      )
+        .addTo(map)
+        .bindPopup("Trópico de Capricornio (23,5° S)");
+
+      // Círculo Polar Ártico (66,5° N)
+      L.polyline(
+        [
+          [66.5, -180],
+          [66.5, 180],
+        ],
+        { color: "purple", weight: 2, dashArray: "2,6" }
+      )
+        .addTo(map)
+        .bindPopup("Círculo Polar Ártico (66,5° N)");
+
+      // Círculo Polar Antártico (66,5° S)
+      L.polyline(
+        [
+          [-66.5, -180],
+          [-66.5, 180],
+        ],
+        { color: "purple", weight: 2, dashArray: "2,6" }
+      )
+        .addTo(map)
+        .bindPopup("Círculo Polar Antártico (66,5° S)");
+
+      // Marcadores para continentes
+      const continents = [
+        { name: "América del Norte", coords: [50, -100] },
+        { name: "América del Sur", coords: [-15, -60] },
+        { name: "Europa", coords: [55, 15] },
+        { name: "África", coords: [0, 20] },
+        { name: "Asia", coords: [40, 90] },
+        { name: "Oceanía", coords: [-25, 135] },
+        { name: "Antártida", coords: [-80, 0] },
+      ];
+      continents.forEach((c) => {
+        L.marker(c.coords).addTo(map).bindPopup(c.name);
+      });
+
+      // Marcadores para océanos
+      const oceans = [
+        { name: "Océano Pacífico", coords: [0, -140] },
+        { name: "Océano Atlántico", coords: [0, -20] },
+        { name: "Océano Índico", coords: [-20, 80] },
+        { name: "Océano Ártico", coords: [75, 0] },
+        { name: "Océano Antártico", coords: [-65, 0] },
+      ];
+      oceans.forEach((o) => {
+        L.marker(o.coords, {
+          icon: L.icon({
+            iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+            shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+          }),
+        })
+          .addTo(map)
+          .bindPopup(o.name);
+      });
+
+      // Evento al hacer clic en el mapa muestra la latitud y longitud
+      map.on("click", function (e) {
+        alert(
+          "Coordenadas:\nLatitud: " +
+            e.latlng.lat.toFixed(2) +
+            "°, Longitud: " +
+            e.latlng.lng.toFixed(2) +
+            "°"
+        );
+      });
+    }
+  </script>
+</body>
+</html>

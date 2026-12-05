@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación - Tecnicatura Velas Artesanales</title>
+
+    <!-- Librería para generación de PDF en el navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            /* Paleta de colores oficial E-Partner Class */
+            --color-verde-lima: #7BB11D;
+            --color-amarillo-dorado: #F0A100;
+            --color-azul-turquesa: #26A3C8;
+            --color-fucsia-acento: #E10078;
+            --color-purpura-class: #5C2066;
+            
+            /* Colores de apoyo y variables de estructura */
+            --color-bg-light: #F0F7FC;
+            --color-card-bg: #FFFFFF;
+            --color-text-dark: #333333;
+            --color-text-muted: #666666;
+            --border-radius: 16px;
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f7fc 0%, #e8f4f8 50%, #f5f0fa 100%);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           BARRA DE NAVEGACIÓN SUPERIOR
+        ============================================ */
+        .ep-nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--color-verde-lima) 0%, var(--color-azul-turquesa) 35%, var(--color-amarillo-dorado) 65%, var(--color-fucsia-acento) 100%);
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+            max-width: 920px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ep-nav-btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--color-purpura-class);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .ep-nav-btn-back:hover {
+            background: #f8f8f8;
+            transform: translateY(-1px);
+            color: var(--color-fucsia-acento);
+        }
+
+        .ep-nav-title {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .ep-nav-tag {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           CONTENEDOR PRINCIPAL DASHBOARD
+        ============================================ */
+        .velas-dashboard {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(225, 0, 120, 0.15);
+        }
+
+        /* ============================================
+           ENCABEZADO PRINCIPAL
+        ============================================ */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--color-fucsia-acento);
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .badge-academic {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--color-fucsia-acento);
+            padding: 5px 14px;
+            border-radius: 4px;
+            display: inline-block;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle-brand {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-purpura-class);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--color-purpura-class);
+            text-transform: uppercase;
+        }
+
+        .sub-title-emotional {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-azul-turquesa);
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-box {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #ffffff 0%, #fdf5f9 100%);
+            border: 2px solid var(--color-fucsia-acento);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(225, 0, 120, 0.2);
+            color: var(--color-fucsia-acento);
+        }
+
+        /* ============================================
+           SECCIÓN DE EVALUACIÓN
+        ============================================ */
+        .evaluacion-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fcf7ff 100%);
+            border: 2px solid var(--color-fucsia-acento);
+            border-top: 6px solid var(--color-fucsia-acento);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 18px rgba(225, 0, 120, 0.12);
+            position: relative;
+        }
+
+        .evaluacion-tag {
+            background: rgba(225, 0, 120, 0.12);
+            color: var(--color-fucsia-acento);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .evaluacion-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--color-purpura-class);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .evaluacion-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            margin-bottom: 25px;
+            border-bottom: 1px dashed rgba(92, 32, 102, 0.2);
+            padding-bottom: 15px;
+        }
+
+        /* Campos de Entrada de Datos del Estudiante */
+        .student-info-box {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(123, 177, 29, 0.3);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .student-input-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-purpura-class);
+        }
+
+        .student-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .student-input:focus {
+            border-color: var(--color-verde-lima);
+        }
+
+        /* Lista de Preguntas */
+        .pregunta-item {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(38, 163, 200, 0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .pregunta-item:hover {
+            border-color: var(--color-azul-turquesa);
+            transform: translateY(-2px);
+        }
+
+        .pregunta-texto {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--color-purpura-class);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .pregunta-num {
+            color: var(--color-fucsia-acento);
+        }
+
+        /* Sistema de Estrellas */
+        .stars-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .star {
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            fill: #e0e0e0;
+            transition: all 0.2s ease;
+        }
+
+        .star:hover, .star.active {
+            fill: var(--color-amarillo-dorado);
+            transform: scale(1.1);
+        }
+
+        /* Comentarios Opcionales */
+        .comentario-box {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 70px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .comentario-box:focus {
+            border-color: var(--color-azul-turquesa);
+        }
+
+        /* Botón de Generación y Descarga PDF */
+        .btn-enviar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 360px;
+            margin: 25px auto 0;
+            background: linear-gradient(90deg, var(--color-fucsia-acento) 0%, var(--color-purpura-class) 100%);
+            color: white;
+            border: none;
+            padding: 15px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(225, 0, 120, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 0, 120, 0.4);
+        }
+
+        .btn-enviar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-pdf-style {
+            background: linear-gradient(90deg, var(--color-azul-turquesa) 0%, var(--color-purpura-class) 100%);
+            box-shadow: 0 4px 15px rgba(38, 163, 200, 0.3);
+        }
+
+        /* ============================================
+           MENSAJE DE AGRADECIMIENTO Y DESCARGA
+        ============================================ */
+        .mensaje-agradecimiento-card {
+            display: none;
+            background: #ffffff;
+            padding: 35px 24px;
+            border-radius: 14px;
+            border: 2px dashed rgba(225, 0, 120, 0.4);
+            font-size: 15px;
+            color: var(--color-text-dark);
+            line-height: 1.7;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(92, 32, 102, 0.08);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mensaje-agradecimiento-card h3 {
+            font-size: 22px;
+            color: var(--color-purpura-class);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .mensaje-destacado {
+            background: rgba(240, 161, 0, 0.08);
+            border-left: 4px solid var(--color-amarillo-dorado);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--color-purpura-class);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        /* ============================================
+           PLANTILLA DE IMPRESIÓN PDF OPTIMIZADA
+        ============================================ */
+        #pdf-template {
+            display: none;
+            background: #ffffff;
+            padding: 25px 30px;
+            color: #333333;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 720px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .pdf-header {
+            border-bottom: 3px solid #E10078;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            page-break-inside: avoid;
+        }
+
+        .pdf-brand-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #5C2066;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .pdf-brand-sub {
+            font-size: 11px;
+            color: #26A3C8;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .pdf-badge {
+            font-size: 10px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #E10078;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pdf-meta {
+            background: #F0F7FC;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border-left: 4px solid #7BB11D;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            page-break-inside: avoid;
+        }
+
+        .pdf-meta p {
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.3;
+        }
+
+        .pdf-section-title {
+            font-size: 13px;
+            color: #5C2066;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: 800;
+            border-bottom: 2px solid #F0A100;
+            padding-bottom: 4px;
+            page-break-inside: avoid;
+        }
+
+        .pdf-question-row {
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e0e0e0;
+            page-break-inside: avoid; /* Previene cortes verticales de preguntas */
+        }
+
+        .pdf-question-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #5C2066;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .pdf-stars-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #F0A100;
+            font-weight: bold;
+        }
+
+        .pdf-score-num {
+            font-size: 11px;
+            color: #555555;
+            background: #fff8e6;
+            padding: 1px 7px;
+            border-radius: 8px;
+            border: 1px solid #F0A100;
+            font-weight: bold;
+        }
+
+        .pdf-comment-box {
+            background: #fcf7ff;
+            border: 1px solid rgba(225, 0, 120, 0.25);
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 14px;
+            font-size: 11px;
+            color: #333333;
+            page-break-inside: avoid; /* Evita que el comentario se corte */
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .pdf-footer {
+            margin-top: 20px;
+            border-top: 2px solid #E10078;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            color: #666666;
+            line-height: 1.4;
+            page-break-inside: avoid;
+        }
+
+        /* ============================================
+           PIE DE PÁGINA DASHBOARD
+        ============================================ */
+        .footer-dashboard {
+            border-top: 2px solid var(--color-verde-lima);
+            padding-top: 18px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .footer-subtitle {
+            font-size: 12px;
+            color: var(--color-purpura-class);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .footer-author {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+        
+        .footer-author span {
+            color: var(--color-azul-turquesa);
+            font-weight: 700;
+        }
+
+        /* Mensajes de error */
+        .error-msg {
+            color: var(--color-fucsia-acento);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .dashboard-header { flex-direction: column; text-align: center; }
+            .ep-nav-title { display: none; }
+            .logo-box { margin: 0 auto; }
+            .btn-enviar { width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="ep-nav-bar">
+        <button class="ep-nav-btn-back" onclick="location.reload()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Volver
+        </button>
+        <div class="ep-nav-title">Tecnicatura Velas Artesanales</div>
+        <div class="ep-nav-tag">E-Partner Class</div>
+    </nav>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <main class="velas-dashboard">
+        
+        <!-- ENCABEZADO -->
+        <header class="dashboard-header">
+            <div class="header-info">
+                <span class="badge-academic">Evaluación de Proceso</span>
+                <div class="subtitle-brand">E-Partner Class</div>
+                <h1 class="main-title">Tu voz ilumina</h1>
+                <div class="sub-title-emotional">Crear con las manos · Conectar con las emociones</div>
+            </div>
+            <div class="logo-box">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v6"></path>
+                    <path d="M12 18v4"></path>
+                    <path d="M4.93 10.93l2.83 2.83"></path>
+                    <path d="M16.24 16.24l2.83 2.83"></path>
+                    <path d="M2 18h4"></path>
+                    <path d="M18 18h4"></path>
+                    <path d="M8 22h8c1.1 0 2-.9 2-2v-4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v4c0 1.1.9 2 2 2z"></path>
+                    <path d="M12 8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+                </svg>
+            </div>
+        </header>
+
+        <!-- ZONA DE FORMULARIO -->
+        <div id="evaluacion-container" class="evaluacion-card">
+            <div class="evaluacion-tag">Feedback Consciente</div>
+            <h2 class="evaluacion-title">Reflexión sobre tu aprendizaje</h2>
+            <p class="evaluacion-sub">Cada módulo fue un viaje de técnica y autoconocimiento. Nos encantaría saber cómo fue tu experiencia para seguir transformando emociones en luz.</p>
+
+            <form id="evaluacion-form">
+                
+                <!-- Datos del Estudiante -->
+                <div class="student-info-box">
+                    <label class="student-input-label" for="nombre-estudiante">Tu Nombre o Seudónimo (Opcional):</label>
+                    <input type="text" id="nombre-estudiante" class="student-input" placeholder="Ej. María López" />
+                </div>
+
+                <!-- Pregunta 1 -->
+                <div class="pregunta-item">
+                    <div class="pregunta-texto" id="q1-text"><span class="pregunta-num">1.</span> ¿Cómo evaluarías tu conexión emocional y autoconciencia durante el proceso creativo de las velas?</div>
+                    <div class="stars-container" data-question="1">
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="error-msg" id="error-q1">Por favor, selecciona una puntuación.</div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="pregunta-item">
+                    <div class="pregunta-texto" id="q2-text"><span class="pregunta-num">2.</span> ¿Qué tan claras y útiles te resultaron las técnicas aprendidas (cera de soja, moldes, gel, concreto, etc.)?</div>
+                    <div class="stars-container" data-question="2">
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="error-msg" id="error-q2">Por favor, selecciona una puntuación.</div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="pregunta-item">
+                    <div class="pregunta-texto" id="q3-text"><span class="pregunta-num">3.</span> ¿En qué medida sientes que este curso te brindó herramientas de autocuidado, calma y gestión emocional?</div>
+                    <div class="stars-container" data-question="3">
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="error-msg" id="error-q3">Por favor, selecciona una puntuación.</div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="pregunta-item">
+                    <div class="pregunta-texto" id="q4-text"><span class="pregunta-num">4.</span> ¿Cómo calificarías el acompañamiento pedagógico y la contención por parte de la formadora (María Esther)?</div>
+                    <div class="stars-container" data-question="4">
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="error-msg" id="error-q4">Por favor, selecciona una puntuación.</div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="pregunta-item">
+                    <div class="pregunta-texto" id="q5-text"><span class="pregunta-num">5.</span> ¿Qué tan preparada te sientes para aplicar este conocimiento, ya sea para regalarte bienestar o para emprender con sentido?</div>
+                    <div class="stars-container" data-question="5">
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg class="star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="error-msg" id="error-q5">Por favor, selecciona una puntuación.</div>
+                    
+                    <!-- Campo abierto opcional -->
+                    <textarea class="comentario-box" id="comentario-final" placeholder="¿Hay algo más que desees compartir sobre tu proceso? (Opcional)"></textarea>
+                </div>
+
+                <!-- ÚNICO BOTÓN: GENERAR Y DESCARGAR PDF -->
+                <button type="submit" id="btn-submit-pdf" class="btn-enviar">
+                    📄 Descargar mi Evaluación en PDF
+                </button>
+            </form>
+        </div>
+
+        <!-- MENSAJE DE ÉXITO Y REDESCARGA -->
+        <div id="mensaje-exito" class="mensaje-agradecimiento-card">
+            <h3>¡Gracias por compartir tu luz! ✨</h3>
+            <p>Tu comprobante en PDF se ha generado correctamente. Si la descarga no inició automáticamente, haz clic en el botón de abajo.</p>
+            
+            <div class="mensaje-destacado">
+                "Cada vela que creaste lleva consigo tu dedicación, tu historia y tu propósito. ¡Sigue iluminando el mundo con tu talento único!"
+            </div>
+
+            <div class="action-buttons-group">
+                <button type="button" id="btn-re-download" class="btn-enviar btn-pdf-style">
+                    📄 Descargar PDF nuevamente
+                </button>
+
+                <button type="button" class="btn-enviar" style="background: var(--color-azul-turquesa);" onclick="location.reload()">
+                    Realizar otra evaluación
+                </button>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer-dashboard">
+            <div class="footer-subtitle">Tecnicatura Velas Artesanales</div>
+            <div class="footer-author">Formación guiada por <span>María Esther Espinoza Juárez</span> | Experta en Inteligencia Emocional</div>
+        </footer>
+
+    </main>
+
+    <!-- PLANTILLA DE COMPROBANTE PDF COMPLETO Y ESTRUCTURADO -->
+    <div id="pdf-template">
+        <div class="pdf-header">
+            <div>
+                <div class="pdf-brand-title">E-Partner Class</div>
+                <div class="pdf-brand-sub">Tecnicatura Velas Artesanales con Inteligencia Emocional</div>
+            </div>
+            <div class="pdf-badge">
+                Comprobante Oficial
+            </div>
+        </div>
+
+        <div class="pdf-meta">
+            <p><strong>Estudiante:</strong> <span id="pdf-estudiante">Anónimo</span></p>
+            <p><strong>Fecha y Hora de Evaluación:</strong> <span id="pdf-fecha">-</span></p>
+            <p><strong>Formadora Responsable:</strong> María Esther Espinoza Juárez (Experta en Inteligencia Emocional)</p>
+        </div>
+
+        <div class="pdf-section-title">Resultados de la Evaluación de Proceso:</div>
+
+        <div class="pdf-question-row">
+            <div class="pdf-question-title">1. ¿Cómo evaluarías tu conexión emocional y autoconciencia durante el proceso creativo de las velas?</div>
+            <div class="pdf-stars-score">
+                <span id="pdf-stars-q1">⭐⭐⭐⭐⭐</span>
+                <span class="pdf-score-num" id="pdf-num-q1">5 / 5</span>
+            </div>
+        </div>
+
+        <div class="pdf-question-row">
+            <div class="pdf-question-title">2. ¿Qué tan claras y útiles te resultaron las técnicas aprendidas (cera de soja, moldes, gel, concreto, etc.)?</div>
+            <div class="pdf-stars-score">
+                <span id="pdf-stars-q2">⭐⭐⭐⭐⭐</span>
+                <span class="pdf-score-num" id="pdf-num-q2">5 / 5</span>
+            </div>
+        </div>
+
+        <div class="pdf-question-row">
+            <div class="pdf-question-title">3. ¿En qué medida sientes que este curso te brindó herramientas de autocuidado, calma y gestión emocional?</div>
+            <div class="pdf-stars-score">
+                <span id="pdf-stars-q3">⭐⭐⭐⭐⭐</span>
+                <span class="pdf-score-num" id="pdf-num-q3">5 / 5</span>
+            </div>
+        </div>
+
+        <div class="pdf-question-row">
+            <div class="pdf-question-title">4. ¿Cómo calificarías el acompañamiento pedagógico y la contención por parte de la formadora (María Esther)?</div>
+            <div class="pdf-stars-score">
+                <span id="pdf-stars-q4">⭐⭐⭐⭐⭐</span>
+                <span class="pdf-score-num" id="pdf-num-q4">5 / 5</span>
+            </div>
+        </div>
+
+        <div class="pdf-question-row">
+            <div class="pdf-question-title">5. ¿Qué tan preparada te sientes para aplicar este conocimiento, ya sea para regalarte bienestar o para emprender con sentido?</div>
+            <div class="pdf-stars-score">
+                <span id="pdf-stars-q5">⭐⭐⭐⭐⭐</span>
+                <span class="pdf-score-num" id="pdf-num-q5">5 / 5</span>
+            </div>
+        </div>
+
+        <div id="pdf-comment-container" class="pdf-comment-box" style="display:none;">
+            <strong>Reflexión personal / Comentario adicional:</strong>
+            <p id="pdf-comentario-texto" style="margin-top: 5px; font-style: italic; font-size: 11px; color: #444;"></p>
+        </div>
+
+        <div class="pdf-footer">
+            "Crear con las manos · Conectar con las emociones · Encender nuevos comienzos"<br>
+            <strong>E-Partner Class · Formación Creativa con Propósito</strong>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE INTERACCIÓN Y DESCARGA DIRECTA DE PDF -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const starContainers = document.querySelectorAll('.stars-container');
+            const form = document.getElementById('evaluacion-form');
+            const btnSubmit = document.getElementById('btn-submit-pdf');
+            const btnReDownload = document.getElementById('btn-re-download');
+
+            const evaluaciones = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
+            let datosEvaluacionFinal = null;
+
+            // Manejo del sistema interactivo de estrellitas
+            starContainers.forEach(container => {
+                const stars = container.querySelectorAll('.star');
+                const questionNum = container.getAttribute('data-question');
+                
+                stars.forEach((star, index) => {
+                    star.addEventListener('mouseover', () => {
+                        resetStars(stars);
+                        highlightStars(stars, index);
+                    });
+
+                    star.addEventListener('mouseout', () => {
+                        resetStars(stars);
+                        const currentRating = evaluaciones[`q${questionNum}`];
+                        if (currentRating > 0) {
+                            highlightStars(stars, currentRating - 1);
+                        }
+                    });
+
+                    star.addEventListener('click', () => {
+                        evaluaciones[`q${questionNum}`] = index + 1;
+                        document.getElementById(`error-q${questionNum}`).style.display = 'none';
+                    });
+                });
+            });
+
+            function resetStars(starsArray) {
+                starsArray.forEach(s => s.classList.remove('active'));
+            }
+
+            function highlightStars(starsArray, index) {
+                for (let i = 0; i <= index; i++) {
+                    starsArray[i].classList.add('active');
+                }
+            }
+
+            // Función para renderizar y generar el archivo PDF completo
+            function ejecutarDescargaPDF(datos) {
+                document.getElementById('pdf-estudiante').textContent = datos.estudiante;
+                document.getElementById('pdf-fecha').textContent = datos.fechaFormatted;
+
+                // Llenar todas las 5 preguntas y sus valoraciones
+                for (let i = 1; i <= 5; i++) {
+                    const rating = datos.calificaciones[`q${i}`];
+                    document.getElementById(`pdf-stars-q${i}`).textContent = '⭐'.repeat(rating);
+                    document.getElementById(`pdf-num-q${i}`).textContent = `${rating} / 5 ⭐`;
+                }
+
+                // Llenar comentario si existe
+                if (datos.comentario) {
+                    document.getElementById('pdf-comentario-texto').textContent = `"${datos.comentario}"`;
+                    document.getElementById('pdf-comment-container').style.display = 'block';
+                } else {
+                    document.getElementById('pdf-comment-container').style.display = 'none';
+                }
+
+                const element = document.getElementById('pdf-template');
+                element.style.display = 'block'; // Mostrar temporalmente para el renderizado
+
+                const opt = {
+                    margin:       [10, 10, 10, 10], // Márgenes de 10mm parejos
+                    filename:     `Evaluacion_Velas_${datos.estudiante.replace(/\s+/g, '_')}.pdf`,
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    element.style.display = 'none'; // Ocultar al finalizar
+                }).catch(err => {
+                    console.error("Error al generar PDF:", err);
+                    element.style.display = 'none';
+                });
+            }
+
+            // Procesar formulario al enviar
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let valid = true;
+
+                // Validar que se hayan respondido las 5 preguntas
+                for (let i = 1; i <= 5; i++) {
+                    if (evaluaciones[`q${i}`] === 0) {
+                        document.getElementById(`error-q${i}`).style.display = 'block';
+                        valid = false;
+                    }
+                }
+
+                if (!valid) return;
+
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = "Generando PDF...";
+
+                const estudianteNombre = document.getElementById('nombre-estudiante').value.trim() || "Estudiante Anónimo";
+                const comentario = document.getElementById('comentario-final').value.trim();
+
+                datosEvaluacionFinal = {
+                    estudiante: estudianteNombre,
+                    calificaciones: { ...evaluaciones },
+                    comentario: comentario,
+                    fechaFormatted: new Date().toLocaleString('es-ES', {
+                        dateStyle: 'full',
+                        timeStyle: 'short'
+                    })
+                };
+
+                // Generar PDF inmediatamente
+                ejecutarDescargaPDF(datosEvaluacionFinal);
+
+                // Mostrar pantalla de confirmación
+                setTimeout(() => {
+                    document.getElementById('evaluacion-container').style.display = 'none';
+                    document.getElementById('mensaje-exito').style.display = 'block';
+                }, 1000);
+            });
+
+            // Botón para volver a descargar desde la pantalla final
+            btnReDownload.addEventListener('click', () => {
+                if (datosEvaluacionFinal) {
+                    ejecutarDescargaPDF(datosEvaluacionFinal);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

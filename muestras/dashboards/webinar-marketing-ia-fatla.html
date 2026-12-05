@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta FATLA — Framework Operativo de Marketing Digital con IA</title>
+    <style>
+        :root {
+            --bg-dark: #010121;
+            --gold: #C49849;
+            --white: #FFFFFF;
+            --beige: #EDE8DF;
+            --gray: #CED2D7;
+            --black: #000000;
+            --card-bg: rgba(255, 255, 255, 0.04);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--beige);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header-title h1 {
+            color: var(--white);
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+        }
+        .header-title p {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header-meta {
+            text-align: right;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.7rem;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+        .authors {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Navegación superior tipo Dashboard */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            border: 1px solid rgba(196, 152, 73, 0.3);
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--white);
+        }
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            font-weight: 800;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid rgba(196, 152, 73, 0.35);
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: var(--gold);
+            font-size: 1.65rem;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid var(--gold);
+            padding-left: 1rem;
+        }
+        h3 {
+            color: var(--white);
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+        }
+        p, li {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 0.85rem;
+        }
+        ul {
+            margin-left: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .card {
+            background: rgba(1, 1, 33, 0.7);
+            border: 1px solid rgba(196, 152, 73, 0.35);
+            border-radius: 8px;
+            padding: 1.2rem;
+        }
+        .card-gold {
+            background: rgba(196, 152, 73, 0.12);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 1.2rem;
+        }
+        .highlight-box {
+            background: rgba(196, 152, 73, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            text-align: left;
+            padding: 0.75rem;
+            font-weight: 800;
+        }
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(206, 210, 215, 0.2);
+            color: var(--beige);
+        }
+        tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        code {
+            background: rgba(196, 152, 73, 0.2);
+            color: var(--gold);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--gold);
+        }
+        .step-num {
+            background: var(--gold);
+            color: var(--bg-dark);
+            font-weight: 800;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+        .gate-badge {
+            background: #EDE8DF;
+            color: #010121;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-left: auto;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(206, 210, 215, 0.2);
+        }
+        .nav-btn {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 800;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background-color: var(--white);
+            transform: translateY(-2px);
+        }
+        .nav-btn:disabled {
+            background-color: var(--gray);
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .slide-counter {
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .question-prompt {
+            background: #EDE8DF;
+            color: #010121;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        .question-prompt span {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #C49849;
+            background: #010121;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            width: fit-content;
+            margin-bottom: 0.4rem;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 1.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <span class="badge">PLANETA FATLA • WEBINAR EN VIVO</span>
+            <h1>Framework Operativo de Marketing Digital Asistido por IA</h1>
+            <p>De la "Caja de Texto" a un Ecosistema Comercial Auditable y Escalable</p>
+        </div>
+        <div class="header-meta">
+            <div class="authors"><strong>Autoras:</strong> Esp. María Esther Espinoza & Dra. Dexy Azuaje</div>
+            <div class="authors">Fundación para el Aprendizaje Tecnológico Libre y Abierto</div>
+        </div>
+    </header>
+
+    <div class="nav-tabs" id="navTabs">
+        <button class="tab-btn active" onclick="goToSlide(1)">1. Cambio de Paradigma</button>
+        <button class="tab-btn" onclick="goToSlide(2)">2. Fase 0: Entorno y .MD</button>
+        <button class="tab-btn" onclick="goToSlide(3)">3. La Línea Delgada</button>
+        <button class="tab-btn" onclick="goToSlide(4)">4. Fase 1: Alineación PACIE</button>
+        <button class="tab-btn" onclick="goToSlide(5)">5. Fase 2: Ecosistema Agentes</button>
+        <button class="tab-btn" onclick="goToSlide(6)">6. Fase 3: Orquestación</button>
+        <button class="tab-btn" onclick="goToSlide(7)">7. Guía Práctica</button>
+    </div>
+
+    <div class="container">
+        <!-- SLIDE 1: CAMBIO DE PARADIGMA -->
+        <div class="slide active" id="slide-1">
+            <h2>01. El Cambio de Paradigma: Adiós a la Improvisación con IA</h2>
+            <p>Usar la IA como una simple "caja de texto" para pedir publicaciones sueltas genera textos genéricos, inventa precios y rompe la identidad de marca.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>❌ Metodología "Caja de Texto"</h3>
+                    <ul>
+                        <li>Prompts improvisados en cada campaña.</li>
+                        <li>La IA alucina condiciones de becas o fechas.</li>
+                        <li>Clichés robóticos ("revolucionario", "desbloquea").</li>
+                        <li>Contaminación de contexto en un mismo chat largo.</li>
+                    </ul>
+                </div>
+                <div class="card-gold">
+                    <h3>✅ Framework Operativo Planeta FATLA</h3>
+                    <ul>
+                        <li><strong>Gobernanza de datos:</strong> 5 archivos base en Markdown (<code>.md</code>).</li>
+                        <li><strong>Especialización:</strong> 3 agentes separados con roles auditables.</li>
+                        <li><strong>Orquestación en cadena:</strong> Compuertas de validación humana.</li>
+                        <li><strong>Alineación PACIE:</strong> Coherencia total con el diseño instruccional.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="question-prompt">
+                <span>Pregunta detonadora para el chat</span>
+                ¿Cuántas veces tuviste que corregirle a la IA un dato de tu curso o quitarle frases que sonaban a robot esta semana?
+            </div>
+        </div>
+
+        <!-- SLIDE 2: FASE 0 -->
+        <div class="slide" id="slide-2">
+            <h2>02. Fase 0: Preparación del Entorno y Base de Conocimiento (.md)</h2>
+            <p>Antes de escribir un solo anuncio, construimos el repositorio de gobernanza (Google Drive / Cuadernos de Gemini / Projects de Claude) y blindamos la información en <strong>5 archivos Markdown (<code>.md</code>)</strong>:</p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>1. <code>branding_fatla.md</code></h3>
+                    <p>Nombre oficial vigente, paleta estricta (<code>#010121</code>, <code>#C49849</code>, <code>#FFFFFF</code>, <code>#EDE8DF</code>, <code>#CED2D7</code>, <code>#000000</code>) y prohibición de colores externos.</p>
+                </div>
+                <div class="card">
+                    <h3>2. <code>catalogo_oferta_fatla.md</code></h3>
+                    <p>Las 5 áreas técnicas, programas clásicos, cursos cortos y la regla financiera exacta: <strong>beca 90% ($15)</strong> y <strong>cursos cortos ($25)</strong>.</p>
+                </div>
+                <div class="card">
+                    <h3>3. <code>audiencia_y_objeciones_latam.md</code></h3>
+                    <p>Mapas de empatía por perfil en Latinoamérica y respuestas reales a barreras de tiempo, inversión y medios de pago.</p>
+                </div>
+                <div class="card">
+                    <h3>4. <code>reglas_copy_y_embudo.md</code></h3>
+                    <p>Fórmulas (PAS, AIDA), Consola DSC aplicada a marketing, filtro anti-humo y métricas reales de conversión.</p>
+                </div>
+                <div class="card">
+                    <h3>5. <code>formatos_redes_sociales_2026.md</code></h3>
+                    <p>Dimensiones, zonas seguras, códecs y límites técnicos verificados por plataforma para evitar recortes visuales.</p>
+                </div>
+                <div class="card-gold">
+                    <h3>🔍 Investigación Verificada</h3>
+                    <p>Uso previo de motores con citación (como Perplexity) y fuentes oficiales (<code>becas.fatla.org</code>) antes de llevar cualquier dato al <code>.md</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: LA LÍNEA DELGADA -->
+        <div class="slide" id="slide-3">
+            <h2>03. La Línea Delgada: Cómo Configurar sin Repetir</h2>
+            <p>Uno de los errores más frecuentes al crear Gems o Projects es mezclar datos estáticos con reglas de comportamiento. Así dividimos la arquitectura:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>¿Para quién es?</th>
+                        <th>¿Qué debe contener exactamente?</th>
+                        <th>Ejemplo en Planeta FATLA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Descripción</strong></td>
+                        <td>Para el equipo humano (interfaz).</td>
+                        <td>Resumen corto del propósito del agente y en qué momento del flujo se activa.</td>
+                        <td><em>"Úsalo al inicio de cada campaña para definir audiencia y ángulos antes de redactar."</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Instrucciones (System Prompt)</strong></td>
+                        <td>Para el comportamiento de la IA.</td>
+                        <td>Rol, tono de voz, pasos lógicos de razonamiento, reglas de formato y prohibiciones de estilo.</td>
+                        <td><em>"Actúa como Estratega. Aplica la Consola DSC. Prohibido usar palabras como 'revolucionario'."</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Archivos Base (<code>.md</code>)</strong></td>
+                        <td>Memoria estática de consulta.</td>
+                        <td>Datos duros, catálogos, precios, códigos HEX, medidas y plantillas reutilizables.</td>
+                        <td><code>catalogo_oferta_fatla.md</code>, <code>branding_fatla.md</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="highlight-box">
+                <strong>Regla de Oro:</strong> Si un dato cambia según la campaña o el catálogo (precios, fechas, medidas), va en el archivo <code>.md</code>. Si define <em>cómo piensa y escribe</em> la IA, va en las Instrucciones.
+            </div>
+        </div>
+
+        <!-- SLIDE 4: FASE 1 ALINEACIÓN PACIE -->
+        <div class="slide" id="slide-4">
+            <h2>04. Fase 1: Alineación Constructiva y Embudo PACIE</h2>
+            <p>El equipo de marketing no vende "módulos y PDFs"; traduce la arquitectura tecnopedagógica de Planeta FATLA en una promesa de valor real:</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>De la Metodología PACIE al Embudo Comercial</h3>
+                    <ul>
+                        <li><strong>Presencia (Atracción):</strong> Coherencia visual absoluta y autoridad institucional que detiene el scroll.</li>
+                        <li><strong>Alcance (Interés):</strong> Promesa de valor clara atacando el <em>"Síndrome del Aula Rellena"</em> y la infoxicación.</li>
+                        <li><strong>Capacitación e Interacción (Consideración/Conversión):</strong> Lead magnets prácticos y webinars en vivo donde el prospecto experimenta el método.</li>
+                        <li><strong>E-learning (Fidelización):</strong> Ecosistemas vivos 24/7 con comunidad global (+86.000 egresados).</li>
+                    </ul>
+                </div>
+                <div class="card-gold">
+                    <h3>La Consola DSC en el Equipo de Marketing</h3>
+                    <ul>
+                        <li><strong>DELEGAR a la IA:</strong> Investigación de ángulos, primeros borradores de guiones, variantes de anuncios y grillas de contenido.</li>
+                        <li><strong>SUPERVISAR (Auditoría):</strong> Verificar que el precio ($15 / $25) sea exacto, respetar zonas seguras y aplicar el filtro anti-humo.</li>
+                        <li><strong>CONSERVAR (Humano):</strong> La estrategia central, la empatía en cierres por WhatsApp y la aprobación final de campaña.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: FASE 2 ECOSISTEMA DE AGENTES -->
+        <div class="slide" id="slide-5">
+            <h2>05. Fase 2: Configuración del Ecosistema de Agentes</h2>
+            <p>En lugar de un "agente todoterreno" que hace todo a medias, configuramos <strong>3 especialistas independientes</strong> en Gemini (Gems) o Claude (Projects):</p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="badge">AGENTE 1</span>
+                    <h3><code>Estratega_FATLA</code></h3>
+                    <p><strong>Misión:</strong> Diagnóstico, segmentación por área de impacto y manejo de objeciones.</p>
+                    <p><strong>Conocimiento adjunto:</strong><br><code>catalogo_oferta_fatla.md</code><br><code>audiencia_y_objeciones_latam.md</code></p>
+                    <p><strong>Entregable:</strong> <code>01_Brief_Campana</code></p>
+                </div>
+                <div class="card">
+                    <span class="badge">AGENTE 2</span>
+                    <h3><code>Copywriter_FATLA</code></h3>
+                    <p><strong>Misión:</strong> Redacción persuasiva (anuncios, guiones cortos, correos y secuencias WhatsApp) sin clichés.</p>
+                    <p><strong>Conocimiento adjunto:</strong><br><code>reglas_copy_y_embudo.md</code><br><code>branding_fatla.md</code></p>
+                    <p><strong>Entregable:</strong> <code>02_Copys_y_Guiones</code></p>
+                </div>
+                <div class="card">
+                    <span class="badge">AGENTE 3</span>
+                    <h3><code>DirectorArte_FATLA</code></h3>
+                    <p><strong>Misión:</strong> Guiones visuales, prompts de imagen, composición de carruseles y control de paleta oficial.</p>
+                    <p><strong>Conocimiento adjunto:</strong><br><code>branding_fatla.md</code><br><code>formatos_redes_sociales_2026.md</code></p>
+                    <p><strong>Entregable:</strong> <code>03_Direccion_Visual</code></p>
+                </div>
+            </div>
+            <div class="question-prompt">
+                <span>Chequeo en vivo</span>
+                ¿Qué pasa si le pides al Copywriter que redacte anuncios sin haber aprobado primero el Brief del Estratega?
+            </div>
+        </div>
+
+        <!-- SLIDE 6: FASE 3 ORQUESTACIÓN -->
+        <div class="slide" id="slide-6">
+            <h2>06. Fase 3: Flujo de Orquestación (Prompt Chaining) y Auditoría</h2>
+            <p>La calidad del resultado depende de dos reglas mecánicas: <strong>un agente por chat limpio</strong> (dentro del cuaderno/proyecto) y <strong>compuertas humanas de validación</strong>.</p>
+            
+            <div class="flow-step">
+                <div class="step-num">1</div>
+                <div><strong>Chat 1 — @Estratega_FATLA:</strong> Genera <code>01_Brief_Campana</code> a partir del objetivo del programa.</div>
+                <span class="gate-badge">🛑 Compuerta Humana 1</span>
+            </div>
+            <div class="flow-step">
+                <div class="step-num">2</div>
+                <div><strong>Cierre y Chat Nuevo — @Copywriter_FATLA:</strong> Recibe el Brief <em>ya auditado</em> y produce <code>02_Copys_y_Guiones</code>.</div>
+                <span class="gate-badge">🛑 Compuerta Humana 2</span>
+            </div>
+            <div class="flow-step">
+                <div class="step-num">3</div>
+                <div><strong>Cierre y Chat Nuevo — @DirectorArte_FATLA:</strong> Recibe los copys aprobados y genera <code>03_Direccion_Visual</code> con medidas 2026.</div>
+                <span class="gate-badge">✅ Listo para Producción</span>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div class="card">
+                    <h3>👤 Modalidad Individual</h3>
+                    <p>El especialista audita el entregable intermedio en Google Docs, corrige matices y pega la versión limpia en el siguiente chat.</p>
+                </div>
+                <div class="card">
+                    <h3>👥 Modalidad en Equipo</h3>
+                    <p>Los entregables pasan por revisión colaborativa en Drive (sugerencias/comentarios entre diseño, académica y dirección) antes de activar al siguiente agente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: GUÍA PRÁCTICA Y CIERRE -->
+        <div class="slide" id="slide-7">
+            <h2>07. Guía Práctica Paso a Paso para Implementar Hoy</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="flow-step">
+                        <div class="step-num">1</div>
+                        <div><strong>Crea tu Espacio:</strong> Abre una carpeta en Drive y un Cuaderno en Gemini (o Project en Claude) para la campaña.</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">2</div>
+                        <div><strong>Carga los 5 Archivos .md:</strong> Adjunta la base de conocimiento verificada a cada especialista según su rol.</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">3</div>
+                        <div><strong>Pega los System Prompts:</strong> Configura a <code>Estratega_FATLA</code>, <code>Copywriter_FATLA</code> y <code>DirectorArte_FATLA</code>.</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">4</div>
+                        <div><strong>Ejecuta con Higiene de Contexto:</strong> Abre un chat nuevo por agente dentro del espacio y valida en cada compuerta.</div>
+                    </div>
+                </div>
+                <div class="card-gold" style="display: flex; flex-direction: column; justify-content: center;">
+                    <h3>Cierre del Ciclo Operativo</h3>
+                    <p>Al sistematizar el marketing educativo con IA bajo esta arquitectura, Planeta FATLA elimina la improvisación, protege su identidad corporativa y libera tiempo humano para lo que ninguna máquina puede sustituir: <strong>la estrategia, la ética y la conexión real con nuestra comunidad global.</strong></p>
+                    <p style="color: var(--gold); font-weight: 800; margin-top: 1rem; text-align: center;">¡Gracias Comunidad Planeta FATLA!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROLES INFERIORES -->
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+            <span class="slide-counter" id="counter">Pantalla 1 de 7</span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <footer>
+        Planeta FATLA • Fundación para el Aprendizaje Tecnológico Libre y Abierto © 2026 | Autoras: Esp. María Esther Espinoza & Dra. Dexy Azuaje
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function updateUI() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((tab, idx) => {
+                if (idx + 1 === currentSlide) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            document.getElementById('counter').innerText = `Pantalla ${currentSlide} de ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            const next = currentSlide + direction;
+            if (next >= 1 && next <= totalSlides) {
+                currentSlide = next;
+                updateUI();
+            }
+        }
+
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            updateUI();
+        }
+
+        // Navegación con flechas del teclado para presentar en vivo
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Diario Emocional - Experto en Inteligencia Emocional</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    h1, h2, h3, .font-comfortaa {
+      font-family: 'Comfortaa', sans-serif;
+    }
+    /* Estilos personalizados para simular texturas cálidas */
+    .bg-warm-gradient {
+      background: linear-gradient(135deg, #FFF5EC 0%, #FDF0E6 50%, #F5E3D3 100%);
+    }
+    .accent-glow {
+      box-shadow: 0 4px 20px -2px rgba(224, 122, 95, 0.2);
+    }
+    /* Animación de pulso suave para el ecualizador de música */
+    @keyframes quiet-pulse {
+      0%, 100% { height: 4px; }
+      50% { height: 24px; }
+    }
+    .bar-1 { animation: quiet-pulse 1.2s ease-in-out infinite; }
+    .bar-2 { animation: quiet-pulse 0.9s ease-in-out infinite 0.2s; }
+    .bar-3 { animation: quiet-pulse 1.5s ease-in-out infinite 0.4s; }
+    .bar-4 { animation: quiet-pulse 1.1s ease-in-out infinite 0.1s; }
+
+    /* Evitar selección de texto al navegar de forma rápida */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-warm-gradient min-h-screen text-slate-800 flex flex-col items-center no-select">
+
+  <!-- MÓVIL-FIRST CONTAINER -->
+  <div class="w-full max-w-md md:max-w-lg min-h-screen flex flex-col bg-white shadow-2xl relative overflow-hidden">
+    
+    <!-- HEADER COZY -->
+    <header class="bg-[#E07A5F] text-white p-5 rounded-b-[2.5rem] shadow-lg relative overflow-hidden">
+      <!-- Decoración de fondo suave -->
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-[#F4F1DE] opacity-10"></div>
+      <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-[#3D405B] opacity-10"></div>
+      
+      <div class="flex items-center justify-between relative z-10">
+        <div class="flex items-center space-x-3">
+          <div class="bg-white/20 p-2 rounded-full text-xl flex items-center justify-center w-12 h-12">
+            🧭
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-orange-100 font-semibold">PLANETA FATLA</span>
+            <h1 class="text-lg font-bold">Bitácora Emocional</h1>
+          </div>
+        </div>
+        
+        <!-- Botón del reproductor de sonido relajante -->
+        <button id="toggleAudio" class="bg-white/20 hover:bg-white/30 text-white rounded-full p-2.5 transition-all flex items-center justify-center accent-glow" title="Música Relajante">
+          <i id="audioIcon" class="fa-solid fa-music text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Indicador visual del sintetizador de sonido -->
+      <div id="visualizer" class="hidden flex items-center justify-center space-x-1 mt-3 transition-all duration-500">
+        <span class="text-xs text-orange-100 mr-2">Música generativa activa</span>
+        <div class="w-1 bg-white/60 bar-1 rounded"></div>
+        <div class="w-1 bg-white/60 bar-2 rounded"></div>
+        <div class="w-1 bg-white/60 bar-3 rounded"></div>
+        <div class="w-1 bg-white/60 bar-4 rounded"></div>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN DE PESTAÑAS (M-Learning Tabs) -->
+    <nav class="flex border-b border-orange-100 bg-[#FAF6F0] sticky top-0 z-20">
+      <button onclick="switchTab('diario')" id="tab-diario" class="flex-1 py-3 text-center text-sm font-semibold border-b-2 border-[#E07A5F] text-[#E07A5F] transition-all">
+        <i class="fa-solid fa-book-open mr-1.5"></i> Diario
+      </button>
+      <button onclick="switchTab('rueda')" id="tab-rueda" class="flex-1 py-3 text-center text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-[#E07A5F] transition-all">
+        <i class="fa-solid fa-circle-dot mr-1.5"></i> Rueda
+      </button>
+      <button onclick="switchTab('resumen')" id="tab-resumen" class="flex-1 py-3 text-center text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-[#E07A5F] transition-all">
+        <i class="fa-solid fa-brain mr-1.5"></i> Apuntes
+      </button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 p-4 md:p-6 overflow-y-auto pb-24">
+      
+      <!-- NOTIFICACIÓN DE MENSAJES (TOAST CUSTOMIZADO) -->
+      <div id="toast" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white text-xs py-2.5 px-4 rounded-full shadow-lg z-50 items-center space-x-2 transition-all duration-300">
+        <span id="toastText">¡Mensaje copiado!</span>
+      </div>
+
+      <!-- ================= PESTAÑA: DIARIO ================= -->
+      <section id="sec-diario" class="space-y-6">
+        
+        <!-- Introducción de Guía Emocional -->
+        <div class="bg-[#FAF6F0] rounded-2xl p-4 border-l-4 border-[#F2CC8F] flex items-start space-x-3">
+          <div class="text-2xl mt-0.5">🚀</div>
+          <div>
+            <h3 class="font-bold text-sm text-[#3D405B]">Mary Carmen Márquez</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              "¡Hola, Explorador! Completar tu <strong>Guía Práctica 2</strong> es vital para domar tus emociones. Sigue los pasos interactivos, usa la rueda y genera tu entrega."
+            </p>
+          </div>
+        </div>
+
+        <!-- Indicador de Progreso del Formulario -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-50/50">
+          <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+            <span class="font-semibold text-[#E07A5F]" id="progress-step-text">Entrada 1 de 4: Emoción Propia 1</span>
+            <span id="progress-percent">25% completado</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="progress-bar" class="bg-[#E07A5F] h-full rounded-full transition-all duration-500" style="width: 25%;"></div>
+          </div>
+        </div>
+
+        <!-- FORMULARIO EN PASOS (Wizard) -->
+        <div class="space-y-4">
+          <!-- Entrada Activa Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-orange-50 relative">
+            <div class="absolute -top-3 left-6 bg-[#F2CC8F] text-[#3D405B] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm" id="entry-badge">
+              Emoción Propia
+            </div>
+            
+            <h2 class="text-base font-bold mt-2 text-[#3D405B]" id="entry-title">Registro de Emoción Propia #1</h2>
+            <p class="text-xs text-slate-500 mb-4" id="entry-desc">Relata una situación donde experimentaste una emoción básica en ti mismo.</p>
+
+            <!-- Inputs -->
+            <div class="space-y-4">
+              <!-- Situación -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1 flex justify-between items-center">
+                  <span><i class="fa-solid fa-map-location-dot text-[#E07A5F] mr-1"></i> Situación o Contexto:</span>
+                  <span class="text-[9px] text-[#E07A5F] font-semibold"><i class="fa-solid fa-microphone-lines"></i> Transcribir por Voz</span>
+                </label>
+                <div class="relative">
+                  <textarea id="inp-situacion" rows="2" oninput="saveCurrentStepData()" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs focus:ring-2 focus:ring-[#E07A5F] focus:border-transparent outline-none resize-none transition-all" placeholder="Ej: Durante la sesión virtual, cuando explicaron la tarea del diario..."></textarea>
+                  <button id="btn-mic-situacion" onclick="toggleSpeech('inp-situacion', 'btn-mic-situacion')" class="absolute right-2.5 bottom-2.5 p-1.5 hover:bg-orange-50 rounded-lg text-slate-400 hover:text-[#E07A5F] transition-all flex items-center justify-center" title="Grabar audio">
+                    <i class="fa-solid fa-microphone"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pensamiento -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1 flex justify-between items-center">
+                  <span><i class="fa-solid fa-brain text-[#E07A5F] mr-1"></i> Pensamiento (Juicios o ideas en tu mente):</span>
+                  <span class="text-[9px] text-[#E07A5F] font-semibold"><i class="fa-solid fa-microphone-lines"></i> Transcribir por Voz</span>
+                </label>
+                <div class="relative">
+                  <textarea id="inp-pensamiento" rows="2" oninput="saveCurrentStepData()" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs focus:ring-2 focus:ring-[#E07A5F] focus:border-transparent outline-none resize-none transition-all" placeholder="Ej: Siento que no valoran mi esfuerzo..."></textarea>
+                  <button id="btn-mic-pensamiento" onclick="toggleSpeech('inp-pensamiento', 'btn-mic-pensamiento')" class="absolute right-2.5 bottom-2.5 p-1.5 hover:bg-orange-50 rounded-lg text-slate-400 hover:text-[#E07A5F] transition-all flex items-center justify-center" title="Grabar audio">
+                    <i class="fa-solid fa-microphone"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selección de Emoción Interactiva -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">
+                  <i class="fa-solid fa-circle-dot text-[#E07A5F] mr-1"></i> Emoción Exacta (Rueda de Emociones):
+                </label>
+                <div class="flex space-x-2">
+                  <input type="text" id="inp-emocion" readonly class="flex-1 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-semibold text-[#E07A5F] outline-none" placeholder="Selecciona desde la Rueda abajo...">
+                  <button onclick="switchTab('rueda')" class="bg-[#F2CC8F] hover:bg-[#ebd5b1] text-[#3D405B] font-bold text-xs px-3 rounded-xl transition-all">
+                    Abrir Rueda
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1">Usa la pestaña 'Rueda' para elegir el nombre técnico preciso.</p>
+              </div>
+
+              <!-- Conducta -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1 flex justify-between items-center">
+                  <span><i class="fa-solid fa-person-running text-[#E07A5F] mr-1"></i> Conducta (Reacción física o acción):</span>
+                  <span class="text-[9px] text-[#E07A5F] font-semibold"><i class="fa-solid fa-microphone-lines"></i> Transcribir por Voz</span>
+                </label>
+                <div class="relative">
+                  <textarea id="inp-conducta" rows="2" oninput="saveCurrentStepData()" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs focus:ring-2 focus:ring-[#E07A5F] focus:border-transparent outline-none resize-none transition-all" placeholder="Ej: Apreté los puños, respiré hondo para regular mi cuerpo..."></textarea>
+                  <button id="btn-mic-conducta" onclick="toggleSpeech('inp-conducta', 'btn-mic-conducta')" class="absolute right-2.5 bottom-2.5 p-1.5 hover:bg-orange-50 rounded-lg text-slate-400 hover:text-[#E07A5F] transition-all flex items-center justify-center" title="Grabar audio">
+                    <i class="fa-solid fa-microphone"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+              <button id="btn-prev" onclick="changeStep(-1)" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-3 py-2 rounded-xl transition-all">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+              </button>
+              <button id="btn-next" onclick="changeStep(1)" class="bg-[#E07A5F] hover:bg-[#d06b50] text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm">
+                Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: REVISIÓN DE BITÁCORA Y ENVÍO -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-orange-50 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-comfortaa font-bold text-sm text-[#3D405B]"><i class="fa-solid fa-feather-pointed text-[#E07A5F] mr-1.5"></i> Vista Previa de tu Bitácora</h3>
+            <button onclick="loadSampleData()" class="text-[10px] bg-orange-50 hover:bg-orange-100 text-[#E07A5F] py-1 px-2.5 rounded-full font-bold transition-all">
+              <i class="fa-solid fa-magic mr-1"></i> Usar ejemplo
+            </button>
+          </div>
+          
+          <div class="border border-dashed border-orange-200 rounded-xl p-3 bg-orange-50/20 text-xs space-y-3 font-mono leading-relaxed select-all" id="bitacora-preview" style="max-height: 250px; overflow-y: auto;">
+            <!-- Renderizado dinámico de la bitácora -->
+            <span class="text-slate-400 italic">Escribe o graba tus emociones arriba para comenzar a armar el diario oficial...</span>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <!-- Nombre del Estudiante -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nombre del Explorador/Estudiante:</label>
+              <input type="text" id="inp-estudiante" oninput="updatePreview()" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs focus:ring-2 focus:ring-[#E07A5F] focus:border-transparent outline-none font-bold text-[#E07A5F]" placeholder="Tu Nombre y Apellido">
+            </div>
+
+            <!-- Botón Principal de Descarga (Word .doc Robusto) -->
+            <div class="w-full">
+              <button onclick="intentarDescargarWord()" class="w-full bg-[#2B579A] hover:bg-[#1e3e6f] text-white text-xs font-bold py-3.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2 shadow-md">
+                <i class="fa-solid fa-file-word text-base"></i>
+                <span>DESCARGAR WORD (.DOC) OFICIAL</span>
+              </button>
+            </div>
+
+            <!-- Acciones de Distribución / Envío -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="copiarBitacora()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-3 px-2 rounded-xl transition-all flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copiar Texto</span>
+              </button>
+              <button onclick="intentarEnviarWhatsApp()" class="bg-[#25D366] hover:bg-[#20ba56] text-white text-xs font-bold py-3 px-2 rounded-xl transition-all flex items-center justify-center space-x-2 shadow-sm">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Enviar WhatsApp</span>
+              </button>
+            </div>
+
+            <!-- Botón de Drive Compartido -->
+            <button onclick="intentarAbrirGoogleDrive()" class="w-full bg-[#3D405B] hover:bg-[#2e3146] text-white text-xs font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+              <i class="fa-brands fa-google-drive text-base text-[#F2CC8F]"></i>
+              <span>Guardar archivo en Google Drive compartido</span>
+            </button>
+            
+            <!-- Guía de entrega en 3 pasos -->
+            <div class="bg-orange-50/50 rounded-xl p-3.5 text-[11px] text-slate-600 leading-relaxed border border-orange-100/50 space-y-1.5">
+              <p class="font-bold text-[#E07A5F] uppercase tracking-wider"><i class="fa-solid fa-square-check mr-1"></i> Instrucciones de Entrega:</p>
+              <ol class="list-decimal pl-4 space-y-1 text-slate-500">
+                <li>Haz clic en <strong>DESCARGAR WORD</strong> para guardar tu archivo oficial estructurado en tu dispositivo.</li>
+                <li>¿Aún no estás en el grupo de estudio? <a href="https://chat.whatsapp.com/BsLCXD5X94aKOpttJ5qGfW?s=cl&p=a&ilr=4" target="_blank" class="text-blue-600 font-bold underline hover:text-blue-800">Haz clic aquí para unirte al Grupo</a>.</li>
+                <li>Usa <strong>Enviar WhatsApp</strong> para que tu bitácora se cargue automáticamente como un mensaje de texto pre-formateado listo para enviar. ¡Solo selecciona el grupo y listo!</li>
+                <li>Guarda tu diario automáticamente y abre la carpeta de entrega usando el botón de <strong>Guardar archivo en Google Drive compartido</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= PESTAÑA: RUEDA INTERACTIVA POR NIVELES (BRÚJULA EMOCIONAL COMPLETA) ================= -->
+      <section id="sec-rueda" class="hidden space-y-5">
+        <div class="text-center space-y-1">
+          <h2 class="font-comfortaa font-bold text-base text-[#3D405B]">Brújula de Emociones</h2>
+          <p class="text-[11px] text-slate-500">Explora de manera táctil y lee con total nitidez cada nivel para clasificar tus vivencias.</p>
+        </div>
+
+        <!-- BUSCADOR INTELIGENTE INTEGRADO -->
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-orange-100 flex items-center space-x-2">
+          <i class="fa-solid fa-magnifying-glass text-[#E07A5F]"></i>
+          <input type="text" id="wheel-search-input" oninput="filterEmotions(this.value)" class="w-full bg-transparent text-xs outline-none focus:ring-0" placeholder="Buscar emoción en la rueda (ej: Hostil, Celoso, Amoroso)...">
+          <button onclick="clearSearch()" id="clear-search-btn" class="hidden text-slate-400 hover:text-slate-600 text-xs font-bold">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- CONTENEDOR DE EXPLORACIÓN DE NIVELES (100% VISIBLE Y TÁCTIL) -->
+        <div class="space-y-4">
+          
+          <!-- NIVEL 1: NÚCLEO (BÁSICO) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3">
+            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wide">1. Selecciona la Emoción Básica (Núcleo):</span>
+            <div class="grid grid-cols-3 gap-2" id="grid-nivel-1">
+              <!-- Renderizado interactivo por JS -->
+            </div>
+          </div>
+
+          <!-- NIVEL 2: SECUNDARIO -->
+          <div id="wrapper-nivel-2" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3 transition-all duration-300">
+            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wide">2. Elige el Matiz Secundario:</span>
+            <div class="grid grid-cols-2 gap-2" id="grid-nivel-2">
+              <!-- Botones dinámicos del nivel 2 -->
+            </div>
+          </div>
+
+          <!-- NIVEL 3: TERCIARIO (TÉCNICO FINAL) -->
+          <div id="wrapper-nivel-3" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3 transition-all duration-300">
+            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wide">3. Nombre Técnico Final (Rueda de Emociones):</span>
+            <div class="flex flex-wrap gap-2" id="grid-nivel-3">
+              <!-- Botones dinámicos de nivel 3 -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SELECCIÓN ACTIVA DE LA BRÚJULA -->
+        <div id="panel-seleccion-rueda" class="bg-[#FFF5EC] rounded-2xl p-4 border border-[#F2CC8F] space-y-3">
+          <div>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Camino de Reconocimiento Emocional:</span>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span id="breadcrumb-capa1" class="text-[10px] font-bold bg-[#E07A5F]/20 text-[#E07A5F] px-2.5 py-1 rounded-full">1. Núcleo</span>
+              <span class="text-slate-400 text-[10px]"><i class="fa-solid fa-angle-right"></i></span>
+              <span id="breadcrumb-capa2" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">2. Secundario</span>
+              <span class="text-slate-400 text-[10px]"><i class="fa-solid fa-angle-right"></i></span>
+              <span id="breadcrumb-capa3" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">3. Técnico</span>
+            </div>
+            <p class="text-sm font-bold text-[#E07A5F] mt-2.5" id="txt-seleccionada-label">Ninguna emoción seleccionada</p>
+          </div>
+
+          <button id="btn-aplicar-emocion" onclick="aplicarEmocion()" disabled class="w-full bg-slate-300 text-slate-500 cursor-not-allowed text-xs font-bold py-3 rounded-xl transition-all shadow-sm">
+            Aplicar a la Entrada Actual
+          </button>
+        </div>
+
+        <!-- Mini manual de uso según Marc Brackett -->
+        <div class="bg-[#F4F1DE] rounded-xl p-4 text-xs text-slate-600 leading-relaxed space-y-1">
+          <p class="font-bold text-[#3D405B]"><i class="fa-solid fa-circle-info mr-1"></i> ¿Cómo funciona el etiquetado?</p>
+          <p>La Rueda se lee del centro hacia afuera. Comienza seleccionando un núcleo básico, refina el matiz intermedio y termina seleccionando el término exacto del borde exterior.</p>
+        </div>
+      </section>
+
+
+      <!-- ================= PESTAÑA: APUNTES TEÓRICOS ================= -->
+      <section id="sec-resumen" class="hidden space-y-6">
+        
+        <div class="text-center space-y-1">
+          <h2 class="font-comfortaa font-bold text-base text-[#3D405B]">Biblioteca del Explorador</h2>
+          <p class="text-xs text-slate-500">Fundamentos clave del Módulo 1 para tu reflexión.</p>
+        </div>
+
+        <!-- Acordeón Teórico 1 -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3">
+          <div class="flex items-center space-x-2.5 text-[#E07A5F] font-bold text-sm border-b border-orange-50 pb-2">
+            <i class="fa-solid fa-brain"></i>
+            <h3>El Cerebro Triuno (Paul McLean)</h3>
+          </div>
+          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>Físicamente poseemos un solo cerebro, pero evolutivamente opera en tres sistemas interconectados:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Reptiliano (Actúa):</strong> Instintos básicos, supervivencia, respiración, reflejos de huida/lucha.</li>
+              <li><strong>Límbico (Siente):</strong> Emociones profundas, memoria emocional, amígdala. Es donde nos relacionamos socialmente.</li>
+              <li><strong>Neocórtex (Piensa):</strong> Raciocinio, planificación, lenguaje, toma de decisiones conscientes y autoconciencia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Acordeón Teórico 2 -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3">
+          <div class="flex items-center space-x-2.5 text-[#E07A5F] font-bold text-sm border-b border-orange-50 pb-2">
+            <i class="fa-solid fa-universal-access"></i>
+            <h3>Los Dominios del Ser</h3>
+          </div>
+          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>Propuesto por Rafael Echeverría en la <em>Ontología del Lenguaje</em>:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>El Lenguaje:</strong> Permite poner en palabras lo que percibimos y sentimos. Modela nuestra realidad.</li>
+              <li><strong>La Emoción:</strong> Impulsa nuestras acciones. Toda acción está cargada emocionalmente.</li>
+              <li><strong>El Cuerpo:</strong> Refleja las emociones ("el cuerpo grita lo que la boca calla") mediante gestos, tensión o respiración.</li>
+              <li><strong>Espiritualidad (Trascendencia):</strong> Conexión con un propósito mayor que influye en cómo operan los tres dominios anteriores.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Acordeón Teórico 3 -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-50 space-y-3">
+          <div class="flex items-center space-x-2.5 text-[#E07A5F] font-bold text-sm border-b border-orange-50 pb-2">
+            <i class="fa-solid fa-bolt-lightning"></i>
+            <h3>Secuestro Emocional (Amígdala)</h3>
+          </div>
+          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>
+              Daniel Goleman describe que el cerebro emocional responde ante un estímulo más rápido que el cerebro racional. Cuando la amígdala detecta un peligro (físico o social), toma el mando absoluto (secuestro amigdalar) antes de que el neocórtex pueda analizar el evento.
+            </p>
+            <p class="italic text-[#E07A5F] font-semibold">
+              "La educación emocional es la llave para darle tiempo a tu Neocórtex de responder, en lugar de reaccionar."
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER M-LEARNING -->
+    <footer class="bg-[#3D405B] text-white p-4 text-center text-[10px] rounded-t-[2rem] shadow-2xl mt-auto z-10">
+      <p class="font-comfortaa font-bold text-xs text-[#F2CC8F] mb-1">Experto en Inteligencia Emocional</p>
+      <p class="opacity-75">FATLA • Hecho con amor por y para Exploradores Emocionales</p>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DE VERIFICACIÓN / ADVERTENCIA CUSTOM EXCLUSIVO -->
+  <div id="custom-verify-modal" class="hidden fixed inset-0 z-50 bg-[#3D405B]/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-orange-100 text-center space-y-4 transform scale-95 opacity-0 transition-all duration-300" id="verify-modal-box">
+      <!-- Icono Dinámico -->
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl" id="verify-modal-icon-bg">
+        <span id="verify-modal-icon">⚠️</span>
+      </div>
+      
+      <!-- Título -->
+      <h3 class="font-comfortaa font-bold text-base text-[#3D405B]" id="verify-modal-title">Título del Modal</h3>
+      
+      <!-- Descripción -->
+      <p class="text-xs text-slate-600 leading-relaxed" id="verify-modal-desc">Descripción del proceso de verificación.</p>
+      
+      <!-- Alerta de campos vacíos (se muestra dinámicamente) -->
+      <div id="verify-modal-list" class="hidden text-left bg-rose-50 text-rose-700 text-[10px] p-3 rounded-xl border border-rose-100 max-h-32 overflow-y-auto space-y-1 font-mono">
+        <!-- Lista de errores -->
+      </div>
+
+      <!-- Acciones de Control -->
+      <div class="flex flex-col gap-2 pt-2" id="verify-modal-actions">
+        <!-- Botones dinámicos se insertan aquí -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE COMPORTAMIENTO & AUDIO GENERATIVO -->
+  <script>
+    // --- ESTADO GENERAL ---
+    let currentStep = 1; // 1 to 4 (Entradas)
+    const totalSteps = 4;
+    
+    // Datos de la bitácora
+    const bitacora = {
+      estudiante: "",
+      entradas: [
+        { tipo: "Propia", situacion: "", pensamiento: "", emocion: "", conducta: "" },
+        { tipo: "Propia", situacion: "", pensamiento: "", emocion: "", conducta: "" },
+        { tipo: "Ajena", situacion: "", pensamiento: "", emocion: "", conducta: "" },
+        { tipo: "Ajena", situacion: "", pensamiento: "", emocion: "", conducta: "" }
+      ]
+    };
+
+    // --- RECOPILACIÓN DE LA RUEDA DE EMOCIONES (Estructura de 3 Niveles exactamente igual a la imagen) ---
+    const ruedaEstructura = [
+      {
+        nombre: "Ira",
+        color: "#E05A4E",
+        secundarios: [
+          { nombre: "Desquiciado", terciarios: ["Rabioso", "Enfurecido"] },
+          { nombre: "Agresivo", terciarios: ["Provocado", "Hostil"] },
+          { font: "Comfortaa", nombre: "Frustrado", terciarios: ["Enfadado", "Irritado"] },
+          { nombre: "Distante", terciarios: ["Retraído", "Sospechoso"] },
+          { nombre: "Crítico", terciarios: ["Sarcástico", "Escéptico"] },
+          { nombre: "Odioso", terciarios: ["Resentido", "Violado"] },
+          { nombre: "Amenazado", terciarios: ["Celoso", "Inseguro"] },
+          { nombre: "Herido", terciarios: ["Devastado", "Apenado"] },
+          { nombre: "Humillado", terciarios: ["Ridiculizado", "Irrespetado"] },
+          { nombre: "Rechazado", terciarios: ["Perturbado", "Inadecuado"] }
+        ]
+      },
+      {
+        nombre: "Disgusto",
+        color: "#E2953E",
+        secundarios: [
+          { nombre: "Desaprobado", terciarios: ["Sentencioso", "Aborrecido"] },
+          { nombre: "Decepcionado", terciarios: ["Repugnante", "Rebelado"] },
+          { nombre: "Terrible", terciarios: ["Repulsivo", "Detestable"] },
+          { nombre: "Evasivo", terciarios: ["Aversivo", "Indeciso"] },
+          { nombre: "Culpable", terciarios: ["Atormentado", "Avergonzado"] }
+        ]
+      },
+      {
+        nombre: "Tristeza",
+        color: "#86BC65",
+        secundarios: [
+          { nombre: "Ansioso", terciarios: ["Anhelante", "Abrumado"] },
+          { font: "Comfortaa", nombre: "Abandonado", terciarios: ["Ignorado", "Discriminado"] },
+          { nombre: "Desesperado", terciarios: ["Impotente", "Vulnerable"] },
+          { nombre: "Deprimido", terciarios: ["Inferior", "Vacío"] },
+          { nombre: "Solitario", terciarios: ["Abandonado", "Apartado"] },
+          { nombre: "Aburrido", terciarios: ["Apático", "Indiferente"] }
+        ]
+      },
+      {
+        nombre: "Felicidad",
+        color: "#F6D343",
+        secundarios: [
+          { nombre: "Optimista", terciarios: ["Inspirado", "Receptivo"] },
+          { nombre: "Íntimo", terciarios: ["Juguetón", "Sensible"] },
+          { nombre: "Pacífico", terciarios: ["Esperanzado", "Amoroso"] },
+          { nombre: "Poderoso", terciarios: ["Valiente", "Provocativo"] },
+          { nombre: "Aceptado", terciarios: ["Realizado", "Respetado"] },
+          { nombre: "Orgulloso", terciarios: ["Confiado", "Importante"] },
+          { nombre: "Jubiloso", terciarios: ["Eufórico", "Liberado"] },
+          { nombre: "Efusivo", terciarios: ["Enérgico", "Inquieto"] }
+        ]
+      },
+      {
+        nombre: "Sorpresa",
+        color: "#5699D4",
+        secundarios: [
+          { nombre: "Interesado", terciarios: ["Entretenido", "Curioso"] },
+          { nombre: "Sorprendido", terciarios: ["Impresionado", "Consternado"] },
+          { nombre: "Confundido", terciarios: ["Desilusionado", "Perplejo"] },
+          { nombre: "Asombrado", terciarios: ["Atónito", "Pasmado"] }
+        ]
+      },
+      {
+        nombre: "Miedo",
+        color: "#9461B8",
+        secundarios: [
+          { nombre: "Humillado", terciarios: ["Ridiculizado", "Irrespetado"] },
+          { nombre: "Amenazado", terciarios: ["Celoso", "Inseguro"] },
+          { nombre: "Rechazado", terciarios: ["Perturbado", "Inadecuado"] },
+          { nombre: "Sumiso", terciarios: ["Insignificante", "Indignado"] },
+          { nombre: "Inseguro", terciarios: ["Inferior", "Pobre"] },
+          { font: "Comfortaa", nombre: "Asustado", terciarios: ["Espantado", "Aterrado"] }
+        ]
+      }
+    ];
+
+    let selectionCapa1 = "";
+    let selectionCapa2 = "";
+    let selectionCapa3 = "";
+
+    // --- AUDIO SINTETIZADOR GENERATIVO (Web Audio API) ---
+    let audioCtx = null;
+    let isPlaying = false;
+    let schedulerInterval = null;
+
+    function initAudio() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function playCozyTone(freq, duration = 4, volume = 0.05) {
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(450, audioCtx.currentTime);
+
+      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      gainNode.gain.linearRampToValueAtTime(volume, audioCtx.currentTime + 1.5);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+      osc.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const warmScale = [174.61, 196.00, 220.00, 261.63, 293.66, 349.23, 392.00, 440.00, 523.25];
+
+    function startMusicLoop() {
+      if (schedulerInterval) clearInterval(schedulerInterval);
+      
+      playCozyTone(87.31, 8, 0.08);
+
+      schedulerInterval = setInterval(() => {
+        const note1 = warmScale[Math.floor(Math.random() * warmScale.length)];
+        playCozyTone(note1, 5, 0.04);
+        
+        if (Math.random() > 0.5) {
+          setTimeout(() => {
+            const note2 = warmScale[Math.floor(Math.random() * warmScale.length)];
+            playCozyTone(note2, 4, 0.03);
+          }, 1500);
+        }
+      }, 3500);
+    }
+
+    function stopMusicLoop() {
+      if (schedulerInterval) {
+        clearInterval(schedulerInterval);
+        schedulerInterval = null;
+      }
+    }
+
+    document.getElementById('toggleAudio').addEventListener('click', () => {
+      if (!audioCtx) initAudio();
+      
+      isPlaying = !isPlaying;
+      const icon = document.getElementById('audioIcon');
+      const visualizer = document.getElementById('visualizer');
+
+      if (isPlaying) {
+        icon.className = "fa-solid fa-pause text-lg";
+        visualizer.classList.remove('hidden');
+        visualizer.classList.add('flex');
+        startMusicLoop();
+        showToast("Música generativa relajante activa 🧘");
+      } else {
+        icon.className = "fa-solid fa-music text-lg";
+        visualizer.classList.add('hidden');
+        visualizer.classList.remove('flex');
+        stopMusicLoop();
+        showToast("Música en pausa");
+      }
+    });
+
+    // --- RECONOCIMIENTO DE VOZ POR AUDIO (WEB SPEECH API CON SOLICITUD DE PERMISOS PARA MÓVILES) ---
+    let speechRecognition = null;
+    let activeInputId = null;
+    let activeBtnId = null;
+
+    async function toggleSpeech(targetInputId, btnId) {
+      window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      
+      if (!window.SpeechRecognition) {
+        showToast("Tu dispositivo no soporta reconocimiento por voz. Intenta en Chrome o Safari.");
+        return;
+      }
+
+      if (speechRecognitionActive() && activeInputId === targetInputId) {
+        stopSpeechRecognition();
+        return;
+      }
+
+      resetSpeechUI();
+
+      // Forzar de forma asíncrona la ventana de solicitud de permiso en teléfonos móviles
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          showToast("Iniciando micrófono... 🎙️");
+          // Esto gatilla el cartel nativo de permiso de Chrome/Safari en iOS/Android
+          await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+      } catch (micErr) {
+        console.warn("Speech permission warning / denied:", micErr);
+        showToast("Se requiere permiso de micrófono para transcribir tu voz.");
+        return;
+      }
+
+      try {
+        speechRecognition = new window.SpeechRecognition();
+        speechRecognition.continuous = false;
+        speechRecognition.interimResults = false;
+        speechRecognition.lang = 'es-ES';
+
+        activeInputId = targetInputId;
+        activeBtnId = btnId;
+
+        const btn = document.getElementById(btnId);
+        btn.innerHTML = `<i class="fa-solid fa-microphone-lines text-red-500 animate-pulse text-sm"></i>`;
+        btn.className = "absolute right-2.5 bottom-2.5 p-1.5 bg-red-50 ring-2 ring-red-400 rounded-lg text-red-500 transition-all flex items-center justify-center";
+        showToast("Escuchando... ¡Habla ahora! 🎙️");
+
+        speechRecognition.onresult = (event) => {
+          const resultText = event.results[0][0].transcript;
+          const targetInput = document.getElementById(targetInputId);
+          
+          if (targetInput.value.trim()) {
+            targetInput.value = targetInput.value.trim() + " " + resultText;
+          } else {
+            targetInput.value = resultText;
+          }
+          
+          saveCurrentStepData();
+          showToast("¡Audio transcrito correctamente!");
+        };
+
+        speechRecognition.onerror = (event) => {
+          console.warn("Speech recognition warning:", event.error);
+          
+          if (event.error === 'no-speech') {
+            showToast("No se detectó voz. Por favor habla de nuevo.");
+          } else if (event.error === 'not-allowed') {
+            showToast("Permiso de micrófono denegado. Asegúrate de otorgar permisos en tu navegador.");
+          } else if (event.error === 'audio-capture') {
+            showToast("No se encontró ningún micrófono o dispositivo de captura.");
+          } else if (event.error === 'aborted') {
+            // Cancelado por el usuario de forma limpia
+          } else {
+            showToast("No se pudo detectar el audio. Intenta de nuevo.");
+          }
+          resetSpeechUI();
+        };
+
+        speechRecognition.onend = () => {
+          resetSpeechUI();
+        };
+
+        speechRecognition.start();
+
+      } catch (err) {
+        console.warn("Speech start warning:", err);
+        showToast("Error al iniciar el micrófono o no está permitido en este iframe.");
+        resetSpeechUI();
+      }
+    }
+
+    function speechRecognitionActive() {
+      return speechRecognition !== null;
+    }
+
+    function stopSpeechRecognition() {
+      if (speechRecognition) {
+        try {
+          speechRecognition.stop();
+        } catch(e) {}
+      }
+    }
+
+    function resetSpeechUI() {
+      if (activeBtnId) {
+        const btn = document.getElementById(activeBtnId);
+        if (btn) {
+          btn.innerHTML = `<i class="fa-solid fa-microphone"></i>`;
+          btn.className = "absolute right-2.5 bottom-2.5 p-1.5 hover:bg-orange-50 rounded-lg text-slate-400 hover:text-[#E07A5F] transition-all flex items-center justify-center";
+        }
+      }
+      speechRecognition = null;
+      activeInputId = null;
+      activeBtnId = null;
+    }
+
+    // --- NAVEGACIÓN DE PESTAÑAS ---
+    function switchTab(tab) {
+      stopSpeechRecognition();
+
+      const tabs = ['diario', 'rueda', 'resumen'];
+      tabs.forEach(t => {
+        document.getElementById(`sec-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).className = "flex-1 py-3 text-center text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-[#E07A5F] transition-all";
+      });
+
+      document.getElementById(`sec-${tab}`).classList.remove('hidden');
+      document.getElementById(`tab-${tab}`).className = "flex-1 py-3 text-center text-sm font-semibold border-b-2 border-[#E07A5F] text-[#E07A5F] transition-all";
+
+      if (tab === 'rueda') {
+        renderLevelsExplorer();
+      }
+    }
+
+    // --- PASOS DEL DIARIO (WIZARD) ---
+    function updateStepUI() {
+      stopSpeechRecognition();
+
+      const entry = bitacora.entradas[currentStep - 1];
+      
+      const percent = (currentStep / totalSteps) * 100;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('progress-percent').innerText = `${percent}% completado`;
+      document.getElementById('progress-step-text').innerText = `Entrada ${currentStep} de ${totalSteps}: Emoción ${entry.tipo}`;
+
+      const badge = document.getElementById('entry-badge');
+      badge.innerText = `Emoción ${entry.tipo}`;
+      if (entry.tipo === "Propia") {
+        badge.className = "absolute -top-3 left-6 bg-[#F2CC8F] text-[#3D405B] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm";
+        document.getElementById('entry-title').innerText = `Registro de Emoción Propia #${currentStep}`;
+        document.getElementById('entry-desc').innerText = "Relata situaciones reales donde identificaste una emoción básica en ti mismo.";
+      } else {
+        badge.className = "absolute -top-3 left-6 bg-[#E07A5F] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm";
+        document.getElementById('entry-title').innerText = `Registro de Emoción Ajena #${currentStep - 2}`;
+        document.getElementById('entry-desc').innerText = "Analiza detalladamente una emoción que percibiste en alguien de tu entorno.";
+      }
+
+      document.getElementById('inp-situacion').value = entry.situacion;
+      document.getElementById('inp-pensamiento').value = entry.pensamiento;
+      document.getElementById('inp-emocion').value = entry.emocion;
+      document.getElementById('inp-conducta').value = entry.conducta;
+
+      document.getElementById('btn-prev').disabled = currentStep === 1;
+      document.getElementById('btn-prev').className = currentStep === 1 
+        ? "text-xs font-bold text-slate-300 cursor-not-allowed px-3 py-2" 
+        : "text-xs font-bold text-slate-500 hover:text-slate-800 px-3 py-2 transition-all";
+      
+      const btnNext = document.getElementById('btn-next');
+      if (currentStep === totalSteps) {
+        btnNext.innerHTML = `Terminar <i class="fa-solid fa-check ml-1"></i>`;
+      } else {
+        btnNext.innerHTML = `Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>`;
+      }
+    }
+
+    function saveCurrentStepData() {
+      const entry = bitacora.entradas[currentStep - 1];
+      entry.situacion = document.getElementById('inp-situacion').value;
+      entry.pensamiento = document.getElementById('inp-pensamiento').value;
+      entry.emocion = document.getElementById('inp-emocion').value;
+      entry.conducta = document.getElementById('inp-conducta').value;
+      updatePreview();
+    }
+
+    function changeStep(dir) {
+      saveCurrentStepData();
+      
+      if (dir === 1 && currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      } else if (dir === -1 && currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      } else if (dir === 1 && currentStep === totalSteps) {
+        showToast("¡Bitácora lista! Revisa la sección final.");
+        document.getElementById('bitacora-preview').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // --- CONSTRUCCIÓN DE LA BRÚJULA DE EMOCIONES (EXPLORADOR JERÁRQUICO COMPLETO) ---
+    function renderLevelsExplorer() {
+      // 1. Render Nivel 1 (Núcleos principales)
+      const gridN1 = document.getElementById('grid-nivel-1');
+      gridN1.innerHTML = "";
+
+      ruedaEstructura.forEach(core => {
+        const btn = document.createElement('button');
+        let emoji = "😊";
+        if (core.nombre === "Ira") emoji = "😡";
+        if (core.nombre === "Disgusto") emoji = "🤢";
+        if (core.nombre === "Tristeza") emoji = "😢";
+        if (core.nombre === "Sorpresa") emoji = "😲";
+        if (core.nombre === "Miedo") emoji = "😨";
+
+        btn.type = "button";
+        btn.onclick = () => selectNivel1(core);
+        btn.className = "flex flex-col items-center justify-center p-3 rounded-xl text-white font-bold text-xs transition-all duration-200 active:scale-95 shadow-sm";
+        btn.style.backgroundColor = core.color;
+        
+        if (selectionCapa1 === core.nombre) {
+          btn.className += " ring-4 ring-offset-2 ring-slate-800 scale-105";
+        }
+
+        btn.innerHTML = `<span class="text-lg">${emoji}</span><span class="mt-1">${core.nombre}</span>`;
+        gridN1.appendChild(btn);
+      });
+
+      // 2. Render Nivel 2 (Matices Secundarios)
+      const wrapperN2 = document.getElementById('wrapper-nivel-2');
+      const gridN2 = document.getElementById('grid-nivel-2');
+      const coreSelected = ruedaEstructura.find(c => c.nombre === selectionCapa1);
+
+      if (coreSelected) {
+        gridN2.innerHTML = "";
+        coreSelected.secundarios.forEach(sec => {
+          const btn = document.createElement('button');
+          btn.type = "button";
+          btn.onclick = () => selectNivel2(coreSelected, sec);
+          btn.className = "py-2 px-3 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:border-slate-400 text-center transition-all";
+          btn.style.borderColor = coreSelected.color + "50";
+          
+          if (selectionCapa2 === sec.nombre) {
+            btn.style.backgroundColor = coreSelected.color + "20";
+            btn.style.borderColor = coreSelected.color;
+            btn.className += " font-bold text-slate-800 ring-2 ring-offset-1 ring-slate-400";
+          }
+
+          btn.innerText = sec.nombre;
+          gridN2.appendChild(btn);
+        });
+        wrapperN2.classList.remove('hidden');
+      } else {
+        wrapperN2.classList.add('hidden');
+      }
+
+      // 3. Render Nivel 3 (Términos Técnicos Exteriores)
+      const wrapperN3 = document.getElementById('wrapper-nivel-3');
+      const gridN3 = document.getElementById('grid-nivel-3');
+
+      if (coreSelected && selectionCapa2) {
+        const secSelected = coreSelected.secundarios.find(s => s.nombre === selectionCapa2);
+        if (secSelected) {
+          gridN3.innerHTML = "";
+          secSelected.terciarios.forEach(ter => {
+            const btn = document.createElement('button');
+            btn.type = "button";
+            btn.onclick = () => selectNivel3(ter);
+            btn.className = "py-1.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-all";
+            
+            if (selectionCapa3 === ter) {
+              btn.className = "py-1.5 px-3 rounded-full text-white text-xs font-bold ring-2 ring-offset-1 ring-slate-400 transition-all";
+              btn.style.backgroundColor = coreSelected.color;
+            }
+
+            btn.innerText = ter;
+            gridN3.appendChild(btn);
+          });
+          wrapperN3.classList.remove('hidden');
+        } else {
+          wrapperN3.classList.add('hidden');
+        }
+      } else {
+        wrapperN3.classList.add('hidden');
+      }
+
+      updateLevelsUI();
+    }
+
+    function selectNivel1(core) {
+      selectionCapa1 = core.nombre;
+      selectionCapa2 = "";
+      selectionCapa3 = "";
+      if (isPlaying) playCozyTone(329.63, 1.2, 0.05); // Mi
+      renderLevelsExplorer();
+    }
+
+    function selectNivel2(core, sec) {
+      selectionCapa2 = sec.nombre;
+      selectionCapa3 = "";
+      if (isPlaying) playCozyTone(392.00, 1.2, 0.05); // Sol
+      renderLevelsExplorer();
+    }
+
+    // Permite que el participante elija y valide la etiqueta emocional de cualquiera de los niveles
+    function selectNivel3(ter) {
+      selectionCapa3 = ter;
+      if (isPlaying) playCozyTone(523.25, 1.8, 0.06); // Do alto
+      renderLevelsExplorer();
+    }
+
+    function updateLevelsUI() {
+      document.getElementById('breadcrumb-capa1').innerText = selectionCapa1 ? `1. ${selectionCapa1}` : "1. Núcleo";
+      document.getElementById('breadcrumb-capa2').innerText = selectionCapa2 ? `2. ${selectionCapa2}` : "2. Secundario";
+      document.getElementById('breadcrumb-capa3').innerText = selectionCapa3 ? `3. ${selectionCapa3}` : "3. Técnico";
+
+      const label = document.getElementById('txt-seleccionada-label');
+      const btnAplicar = document.getElementById('btn-aplicar-emocion');
+
+      const seleccionActual = selectionCapa3 || selectionCapa2 || selectionCapa1;
+
+      if (seleccionActual) {
+        label.innerText = `Etiqueta seleccionada: "${seleccionActual}"`;
+        btnAplicar.disabled = false;
+        btnAplicar.className = "w-full bg-[#E07A5F] hover:bg-[#d06b50] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-sm cursor-pointer";
+      } else {
+        label.innerText = "Explora y presiona cualquier nivel para construir tu etiqueta.";
+        btnAplicar.disabled = true;
+        btnAplicar.className = "w-full bg-slate-200 text-slate-400 cursor-not-allowed text-xs font-bold py-3.5 rounded-xl transition-all shadow-none";
+      }
+    }
+
+    function aplicarEmocion() {
+      const seleccionActual = selectionCapa3 || selectionCapa2 || selectionCapa1;
+      if (!seleccionActual) return;
+      
+      bitacora.entradas[currentStep - 1].emocion = seleccionActual;
+      document.getElementById('inp-emocion').value = seleccionActual;
+      showToast(`¡Emoción '${seleccionActual}' asignada a la Entrada actual!`);
+      switchTab('diario');
+      updatePreview();
+    }
+
+    // --- FILTRADO INTELIGENTE DE EMOCIONES ---
+    function filterEmotions(query) {
+      const cleanQuery = query.toLowerCase().trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (!cleanQuery) {
+        clearBtn.classList.add('hidden');
+        renderLevelsExplorer();
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+
+      let found = false;
+      for (const core of ruedaEstructura) {
+        if (core.nombre.toLowerCase().includes(cleanQuery)) {
+          selectionCapa1 = core.nombre;
+          selectionCapa2 = "";
+          selectionCapa3 = "";
+          found = true;
+          break;
+        }
+        for (const sec of core.secundarios) {
+          if (sec.nombre.toLowerCase().includes(cleanQuery)) {
+            selectionCapa1 = core.nombre;
+            selectionCapa2 = sec.nombre;
+            selectionCapa3 = "";
+            found = true;
+            break;
+          }
+          for (const ter of sec.terciarios) {
+            if (ter.toLowerCase().includes(cleanQuery)) {
+              selectionCapa1 = core.nombre;
+              selectionCapa2 = sec.nombre;
+              selectionCapa3 = ter;
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+        if (found) break;
+      }
+      renderLevelsExplorer();
+    }
+
+    function clearSearch() {
+      document.getElementById('wheel-search-input').value = "";
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      selectionCapa1 = "";
+      selectionCapa2 = "";
+      selectionCapa3 = "";
+      renderLevelsExplorer();
+    }
+
+    // --- CONSTRUCCIÓN DE TEXTO PLANO FORMATEADO PARA WHATSAPP ---
+    function formatBitacoraTextWhatsApp() {
+      const estudiante = document.getElementById('inp-estudiante').value || "[Tu Nombre]";
+      let text = `*GUÍA PRÁCTICA 2: TU DIARIO EMOCIONAL*\n`;
+      text += `_Programa: Experto en Inteligencia Emocional_\n`;
+      text += `_Plataforma Académica: Planeta FATLA_\n`;
+      text += `====================================\n\n`;
+      text += `*Estudiante:* ${estudiante}\n`;
+      text += `*Fecha de Entrega:* ${new Date().toLocaleDateString()}\n`;
+      text += `*Destinatario:* Mary Carmen Márquez (Guía Emocional)\n\n`;
+      
+      text += `------------------------------------\n`;
+      text += `*1. REGISTRO DE EMOCIONES PROPIAS*\n`;
+      text += `------------------------------------\n\n`;
+      
+      text += `*[ENTRADA #1 - Propia]*\n`;
+      text += `• *Situación:* ${bitacora.entradas[0].situacion || '(Vacío)'}\n`;
+      text += `• *Pensamiento:* ${bitacora.entradas[0].pensamiento || '(Vacío)'}\n`;
+      text += `• *Emoción (Rueda):* _${bitacora.entradas[0].emocion || '(Vacío)'}_\n`;
+      text += `• *Conducta:* ${bitacora.entradas[0].conducta || '(Vacío)'}\n\n`;
+
+      text += `*[ENTRADA #2 - Propia]*\n`;
+      text += `• *Situación:* ${bitacora.entradas[1].situacion || '(Vacío)'}\n`;
+      text += `• *Pensamiento:* ${bitacora.entradas[1].pensamiento || '(Vacío)'}\n`;
+      text += `• *Emoción (Rueda):* _${bitacora.entradas[1].emocion || '(Vacío)'}_\n`;
+      text += `• *Conducta:* ${bitacora.entradas[1].conducta || '(Vacío)'}\n\n`;
+
+      text += `------------------------------------\n`;
+      text += `*2. REGISTRO DE EMOCIONES AJENAS*\n`;
+      text += `------------------------------------\n\n`;
+
+      text += `*[ENTRADA #3 - Ajena]*\n`;
+      text += `• *Situación:* ${bitacora.entradas[2].situacion || '(Vacío)'}\n`;
+      text += `• *Pensamiento:* ${bitacora.entradas[2].pensamiento || '(Vacío)'}\n`;
+      text += `• *Emoción Percibida:* _${bitacora.entradas[2].emocion || '(Vacío)'}_\n`;
+      text += `• *Conducta Observada:* ${bitacora.entradas[2].conducta || '(Vacío)'}\n\n`;
+
+      text += `*[ENTRADA #4 - Ajena]*\n`;
+      text += `• *Situación:* ${bitacora.entradas[3].situacion || '(Vacío)'}\n`;
+      text += `• *Pensamiento:* ${bitacora.entradas[3].pensamiento || '(Vacío)'}\n`;
+      text += `• *Emoción Percibida:* _${bitacora.entradas[3].emocion || '(Vacío)'}_\n`;
+      text += `• *Conducta Observada:* ${bitacora.entradas[3].conducta || '(Vacío)'}\n\n`;
+
+      text += `====================================\n`;
+      text += `_"Si puedes nombrarlo, puedes domarlo." - Marc Brackett_`;
+      
+      return text;
+    }
+
+    // --- CONSTRUCCIÓN DE TEXTO PLANO ---
+    function formatBitacoraText() {
+      const estudiante = document.getElementById('inp-estudiante').value || "[Tu Nombre]";
+      let text = `====================================================\n`;
+      text += `       GUÍA PRÁCTICA 2: TU DIARIO EMOCIONAL\n`;
+      text += `   Programa: Experto en Inteligencia Emocional\n`;
+      text += `   Plataforma Académica: Planeta FATLA\n`;
+      text += `====================================================\n\n`;
+      text += `Estudiante: ${estudiante}\n`;
+      text += `Fecha de Entrega: ${new Date().toLocaleDateString()}\n`;
+      text += `Destinatario: Mary Carmen Márquez (Guía Emocional)\n\n`;
+      
+      text += `----------------------------------------------------\n`;
+      text += ` 1. REGISTRO DE EMOCIONES PROPIAS\n`;
+      text += `----------------------------------------------------\n\n`;
+      
+      text += `[ENTRADA #1 - Propia]\n`;
+      text += `- Situación: ${bitacora.entradas[0].situacion || '(Vacío)'}\n`;
+      text += `- Pensamiento: ${bitacora.entradas[0].pensamiento || '(Vacío)'}\n`;
+      text += `- Emoción (Etiqueta técnica): ${bitacora.entradas[0].emocion || '(Vacío)'}\n`;
+      text += `- Conducta: ${bitacora.entradas[0].conducta || '(Vacío)'}\n\n`;
+
+      text += `[ENTRADA #2 - Propia]\n`;
+      text += `- Situación: ${bitacora.entradas[1].situacion || '(Vacío)'}\n`;
+      text += `- Pensamiento: ${bitacora.entradas[1].pensamiento || '(Vacío)'}\n`;
+      text += `- Emoción (Etiqueta técnica): ${bitacora.entradas[1].emocion || '(Vacío)'}\n`;
+      text += `- Conducta: ${bitacora.entradas[1].conducta || '(Vacío)'}\n\n`;
+
+      text += `----------------------------------------------------\n`;
+      text += ` 2. REGISTRO DE EMOCIONES AJENAS\n`;
+      text += `----------------------------------------------------\n\n`;
+
+      text += `[ENTRADA #3 - Ajena]\n`;
+      text += `- Situación: ${bitacora.entradas[2].situacion || '(Vacío)'}\n`;
+      text += `- Pensamiento: ${bitacora.entradas[2].pensamiento || '(Vacío)'}\n`;
+      text += `- Emoción Percibida: ${bitacora.entradas[2].emocion || '(Vacío)'}\n`;
+      text += `- Conducta Observada: ${bitacora.entradas[2].conducta || '(Vacío)'}\n\n`;
+
+      text += `[ENTRADA #4 - Ajena]\n`;
+      text += `- Situación: ${bitacora.entradas[3].situacion || '(Vacío)'}\n`;
+      text += `- Pensamiento: ${bitacora.entradas[3].pensamiento || '(Vacío)'}\n`;
+      text += `- Emoción Percibida: ${bitacora.entradas[3].emocion || '(Vacío)'}\n`;
+      text += `- Conducta Observada: ${bitacora.entradas[3].conducta || '(Vacío)'}\n\n`;
+
+      text += `====================================================\n`;
+      text += `"Si puedes nombrarlo, puedes domarlo." - Marc Brackett`;
+      
+      return text;
+    }
+
+    function updatePreview() {
+      const previewArea = document.getElementById('bitacora-preview');
+      const text = formatBitacoraText();
+      previewArea.innerText = text;
+    }
+
+    // --- SAMPLES DE ALTO NIVEL REFLEXIVO ---
+    function loadSampleData() {
+      bitacora.entradas[0] = {
+        tipo: "Propia",
+        situacion: "Durante la primera videoconferencia del Módulo 1, cuando se canceló temporalmente la señal del facilitador en vivo.",
+        pensamiento: "Pensé que perdería el hilo de la clase and no lograría comprender adecuadamente la teoría del cerebro triuno.",
+        emocion: "Irritado",
+        conducta: "Apreté los puños, respiré hondo para regular mi cuerpo y decidí esperar pacientemente el reinicio de la transmisión."
+      };
+      bitacora.entradas[1] = {
+        tipo: "Propia",
+        situacion: "Al recibir un elogio sincero de un compañero del Café Emocional por mi aporte reflexivo en el foro de bienvenida.",
+        pensamiento: "Es muy gratificante saber que mi perspectiva y autoconocimiento ayudan a los demás miembros en su propio viaje interior.",
+        emocion: "Optimista",
+        conducta: "Sonreí de inmediato, respondí con sincera gratitud mediante un mensaje cálido y expandí mis ideas en un borrador nuevo."
+      };
+      bitacora.entradas[2] = {
+        tipo: "Ajena",
+        situacion: "Mi hermano mayor revisando su correo corporativo un domingo por la noche previo a una auditoría.",
+        pensamiento: "Se ve abrumado por la carga laboral acumulada y asustado por las consecuencias si algo sale mal.",
+        emocion: "Abrumado",
+        conducta: "Se frotaba constantemente la frente con la palma de la mano, suspiraba profundamente y miraba fijamente la pantalla del ordenador sin teclear nada."
+      };
+      bitacora.entradas[3] = {
+        tipo: "Ajena",
+        situacion: "Mi colega del grupo de estudio cuando le presenté la estructura interactiva para el diario emocional de hoy.",
+        pensamiento: "Ella quiere aprender a dominar las herramientas y se siente entusiasmada por ver cómo funciona la app móvil.",
+        emocion: "Curioso",
+        conducta: "Abrió grandes los ojos con entusiasmo, se inclinó físicamente hacia mi dispositivo y comenzó a hacerme preguntas con un tono de voz enérgico."
+      };
+
+      document.getElementById('inp-estudiante').value = "Ana María Gómez";
+      currentStep = 1;
+      updateStepUI();
+      updatePreview();
+      showToast("¡Ejemplo académico cargado con éxito! 🧠✨");
+    }
+
+    // --- SISTEMA DE CONTROL DE ADVERTENCIA Y VALIDACIÓN PREVIA (Custom Modal) ---
+    // Esta función valida estrictamente que todos los campos del diario estén llenos
+    function validarProgresoCompleto() {
+      saveCurrentStepData();
+      const errores = [];
+
+      // Validar Estudiante
+      const nombreEstudiante = document.getElementById('inp-estudiante').value.trim();
+      if (!nombreEstudiante) {
+        errores.push("Falta ingresar tu Nombre y Apellido.");
+      }
+
+      // Validar cada una de las 4 entradas
+      bitacora.entradas.forEach((entrada, index) => {
+        const num = index + 1;
+        const sub = entrada.tipo === "Propia" ? `Entrada #${num} (Propia)` : `Entrada #${num} (Ajena)`;
+        
+        if (!entrada.situacion.trim()) errores.push(`${sub}: Situación está vacía.`);
+        if (!entrada.pensamiento.trim()) errores.push(`${sub}: Pensamiento está vacío.`);
+        if (!entrada.emocion.trim()) errores.push(`${sub}: No has seleccionado la emoción en la rueda.`);
+        if (!entrada.conducta.trim()) errores.push(`${sub}: Conducta está vacía.`);
+      });
+
+      return errores;
+    }
+
+    // Despliega el modal personalizado de validación/confirmación
+    function iniciarFlujoVerificacion(callbackAccion, tituloBotonAccion) {
+      const modal = document.getElementById('custom-verify-modal');
+      const box = document.getElementById('verify-modal-box');
+      const iconBg = document.getElementById('verify-modal-icon-bg');
+      const icon = document.getElementById('verify-modal-icon');
+      const title = document.getElementById('verify-modal-title');
+      const desc = document.getElementById('verify-modal-desc');
+      const listContainer = document.getElementById('verify-modal-list');
+      const actions = document.getElementById('verify-modal-actions');
+
+      const errores = validarProgresoCompleto();
+
+      // Reset
+      listContainer.innerHTML = "";
+      actions.innerHTML = "";
+
+      if (errores.length > 0) {
+        // DIARIO INCOMPLETO: Advertencia estricta
+        iconBg.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl bg-rose-100 text-rose-600";
+        icon.innerText = "❌";
+        title.innerText = "Bitácora Incompleta";
+        title.className = "font-comfortaa font-bold text-base text-rose-700";
+        desc.innerText = "Por favor, completa todas las entradas del diario. Cada sección es fundamental para tu evaluación de Inteligencia Emocional de Planeta FATLA.";
+        
+        // Mostrar lista de errores
+        listContainer.classList.remove('hidden');
+        errores.forEach(err => {
+          const item = document.createElement('div');
+          item.innerText = `• ${err}`;
+          listContainer.appendChild(item);
+        });
+
+        // Botón único para ir a completar
+        const btnCerrar = document.createElement('button');
+        btnCerrar.className = "w-full bg-[#E07A5F] hover:bg-[#d06b50] text-white text-xs font-bold py-3 rounded-xl transition-all shadow-sm";
+        btnCerrar.innerText = "Entendido, ir a completar";
+        btnCerrar.onclick = cerrarModalVerificacion;
+        actions.appendChild(btnCerrar);
+
+        if (isPlaying) playCozyTone(220.00, 1.5, 0.08); // Tono de advertencia grave
+      } else {
+        // DIARIO COMPLETO: Pregunta de revisión antes de enviar
+        iconBg.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl bg-emerald-100 text-emerald-600";
+        icon.innerText = "🧘";
+        title.innerText = "¿Tu Bitácora está Completa?";
+        title.className = "font-comfortaa font-bold text-base text-emerald-700";
+        desc.innerText = "¿Deseas revisar una vez más tus reflexiones o estás listo para proceder con el documento final?";
+
+        listContainer.classList.add('hidden');
+
+        // Botón de revisión
+        const btnRevisar = document.createElement('button');
+        btnRevisar.className = "w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition-all";
+        btnRevisar.innerText = "Prefiero revisar antes";
+        btnRevisar.onclick = cerrarModalVerificacion;
+        actions.appendChild(btnRevisar);
+
+        // Botón de Confirmación
+        const btnConfirmar = document.createElement('button');
+        btnConfirmar.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 rounded-xl transition-all shadow-md";
+        btnConfirmar.innerText = tituloBotonAccion;
+        btnConfirmar.onclick = () => {
+          cerrarModalVerificacion();
+          callbackAccion();
+        };
+        actions.appendChild(btnConfirmar);
+
+        if (isPlaying) playCozyTone(440.00, 1.0, 0.05); // Tono armónico agradable
+      }
+
+      // Animación de entrada
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.remove('scale-95', 'opacity-0');
+        box.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    }
+
+    function cerrarModalVerificacion() {
+      const modal = document.getElementById('custom-verify-modal');
+      const box = document.getElementById('verify-modal-box');
+      box.classList.remove('scale-100', 'opacity-100');
+      box.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 200);
+    }
+
+    // --- DISPARADORES DE ACCIÓN PROTEGIDOS ---
+    function intentarDescargarWord() {
+      iniciarFlujoVerificacion(descargarWord, "Confirmar y Descargar Word");
+    }
+
+    function intentarEnviarWhatsApp() {
+      iniciarFlujoVerificacion(enviarWhatsAppTexto, "Confirmar y Enviar a WhatsApp");
+    }
+
+    // Corregido: Se actualizó el disparador para abrir Google Drive con el nuevo flujo y etiqueta de confirmación
+    function intentarAbrirGoogleDrive() {
+      iniciarFlujoVerificacion(abrirGoogleDrive, "Confirmar y Guardar en Drive");
+    }
+
+    // --- EXPORTAR A WORD (.DOC) ---
+    function descargarWord() {
+      saveCurrentStepData();
+      const estudiante = document.getElementById('inp-estudiante').value || "Estudiante Anónimo";
+      
+      const headerHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>Diario Emocional - FATLA</title>
+          <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #334155; }
+            .header { border-bottom: 3px solid #E07A5F; padding-bottom: 10px; margin-bottom: 20px; }
+            .title { font-size: 22px; font-weight: bold; color: #3D405B; margin: 0; }
+            .subtitle { font-size: 11px; color: #64748B; margin-top: 2px; }
+            .metadata { background-color: #FFF5EC; padding: 15px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #F2CC8F; }
+            .section-title { font-size: 14px; text-transform: uppercase; color: #E07A5F; border-bottom: 2px solid #F2CC8F; padding-bottom: 5px; margin-top: 30px; font-weight: bold; }
+            .entry-card { background-color: #FAFBFD; border-left: 4px solid #F2CC8F; padding: 15px; margin-bottom: 15px; border: 1px solid #E2E8F0; border-radius: 6px; }
+            .entry-title { font-size: 12px; font-weight: bold; color: #3D405B; margin-bottom: 8px; }
+            .label { font-weight: bold; color: #475569; }
+            .quote { text-align: center; font-style: italic; color: #64748B; margin-top: 40px; border-top: 1px solid #E2E8F0; padding-top: 15px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <span style="font-size: 10px; font-weight: bold; color: #E07A5F; text-transform: uppercase;">Planeta FATLA</span>
+            <div class="title">Experto en Inteligencia Emocional</div>
+            <div class="subtitle">Módulo I: Fundamentos de la Inteligencia Emocional</div>
+          </div>
+          
+          <div class="metadata">
+            <strong>Estudiante:</strong> ${estudiante}<br>
+            <strong>Fecha de Entrega:</strong> ${new Date().toLocaleDateString()}<br>
+            <strong>Actividad Académica:</strong> Guía Práctica 2: Tu Diario Emocional<br>
+            <strong>Docente Guía:</strong> Mary Carmen Márquez
+          </div>
+          
+          <div class="section-title">Sección 1: Reconociendo Emociones Básicas Propias</div>
+          
+          <div class="entry-card">
+            <div class="entry-title">[ENTRADA #1] - Emoción Propia</div>
+            <p><span class="label">Situación o Contexto:</span> ${bitacora.entradas[0].situacion || '(No registrado)'}</p>
+            <p><span class="label">Pensamiento:</span> ${bitacora.entradas[0].pensamiento || '(No registrado)'}</p>
+            <p><span class="label">Emoción (Nombre Técnico RULER):</span> <span style="color:#E07A5F; font-weight:bold;">${bitacora.entradas[0].emocion || '(No registrado)'}</span></p>
+            <p><span class="label">Conducta / Reacción Física:</span> ${bitacora.entradas[0].conducta || '(No registrado)'}</p>
+          </div>
+
+          <div class="entry-card" style="border-left-color: #E07A5F;">
+            <div class="entry-title">[ENTRADA #2] - Emoción Propia</div>
+            <p><span class="label">Situación o Contexto:</span> ${bitacora.entradas[1].situacion || '(No registrado)'}</p>
+            <p><span class="label">Pensamiento:</span> ${bitacora.entradas[1].pensamiento || '(No registrado)'}</p>
+            <p><span class="label">Emoción (Nombre Técnico RULER):</span> <span style="color:#E07A5F; font-weight:bold;">${bitacora.entradas[1].emocion || '(No registrado)'}</span></p>
+            <p><span class="label">Conducta / Reacción Física:</span> ${bitacora.entradas[1].conducta || '(No registrado)'}</p>
+          </div>
+
+          <div class="section-title">Sección 2: Reconociendo Emociones Básicas Ajenas</div>
+
+          <div class="entry-card" style="border-left-color: #3D405B;">
+            <div class="entry-title">[ENTRADA #3] - Emoción Ajena</div>
+            <p><span class="label">Situación o Contexto:</span> ${bitacora.entradas[2].situacion || '(No registrado)'}</p>
+            <p><span class="label">Pensamiento sobre el otro:</span> ${bitacora.entradas[2].pensamiento || '(No registrado)'}</p>
+            <p><span class="label">Emoción Percibida (Rueda de Emociones):</span> <span style="color:#E07A5F; font-weight:bold;">${bitacora.entradas[2].emocion || '(No registrado)'}</span></p>
+            <p><span class="label">Conducta Observada:</span> ${bitacora.entradas[2].conducta || '(No registrado)'}</p>
+          </div>
+
+          <div class="entry-card" style="border-left-color: #3D405B;">
+            <div class="entry-title">[ENTRADA #4] - Emoción Ajena</div>
+            <p><span class="label">Situación o Contexto:</span> ${bitacora.entradas[3].situacion || '(No registrado)'}</p>
+            <p><span class="label">Pensamiento sobre el otro:</span> ${bitacora.entradas[3].pensamiento || '(No registrado)'}</p>
+            <p><span class="label">Emoción Percibida (Rueda de Emociones):</span> <span style="color:#E07A5F; font-weight:bold;">${bitacora.entradas[3].emocion || '(No registrado)'}</span></p>
+            <p><span class="label">Conducta Observada:</span> ${bitacora.entradas[3].conducta || '(No registrado)'}</p>
+          </div>
+
+          <div class="quote">
+            "Si puedes nombrarlo, puedes domarlo. Etiquetar nuestras emociones es el primer paso para gestionarlas."<br>
+            <strong>— Marc Brackett —</strong>
+          </div>
+        </body>
+        </html>
+      `;
+
+      // Generar archivo doc
+      const blob = new Blob(['\ufeff' + headerHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Diario_Emocional_${estudiante.replace(/\s+/g, '_')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("¡Documento Word (.doc) oficial descargado! 📄");
+    }
+
+    // --- ACCIÓN DE WHATSAPP DIRECTO COMO MENSAJE DE TEXTO PRE-CARGADO ---
+    function enviarWhatsAppTexto() {
+      saveCurrentStepData();
+      const text = formatBitacoraTextWhatsApp();
+      const encodedText = encodeURIComponent(text);
+
+      showToast("Abriendo WhatsApp con tu diario pre-cargado...");
+
+      setTimeout(() => {
+        window.open(`https://api.whatsapp.com/send?text=${encodedText}`, '_blank');
+      }, 1000);
+    }
+
+    // --- ENLACE A GOOGLE DRIVE COMPARTIDO (Guardado automático de Word y redirección) ---
+    function abrirGoogleDrive() {
+      showToast("Guardando diario y abriendo Google Drive compartido...");
+      
+      // Se descarga el archivo de Word automáticamente como primer paso
+      descargarWord();
+
+      // Abrir la dirección oficial del Google Drive para que guarden su archivo Word allí
+      setTimeout(() => {
+        window.open('https://drive.google.com/drive/folders/19ipakAfYU7D0izvAfEuSkUQ18zH7zvrG?usp=drive_link', '_blank');
+      }, 1200);
+    }
+
+    // --- ACCIÓN COPIAR BITÁCORA ---
+    function copiarBitacora() {
+      saveCurrentStepData();
+      const text = formatBitacoraText();
+      
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast("¡Texto copiado al portapapeles! 📋");
+      } catch (err) {
+        showToast("Error al copiar. Copia el texto manualmente de la pantalla.");
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    // --- AUXILIARES ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.innerText = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // --- INICIALIZACIÓN ---
+    window.onload = function() {
+      updateStepUI();
+      updatePreview();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,3602 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATH OBBY 6° - Misión Evaluación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       VARIABLES Y ESTILO BASE ROBLOX OBBY
+       ========================================================= */
+    :root {
+      --rblx-dark: rgba(25, 27, 31, 0.94);
+      --rblx-dark-solid: #191b1f;
+      --rblx-panel: #23262d;
+      --rblx-green: #00b06f;
+      --rblx-green-shadow: #007d4f;
+      --rblx-blue: #0084ff;
+      --rblx-blue-shadow: #005bb5;
+      --rblx-yellow: #ffd000;
+      --rblx-yellow-shadow: #c49a00;
+      --rblx-purple: #8a3ffc;
+      --rblx-purple-shadow: #5e22c2;
+      --rblx-red: #ff3b4e;
+      --rblx-red-shadow: #b81d2c;
+      --rblx-orange: #ff7a00;
+      --rblx-orange-shadow: #c25b00;
+      --rblx-card: #ffffff;
+      --rblx-text: #1c222d;
+      --rblx-muted: #576375;
+      --sky-top: #32a8ff;
+      --sky-bottom: #9be0ff;
+      --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', sans-serif;
+      --font-body: 'Nunito', 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--rblx-text);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 65%, #d6f5ff 100%);
+      overflow-x: hidden;
+    }
+
+    /* Fondo de nubes cúbicas flotantes estilo Roblox */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .block-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      box-shadow: 0 8px 0 rgba(168, 217, 245, 0.75);
+      animation: driftCloud linear infinite;
+    }
+    .block-cloud::before,
+    .block-cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 6px;
+    }
+    .block-cloud.c1 { width: 130px; height: 38px; top: 9%; left: -160px; animation-duration: 38s; }
+    .block-cloud.c1::before { width: 65px; height: 28px; top: -18px; left: 22px; }
+    .block-cloud.c2 { width: 165px; height: 42px; top: 24%; left: -210px; animation-duration: 52s; animation-delay: -18s; }
+    .block-cloud.c2::before { width: 80px; height: 32px; top: -22px; left: 40px; }
+    .block-cloud.c3 { width: 110px; height: 32px; top: 15%; left: -140px; animation-duration: 44s; animation-delay: -30s; }
+    .block-cloud.c3::before { width: 50px; height: 24px; top: -15px; left: 16px; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 260px)); }
+    }
+
+    /* Textura de Studs de bloques Roblox */
+    .studs-pattern {
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(255,255,255,0.28) 4px, transparent 5px),
+        radial-gradient(circle at 12px 14px, rgba(0,0,0,0.16) 4px, transparent 5px);
+      background-size: 24px 24px;
+    }
+
+    /* =========================================================
+       HUD SUPERIOR ESTILO ROBLOX
+       ========================================================= */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--rblx-dark);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .brand-badge:hover { transform: scale(1.02); }
+    .brand-logo-sq {
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 4px;
+      transform: rotate(15deg);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .brand-logo-sq::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      background: var(--rblx-dark-solid);
+      border-radius: 2px;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #fff;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .mathbux-pill {
+      background: rgba(255, 208, 0, 0.15);
+      border-color: rgba(255, 208, 0, 0.55);
+      color: #ffe45e;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2f343f;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .hud-btn:hover:not(:disabled) {
+      background: #3f4654;
+      transform: translateY(-1px);
+    }
+    .hud-btn:active:not(:disabled) { transform: translateY(1px); }
+    .hud-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+    .hud-btn.tips-btn {
+      background: linear-gradient(180deg, #ff9900, #e07600);
+      border-color: #ffc266;
+    }
+
+    /* =========================================================
+       CONTENEDOR PRINCIPAL Y ESCENARIO OBBY INTERACTIVO
+       ========================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 42px;
+    }
+
+    .obby-stage-box {
+      position: relative;
+      background: linear-gradient(180deg, #35a7ff 0%, #7ad4ff 70%, #b5ebff 100%);
+      border: 4px solid #1e2430;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 0 rgba(25, 27, 31, 0.35);
+      min-height: 172px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .obby-stage-header {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .obby-level-tag {
+      background: rgba(25, 27, 31, 0.85);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .obby-progress-tag {
+      background: #00b06f;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .obby-track-wrapper {
+      position: relative;
+      width: 100%;
+      height: 132px;
+      padding: 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      z-index: 4;
+    }
+
+    .obby-platform {
+      position: relative;
+      flex: 1;
+      max-width: 118px;
+      margin: 0 4px;
+      height: 36px;
+      border-radius: 8px 8px 4px 4px;
+      border: 3px solid #1c222d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.28), 0 6px 0 rgba(0, 0, 0, 0.3);
+      margin-bottom: 18px;
+      transition: transform 0.25s, filter 0.25s;
+    }
+
+    .obby-platform.spawn { background-color: #0084ff; }
+    .obby-platform.step { background-color: #7c8799; }
+    .obby-platform.step.cleared { background-color: #00b06f; }
+    .obby-platform.step.current {
+      background-color: #ffb800;
+      transform: translateY(-4px);
+    }
+    .obby-platform.goal {
+      background: linear-gradient(180deg, #a64dff, #6d28d9);
+    }
+    .obby-platform.goal.cleared {
+      background: linear-gradient(180deg, #ffd000, #ff8800);
+    }
+
+    /* Portal al final de la pista */
+    .goal-portal {
+      position: absolute;
+      top: -42px;
+      width: 34px;
+      height: 40px;
+      border-radius: 10px 10px 0 0;
+      background: radial-gradient(circle, #fff 10%, #c084fc 45%, #6d28d9 100%);
+      border: 3px solid #2e1065;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.85);
+      animation: portalPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes portalPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Lava animada en la base del Obby */
+    .lava-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff3b30 0px,
+        #ff3b30 28px,
+        #ff7b00 28px,
+        #ff7b00 56px
+      );
+      border-top: 3px solid #991b1b;
+      z-index: 2;
+      animation: lavaFlow 3s linear infinite;
+    }
+    @keyframes lavaFlow {
+      from { background-position: 0 0; }
+      to { background-position: 56px 0; }
+    }
+
+    /* Avatar estilo Roblox */
+    .avatar-runner {
+      position: absolute;
+      bottom: 52px;
+      left: 32px;
+      width: 54px;
+      height: 68px;
+      z-index: 8;
+      transform: translateX(-50%);
+      transition: left 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+    }
+    .avatar-runner.jumping svg {
+      animation: obbyJump 0.55s ease-out;
+    }
+    @keyframes obbyJump {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-42px) scale(1.06) rotate(-6deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    /* Partículas confeti cuadrado Roblox */
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+    .confetti-block {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(0,0,0,0.25);
+      animation: confettiFall 1.1s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.7); opacity: 0; }
+    }
+
+    /* =========================================================
+       TARJETA PRINCIPAL DE CONTENIDO
+       ========================================================= */
+    .game-card {
+      background: var(--rblx-card);
+      border: 4px solid #1e2430;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 0 rgba(25, 27, 31, 0.28);
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+      color: #162033;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      margin: 0 0 16px;
+      color: var(--rblx-muted);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Botones 3D presionables estilo Roblox */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 3px solid #1c222d;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn-3d:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn-3d:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background: var(--rblx-green);
+      box-shadow: 0 5px 0 var(--rblx-green-shadow);
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--rblx-green-shadow); }
+
+    .btn-blue {
+      background: var(--rblx-blue);
+      box-shadow: 0 5px 0 var(--rblx-blue-shadow);
+    }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--rblx-blue-shadow); }
+
+    .btn-yellow {
+      background: var(--rblx-yellow);
+      color: #1c222d;
+      box-shadow: 0 5px 0 var(--rblx-yellow-shadow);
+    }
+    .btn-yellow:active:not(:disabled) { box-shadow: 0 1px 0 var(--rblx-yellow-shadow); }
+
+    .btn-purple {
+      background: var(--rblx-purple);
+      box-shadow: 0 5px 0 var(--rblx-purple-shadow);
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 var(--rblx-purple-shadow); }
+
+    .btn-red {
+      background: var(--rblx-red);
+      box-shadow: 0 5px 0 var(--rblx-red-shadow);
+    }
+    .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--rblx-red-shadow); }
+
+    .btn-gray {
+      background: #e5e9f0;
+      color: #1c222d;
+      box-shadow: 0 5px 0 #b8c2d1;
+    }
+    .btn-gray:active:not(:disabled) { box-shadow: 0 1px 0 #b8c2d1; }
+
+    /* =========================================================
+       LOBBY Y SELECTOR DE SKIN
+       ========================================================= */
+    .lobby-hero {
+      text-align: center;
+      padding: 6px 4px 10px;
+    }
+    .lobby-badge {
+      display: inline-block;
+      background: #fff3b0;
+      border: 2px solid #d97706;
+      color: #92400e;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lobby-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.5vw, 2.55rem);
+      color: #132036;
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    .skins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .skin-card {
+      background: #f4f7fb;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .skin-card:hover { transform: translateY(-3px); }
+    .skin-card.selected {
+      background: #e6f7ff;
+      border-color: #0084ff;
+      box-shadow: 0 5px 0 #0084ff;
+    }
+    .skin-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #1c222d;
+    }
+
+    .levels-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+    .level-mini-card {
+      border: 3px solid #1e2430;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .level-mini-card:hover:not(.locked) { transform: translateY(-2px); }
+    .level-mini-card.locked {
+      opacity: 0.62;
+      background: #e9edf2;
+      cursor: not-allowed;
+    }
+    .level-mini-card.completed {
+      background: #ecfdf5;
+      border-color: #00b06f;
+    }
+    .level-mini-card.active-next {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .level-status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .status-done { background: #00b06f; color: #fff; }
+    .status-open { background: #0084ff; color: #fff; }
+    .status-lock { background: #64748b; color: #fff; }
+
+    /* =========================================================
+       TARJETAS DE EXPLICACIÓN PREVIA EN EL SPAWN
+       ========================================================= */
+    .spawn-banner {
+      background: linear-gradient(135deg, #1d4ed8, #0084ff);
+      color: #fff;
+      border: 3px solid #1e2430;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .spawn-banner h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+    .spawn-banner p {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .tip-box {
+      border: 3px solid #1e2430;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .tip-box.green { background: #ecfdf5; border-color: #059669; }
+    .tip-box.blue { background: #eff6ff; border-color: #2563eb; }
+    .tip-box.yellow { background: #fffbeb; border-color: #d97706; }
+    .tip-box.purple { background: #f5f3ff; border-color: #7c3aed; }
+    .tip-box.red { background: #fef2f2; border-color: #dc2626; }
+
+    .tip-box h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tip-box p, .tip-box li {
+      margin: 4px 0;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+    .tip-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .formula-strip {
+      background: #1e2430;
+      color: #ffe45e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    /* Ejemplo visual de tabla con flechas */
+    .arrow-demo-wrap {
+      background: #fff;
+      border: 3px dashed #0084ff;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    /* =========================================================
+       COMPONENTES DE RETOS, INPUTS Y TABLAS
+       ========================================================= */
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed #dbe3ee;
+    }
+    .stage-badge {
+      background: #1e2430;
+      color: #ffd000;
+      font-family: var(--font-display);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .problem-statement {
+      background: #f0f7ff;
+      border-left: 6px solid #0084ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #142238;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .question-block {
+      background: #f8fafc;
+      border: 2px solid #d7e0ec;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .question-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: #1c222d;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .choice-btn {
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #1c222d;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .choice-btn:hover { border-color: #0084ff; background: #f0f9ff; }
+    .choice-btn.selected {
+      background: #e0f2fe;
+      border-color: #0084ff;
+      box-shadow: 0 3px 0 #0084ff;
+      color: #075985;
+    }
+    .choice-btn.is-correct {
+      background: #dcfce7;
+      border-color: #00b06f;
+      box-shadow: 0 3px 0 #00b06f;
+      color: #065f46;
+    }
+    .choice-btn.is-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      box-shadow: 0 3px 0 #ef4444;
+      color: #991b1b;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .math-input {
+      width: 135px;
+      max-width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid #94a3b8;
+      border-radius: 10px;
+      background: #fff;
+      color: #111827;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .math-input:focus {
+      border-color: #0084ff;
+      box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.2);
+    }
+    .math-input.is-correct {
+      background: #dcfce7;
+      border-color: #00b06f;
+      color: #065f46;
+    }
+    .math-input.is-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .unit-tag {
+      font-weight: 900;
+      color: #475569;
+      font-size: 1rem;
+    }
+
+    /* Tablas interactivas */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+    .prop-table {
+      width: 100%;
+      min-width: 440px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 3px solid #1e2430;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .prop-table th, .prop-table td {
+      padding: 10px 8px;
+      text-align: center;
+      border-right: 2px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .prop-table th:last-child, .prop-table td:last-child { border-right: none; }
+    .prop-table tr:last-child td, .prop-table tr:last-child th { border-bottom: none; }
+
+    .prop-table .row-head {
+      background: #1e293b;
+      color: #fff;
+      font-family: var(--font-display);
+      text-align: left;
+      padding-left: 12px;
+      width: 32%;
+    }
+    .prop-table .col-head {
+      background: #0084ff;
+      color: #fff;
+      font-family: var(--font-display);
+    }
+    .prop-table .fixed-cell {
+      background: #eef6ff;
+      color: #0f172a;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+    }
+    .prop-table .complete-col {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+    .prop-table .table-input {
+      width: 86px;
+      padding: 7px 6px;
+      font-size: 1rem;
+    }
+
+    /* Tabla del Lavarropas */
+    .washer-table th.h1 { background: #64748b; color: #fff; }
+    .washer-table th.h2 { background: #eab308; color: #1e2430; }
+    .washer-table th.h3 { background: #ec4899; color: #fff; }
+    .washer-table th.h4 { background: #84cc16; color: #1e2430; }
+    .washer-table th.h5 { background: #8b5cf6; color: #fff; }
+
+    /* Cuadro de diálogo del Guía Noob */
+    .noob-guide {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      animation: popIn 0.22s ease-out;
+    }
+    .noob-guide.success {
+      background: #ecfdf5;
+      border-color: #00b06f;
+    }
+    .noob-guide.error {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .noob-head-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .noob-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #1e2430;
+    }
+    .noob-text strong { color: #0f172a; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       POLÍGONOS SVG Y VERDADERO/FALSO
+       ========================================================= */
+    .svg-figure-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .svg-card {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 150px;
+    }
+    .svg-card-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      margin-top: 4px;
+      color: #1e293b;
+    }
+
+    .vf-item {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .vf-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .vf-statement {
+      font-weight: 800;
+      font-size: 0.96rem;
+      flex: 1;
+      min-width: 210px;
+    }
+    .vf-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .vf-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 2px solid #94a3b8;
+      background: #f8fafc;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .vf-btn.sel-v { background: #dcfce7; border-color: #00b06f; color: #065f46; }
+    .vf-btn.sel-f { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .vf-justif {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed #e2e8f0;
+    }
+
+    /* =========================================================
+       ACCIONES INFERIORES Y MODALES
+       ========================================================= */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border: 4px solid #1e2430;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease-out;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #e2e8f0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+    .close-x {
+      background: #ef4444;
+      color: #fff;
+      border: 2px solid #1e2430;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Boletín Final */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .mastery-card {
+      border: 3px solid #1e2430;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .mastery-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: #fff;
+      margin-top: 6px;
+    }
+    .badge-consolidado { background: #00b06f; }
+    .badge-logrado { background: #0084ff; }
+    .badge-proceso { background: #f59e0b; color: #1e2430; }
+
+    .review-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .review-item.ok { border-left: 6px solid #00b06f; background: #f0fdf4; }
+    .review-item.fail { border-left: 6px solid #ef4444; background: #fef2f2; }
+
+    /* Pista desplegable opcional en Nivel 2 */
+    .hint-drawer {
+      background: #fffbeb;
+      border: 2px dashed #d97706;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 0.93rem;
+      display: none;
+    }
+    .hint-drawer.visible { display: block; animation: popIn 0.2s ease-out; }
+
+    /* =========================================================
+       RESPONSIVE MÓVIL
+       ========================================================= */
+    @media (max-width: 640px) {
+      .hud-bar { padding: 8px; }
+      .brand-title { font-size: 0.88rem; }
+      .hud-pill, .hud-btn { font-size: 0.78rem; padding: 5px 8px; }
+      .game-card { padding: 14px; }
+      .obby-platform { font-size: 0.7rem; height: 32px; margin: 0 2px 18px; }
+      .avatar-runner { width: 44px; height: 56px; bottom: 48px; }
+      .btn-3d { width: 100%; font-size: 0.98rem; }
+      .actions-row { flex-direction: column-reverse; align-items: stretch; }
+      .math-input { width: 112px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cielo con nubes cúbicas flotantes -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="block-cloud c1"></div>
+    <div class="block-cloud c2"></div>
+    <div class="block-cloud c3"></div>
+  </div>
+
+  <!-- HUD SUPERIOR ESTILO ROBLOX -->
+  <header class="hud-bar">
+    <div class="hud-group">
+      <button class="brand-badge" id="btnHome" title="Volver al Spawn Principal">
+        <span class="brand-logo-sq"></span>
+        <span class="brand-title">MATH OBBY 6°</span>
+      </button>
+      <button class="hud-btn" id="btnMap" title="Abrir Mapa de Niveles">🗺️ Mapa</button>
+      <div class="hud-pill" id="hudStage">Stage: Lobby</div>
+    </div>
+
+    <div class="hud-group">
+      <div class="hud-pill mathbux-pill" title="Tus monedas MathBux">
+        <!-- Moneda Hexagonal Dorada estilo Robux -->
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#ffd000" stroke="#9a6b00" stroke-width="2"/>
+          <rect x="9" y="9" width="6" height="6" rx="1" fill="#9a6b00"/>
+        </svg>
+        <span id="hudMathBux">0</span> MB
+      </div>
+      <button class="hud-btn tips-btn" id="btnTips">🎒 Mochila de Tips</button>
+      <button class="hud-btn" id="btnSound" title="Activar o silenciar sonidos">🔊</button>
+      <button class="hud-btn" id="btnReset" title="Reiniciar partida">🔄</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="app-shell">
+    <!-- ESCENARIO OBBY INTERACTIVO -->
+    <section class="obby-stage-box" id="obbyStageBox" aria-label="Escenario Obby interactivo">
+      <div class="obby-stage-header">
+        <div class="obby-level-tag" id="obbyLevelLabel">SPAWN PRINCIPAL</div>
+        <div class="obby-progress-tag" id="obbyStepLabel">Preparado</div>
+      </div>
+
+      <div class="obby-track-wrapper" id="obbyTrack">
+        <!-- Se genera dinámicamente -->
+      </div>
+
+      <div class="avatar-runner" id="avatarRunner">
+        <!-- SVG del Avatar Roblox -->
+      </div>
+
+      <div class="lava-floor"></div>
+      <div class="confetti-layer" id="confettiLayer"></div>
+    </section>
+
+    <!-- TARJETA CENTRAL DEL JUEGO -->
+    <section class="game-card" id="gameView">
+      <!-- Contenido dinámico -->
+    </section>
+  </main>
+
+  <!-- MODAL: MAPA DE NIVELES -->
+  <div class="modal-backdrop" id="modalMap" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="mapTitle">🗺️ Mapa del Math Obby</h3>
+        <button class="close-x" data-close="modalMap">✕</button>
+      </div>
+      <p style="margin-top:0; color:#475569; font-weight:700;">
+        Superá cada nivel para abrir el siguiente portal. Podés volver a practicar cualquier nivel que ya completaste.
+      </p>
+      <div id="mapModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MOCHILA DE TIPS -->
+  <div class="modal-backdrop" id="modalTips" role="dialog" aria-modal="true" aria-labelledby="tipsTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="tipsTitle">🎒 Mochila de Tips (Trucos Rápidos)</h3>
+        <button class="close-x" data-close="modalTips">✕</button>
+      </div>
+
+      <div class="tip-box green" style="margin-bottom:12px;">
+        <h3>1. Proporcionalidad: ¿Multiplico o Divido?</h3>
+        <ul>
+          <li><strong>DIVIDIR (÷):</strong> Cuando buscás cuánto vale <strong>1 unidad</strong> (valor unitario) o cuando tenés un total grande y querés saber cuántas unidades/porciones entran.</li>
+          <li><strong>MULTIPLICAR (×):</strong> Cuando ya sabés el valor de <strong>1</strong> y querés calcular <strong>varios</strong> (o cuando ves el doble ×2, triple ×3).</li>
+          <li><strong>EN TABLAS:</strong> Buscá la columna completa (arriba y abajo). Dividí <em>abajo ÷ arriba</em> para sacar cuánto vale 1. Si te falta el número de ARRIBA, hacés al revés: <em>abajo ÷ valor unitario</em>.</li>
+        </ul>
+      </div>
+
+      <div class="tip-box blue" style="margin-bottom:12px;">
+        <h3>2. Porcentajes y Cuotas con Recargo</h3>
+        <ul>
+          <li><strong>Atajos:</strong> 50% = mitad (÷2) | 25% = cuarta parte (÷4) | 10% = décima parte (÷10).</li>
+          <li><strong>Fórmula universal:</strong> Cantidad ÷ 100 × porcentaje. (Ej: 20% de 300 → 300 ÷ 100 = 3 → 3 × 20 = 60).</li>
+          <li><strong>Cuotas con recargo:</strong> 1) Calculás el % de recargo. 2) Se lo SUMÁS al precio original. 3) Dividís el total por la cantidad de cuotas.</li>
+        </ul>
+      </div>
+
+      <div class="tip-box purple">
+        <h3>3. Polígonos</h3>
+        <ul>
+          <li><strong>Cantidad de lados:</strong> Triángulo (3), Cuadrilátero (4), Pentágono (5), Hexágono (6), Octógono (8). Tienen igual número de lados, vértices y ángulos.</li>
+          <li><strong>Regular:</strong> TODOS los lados iguales <strong>Y</strong> TODOS los ángulos iguales (ej: cuadrado).</li>
+          <li><strong>Irregular:</strong> Falla alguna de las dos condiciones (ej: rectángulo tiene lados distintos; rombo tiene ángulos distintos).</li>
+          <li><strong>Perímetro:</strong> Sumar la medida de TODOS sus lados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAR REINICIO -->
+  <div class="modal-backdrop" id="modalReset" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="resetTitle">🔄 ¿Reiniciar partida?</h3>
+        <button class="close-x" data-close="modalReset">✕</button>
+      </div>
+      <p style="font-weight:700; color:#334155;">
+        Se borrarán tus MathBux y los niveles avanzados volverán a quedar cerrados para arrancar desde el Nivel 1.
+      </p>
+      <div class="actions-row" style="justify-content:flex-end;">
+        <button class="btn-3d btn-gray" data-close="modalReset">Cancelar</button>
+        <button class="btn-3d btn-red" id="btnConfirmReset">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MOTOR DE SONIDO WEB AUDIO API (SIN ARCHIVOS EXTERNOS)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+        } catch (e) { /* Silencioso si el navegador bloquea audio */ }
+      }
+
+      function tone(freq, type, duration, delay = 0, gainVal = 0.12, endFreq = null) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      }
+
+      return {
+        setEnabled(val) { enabled = !!val; },
+        isEnabled() { return enabled; },
+        jump() { tone(260, 'square', 0.16, 0, 0.08, 590); },
+        coin() {
+          tone(784, 'triangle', 0.11, 0, 0.14);
+          tone(1046.5, 'triangle', 0.22, 0.09, 0.14);
+        },
+        error() {
+          tone(250, 'sawtooth', 0.14, 0, 0.07, 175);
+          tone(175, 'sawtooth', 0.16, 0.12, 0.06, 130);
+        },
+        fanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => tone(n, 'triangle', 0.2, i * 0.1, 0.13));
+        },
+        click() { tone(440, 'sine', 0.05, 0, 0.06); }
+      };
+    })();
+
+    /* =========================================================================
+       SKINS DEL AVATAR ROBLOX (SVG)
+       ========================================================================= */
+    const SKINS = [
+      { id: 'noob', name: 'Noob Clásico', head: '#ffd54f', torso: '#0084ff', arms: '#ffd54f', legs: '#65c400', visor: null },
+      { id: 'violet', name: 'Gamer Violeta', head: '#f8d2b0', torso: '#7c3aed', arms: '#9333ea', legs: '#1e293b', visor: '#38bdf8' },
+      { id: 'turquoise', name: 'Pro Turquesa', head: '#f5c7a3', torso: '#06b6d4', arms: '#0891b2', legs: '#0f172a', visor: '#fde047' },
+      { id: 'neon', name: 'Neon Rosa', head: '#ffe0c2', torso: '#ec4899', arms: '#f472b6', legs: '#312e81', visor: '#22d3ee' }
+    ];
+
+    function renderAvatarSVG(skinId, size = 54) {
+      const s = SKINS.find(k => k.id === skinId) || SKINS[0];
+      const visorMarkup = s.visor
+        ? `<rect x="20" y="13" width="24" height="7" rx="2" fill="${s.visor}" stroke="#111827" stroke-width="2"/>`
+        : `<circle cx="27" cy="17" r="2.2" fill="#111827"/><circle cx="37" cy="17" r="2.2" fill="#111827"/>`;
+      return `
+        <svg width="${size}" height="${Math.round(size * 1.25)}" viewBox="0 0 64 80" aria-hidden="true">
+          <!-- Cabeza -->
+          <rect x="19" y="5" width="26" height="24" rx="5" fill="${s.head}" stroke="#1c222d" stroke-width="3"/>
+          ${visorMarkup}
+          <path d="M27 23 Q32 27 37 23" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Brazos -->
+          <rect x="6" y="31" width="11" height="24" rx="3" fill="${s.arms}" stroke="#1c222d" stroke-width="3"/>
+          <rect x="47" y="31" width="11" height="24" rx="3" fill="${s.arms}" stroke="#1c222d" stroke-width="3"/>
+          <!-- Torso -->
+          <rect x="17" y="30" width="30" height="26" rx="4" fill="${s.torso}" stroke="#1c222d" stroke-width="3"/>
+          <rect x="27" y="38" width="10" height="10" rx="2" fill="rgba(255,255,255,0.35)"/>
+          <!-- Piernas -->
+          <rect x="18" y="56" width="13" height="20" rx="3" fill="${s.legs}" stroke="#1c222d" stroke-width="3"/>
+          <rect x="33" y="56" width="13" height="20" rx="3" fill="${s.legs}" stroke="#1c222d" stroke-width="3"/>
+        </svg>
+      `;
+    }
+
+    function renderNoobHeadSVG() {
+      return `
+        <svg class="noob-head-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="6" width="36" height="36" rx="8" fill="#ffd54f" stroke="#1c222d" stroke-width="3"/>
+          <circle cx="18" cy="21" r="3" fill="#1c222d"/>
+          <circle cx="30" cy="21" r="3" fill="#1c222d"/>
+          <path d="M17 30 Q24 36 31 30" fill="none" stroke="#1c222d" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       UTILIDADES DE VALIDACIÓN NUMÉRICA INTELIGENTE
+       ========================================================================= */
+    function parseCleanNumber(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      let str = String(raw).trim();
+      if (!str) return NaN;
+      // Quitar signos $, unidades m, g, %, espacios
+      str = str.replace(/[$%mgMG\s]/g, '');
+      // Si termina en ,00 o .00 (ej: 1855,00), recortar esos ceros decimales
+      str = str.replace(/[.,]00$/, '');
+      // Quitar puntos de miles (ej: 3.710 -> 3710, 4.800 -> 4800)
+      str = str.replace(/\./g, '');
+      // Convertir coma decimal si hubiera
+      str = str.replace(/,/g, '.');
+      if (!/^-?\d+(\.\d+)?$/.test(str)) return NaN;
+      return Number(str);
+    }
+
+    function isNumEqual(inputVal, expected) {
+      const parsed = parseCleanNumber(inputVal);
+      return !Number.isNaN(parsed) && Math.abs(parsed - expected) < 0.001;
+    }
+
+    /* =========================================================================
+       ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = 'math_obby_6to_save_v1';
+
+    const LEVELS_META = [
+      { id: 1, short: 'Nivel 1', title: 'Puente de la Proporcionalidad', subtitle: '¿Multiplico o Divido?', stagesCount: 5, color: '#00b06f' },
+      { id: 2, short: 'Nivel 2', title: 'Fábrica de Tablas', subtitle: 'Refuerzo de tablas de proporcionalidad', stagesCount: 4, color: '#0084ff' },
+      { id: 3, short: 'Nivel 3', title: 'Tienda de Porcentajes y Cuotas', subtitle: 'Porcentajes, escuela y lavarropas', stagesCount: 3, color: '#f59e0b' },
+      { id: 4, short: 'Nivel 4', title: 'Isla de los Polígonos', subtitle: 'Lados, vértices, ángulos y regulares', stagesCount: 4, color: '#8a3ffc' },
+      { id: 5, short: 'Nivel 5', title: 'BOSS FINAL: Simulacro', subtitle: 'Evaluación integradora sin pistas', stagesCount: 6, color: '#ef4444' }
+    ];
+
+    let state = {
+      screen: 'lobby', // 'lobby' | 'intro' | 'play' | 'levelClear' | 'examReport'
+      skin: 'noob',
+      mathBux: 0,
+      unlockedLevel: 1,
+      completedLevels: [],
+      currentLevel: 1,
+      currentStage: 0, // 0-based index dentro del nivel
+      stageAttempts: 0,
+      soundOn: true,
+      examAnswers: [] // Guarda resultados del Nivel 5
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.skin = parsed.skin || 'noob';
+          state.mathBux = Number(parsed.mathBux) || 0;
+          state.unlockedLevel = Math.min(5, Math.max(1, Number(parsed.unlockedLevel) || 1));
+          state.completedLevels = Array.isArray(parsed.completedLevels) ? parsed.completedLevels : [];
+          state.soundOn = parsed.soundOn !== undefined ? !!parsed.soundOn : true;
+        }
+      } catch (e) {}
+      SoundFX.setEnabled(state.soundOn);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          skin: state.skin,
+          mathBux: state.mathBux,
+          unlockedLevel: state.unlockedLevel,
+          completedLevels: state.completedLevels,
+          soundOn: state.soundOn
+        }));
+      } catch (e) {}
+    }
+
+    function addMathBux(amount) {
+      state.mathBux += amount;
+      saveState();
+      updateHUD();
+    }
+
+    /* =========================================================================
+       ESCENARIO OBBY Y ANIMACIONES
+       ========================================================================= */
+    function renderObbyTrack(totalSteps, completedSteps, levelTitleText, isExam = false) {
+      const track = document.getElementById('obbyTrack');
+      const levelLbl = document.getElementById('obbyLevelLabel');
+      const stepLbl = document.getElementById('obbyStepLabel');
+
+      levelLbl.textContent = levelTitleText;
+      if (state.screen === 'lobby') {
+        stepLbl.textContent = `Niveles listos: ${state.completedLevels.length}/5`;
+      } else if (state.screen === 'intro') {
+        stepLbl.textContent = 'En el Spawn';
+      } else if (state.screen === 'levelClear' || state.screen === 'examReport') {
+        stepLbl.textContent = '¡META ALCANZADA!';
+      } else {
+        stepLbl.textContent = `Etapa ${Math.min(completedSteps + 1, totalSteps)} de ${totalSteps}`;
+      }
+
+      let html = `<div class="obby-platform spawn studs-pattern" data-idx="0">SPAWN</div>`;
+      for (let i = 1; i <= totalSteps; i++) {
+        const isLast = i === totalSteps;
+        let cls = isLast ? 'goal' : 'step';
+        if (i <= completedSteps) cls += ' cleared';
+        else if (i === completedSteps + 1 && state.screen === 'play') cls += ' current';
+        const label = isLast ? (isExam ? 'BOSS' : 'META') : `${i}`;
+        const portal = isLast ? '<div class="goal-portal"></div>' : '';
+        html += `<div class="obby-platform ${cls} studs-pattern" data-idx="${i}">${portal}${label}</div>`;
+      }
+      track.innerHTML = html;
+
+      // Posicionar avatar sobre la plataforma actual
+      const avatar = document.getElementById('avatarRunner');
+      avatar.innerHTML = renderAvatarSVG(state.skin, window.innerWidth <= 640 ? 44 : 54);
+      positionAvatar(completedSteps, false);
+    }
+
+    function positionAvatar(platformIdx, animateJump = false) {
+      const track = document.getElementById('obbyTrack');
+      const avatar = document.getElementById('avatarRunner');
+      const plat = track.querySelector(`.obby-platform[data-idx="${platformIdx}"]`);
+      if (!plat || !avatar) return;
+
+      const trackRect = track.getBoundingClientRect();
+      const platRect = plat.getBoundingClientRect();
+      const centerX = (platRect.left - trackRect.left) + (platRect.width / 2);
+
+      avatar.style.left = `${centerX}px`;
+      if (animateJump) {
+        avatar.classList.remove('jumping');
+        void avatar.offsetWidth; // Reiniciar animación
+        avatar.classList.add('jumping');
+        SoundFX.jump();
+      }
+    }
+
+    function spawnConfetti() {
+      const layer = document.getElementById('confettiLayer');
+      const colors = ['#00b06f', '#ffd000', '#0084ff', '#ff3b4e', '#a855f7', '#ffffff'];
+      layer.innerHTML = '';
+      for (let i = 0; i < 34; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-block';
+        el.style.left = `${15 + Math.random() * 70}%`;
+        el.style.top = `${20 + Math.random() * 35}%`;
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 260}px`);
+        el.style.setProperty('--dy', `${-60 + Math.random() * 190}px`);
+        layer.appendChild(el);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 1200);
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.screen === 'lobby') positionAvatar(state.completedLevels.length, false);
+      else if (state.screen === 'intro') positionAvatar(0, false);
+      else if (state.screen === 'play') positionAvatar(state.currentStage, false);
+      else if (state.screen === 'levelClear' || state.screen === 'examReport') {
+        const meta = LEVELS_META[state.currentLevel - 1];
+        positionAvatar(meta.stagesCount, false);
+      }
+    });
+
+    /* =========================================================================
+       HUD Y MODALES
+       ========================================================================= */
+    function updateHUD() {
+      document.getElementById('hudMathBux').textContent = state.mathBux;
+      const stageEl = document.getElementById('hudStage');
+      if (state.screen === 'lobby') {
+        stageEl.textContent = 'Stage: Lobby';
+      } else {
+        stageEl.textContent = `Stage ${state.currentLevel} / 5`;
+      }
+
+      const btnTips = document.getElementById('btnTips');
+      const inExam = state.currentLevel === 5 && (state.screen === 'play' || state.screen === 'intro');
+      btnTips.disabled = inExam;
+      btnTips.title = inExam ? 'Bloqueada en el Simulacro Final' : 'Abrir Mochila de Tips';
+
+      document.getElementById('btnSound').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    function openModal(id) {
+      SoundFX.click();
+      if (id === 'modalMap') renderMapModal();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function renderMapModal() {
+      const container = document.getElementById('mapModalBody');
+      let html = '<div class="levels-preview-grid">';
+      LEVELS_META.forEach(lv => {
+        const isDone = state.completedLevels.includes(lv.id);
+        const isOpen = lv.id <= state.unlockedLevel;
+        const cls = isDone ? 'completed' : (isOpen ? 'active-next' : 'locked');
+        const pill = isDone
+          ? '<span class="level-status-pill status-done">Completado ✓</span>'
+          : (isOpen ? '<span class="level-status-pill status-open">Disponible</span>' : '<span class="level-status-pill status-lock">Bloqueado 🔒</span>');
+
+        html += `
+          <div class="level-mini-card ${cls}" data-map-lv="${lv.id}">
+            ${pill}
+            <div style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:4px;">${lv.short}: ${lv.title}</div>
+            <div style="font-size:0.84rem; color:#475569; font-weight:700;">${lv.subtitle}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.level-mini-card:not(.locked)').forEach(card => {
+        card.addEventListener('click', () => {
+          const lv = Number(card.dataset.mapLv);
+          closeModal('modalMap');
+          startLevelIntro(lv);
+        });
+      });
+    }
+
+    /* =========================================================================
+       PANTALLA 0: LOBBY PRINCIPAL
+       ========================================================================= */
+    function renderLobby() {
+      state.screen = 'lobby';
+      updateHUD();
+      renderObbyTrack(5, state.completedLevels.length, 'SPAWN PRINCIPAL • 6.° GRADO');
+
+      const nextLv = Math.min(5, state.unlockedLevel);
+      const nextMeta = LEVELS_META[nextLv - 1];
+
+      const view = document.getElementById('gameView');
+      view.innerHTML = `
+        <div class="lobby-hero">
+          <div class="lobby-badge">MATEMÁTICA 6.° GRADO • TP EVALUATIVO</div>
+          <h1 class="lobby-title">MATH OBBY 6° - Misión Evaluación</h1>
+          <p class="section-subtitle">
+            Elegí tu personaje, repasá los trucos en cada Spawn y saltá bloque por bloque hasta superar el Boss Final.
+          </p>
+
+          <div style="font-family:var(--font-display); font-size:1.05rem; text-align:left; margin-top:12px;">
+            1. Elegí tu skin de Roblox:
+          </div>
+          <div class="skins-grid" id="skinsGrid">
+            ${SKINS.map(s => `
+              <button class="skin-card ${state.skin === s.id ? 'selected' : ''}" data-skin="${s.id}" type="button">
+                ${renderAvatarSVG(s.id, 52)}
+                <span class="skin-name">${s.name}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div style="font-family:var(--font-display); font-size:1.05rem; text-align:left;">
+            2. Tu recorrido de niveles:
+          </div>
+          <div class="levels-preview-grid" id="lobbyLevels">
+            ${LEVELS_META.map(lv => {
+              const done = state.completedLevels.includes(lv.id);
+              const open = lv.id <= state.unlockedLevel;
+              const cls = done ? 'completed' : (open ? 'active-next' : 'locked');
+              const pill = done
+                ? '<span class="level-status-pill status-done">Completado ✓</span>'
+                : (open ? '<span class="level-status-pill status-open">Jugar</span>' : '<span class="level-status-pill status-lock">Bloqueado 🔒</span>');
+              return `
+                <div class="level-mini-card ${cls}" data-lv="${lv.id}">
+                  ${pill}
+                  <div style="font-family:var(--font-display); font-size:0.98rem;">${lv.short}</div>
+                  <div style="font-weight:800; font-size:0.86rem; color:#1e293b;">${lv.title}</div>
+                  <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">${lv.subtitle}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <button class="btn-3d btn-green" id="btnStartMain" style="font-size:1.18rem; padding:14px 32px;">
+            ▶ ${state.completedLevels.length === 0 ? 'EMPEZAR NIVEL 1' : `CONTINUAR EN ${nextMeta.short.toUpperCase()}`}
+          </button>
+        </div>
+      `;
+
+      view.querySelectorAll('.skin-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          state.skin = btn.dataset.skin;
+          saveState();
+          renderLobby();
+        });
+      });
+
+      view.querySelectorAll('.level-mini-card:not(.locked)').forEach(card => {
+        card.addEventListener('click', () => {
+          SoundFX.click();
+          startLevelIntro(Number(card.dataset.lv));
+        });
+      });
+
+      document.getElementById('btnStartMain').addEventListener('click', () => {
+        SoundFX.jump();
+        startLevelIntro(nextLv);
+      });
+    }
+
+    /* =========================================================================
+       EXPLICACIONES PREVIAS EN EL SPAWN (NIVELES 1 AL 5)
+       ========================================================================= */
+    function startLevelIntro(levelId) {
+      state.currentLevel = levelId;
+      state.currentStage = 0;
+      state.stageAttempts = 0;
+      state.screen = 'intro';
+      if (levelId === 5) state.examAnswers = [];
+
+      const meta = LEVELS_META[levelId - 1];
+      updateHUD();
+      renderObbyTrack(meta.stagesCount, 0, `${meta.short.toUpperCase()}: ${meta.title.toUpperCase()}`, levelId === 5);
+
+      const view = document.getElementById('gameView');
+      let bodyHTML = '';
+
+      if (levelId === 1) {
+        bodyHTML = `
+          <div class="spawn-banner" style="background:linear-gradient(135deg,#059669,#00b06f);">
+            <div>
+              <h2>🧱 SPAWN NIVEL 1: Puente de la Proporcionalidad</h2>
+              <p>Antes de saltar, aprendé a detectar en segundos si tenés que multiplicar o dividir.</p>
+            </div>
+          </div>
+
+          <div class="tip-box blue" style="margin-bottom:14px;">
+            <h3>¿Qué es la proporcionalidad directa?</h3>
+            <p>Dos magnitudes son <strong>directamente proporcionales</strong> cuando, al aumentar una de ellas, la otra aumenta en la misma proporción (el doble, el triple, la mitad).</p>
+            <div class="formula-strip">
+              Ejemplo: 4 litros de detergente cuestan $148<br>
+              1 litro = $37 &nbsp;|&nbsp; 2 litros = $74 &nbsp;|&nbsp; 8 litros = $296
+            </div>
+          </div>
+
+          <div style="font-family:var(--font-display); font-size:1.15rem; margin:12px 0 6px; color:#1e293b;">
+            🎯 TIPS PARA SABER QUÉ OPERACIÓN USAR:
+          </div>
+
+          <div class="info-grid">
+            <div class="tip-box red">
+              <h3>1. DIVIDIR (÷)</h3>
+              <p>Usás división cuando querés encontrar el <strong>valor unitario</strong> (cuánto vale <strong>1 solo</strong>) o cuando te dan un total grande y querés saber <strong>cuántas unidades o porciones entran</strong>.</p>
+              <p><strong>Ejemplo:</strong> 6 cuadernos salen $4.800 → $4.800 ÷ 6 = <strong>$800 cada uno</strong>.</p>
+            </div>
+            <div class="tip-box green">
+              <h3>2. MULTIPLICAR (×)</h3>
+              <p>Usás multiplicación cuando <strong>ya sabés cuánto vale 1</strong> y querés calcular <strong>varios</strong>, o cuando ves el <strong>doble (×2)</strong> o el <strong>triple (×3)</strong>.</p>
+              <p><strong>Ejemplo:</strong> 1 cuaderno sale $800 → 3 cuadernos = $800 × 3 = <strong>$2.400</strong>.</p>
+            </div>
+            <div class="tip-box yellow">
+              <h3>3. TRUCO DE LA SUMA (+)</h3>
+              <p>Si ya sabés cuánto salen <strong>2</strong> y cuánto salen <strong>4</strong>, ¡podés sumarlos para saber cuánto salen <strong>6</strong>!</p>
+              <p><strong>Ejemplo:</strong> 2 litros ($74) + 4 litros ($148) = 6 litros (<strong>$222</strong>).</p>
+            </div>
+          </div>
+        `;
+      } else if (levelId === 2) {
+        bodyHTML = `
+          <div class="spawn-banner" style="background:linear-gradient(135deg,#0284c7,#0084ff);">
+            <div>
+              <h2>🏭 SPAWN NIVEL 2: Fábrica de Tablas</h2>
+              <p>Guía paso a paso para completar CUALQUIER tabla de proporcionalidad sin confundirte.</p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="tip-box yellow">
+              <h3>Paso 1: Buscá la columna completa</h3>
+              <p>Es tu punto de partida: la única columna que ya tiene <strong>el número de arriba y el de abajo</strong>.</p>
+            </div>
+            <div class="tip-box green">
+              <h3>Paso 2 (Camino A): Valor Unitario</h3>
+              <p>Dividí <strong>abajo ÷ arriba</strong> en la columna completa para saber cuánto vale <strong>1</strong>. Después multiplicá cada número de arriba por ese valor unitario.</p>
+            </div>
+            <div class="tip-box blue">
+              <h3>Paso 3 (Camino B): Atajo de flechas</h3>
+              <p>Mirá la fila de arriba. Si de <strong>2 pasa a 4 (×2)</strong>, abajo también hacés <strong>×2</strong>. Si de <strong>2 pasa a 10 (×5)</strong>, abajo también <strong>×5</strong>.</p>
+            </div>
+            <div class="tip-box purple">
+              <h3>Paso 4: Camino inverso (falta ARRIBA)</h3>
+              <p>Si el casillero vacío está <strong>ARRIBA</strong> y tenés el de <strong>ABAJO</strong>, hacés al revés: dividís el número de abajo por el valor unitario.</p>
+            </div>
+          </div>
+
+          <div class="arrow-demo-wrap">
+            <div style="font-family:var(--font-display); text-align:center; color:#0369a1; margin-bottom:8px;">
+              👀 Ejemplo visual de atajo con flechas:
+            </div>
+            <svg viewBox="0 0 540 136" style="width:100%; max-width:520px; display:block; margin:0 auto;">
+              <!-- Flechas arriba -->
+              <path d="M 210 26 Q 260 4 310 26" fill="none" stroke="#00b06f" stroke-width="3" marker-end="url(#arrG)"/>
+              <text x="260" y="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#008a56">× 2</text>
+              <path d="M 210 26 Q 165 4 120 26" fill="none" stroke="#ef4444" stroke-width="3"/>
+              <text x="165" y="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#dc2626">÷ 2</text>
+              <!-- Tabla dibujada -->
+              <rect x="10" y="34" width="520" height="68" rx="8" fill="#fff" stroke="#1e2430" stroke-width="3"/>
+              <line x1="10" y1="68" x2="530" y2="68" stroke="#1e2430" stroke-width="2"/>
+              <line x1="90" y1="34" x2="90" y2="102" stroke="#1e2430" stroke-width="2"/>
+              <line x1="165" y1="34" x2="165" y2="102" stroke="#1e2430" stroke-width="2"/>
+              <line x1="255" y1="34" x2="255" y2="102" stroke="#1e2430" stroke-width="2"/>
+              <line x1="365" y1="34" x2="365" y2="102" stroke="#1e2430" stroke-width="2"/>
+              <!-- Columna completa resaltada -->
+              <rect x="166" y="35" width="88" height="66" fill="#fef3c7"/>
+              <text x="50" y="56" text-anchor="middle" font-weight="800" font-size="13" fill="#1e2430">Cajas</text>
+              <text x="50" y="90" text-anchor="middle" font-weight="800" font-size="13" fill="#1e2430">Alfajores</text>
+              <text x="127" y="56" text-anchor="middle" font-weight="800" font-size="15" fill="#dc2626">1</text>
+              <text x="127" y="90" text-anchor="middle" font-weight="800" font-size="15" fill="#dc2626">6</text>
+              <text x="210" y="56" text-anchor="middle" font-weight="900" font-size="16" fill="#92400e">2</text>
+              <text x="210" y="90" text-anchor="middle" font-weight="900" font-size="16" fill="#92400e">12</text>
+              <text x="310" y="56" text-anchor="middle" font-weight="800" font-size="15" fill="#008a56">4</text>
+              <text x="310" y="90" text-anchor="middle" font-weight="800" font-size="15" fill="#008a56">24</text>
+              <text x="448" y="56" text-anchor="middle" font-weight="800" font-size="14" fill="#7c3aed">¿? → 36 ÷ 6 = 6</text>
+              <text x="448" y="90" text-anchor="middle" font-weight="800" font-size="15" fill="#7c3aed">36</text>
+              <!-- Flechas abajo -->
+              <path d="M 210 108 Q 260 130 310 108" fill="none" stroke="#00b06f" stroke-width="3"/>
+              <text x="260" y="132" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#008a56">× 2 (12 × 2 = 24)</text>
+              <path d="M 210 108 Q 165 130 120 108" fill="none" stroke="#ef4444" stroke-width="3"/>
+              <text x="165" y="132" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#dc2626">÷ 2 (valor de 1)</text>
+            </svg>
+          </div>
+        `;
+      } else if (levelId === 3) {
+        bodyHTML = `
+          <div class="spawn-banner" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+            <div>
+              <h2>🛒 SPAWN NIVEL 3: Tienda de Porcentajes y Cuotas</h2>
+              <p>Dominá los atajos de porcentajes y cómo calcular cuotas con recargo.</p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="tip-box yellow">
+              <h3>⚡ Atajos rápidos</h3>
+              <p>El porcentaje representa una cantidad de cada 100:</p>
+              <ul>
+                <li><strong>50%</strong> = la mitad (÷ 2)</li>
+                <li><strong>25%</strong> = la cuarta parte (÷ 4)</li>
+                <li><strong>10%</strong> = la décima parte (÷ 10)</li>
+                <li><strong>100%</strong> = el total</li>
+              </ul>
+            </div>
+
+            <div class="tip-box blue">
+              <h3>🧮 Fórmula que siempre funciona</h3>
+              <p>Dividís la cantidad por <strong>100</strong> y multiplicás por el porcentaje que necesitás.</p>
+              <div class="formula-strip" style="font-size:0.95rem;">
+                20% de 300:<br>
+                300 ÷ 100 = 3 → 3 × 20 = <strong>60</strong>
+              </div>
+            </div>
+
+            <div class="tip-box purple">
+              <h3>💳 Cuotas con recargo (3 pasos)</h3>
+              <ul>
+                <li><strong>Paso 1:</strong> Calculás el <strong>valor del recargo</strong> (% del precio).</li>
+                <li><strong>Paso 2:</strong> Se lo <strong>SUMÁS</strong> al precio original → Precio con recargo.</li>
+                <li><strong>Paso 3:</strong> Dividís ese total por la <strong>cantidad de cuotas</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      } else if (levelId === 4) {
+        bodyHTML = `
+          <div class="spawn-banner" style="background:linear-gradient(135deg,#6d28d9,#8a3ffc);">
+            <div>
+              <h2>🏝️ SPAWN NIVEL 4: Isla de los Polígonos</h2>
+              <p>Figuras planas cerradas con segmentos rectos, sus elementos y la clave para no caer en trampas.</p>
+            </div>
+          </div>
+
+          <div class="svg-figure-row">
+            <div class="svg-card">
+              <svg width="160" height="120" viewBox="0 0 160 120">
+                <polygon points="80,14 138,52 116,106 44,106 22,52" fill="#ddd6fe" stroke="#5b21b6" stroke-width="3.5"/>
+                <!-- Vértices -->
+                <circle cx="80" cy="14" r="5" fill="#ef4444"/>
+                <circle cx="138" cy="52" r="5" fill="#ef4444"/>
+                <circle cx="116" cy="106" r="5" fill="#ef4444"/>
+                <circle cx="44" cy="106" r="5" fill="#ef4444"/>
+                <circle cx="22" cy="52" r="5" fill="#ef4444"/>
+                <!-- Ángulo -->
+                <path d="M 35 84 A 20 20 0 0 1 60 106" fill="none" stroke="#0084ff" stroke-width="3"/>
+                <text x="80" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">LADO</text>
+                <text x="122" y="25" font-size="10" font-weight="900" fill="#dc2626">Vértice</text>
+                <text x="58" y="95" font-size="10" font-weight="900" fill="#0084ff">Ángulo</text>
+              </svg>
+              <div class="svg-card-label">Elementos: Lados, Vértices y Ángulos</div>
+            </div>
+
+            <div class="svg-card">
+              <svg width="170" height="120" viewBox="0 0 170 120">
+                <!-- Cuadrado regular -->
+                <rect x="14" y="34" width="46" height="46" fill="#bbf7d0" stroke="#059669" stroke-width="3"/>
+                <text x="37" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Regular</text>
+                <!-- Rectángulo irregular -->
+                <rect x="82" y="42" width="74" height="36" fill="#fecaca" stroke="#dc2626" stroke-width="3"/>
+                <text x="119" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Irregular</text>
+              </svg>
+              <div class="svg-card-label">Cuadrado vs Rectángulo</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="tip-box blue">
+              <h3>📐 Clasificación por lados</h3>
+              <ul>
+                <li><strong>Triángulo:</strong> 3 lados, 3 vértices, 3 ángulos.</li>
+                <li><strong>Cuadrilátero:</strong> 4 lados, 4 vértices, 4 ángulos.</li>
+                <li><strong>Pentágono:</strong> 5 lados, 5 vértices, 5 ángulos.</li>
+                <li><strong>Hexágono:</strong> 6 lados, 6 vértices, 6 ángulos.</li>
+                <li><strong>Octógono:</strong> 8 lados, 8 vértices, 8 ángulos.</li>
+              </ul>
+            </div>
+            <div class="tip-box green">
+              <h3>⭐ Regular vs Irregular</h3>
+              <p><strong>Regular:</strong> Tiene <strong>TODOS sus lados iguales</strong> Y <strong>TODOS sus ángulos iguales</strong> (por ejemplo, el cuadrado).</p>
+              <p><strong>Irregular:</strong> Si falla <strong>aunque sea una</strong> de las dos condiciones. Ejemplos trampa: el <strong>rectángulo</strong> tiene ángulos iguales pero lados distintos; el <strong>rombo</strong> tiene lados iguales pero ángulos distintos.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHTML = `
+          <div class="spawn-banner" style="background:linear-gradient(135deg,#b91c1c,#ef4444);">
+            <div>
+              <h2>👑 BOSS FINAL: Simulacro de Evaluación</h2>
+              <p>Llegaste a la Torre Final. Acá vas a demostrar todo lo que sabés para el TP Evaluativo.</p>
+            </div>
+          </div>
+
+          <div class="tip-box red" style="margin-bottom:14px;">
+            <h3>⚠️ Reglas del Simulacro</h3>
+            <ul>
+              <li>La <strong>Mochila de Tips queda cerrada</strong> durante este nivel.</li>
+              <li>Son <strong>6 desafíos integradores</strong> (2 de Proporcionalidad y Tablas, 2 de Porcentaje y Cuotas, 2 de Polígonos y Perímetro) con números nuevos.</li>
+              <li>Respondé con calma, revisá tus cuentas antes de confirmar y al terminar vas a ver tu <strong>Boletín Roblox de Rendimiento</strong> con la explicación paso a paso de cada ejercicio.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      view.innerHTML = `
+        ${bodyHTML}
+        <div class="actions-row" style="justify-content:flex-end;">
+          <button class="btn-3d btn-gray" id="btnBackLobby">← Volver al Lobby</button>
+          <button class="btn-3d btn-green" id="btnStartPlay">
+            ${levelId === 5 ? '⚔️ ¡ARRANCAR EL SIMULACRO!' : '🚀 ¡ENTENDIDO, A JUGAR!'}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btnBackLobby').addEventListener('click', () => {
+        SoundFX.click();
+        renderLobby();
+      });
+      document.getElementById('btnStartPlay').addEventListener('click', () => {
+        SoundFX.jump();
+        state.screen = 'play';
+        state.currentStage = 0;
+        state.stageAttempts = 0;
+        renderCurrentStage();
+      });
+    }
+
+    /* =========================================================================
+       DEFINICIÓN DE RETOS POR NIVEL (NIVELES 1 AL 4)
+       ========================================================================= */
+    function renderCurrentStage() {
+      const lv = state.currentLevel;
+      const st = state.currentStage;
+      const meta = LEVELS_META[lv - 1];
+
+      updateHUD();
+      renderObbyTrack(meta.stagesCount, st, `${meta.short.toUpperCase()}: ${meta.title.toUpperCase()}`, lv === 5);
+
+      if (lv === 1) renderLevel1Stage(st);
+      else if (lv === 2) renderLevel2Stage(st);
+      else if (lv === 3) renderLevel3Stage(st);
+      else if (lv === 4) renderLevel4Stage(st);
+      else if (lv === 5) renderLevel5ExamStage(st);
+    }
+
+    function advanceStage(rewardMB = 25) {
+      const meta = LEVELS_META[state.currentLevel - 1];
+      addMathBux(rewardMB);
+      SoundFX.coin();
+      positionAvatar(state.currentStage + 1, true);
+      state.stageAttempts = 0;
+
+      setTimeout(() => {
+        state.currentStage++;
+        if (state.currentStage >= meta.stagesCount) {
+          completeCurrentLevel();
+        } else {
+          renderCurrentStage();
+        }
+      }, 720);
+    }
+
+    function showNoobFeedback(type, htmlMessage) {
+      const box = document.getElementById('feedbackBox');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="noob-guide ${type}">
+          ${renderNoobHeadSVG()}
+          <div class="noob-text">${htmlMessage}</div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       NIVEL 1: PUENTE DE LA PROPORCIONALIDAD (5 etapas)
+       ------------------------------------------------------------------------- */
+    function renderLevel1Stage(st) {
+      const view = document.getElementById('gameView');
+      let selectedOp = null;
+
+      if (st === 0) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 1 • Etapa 1 de 5 (Detector de Operación)</span>
+            <span style="font-weight:800; color:#059669;">+25 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            📓 Una librería vende <strong>6 cuadernos a $4.800</strong>.
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Paso 1: Para saber cuánto cuesta 1 cuaderno, ¿qué operación usás?</label>
+            <div class="choice-grid" id="opChoices">
+              <button class="choice-btn" data-op="div" type="button">➗ Dividir 4.800 ÷ 6</button>
+              <button class="choice-btn" data-op="mul" type="button">✖️ Multiplicar 4.800 × 6</button>
+              <button class="choice-btn" data-op="sub" type="button">➖ Restar 4.800 − 6</button>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <label class="question-label" for="inL1S1">Paso 2: ¿Cuánto cuesta 1 cuaderno?</label>
+            <div class="input-row">
+              <span class="unit-tag">$</span>
+              <input class="math-input" id="inL1S1" inputmode="numeric" placeholder="Ej: 800" />
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        bindSingleChoice('#opChoices', val => { selectedOp = val; });
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(1);
+        document.getElementById('btnCheck').onclick = () => {
+          const inp = document.getElementById('inL1S1');
+          const opOk = selectedOp === 'div';
+          const numOk = isNumEqual(inp.value, 800);
+
+          markChoiceFeedback('#opChoices', 'div', selectedOp);
+          markInput(inp, numOk);
+
+          if (opOk && numOk) {
+            showNoobFeedback('success', '¡Impecable! Como buscábamos el valor de <strong>1 cuaderno</strong>, dividimos $4.800 ÷ 6 = <strong>$800</strong>.');
+            advanceStage(25);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!selectedOp) {
+              showNoobFeedback('error', 'Elegí primero qué operación sirve para calcular cuánto cuesta <strong>1 solo cuaderno</strong>.');
+            } else if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'Revisá la pista: cuando tenés el precio de 6 unidades y querés encontrar el <strong>valor unitario (1 unidad)</strong>, ¿repartís en partes iguales o multiplicás?');
+            } else {
+              showNoobFeedback('error', 'Probá esta cuenta: <strong>4.800 ÷ 6</strong>. Pista rápida: pensá cuánto es 48 ÷ 6 y después agregale los dos ceros.');
+            }
+          }
+        };
+      } else if (st === 1) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 1 • Etapa 2 de 5</span>
+            <span style="font-weight:800; color:#059669;">+25 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            📓 Seguimos en la librería: ya descubriste que <strong>1 cuaderno cuesta $800</strong>.
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Paso 1: Ahora que sabés cuánto cuesta 1 cuaderno y querés saber el precio de 3 y de 10, ¿qué operación usás?</label>
+            <div class="choice-grid" id="opChoices">
+              <button class="choice-btn" data-op="mul" type="button">✖️ Multiplicar por $800</button>
+              <button class="choice-btn" data-op="div" type="button">➗ Dividir por $800</button>
+              <button class="choice-btn" data-op="sub" type="button">➖ Restar</button>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Paso 2: Calculá ambos precios:</label>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:140px;">3 cuadernos = $</span>
+              <input class="math-input" id="inL1S2a" inputmode="numeric" placeholder="?" />
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:140px;">10 cuadernos = $</span>
+              <input class="math-input" id="inL1S2b" inputmode="numeric" placeholder="?" />
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        bindSingleChoice('#opChoices', val => { selectedOp = val; });
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(1);
+        document.getElementById('btnCheck').onclick = () => {
+          const a = document.getElementById('inL1S2a');
+          const b = document.getElementById('inL1S2b');
+          const opOk = selectedOp === 'mul';
+          const okA = isNumEqual(a.value, 2400);
+          const okB = isNumEqual(b.value, 8000);
+
+          markChoiceFeedback('#opChoices', 'mul', selectedOp);
+          markInput(a, okA);
+          markInput(b, okB);
+
+          if (opOk && okA && okB) {
+            showNoobFeedback('success', '¡Genial! 800 × 3 = <strong>$2.400</strong> y 800 × 10 = <strong>$8.000</strong>. ¡A saltar!');
+            advanceStage(25);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'Cuando ya sabés el valor de 1 unidad y buscás el valor de varias, usás <strong>multiplicación</strong>. Revisá los casilleros en rojo.');
+            } else {
+              showNoobFeedback('error', 'Hacé las cuentas con calma: para 3 cuadernos es <strong>800 × 3</strong> (pensá 8 × 3 y sumale dos ceros). Para 10 cuadernos es <strong>800 × 10</strong> (agregás un cero al 800).');
+            }
+          }
+        };
+      } else if (st === 2) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 1 • Etapa 3 de 5</span>
+            <span style="font-weight:800; color:#059669;">+30 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🧴 Un local de artículos de limpieza vende <strong>5 litros de jabón líquido a $225</strong>.
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Calculá primero cuánto cuesta 1 litro y después usalo para completar los otros precios:</label>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:130px;">a) 1 litro = $</span>
+              <input class="math-input" id="inL1S3a" inputmode="numeric" placeholder="?" />
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:130px;">b) 3 litros = $</span>
+              <input class="math-input" id="inL1S3b" inputmode="numeric" placeholder="?" />
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:130px;">c) 8 litros = $</span>
+              <input class="math-input" id="inL1S3c" inputmode="numeric" placeholder="?" />
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(1);
+        document.getElementById('btnCheck').onclick = () => {
+          const a = document.getElementById('inL1S3a');
+          const b = document.getElementById('inL1S3b');
+          const c = document.getElementById('inL1S3c');
+          const okA = isNumEqual(a.value, 45);
+          const okB = isNumEqual(b.value, 135);
+          const okC = isNumEqual(c.value, 360);
+          markInput(a, okA); markInput(b, okB); markInput(c, okC);
+
+          if (okA && okB && okC) {
+            showNoobFeedback('success', '¡Excelente! 1 L = $45, 3 L = $135 y 8 L = $360. (Dato bonus: ¡fijate que 5 L + 3 L también da 8 L: $225 + $135 = $360!)');
+            advanceStage(30);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!okA) {
+              showNoobFeedback('error', 'Arrancá por el punto a): para encontrar cuánto sale <strong>1 litro</strong>, dividí el total por 5 (<strong>225 ÷ 5</strong>).');
+            } else if (state.stageAttempts === 1) {
+              showNoobFeedback('error', '¡Muy bien el valor de 1 litro ($45)! Ahora para 3 litros y 8 litros multiplicá $45 por cada cantidad (o usá el truco de la suma para 8 = 5 + 3).');
+            } else {
+              showNoobFeedback('error', 'Probá estas cuentas: para 3 litros hacé <strong>45 × 3</strong>. Para 8 litros hacé <strong>45 × 8</strong> (o sumá $225 + lo que te dio 3 litros).');
+            }
+          }
+        };
+      } else if (st === 3) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 1 • Etapa 4 de 5</span>
+            <span style="font-weight:800; color:#059669;">+25 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🧁 Para preparar una receta se necesitan <strong>250 gramos de harina para 4 porciones</strong>.
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Fijate en el doble y el triple de 4 porciones:</label>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:165px;">a) Para 8 porciones:</span>
+              <input class="math-input" id="inL1S4a" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">gramos</span>
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:165px;">b) Para 12 porciones:</span>
+              <input class="math-input" id="inL1S4b" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">gramos</span>
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(1);
+        document.getElementById('btnCheck').onclick = () => {
+          const a = document.getElementById('inL1S4a');
+          const b = document.getElementById('inL1S4b');
+          const okA = isNumEqual(a.value, 500);
+          const okB = isNumEqual(b.value, 750);
+          markInput(a, okA); markInput(b, okB);
+
+          if (okA && okB) {
+            showNoobFeedback('success', '¡Así se hace! 8 es el doble de 4 (250 × 2 = 500 g) y 12 es el triple de 4 (250 × 3 = 750 g).');
+            advanceStage(25);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'No hace falta sacar cuánto lleva 1 porción: mirá que <strong>8 porciones es el doble de 4</strong>, y <strong>12 es el triple de 4</strong>.');
+            } else {
+              showNoobFeedback('error', 'Probá: para 8 porciones hacé <strong>250 × 2</strong>. Para 12 porciones hacé <strong>250 × 3</strong> (o sumá lo de 4 porciones + lo de 8 porciones).');
+            }
+          }
+        };
+      } else {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 1 • Etapa 5 de 5 (¡Portal Final!)</span>
+            <span style="font-weight:800; color:#059669;">+35 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🧁 Con la misma receta (<strong>250 gramos de harina rinden 4 porciones</strong>):<br>
+            ¿Cuántas porciones se pueden preparar con <strong>1.000 gramos de harina</strong>?
+          </div>
+
+          <div class="question-block">
+            <div style="background:#fef3c7; border-radius:10px; padding:8px 12px; font-weight:800; font-size:0.9rem; color:#92400e; margin-bottom:10px;">
+              💡 Pista guiada: Pensá cuántas veces entra 250 gramos dentro de 1.000 gramos.
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800;">Se preparan:</span>
+              <input class="math-input" id="inL1S5" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">porciones</span>
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">🏁 Cruzar el Portal</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(1);
+        document.getElementById('btnCheck').onclick = () => {
+          const inp = document.getElementById('inL1S5');
+          const ok = isNumEqual(inp.value, 16);
+          markInput(inp, ok);
+
+          if (ok) {
+            showNoobFeedback('success', '¡Nivel 1 superado! 1.000 ÷ 250 = 4 veces la receta, y 4 × 4 porciones = <strong>16 porciones</strong>.');
+            advanceStage(35);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'Fijate: si con 500 g hacías 8 porciones, <strong>1.000 g es el doble de 500 g</strong>. ¿Cuánto es el doble de 8 porciones?');
+            } else {
+              showNoobFeedback('error', 'Paso a paso: <strong>1.000 ÷ 250 = 4</strong> (te alcanza para 4 recetas). Como cada receta da 4 porciones, hacé <strong>4 × 4</strong>.');
+            }
+          }
+        };
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       NIVEL 2: FÁBRICA DE TABLAS (4 tablas interactivas completas)
+       ------------------------------------------------------------------------- */
+    function renderLevel2Stage(st) {
+      const view = document.getElementById('gameView');
+
+      if (st === 0) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 2 • Tabla 1 de 4 (Del apunte)</span>
+            <span style="font-weight:800; color:#0084ff;">+30 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            📊 Completá la tabla de proporcionalidad directa. La columna resaltada en amarillo es la columna completa.
+          </div>
+
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Cantidad de litros</th>
+                <td class="fixed-cell complete-col">2</td>
+                <td class="fixed-cell">4</td>
+                <td class="fixed-cell">6</td>
+                <td class="fixed-cell">10</td>
+              </tr>
+              <tr>
+                <th class="row-head">Precio ($)</th>
+                <td class="fixed-cell complete-col">$60</td>
+                <td><input class="math-input table-input" id="t1_4" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="t1_6" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="t1_10" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+            </table>
+          </div>
+
+          <button class="btn-3d btn-yellow" id="btnToggleHint" style="padding:8px 14px; font-size:0.9rem;">
+            💡 Ver pista de operación
+          </button>
+          <div class="hint-drawer" id="hintDrawer">
+            <strong>Camino A (Valor unitario):</strong> Si 2 litros cuestan $60 → 1 litro cuesta <strong>60 ÷ 2 = $30</strong>. Multiplicá 4, 6 y 10 por $30.<br>
+            <strong>Camino B (Flechas):</strong> De 2 a 4 es <strong>×2</strong> ($60 × 2). De 2 a 6 es <strong>×3</strong> ($60 × 3). De 2 a 10 es <strong>×5</strong> ($60 × 5).
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar Tabla</button>
+          </div>
+        `;
+
+        document.getElementById('btnToggleHint').onclick = () => {
+          SoundFX.click();
+          document.getElementById('hintDrawer').classList.toggle('visible');
+        };
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(2);
+        document.getElementById('btnCheck').onclick = () => {
+          const i4 = document.getElementById('t1_4');
+          const i6 = document.getElementById('t1_6');
+          const i10 = document.getElementById('t1_10');
+          const ok4 = isNumEqual(i4.value, 120);
+          const ok6 = isNumEqual(i6.value, 180);
+          const ok10 = isNumEqual(i10.value, 300);
+          markInput(i4, ok4); markInput(i6, ok6); markInput(i10, ok10);
+
+          if (ok4 && ok6 && ok10) {
+            showNoobFeedback('success', '¡Tabla 1 perfecta! 4 L = $120, 6 L = $180 y 10 L = $300.');
+            advanceStage(30);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'Revisá los casilleros en rojo. Acordate que cada litro vale <strong>$30</strong> (porque 60 ÷ 2 = 30), o usá el botón "Ver pista de operación".');
+            } else {
+              showNoobFeedback('error', 'Probá estas multiplicaciones: <strong>4 × 30</strong> para 4 litros, <strong>6 × 30</strong> para 6 litros y <strong>10 × 30</strong> para 10 litros.');
+            }
+          }
+        };
+      } else if (st === 1) {
+        let opPick = null;
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 2 • Tabla 2 de 4 (Valor unitario escondido)</span>
+            <span style="font-weight:800; color:#0084ff;">+35 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🧱 En la fábrica de Roblox, <strong>3 cajas traen 150 bloques</strong>. Primero elegí la operación para hallar 1 caja y después completá toda la tabla.
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">Pregunta rápida: ¿Cómo sacás cuántos bloques trae 1 caja sabiendo que 3 cajas tienen 150 bloques?</label>
+            <div class="choice-grid" id="t2Op">
+              <button class="choice-btn" data-op="div" type="button">➗ 150 ÷ 3</button>
+              <button class="choice-btn" data-op="mul" type="button">✖️ 150 × 3</button>
+              <button class="choice-btn" data-op="sub" type="button">➖ 150 − 3</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Cajas de bloques</th>
+                <td class="fixed-cell">1</td>
+                <td class="fixed-cell complete-col">3</td>
+                <td class="fixed-cell">5</td>
+                <td class="fixed-cell">8</td>
+              </tr>
+              <tr>
+                <th class="row-head">Bloques</th>
+                <td><input class="math-input table-input" id="t2_1" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell complete-col">150</td>
+                <td><input class="math-input table-input" id="t2_5" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="t2_8" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+            </table>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar Tabla</button>
+          </div>
+        `;
+
+        bindSingleChoice('#t2Op', v => { opPick = v; });
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(2);
+        document.getElementById('btnCheck').onclick = () => {
+          const i1 = document.getElementById('t2_1');
+          const i5 = document.getElementById('t2_5');
+          const i8 = document.getElementById('t2_8');
+          const opOk = opPick === 'div';
+          const ok1 = isNumEqual(i1.value, 50);
+          const ok5 = isNumEqual(i5.value, 250);
+          const ok8 = isNumEqual(i8.value, 400);
+
+          markChoiceFeedback('#t2Op', 'div', opPick);
+          markInput(i1, ok1); markInput(i5, ok5); markInput(i8, ok8);
+
+          if (opOk && ok1 && ok5 && ok8) {
+            showNoobFeedback('success', '¡Crack! 1 caja = 50 bloques, 5 cajas = 250 bloques y 8 cajas = 400 bloques.');
+            advanceStage(35);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!opOk) {
+              showNoobFeedback('error', 'Para pasar de 3 cajas a 1 caja tenés que repartir los 150 bloques en 3 partes iguales: elegí <strong>150 ÷ 3</strong>.');
+            } else if (!ok1) {
+              showNoobFeedback('error', 'Hacé primero la columna del 1: ¿cuánto da <strong>150 ÷ 3</strong>? (Pensá 15 ÷ 3 y agregale el cero).');
+            } else if (state.stageAttempts === 1) {
+              showNoobFeedback('error', '¡El valor de 1 caja (50) está perfecto! Ahora multiplicá 50 por 5 y 50 por 8.');
+            } else {
+              showNoobFeedback('error', 'Chequeá las cuentas: <strong>5 × 50</strong> (5 × 5 = 25 y un cero) y <strong>8 × 50</strong> (8 × 5 = 40 y un cero).');
+            }
+          }
+        };
+      } else if (st === 2) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 2 • Tabla 3 de 4 (¡Cuidado arriba y abajo!)</span>
+            <span style="font-weight:800; color:#0084ff;">+40 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🃏 Colección de paquetes de cartas: <strong>2 paquetes cuestan $900</strong>. Ojo que en la última columna falta el número de <strong>ARRIBA</strong>.
+          </div>
+
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Paquetes de cartas</th>
+                <td class="fixed-cell">1</td>
+                <td class="fixed-cell complete-col">2</td>
+                <td class="fixed-cell">5</td>
+                <td><input class="math-input table-input" id="t3_top10" inputmode="numeric" placeholder="¿?" /></td>
+              </tr>
+              <tr>
+                <th class="row-head">Precio ($)</th>
+                <td><input class="math-input table-input" id="t3_1" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell complete-col">$900</td>
+                <td><input class="math-input table-input" id="t3_5" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell">$4.500</td>
+              </tr>
+            </table>
+          </div>
+
+          <button class="btn-3d btn-yellow" id="btnToggleHint" style="padding:8px 14px; font-size:0.9rem;">
+            💡 Ver pista del casillero de arriba
+          </button>
+          <div class="hint-drawer" id="hintDrawer">
+            1) Sacá primero cuánto sale 1 paquete: <strong>900 ÷ 2 = $450</strong>.<br>
+            2) Para la última columna falta el número de <strong>ARRIBA</strong>: hacé el camino inverso y dividí <strong>4.500 ÷ 450</strong> (o fijate que $4.500 es el doble de lo que salen 5 paquetes).
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar Tabla</button>
+          </div>
+        `;
+
+        document.getElementById('btnToggleHint').onclick = () => {
+          SoundFX.click();
+          document.getElementById('hintDrawer').classList.toggle('visible');
+        };
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(2);
+        document.getElementById('btnCheck').onclick = () => {
+          const i1 = document.getElementById('t3_1');
+          const i5 = document.getElementById('t3_5');
+          const iTop = document.getElementById('t3_top10');
+          const ok1 = isNumEqual(i1.value, 450);
+          const ok5 = isNumEqual(i5.value, 2250);
+          const okTop = isNumEqual(iTop.value, 10);
+          markInput(i1, ok1); markInput(i5, ok5); markInput(iTop, okTop);
+
+          if (ok1 && ok5 && okTop) {
+            showNoobFeedback('success', '¡Dominaste el camino inverso! 1 paquete = $450, 5 paquetes = $2.250 y con $4.500 comprás <strong>10 paquetes</strong>.');
+            advanceStage(40);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!ok1) {
+              showNoobFeedback('error', 'Empezá sacando el precio de 1 paquete: la mitad de $900 (<strong>900 ÷ 2</strong>).');
+            } else if (!ok5) {
+              showNoobFeedback('error', 'Si 1 paquete sale $450, para 5 paquetes multiplicá <strong>450 × 5</strong>.');
+            } else if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'En la última columna falta la cantidad de paquetes (arriba). Como tenés el total ($4.500), <strong>dividilo por el precio de 1 paquete ($450)</strong>.');
+            } else {
+              showNoobFeedback('error', 'Mirá qué fácil: <strong>450 × ¿qué número? = 4.500</strong>. ¡Solo se le agregó un cero al 450!');
+            }
+          }
+        };
+      } else {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 2 • Tabla 4 de 4 (¡Portal Final!)</span>
+            <span style="font-weight:800; color:#0084ff;">+40 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🧃 Receta escolar: <strong>4 botellas de jugo rinden 24 vasos</strong>. Usá el valor unitario o las flechas (mitad, doble, triple) para completarla.
+          </div>
+
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Botellas de jugo</th>
+                <td class="fixed-cell complete-col">4</td>
+                <td class="fixed-cell">2</td>
+                <td class="fixed-cell">8</td>
+                <td><input class="math-input table-input" id="t4_top12" inputmode="numeric" placeholder="¿?" /></td>
+              </tr>
+              <tr>
+                <th class="row-head">Vasos que rinde</th>
+                <td class="fixed-cell complete-col">24</td>
+                <td><input class="math-input table-input" id="t4_2" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="t4_8" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell">72</td>
+              </tr>
+            </table>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">🏁 Cruzar el Portal</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(2);
+        document.getElementById('btnCheck').onclick = () => {
+          const i2 = document.getElementById('t4_2');
+          const i8 = document.getElementById('t4_8');
+          const iTop = document.getElementById('t4_top12');
+          const ok2 = isNumEqual(i2.value, 12);
+          const ok8 = isNumEqual(i8.value, 48);
+          const okTop = isNumEqual(iTop.value, 12);
+          markInput(i2, ok2); markInput(i8, ok8); markInput(iTop, okTop);
+
+          if (ok2 && ok8 && okTop) {
+            showNoobFeedback('success', '¡Fábrica de Tablas conquistada! 1 botella rinde 6 vasos → 2 botellas = 12 vasos, 8 botellas = 48 vasos y 72 vasos necesitan <strong>12 botellas</strong>.');
+            advanceStage(40);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', 'Pista: 2 es la <strong>mitad</strong> de 4, y 8 es el <strong>doble</strong> de 4. Y si sacás el valor unitario (24 ÷ 4 = 6 vasos por botella), para el último hacés <strong>72 ÷ 6</strong>.');
+            } else {
+              showNoobFeedback('error', 'Revisá cada cuenta: para 2 botellas hacé <strong>24 ÷ 2</strong>. Para 8 botellas hacé <strong>24 × 2</strong>. Para 72 vasos: <strong>72 ÷ 6</strong> (o fijate que 24 + 48 = 72, entonces 4 + 8 botellas).');
+            }
+          }
+        };
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       NIVEL 3: TIENDA DE PORCENTAJES Y CUOTAS (3 etapas)
+       ------------------------------------------------------------------------- */
+    function renderLevel3Stage(st) {
+      const view = document.getElementById('gameView');
+
+      if (st === 0) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 3 • Etapa 1 de 3 (Cálculo rápido)</span>
+            <span style="font-weight:800; color:#d97706;">+35 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🏷️ Calculá los siguientes porcentajes usando los atajos (÷10, ÷4, ÷2) o la fórmula (÷ 100 y × porcentaje):
+          </div>
+
+          <div class="question-block">
+            <div class="input-row"><span style="font-weight:800; min-width:160px;">a) El 10 % de 500 =</span><input class="math-input" id="p1" inputmode="numeric" placeholder="?" /></div>
+            <div class="input-row"><span style="font-weight:800; min-width:160px;">b) El 25 % de 800 =</span><input class="math-input" id="p2" inputmode="numeric" placeholder="?" /></div>
+            <div class="input-row"><span style="font-weight:800; min-width:160px;">c) El 50 % de 360 =</span><input class="math-input" id="p3" inputmode="numeric" placeholder="?" /></div>
+            <div class="input-row"><span style="font-weight:800; min-width:160px;">d) El 20 % de 450 =</span><input class="math-input" id="p4" inputmode="numeric" placeholder="?" /></div>
+            <div class="input-row"><span style="font-weight:800; min-width:160px;">e) El 75 % de 200 =</span><input class="math-input" id="p5" inputmode="numeric" placeholder="?" /></div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(3);
+        document.getElementById('btnCheck').onclick = () => {
+          const items = [
+            { el: document.getElementById('p1'), ans: 50, tip: 'a) 10% de 500 = 500 ÷ 10' },
+            { el: document.getElementById('p2'), ans: 200, tip: 'b) 25% de 800 = la cuarta parte (800 ÷ 4)' },
+            { el: document.getElementById('p3'), ans: 180, tip: 'c) 50% de 360 = la mitad (360 ÷ 2)' },
+            { el: document.getElementById('p4'), ans: 90, tip: 'd) 20% de 450: sacá el 10% (45) y multiplicalo por 2' },
+            { el: document.getElementById('p5'), ans: 150, tip: 'e) 75% de 200: 200 ÷ 100 = 2, y luego 2 × 75' }
+          ];
+          const wrong = [];
+          items.forEach(it => {
+            const ok = isNumEqual(it.el.value, it.ans);
+            markInput(it.el, ok);
+            if (!ok) wrong.push(it);
+          });
+
+          if (wrong.length === 0) {
+            showNoobFeedback('success', '¡Todos correctos! Dominás tanto los atajos como la fórmula del porcentaje.');
+            advanceStage(35);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', `Revisá los casilleros en rojo. Pista para el primero que falló: <strong>${wrong[0].tip}</strong>.`);
+            } else {
+              showNoobFeedback('error', 'Ayuda paso a paso para los que faltan:<br>' + wrong.map(w => `• ${w.tip}`).join('<br>'));
+            }
+          }
+        };
+      } else if (st === 1) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 3 • Etapa 2 de 3 (Problema de la escuela)</span>
+            <span style="font-weight:800; color:#d97706;">+35 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🎵 En una escuela hay <strong>400 alumnos</strong>. El <strong>25 %</strong> participa de un taller de música.
+          </div>
+
+          <div class="question-block">
+            <div class="input-row">
+              <span style="font-weight:800; min-width:225px;">a) ¿Cuántos alumnos participan?</span>
+              <input class="math-input" id="escA" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">alumnos</span>
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:225px;">b) ¿Cuántos NO participan?</span>
+              <input class="math-input" id="escB" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">alumnos</span>
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(3);
+        document.getElementById('btnCheck').onclick = () => {
+          const a = document.getElementById('escA');
+          const b = document.getElementById('escB');
+          const okA = isNumEqual(a.value, 100);
+          const okB = isNumEqual(b.value, 300);
+          markInput(a, okA); markInput(b, okB);
+
+          if (okA && okB) {
+            showNoobFeedback('success', '¡Bárbaro! Participan 100 alumnos (el 25% de 400) y no participan 400 − 100 = <strong>300 alumnos</strong>.');
+            advanceStage(35);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!okA) {
+              showNoobFeedback('error', 'Recordá que el <strong>25% es la cuarta parte</strong>. ¿Cuánto es <strong>400 ÷ 4</strong>?');
+            } else {
+              showNoobFeedback('error', '¡Muy bien el punto a) (100 alumnos)! Para saber cuántos NO participan, restale los 100 que sí participan al total de 400 alumnos.');
+            }
+          }
+        };
+      } else {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 3 • Misión Jefe: El Lavarropas</span>
+            <span style="font-weight:800; color:#d97706;">+50 MathBux</span>
+          </div>
+          <div class="problem-statement" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="flex:1; min-width:220px;">
+              🧺 Un lavarropas cuesta <strong>$3.500</strong> y se puede pagar con tarjeta de crédito en cuotas iguales con recargo.<br>
+              <strong>Calculá y completá los 6 casilleros de la tabla.</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:#fff; border:3px solid #1e2430; border-radius:12px; padding:6px 12px;">
+              <svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true">
+                <rect x="3" y="3" width="36" height="42" rx="4" fill="#e2e8f0" stroke="#1e2430" stroke-width="2.5"/>
+                <line x1="3" y1="13" x2="39" y2="13" stroke="#1e2430" stroke-width="2"/>
+                <circle cx="11" cy="8" r="2" fill="#0084ff"/>
+                <circle cx="18" cy="8" r="2" fill="#00b06f"/>
+                <circle cx="21" cy="29" r="10" fill="#93c5fd" stroke="#1e2430" stroke-width="2.5"/>
+                <circle cx="21" cy="29" r="6" fill="#3b82f6"/>
+              </svg>
+              <div style="font-family:var(--font-display); font-size:1.15rem; color:#0f172a;">$3.500</div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="prop-table washer-table">
+              <tr>
+                <th class="h1">Cantidad de cuotas</th>
+                <th class="h2">Porcentaje de recargo</th>
+                <th class="h3">Valor del recargo ($)</th>
+                <th class="h4">Precio con recargo ($)</th>
+                <th class="h5">Valor de la cuota ($)</th>
+              </tr>
+              <tr>
+                <td class="fixed-cell">2</td>
+                <td class="fixed-cell">6%</td>
+                <td><input class="math-input table-input" id="w1_rec" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="w1_tot" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="w1_cuo" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+              <tr>
+                <td class="fixed-cell">3</td>
+                <td class="fixed-cell">8%</td>
+                <td><input class="math-input table-input" id="w2_rec" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="w2_tot" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="w2_cuo" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+            </table>
+          </div>
+
+          <button class="btn-3d btn-yellow" id="btnToggleHint" style="padding:8px 14px; font-size:0.9rem;">
+            💡 Ver truco para sacar 6% y 8% de $3.500
+          </button>
+          <div class="hint-drawer" id="hintDrawer">
+            1) Primero dividí el precio por 100: <strong>3.500 ÷ 100 = 35</strong> (ese es el 1%).<br>
+            2) Multiplicá <strong>35 × 6</strong> para el recargo de 6%, y <strong>35 × 8</strong> para el de 8%.<br>
+            3) Sumale cada recargo a <strong>$3.500</strong> para tener el Precio con recargo.<br>
+            4) Por último, dividí el Precio con recargo por <strong>2</strong> (primera fila) y por <strong>3</strong> (segunda fila).
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">🏁 Cruzar el Portal</button>
+          </div>
+        `;
+
+        document.getElementById('btnToggleHint').onclick = () => {
+          SoundFX.click();
+          document.getElementById('hintDrawer').classList.toggle('visible');
+        };
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(3);
+        document.getElementById('btnCheck').onclick = () => {
+          const fields = [
+            { el: document.getElementById('w1_rec'), ans: 210, tip: 'Fila 1 (recargo): 3.500 ÷ 100 = 35 → 35 × 6' },
+            { el: document.getElementById('w1_tot'), ans: 3710, tip: 'Fila 1 (precio con recargo): 3.500 + recargo' },
+            { el: document.getElementById('w1_cuo'), ans: 1855, tip: 'Fila 1 (cuota): precio con recargo ÷ 2' },
+            { el: document.getElementById('w2_rec'), ans: 280, tip: 'Fila 2 (recargo): 3.500 ÷ 100 = 35 → 35 × 8' },
+            { el: document.getElementById('w2_tot'), ans: 3780, tip: 'Fila 2 (precio con recargo): 3.500 + recargo' },
+            { el: document.getElementById('w2_cuo'), ans: 1260, tip: 'Fila 2 (cuota): precio con recargo ÷ 3' }
+          ];
+          const bad = [];
+          fields.forEach(f => {
+            const ok = isNumEqual(f.el.value, f.ans);
+            markInput(f.el, ok);
+            if (!ok) bad.push(f);
+          });
+
+          if (bad.length === 0) {
+            showNoobFeedback('success', '¡Misión Jefe completada! Calculaste recargos, totales y cuotas con precisión total.');
+            advanceStage(50);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (state.stageAttempts === 1) {
+              showNoobFeedback('error', `Te quedaron ${bad.length} casillero(s) por ajustar. Empezá por este: <strong>${bad[0].tip}</strong>.`);
+            } else {
+              showNoobFeedback('error', 'Revisá paso por paso los casilleros en rojo:<br>' + bad.slice(0, 3).map(b => `• ${b.tip}`).join('<br>'));
+            }
+          }
+        };
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       NIVEL 4: ISLA DE LOS POLÍGONOS (4 etapas)
+       ------------------------------------------------------------------------- */
+    function renderLevel4Stage(st) {
+      const view = document.getElementById('gameView');
+
+      if (st === 0) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 4 • Etapa 1 de 4 (Completar oraciones)</span>
+            <span style="font-weight:800; color:#7c3aed;">+30 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🔷 Observá las figuras y completá los números que faltan en cada oración:
+          </div>
+
+          <div class="svg-figure-row">
+            <div class="svg-card">
+              <svg width="90" height="86" viewBox="0 0 100 95">
+                <polygon points="50,8 92,38 76,86 24,86 8,38" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3.5"/>
+              </svg>
+              <div class="svg-card-label">Pentágono</div>
+            </div>
+            <div class="svg-card">
+              <svg width="90" height="86" viewBox="0 0 100 95">
+                <polygon points="50,8 88,28 88,68 50,88 12,68 12,28" fill="#bae6fd" stroke="#0284c7" stroke-width="3.5"/>
+              </svg>
+              <div class="svg-card-label">Hexágono</div>
+            </div>
+            <div class="svg-card">
+              <svg width="90" height="86" viewBox="0 0 100 95">
+                <polygon points="33,10 67,10 90,33 90,65 67,88 33,88 10,65 10,33" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+              </svg>
+              <div class="svg-card-label">Octógono</div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="input-row">
+              <strong>a)</strong> Un pentágono tiene
+              <input class="math-input" style="width:68px;" id="pg1" inputmode="numeric" /> lados y
+              <input class="math-input" style="width:68px;" id="pg2" inputmode="numeric" /> vértices.
+            </div>
+            <div class="input-row">
+              <strong>b)</strong> Un hexágono tiene
+              <input class="math-input" style="width:68px;" id="pg3" inputmode="numeric" /> lados y
+              <input class="math-input" style="width:68px;" id="pg4" inputmode="numeric" /> ángulos.
+            </div>
+            <div class="input-row">
+              <strong>c)</strong> Un octógono tiene
+              <input class="math-input" style="width:68px;" id="pg5" inputmode="numeric" /> lados.
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(4);
+        document.getElementById('btnCheck').onclick = () => {
+          const arr = [
+            { el: document.getElementById('pg1'), ans: 5 },
+            { el: document.getElementById('pg2'), ans: 5 },
+            { el: document.getElementById('pg3'), ans: 6 },
+            { el: document.getElementById('pg4'), ans: 6 },
+            { el: document.getElementById('pg5'), ans: 8 }
+          ];
+          let allOk = true;
+          arr.forEach(a => {
+            const ok = isNumEqual(a.el.value, a.ans);
+            markInput(a.el, ok);
+            if (!ok) allOk = false;
+          });
+
+          if (allOk) {
+            showNoobFeedback('success', '¡Perfecto! Recordá siempre que en todo polígono la cantidad de lados, vértices y ángulos es exactamente la misma.');
+            advanceStage(30);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            showNoobFeedback('error', 'Contá los lados en los dibujos de arriba: <strong>Penta = 5</strong>, <strong>Hexa = 6</strong>, <strong>Octo = 8</strong>. Y tienen la misma cantidad de vértices y ángulos que de lados.');
+          }
+        };
+      } else if (st === 1) {
+        const statements = [
+          { id: 'vf0', text: 'a) Todos los cuadrados son polígonos regulares.', ans: 'V' },
+          {
+            id: 'vf1',
+            text: 'b) Un rectángulo siempre es un polígono regular.',
+            ans: 'F',
+            justOptions: [
+              { id: 'ok', text: 'Falso porque sus lados no son todos iguales (tiene dos largos y dos cortos).' },
+              { id: 'no1', text: 'Falso porque no tiene ángulos.' },
+              { id: 'no2', text: 'Falso porque tiene lados curvos.' }
+            ]
+          },
+          { id: 'vf2', text: 'c) Un pentágono tiene cinco lados y cinco vértices.', ans: 'V' },
+          {
+            id: 'vf3',
+            text: 'd) Los polígonos irregulares tienen todos sus lados iguales.',
+            ans: 'F',
+            justOptions: [
+              { id: 'no1', text: 'Falso porque los irregulares tienen siempre 3 lados.' },
+              { id: 'ok', text: 'Falso porque los irregulares no cumplen con tener todos sus lados y ángulos iguales.' },
+              { id: 'no2', text: 'Falso porque no son figuras cerradas.' }
+            ]
+          },
+          { id: 'vf4', text: 'e) Un hexágono tiene seis ángulos.', ans: 'V' }
+        ];
+
+        const userVF = {};
+        const userJust = {};
+
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 4 • Etapa 2 de 4 (Verdadero o Falso)</span>
+            <span style="font-weight:800; color:#7c3aed;">+40 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            ✅ Indicá si cada afirmación es <strong>Verdadera (V)</strong> o <strong>Falsa (F)</strong>. Si elegís Falsa, seleccioná la justificación correcta.
+          </div>
+
+          <div id="vfContainer">
+            ${statements.map(s => `
+              <div class="vf-item" id="wrap_${s.id}">
+                <div class="vf-top">
+                  <div class="vf-statement">${s.text}</div>
+                  <div class="vf-btns">
+                    <button class="vf-btn" data-id="${s.id}" data-val="V" type="button">Verdadero</button>
+                    <button class="vf-btn" data-id="${s.id}" data-val="F" type="button">Falso</button>
+                  </div>
+                </div>
+                ${s.justOptions ? `
+                  <div class="vf-justif" id="just_${s.id}" style="display:none;">
+                    <div style="font-size:0.86rem; font-weight:800; color:#991b1b; margin-bottom:6px;">Elegí la justificación:</div>
+                    <div class="choice-grid" data-jgroup="${s.id}">
+                      ${s.justOptions.map(o => `<button class="choice-btn" data-jval="${o.id}" type="button" style="font-size:0.86rem; padding:8px 10px;">${o.text}</button>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar Todo</button>
+          </div>
+        `;
+
+        view.querySelectorAll('.vf-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.click();
+            const id = btn.dataset.id;
+            const val = btn.dataset.val;
+            userVF[id] = val;
+            const siblings = view.querySelectorAll(`.vf-btn[data-id="${id}"]`);
+            siblings.forEach(sb => sb.classList.remove('sel-v', 'sel-f'));
+            btn.classList.add(val === 'V' ? 'sel-v' : 'sel-f');
+
+            const jBox = document.getElementById(`just_${id}`);
+            if (jBox) jBox.style.display = val === 'F' ? 'block' : 'none';
+          });
+        });
+
+        view.querySelectorAll('[data-jgroup]').forEach(group => {
+          const gid = group.dataset.jgroup;
+          group.querySelectorAll('.choice-btn').forEach(b => {
+            b.addEventListener('click', () => {
+              SoundFX.click();
+              userJust[gid] = b.dataset.jval;
+              group.querySelectorAll('.choice-btn').forEach(x => x.classList.remove('selected', 'is-wrong', 'is-correct'));
+              b.classList.add('selected');
+            });
+          });
+        });
+
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(4);
+        document.getElementById('btnCheck').onclick = () => {
+          let errors = [];
+          statements.forEach(s => {
+            const wrap = document.getElementById(`wrap_${s.id}`);
+            const vfOk = userVF[s.id] === s.ans;
+            const justOk = s.ans === 'V' ? true : (userJust[s.id] === 'ok');
+            if (vfOk && justOk) {
+              wrap.style.borderColor = '#00b06f';
+              wrap.style.background = '#f0fdf4';
+            } else {
+              wrap.style.borderColor = '#ef4444';
+              wrap.style.background = '#fef2f2';
+              errors.push(s);
+            }
+          });
+
+          if (errors.length === 0) {
+            showNoobFeedback('success', '¡Excelente criterio! Distinguiste todas las verdaderas, las falsas y sus justificaciones.');
+            advanceStage(40);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            showNoobFeedback('error', `Revisá las afirmaciones marcadas en rojo (${errors.length}). Recordá: un polígono <strong>regular</strong> necesita lados iguales <strong>Y</strong> ángulos iguales. Y si marcás Falso, elegí su justificación.`);
+          }
+        };
+      } else if (st === 2) {
+        let pick = null;
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 4 • Etapa 3 de 4 (¡La trampa del Rombo!)</span>
+            <span style="font-weight:800; color:#7c3aed;">+35 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            💎 Mirá atentamente este rombo y respondé: <strong>¿Un rombo SIEMPRE es un polígono regular?</strong>
+          </div>
+
+          <div class="svg-figure-row">
+            <div class="svg-card" style="min-width:240px;">
+              <svg width="210" height="130" viewBox="0 0 210 130">
+                <polygon points="105,12 185,65 105,118 25,65" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/>
+                <!-- Marcas de lados iguales -->
+                <line x1="62" y1="34" x2="68" y2="43" stroke="#b45309" stroke-width="3"/>
+                <line x1="148" y1="34" x2="142" y2="43" stroke="#b45309" stroke-width="3"/>
+                <line x1="62" y1="96" x2="68" y2="87" stroke="#b45309" stroke-width="3"/>
+                <line x1="148" y1="96" x2="142" y2="87" stroke="#b45309" stroke-width="3"/>
+                <!-- Ángulos distintos -->
+                <path d="M 43 53 A 18 18 0 0 1 43 77" fill="none" stroke="#ef4444" stroke-width="3"/>
+                <path d="M 90 23 A 18 18 0 0 0 120 23" fill="none" stroke="#0084ff" stroke-width="3"/>
+                <text x="58" y="69" font-size="10" font-weight="900" fill="#dc2626">Agudo</text>
+                <text x="105" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#0084ff">Obtuso</text>
+              </svg>
+              <div class="svg-card-label">4 lados iguales, pero dos ángulos agudos y dos obtusos</div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="choice-grid" id="romboChoices">
+              <button class="choice-btn" data-op="no_ok" type="button">❌ No, porque aunque tenga sus 4 lados iguales, sus ángulos no son todos iguales.</button>
+              <button class="choice-btn" data-op="si_bad" type="button">✅ Sí, porque con tener los 4 lados iguales ya alcanza para ser regular.</button>
+              <button class="choice-btn" data-op="no_bad" type="button">❌ No, porque el rombo no es un cuadrilátero.</button>
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">✅ Comprobar y Saltar</button>
+          </div>
+        `;
+
+        bindSingleChoice('#romboChoices', v => { pick = v; });
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(4);
+        document.getElementById('btnCheck').onclick = () => {
+          const ok = pick === 'no_ok';
+          markChoiceFeedback('#romboChoices', 'no_ok', pick);
+          if (ok) {
+            showNoobFeedback('success', '¡No caíste en la trampa! Para ser regular tiene que cumplir las <strong>dos</strong> condiciones: lados iguales <strong>y</strong> ángulos iguales (el único rombo regular es el cuadrado).');
+            advanceStage(35);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            showNoobFeedback('error', 'Mirá los arcos azul y rojo en el dibujo del rombo: sus 4 lados miden lo mismo, pero ¿sus 4 ángulos son iguales?');
+          }
+        };
+      } else {
+        let pick = null;
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge">Nivel 4 • Etapa 4 de 4 (El Terreno - ¡Portal Final!)</span>
+            <span style="font-weight:800; color:#7c3aed;">+40 MathBux</span>
+          </div>
+          <div class="problem-statement">
+            🏡 Un terreno tiene forma de cuadrilátero y sus lados miden <strong>12 m, 12 m, 8 m y 8 m</strong>.
+          </div>
+
+          <div class="svg-figure-row">
+            <div class="svg-card" style="min-width:250px;">
+              <svg width="230" height="120" viewBox="0 0 230 120">
+                <rect x="40" y="24" width="150" height="72" fill="#bbf7d0" stroke="#15803d" stroke-width="3.5" rx="2"/>
+                <text x="115" y="18" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">12 m</text>
+                <text x="115" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">12 m</text>
+                <text x="20" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">8 m</text>
+                <text x="210" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">8 m</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <label class="question-label" for="terrPerim">a) ¿Cuál es su perímetro?</label>
+            <div class="input-row">
+              <input class="math-input" id="terrPerim" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">m (metros)</span>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <label class="question-label">b) ¿Es un cuadrilátero regular o irregular? Elegí la respuesta con su justificación:</label>
+            <div class="choice-grid" id="terrChoices">
+              <button class="choice-btn" data-op="irreg_ok" type="button">Irregular, porque sus lados no son todos iguales (dos miden 12 m y dos miden 8 m).</button>
+              <button class="choice-btn" data-op="reg_bad" type="button">Regular, porque tiene 4 lados y sus ángulos son rectos.</button>
+              <button class="choice-btn" data-op="irreg_bad" type="button">Irregular, porque su perímetro es mayor a 30 m.</button>
+            </div>
+          </div>
+
+          <div id="feedbackBox"></div>
+          <div class="actions-row">
+            <button class="btn-3d btn-gray" id="btnReviewIntro">📖 Repasar explicación</button>
+            <button class="btn-3d btn-green" id="btnCheck">🏁 Cruzar el Portal</button>
+          </div>
+        `;
+
+        bindSingleChoice('#terrChoices', v => { pick = v; });
+        document.getElementById('btnReviewIntro').onclick = () => startLevelIntro(4);
+        document.getElementById('btnCheck').onclick = () => {
+          const inp = document.getElementById('terrPerim');
+          const okP = isNumEqual(inp.value, 40);
+          const okC = pick === 'irreg_ok';
+          markInput(inp, okP);
+          markChoiceFeedback('#terrChoices', 'irreg_ok', pick);
+
+          if (okP && okC) {
+            showNoobFeedback('success', '¡Isla de los Polígonos superada! 12 + 12 + 8 + 8 = <strong>40 m</strong> y es irregular porque no todos sus lados miden igual. ¡Ya está abierto el BOSS FINAL!');
+            advanceStage(40);
+          } else {
+            state.stageAttempts++;
+            SoundFX.error();
+            if (!okP) {
+              showNoobFeedback('error', 'Para calcular el <strong>perímetro</strong> tenés que sumar los cuatro lados del terreno: <strong>12 + 12 + 8 + 8</strong>.');
+            } else {
+              showNoobFeedback('error', 'El perímetro (40 m) está perfecto. Ahora mirá los lados: ¿miden todos lo mismo? Elegí la justificación correcta.');
+            }
+          }
+        };
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       NIVEL 5: BOSS FINAL - SIMULACRO DE EVALUACIÓN (6 desafíos sin pistas)
+       ------------------------------------------------------------------------- */
+    function renderLevel5ExamStage(st) {
+      const view = document.getElementById('gameView');
+      let selectedChoice = null;
+
+      if (st === 0) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 1 de 6 (Proporcionalidad)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            🎟️ En el cine, <strong>3 entradas cuestan $1.800</strong>. Completá la tabla de proporcionalidad directa:
+          </div>
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Cantidad de entradas</th>
+                <td class="fixed-cell">1</td>
+                <td class="fixed-cell complete-col">3</td>
+                <td class="fixed-cell">5</td>
+                <td class="fixed-cell">10</td>
+              </tr>
+              <tr>
+                <th class="row-head">Precio ($)</th>
+                <td><input class="math-input table-input" id="ex1_1" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell complete-col">$1.800</td>
+                <td><input class="math-input table-input" id="ex1_5" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="ex1_10" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+            </table>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-blue" id="btnNextExam">Confirmar y Siguiente ➡</button>
+          </div>
+        `;
+
+        document.getElementById('btnNextExam').onclick = () => {
+          const v1 = document.getElementById('ex1_1').value;
+          const v5 = document.getElementById('ex1_5').value;
+          const v10 = document.getElementById('ex1_10').value;
+          if (!v1.trim() || !v5.trim() || !v10.trim()) {
+            showNoobFeedback('error', 'Completá los 3 casilleros antes de avanzar.');
+            return;
+          }
+          const ok = isNumEqual(v1, 600) && isNumEqual(v5, 3000) && isNumEqual(v10, 6000);
+          recordExamStep({
+            topic: 'proporcionalidad',
+            title: '1. Tabla de entradas de cine (3 entradas = $1.800)',
+            ok,
+            userSummary: `1 entrada: ${v1} | 5 entradas: ${v5} | 10 entradas: ${v10}`,
+            correctSummary: '1 entrada: $600 | 5 entradas: $3.000 | 10 entradas: $6.000',
+            explanation: 'Primero calculamos el valor unitario: $1.800 ÷ 3 = $600. Luego multiplicamos: 600 × 5 = $3.000 y 600 × 10 = $6.000.'
+          });
+        };
+      } else if (st === 1) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 2 de 6 (Proporcionalidad)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            🍪 <strong>4 paquetes de galletitas pesan 200 gramos</strong>. Completá la tabla (¡atención al último casillero de arriba!):
+          </div>
+          <div class="table-scroll">
+            <table class="prop-table">
+              <tr>
+                <th class="row-head">Paquetes</th>
+                <td class="fixed-cell complete-col">4</td>
+                <td class="fixed-cell">2</td>
+                <td class="fixed-cell">8</td>
+                <td><input class="math-input table-input" id="ex2_top" inputmode="numeric" placeholder="¿?" /></td>
+              </tr>
+              <tr>
+                <th class="row-head">Peso (gramos)</th>
+                <td class="fixed-cell complete-col">200</td>
+                <td><input class="math-input table-input" id="ex2_2" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="ex2_8" inputmode="numeric" placeholder="?" /></td>
+                <td class="fixed-cell">600</td>
+              </tr>
+            </table>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-blue" id="btnNextExam">Confirmar y Siguiente ➡</button>
+          </div>
+        `;
+
+        document.getElementById('btnNextExam').onclick = () => {
+          const v2 = document.getElementById('ex2_2').value;
+          const v8 = document.getElementById('ex2_8').value;
+          const vTop = document.getElementById('ex2_top').value;
+          if (!v2.trim() || !v8.trim() || !vTop.trim()) {
+            showNoobFeedback('error', 'Completá los 3 casilleros antes de avanzar.');
+            return;
+          }
+          const ok = isNumEqual(v2, 100) && isNumEqual(v8, 400) && isNumEqual(vTop, 12);
+          recordExamStep({
+            topic: 'proporcionalidad',
+            title: '2. Tabla de paquetes y peso (4 paquetes = 200 g)',
+            ok,
+            userSummary: `2 paq: ${v2} g | 8 paq: ${v8} g | 600 g son: ${vTop} paq`,
+            correctSummary: '2 paq: 100 g | 8 paq: 400 g | 600 g son: 12 paquetes',
+            explanation: '1 paquete pesa 200 ÷ 4 = 50 g. Para 2 paquetes: 100 g (la mitad de 200). Para 8 paquetes: 400 g (el doble). Para 600 g: 600 ÷ 50 = 12 paquetes.'
+          });
+        };
+      } else if (st === 2) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 3 de 6 (Porcentaje)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            🏀 En un club hay <strong>600 socios</strong>. El <strong>25 %</strong> juega al básquet.
+          </div>
+          <div class="question-block">
+            <div class="input-row">
+              <span style="font-weight:800; min-width:225px;">a) ¿Cuántos juegan al básquet?</span>
+              <input class="math-input" id="ex3_a" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">socios</span>
+            </div>
+            <div class="input-row">
+              <span style="font-weight:800; min-width:225px;">b) ¿Cuántos NO juegan al básquet?</span>
+              <input class="math-input" id="ex3_b" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">socios</span>
+            </div>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-blue" id="btnNextExam">Confirmar y Siguiente ➡</button>
+          </div>
+        `;
+
+        document.getElementById('btnNextExam').onclick = () => {
+          const a = document.getElementById('ex3_a').value;
+          const b = document.getElementById('ex3_b').value;
+          if (!a.trim() || !b.trim()) {
+            showNoobFeedback('error', 'Respondé ambas preguntas antes de seguir.');
+            return;
+          }
+          const ok = isNumEqual(a, 150) && isNumEqual(b, 450);
+          recordExamStep({
+            topic: 'porcentaje',
+            title: '3. Club de 600 socios (25% juega al básquet)',
+            ok,
+            userSummary: `Juegan: ${a} | No juegan: ${b}`,
+            correctSummary: 'Juegan: 150 socios | No juegan: 450 socios',
+            explanation: 'El 25% es la cuarta parte: 600 ÷ 4 = 150 socios juegan. Los que no juegan son 600 − 150 = 450 socios.'
+          });
+        };
+      } else if (st === 3) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 4 de 6 (Porcentaje y Cuotas)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            🎒 Una mochila cuesta <strong>$2.000</strong>. Si se paga con tarjeta en <strong>2 cuotas iguales</strong>, tiene un <strong>10 % de recargo</strong>. Completá la fila:
+          </div>
+          <div class="table-scroll">
+            <table class="prop-table washer-table">
+              <tr>
+                <th class="h1">Cuotas</th>
+                <th class="h2">Recargo</th>
+                <th class="h3">Valor del recargo ($)</th>
+                <th class="h4">Precio con recargo ($)</th>
+                <th class="h5">Valor de cada cuota ($)</th>
+              </tr>
+              <tr>
+                <td class="fixed-cell">2</td>
+                <td class="fixed-cell">10%</td>
+                <td><input class="math-input table-input" id="ex4_r" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="ex4_t" inputmode="numeric" placeholder="?" /></td>
+                <td><input class="math-input table-input" id="ex4_c" inputmode="numeric" placeholder="?" /></td>
+              </tr>
+            </table>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-blue" id="btnNextExam">Confirmar y Siguiente ➡</button>
+          </div>
+        `;
+
+        document.getElementById('btnNextExam').onclick = () => {
+          const r = document.getElementById('ex4_r').value;
+          const t = document.getElementById('ex4_t').value;
+          const c = document.getElementById('ex4_c').value;
+          if (!r.trim() || !t.trim() || !c.trim()) {
+            showNoobFeedback('error', 'Completá los 3 valores antes de avanzar.');
+            return;
+          }
+          const ok = isNumEqual(r, 200) && isNumEqual(t, 2200) && isNumEqual(c, 1100);
+          recordExamStep({
+            topic: 'porcentaje',
+            title: '4. Mochila de $2.000 en 2 cuotas con 10% de recargo',
+            ok,
+            userSummary: `Recargo: $${r} | Total: $${t} | Cuota: $${c}`,
+            correctSummary: 'Recargo: $200 | Total con recargo: $2.200 | Valor de la cuota: $1.100',
+            explanation: 'El 10% de $2.000 es 2.000 ÷ 10 = $200. Precio con recargo: $2.000 + $200 = $2.200. Cada cuota: $2.200 ÷ 2 = $1.100.'
+          });
+        };
+      } else if (st === 4) {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 5 de 6 (Polígonos)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            ⬡ Elegí la única afirmación <strong>VERDADERA</strong> sobre polígonos:
+          </div>
+          <div class="question-block">
+            <div class="choice-grid" id="ex5Choices">
+              <button class="choice-btn" data-op="a" type="button">A) Un rectángulo es regular porque sus 4 ángulos miden 90°.</button>
+              <button class="choice-btn" data-op="b" type="button">B) Un hexágono regular tiene 6 lados iguales, 6 vértices y 6 ángulos iguales.</button>
+              <button class="choice-btn" data-op="c" type="button">C) Un octógono tiene 6 lados y 8 vértices.</button>
+              <button class="choice-btn" data-op="d" type="button">D) Todo rombo es un polígono regular porque sus lados miden igual.</button>
+            </div>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-blue" id="btnNextExam">Confirmar y Siguiente ➡</button>
+          </div>
+        `;
+
+        bindSingleChoice('#ex5Choices', v => { selectedChoice = v; });
+        document.getElementById('btnNextExam').onclick = () => {
+          if (!selectedChoice) {
+            showNoobFeedback('error', 'Elegí una opción antes de avanzar.');
+            return;
+          }
+          const ok = selectedChoice === 'b';
+          recordExamStep({
+            topic: 'poligonos',
+            title: '5. Clasificación y propiedades de polígonos regulares',
+            ok,
+            userSummary: `Opción elegida: ${selectedChoice.toUpperCase()}`,
+            correctSummary: 'Opción B: Un hexágono regular tiene 6 lados iguales, 6 vértices y 6 ángulos iguales.',
+            explanation: 'El hexágono tiene 6 lados, 6 vértices y 6 ángulos, y al ser regular todos sus lados y ángulos son iguales. El rectángulo no tiene lados iguales, el octógono tiene 8 lados y el rombo no siempre tiene ángulos iguales.'
+          });
+        };
+      } else {
+        view.innerHTML = `
+          <div class="challenge-header">
+            <span class="stage-badge" style="background:#dc2626; color:#fff;">SIMULACRO • Desafío 6 de 6 (Último reto)</span>
+            <span style="font-weight:800; color:#dc2626;">Sin pistas</span>
+          </div>
+          <div class="problem-statement">
+            🏟️ Una cancha cuadrilátera tiene lados de <strong>15 m, 15 m, 10 m y 10 m</strong>.
+          </div>
+          <div class="question-block">
+            <label class="question-label" for="ex6_p">a) Calculá su perímetro:</label>
+            <div class="input-row">
+              <input class="math-input" id="ex6_p" inputmode="numeric" placeholder="?" />
+              <span class="unit-tag">m</span>
+            </div>
+          </div>
+          <div class="question-block">
+            <label class="question-label">b) ¿Es un cuadrilátero regular o irregular?</label>
+            <div class="choice-grid" id="ex6Choices">
+              <button class="choice-btn" data-op="irreg" type="button">Irregular, porque sus lados no son todos iguales (15 m y 10 m).</button>
+              <button class="choice-btn" data-op="reg" type="button">Regular, porque tiene dos pares de lados iguales.</button>
+            </div>
+          </div>
+          <div id="feedbackBox"></div>
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button class="btn-3d btn-green" id="btnNextExam">🏆 Entregar Simulacro</button>
+          </div>
+        `;
+
+        bindSingleChoice('#ex6Choices', v => { selectedChoice = v; });
+        document.getElementById('btnNextExam').onclick = () => {
+          const p = document.getElementById('ex6_p').value;
+          if (!p.trim() || !selectedChoice) {
+            showNoobFeedback('error', 'Completá el perímetro y elegí si es regular o irregular.');
+            return;
+          }
+          const ok = isNumEqual(p, 50) && selectedChoice === 'irreg';
+          recordExamStep({
+            topic: 'poligonos',
+            title: '6. Perímetro y clasificación de la cancha (15 m, 15 m, 10 m, 10 m)',
+            ok,
+            userSummary: `Perímetro: ${p} m | Clasificación: ${selectedChoice === 'irreg' ? 'Irregular' : 'Regular'}`,
+            correctSummary: 'Perímetro: 50 m | Irregular, porque sus lados no son todos iguales.',
+            explanation: 'Perímetro = 15 + 15 + 10 + 10 = 50 m. Es un cuadrilátero irregular porque para ser regular todos sus lados tendrían que medir lo mismo.'
+          });
+        };
+      }
+    }
+
+    function recordExamStep(resultObj) {
+      state.examAnswers.push(resultObj);
+      if (resultObj.ok) addMathBux(40);
+      positionAvatar(state.currentStage + 1, true);
+
+      setTimeout(() => {
+        state.currentStage++;
+        if (state.currentStage >= 6) {
+          completeCurrentLevel();
+        } else {
+          renderCurrentStage();
+        }
+      }, 620);
+    }
+
+    /* =========================================================================
+       PANTALLAS DE NIVEL SUPERADO Y BOLETÍN FINAL
+       ========================================================================= */
+    function completeCurrentLevel() {
+      const lv = state.currentLevel;
+      if (!state.completedLevels.includes(lv)) {
+        state.completedLevels.push(lv);
+      }
+      if (lv < 5 && state.unlockedLevel <= lv) {
+        state.unlockedLevel = lv + 1;
+      }
+      saveState();
+      SoundFX.fanfare();
+      spawnConfetti();
+
+      if (lv === 5) {
+        renderExamReport();
+        return;
+      }
+
+      state.screen = 'levelClear';
+      const meta = LEVELS_META[lv - 1];
+      const nextMeta = LEVELS_META[lv];
+      updateHUD();
+      renderObbyTrack(meta.stagesCount, meta.stagesCount, `¡${meta.short.toUpperCase()} SUPERADO!`);
+
+      const view = document.getElementById('gameView');
+      view.innerHTML = `
+        <div style="text-align:center; padding:12px 6px;">
+          <div style="margin-bottom:10px;">${renderAvatarSVG(state.skin, 72)}</div>
+          <h2 class="section-title" style="color:#008a56; font-size:1.85rem;">🎉 ¡${meta.short} COMPLETADO!</h2>
+          <p class="section-subtitle">
+            Cruzaste el portal de <strong>${meta.title}</strong> y ya tenés abierto el <strong>${nextMeta.short}: ${nextMeta.title}</strong>.
+          </p>
+          <div class="formula-strip" style="max-width:340px; margin:14px auto;">
+            MathBux acumulados: ${state.mathBux} MB
+          </div>
+          <div class="actions-row" style="justify-content:center; margin-top:20px;">
+            <button class="btn-3d btn-gray" id="btnGoLobby">🏠 Lobby</button>
+            <button class="btn-3d btn-green" id="btnNextLevel">🚀 Ir al ${nextMeta.short}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnGoLobby').onclick = () => renderLobby();
+      document.getElementById('btnNextLevel').onclick = () => startLevelIntro(lv + 1);
+    }
+
+    function getMasteryLevel(correctCount, totalCount) {
+      if (correctCount === totalCount) return { label: 'Consolidado', cls: 'badge-consolidado' };
+      if (correctCount >= Math.ceil(totalCount / 2)) return { label: 'Logrado', cls: 'badge-logrado' };
+      return { label: 'En proceso', cls: 'badge-proceso' };
+    }
+
+    function renderExamReport() {
+      state.screen = 'examReport';
+      updateHUD();
+      renderObbyTrack(6, 6, '🏆 ¡SIMULACRO COMPLETADO!', true);
+
+      const propArr = state.examAnswers.filter(x => x.topic === 'proporcionalidad');
+      const porcArr = state.examAnswers.filter(x => x.topic === 'porcentaje');
+      const poliArr = state.examAnswers.filter(x => x.topic === 'poligonos');
+
+      const propOk = propArr.filter(x => x.ok).length;
+      const porcOk = porcArr.filter(x => x.ok).length;
+      const poliOk = poliArr.filter(x => x.ok).length;
+      const totalOk = propOk + porcOk + poliOk;
+
+      const mProp = getMasteryLevel(propOk, propArr.length);
+      const mPorc = getMasteryLevel(porcOk, porcArr.length);
+      const mPoli = getMasteryLevel(poliOk, poliArr.length);
+
+      const view = document.getElementById('gameView');
+      view.innerHTML = `
+        <div style="text-align:center;">
+          <div style="margin-bottom:6px;">${renderAvatarSVG(state.skin, 68)}</div>
+          <h2 class="section-title" style="font-size:1.85rem; color:#1e293b;">🏆 Boletín Roblox de Rendimiento</h2>
+          <p class="section-subtitle">
+            Resultado del Simulacro Final: <strong>${totalOk} de 6 desafíos correctos</strong> • Total acumulado: <strong>${state.mathBux} MathBux</strong>
+          </p>
+        </div>
+
+        <div class="report-grid">
+          <div class="mastery-card">
+            <div style="font-weight:800; color:#334155;">Proporcionalidad y Tablas</div>
+            <div style="font-size:0.86rem; color:#64748b; margin-top:2px;">${propOk} / ${propArr.length} correctos</div>
+            <span class="mastery-badge ${mProp.cls}">${mProp.label}</span>
+          </div>
+          <div class="mastery-card">
+            <div style="font-weight:800; color:#334155;">Porcentaje y Cuotas</div>
+            <div style="font-size:0.86rem; color:#64748b; margin-top:2px;">${porcOk} / ${porcArr.length} correctos</div>
+            <span class="mastery-badge ${mPorc.cls}">${mPorc.label}</span>
+          </div>
+          <div class="mastery-card">
+            <div style="font-weight:800; color:#334155;">Polígonos y Perímetro</div>
+            <div style="font-size:0.86rem; color:#64748b; margin-top:2px;">${poliOk} / ${poliArr.length} correctos</div>
+            <span class="mastery-badge ${mPoli.cls}">${mPoli.label}</span>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-display); font-size:1.2rem; margin:18px 0 10px;">
+          📋 Revisión detallada paso a paso:
+        </h3>
+
+        <div>
+          ${state.examAnswers.map(item => `
+            <div class="review-item ${item.ok ? 'ok' : 'fail'}">
+              <div style="font-family:var(--font-display); font-size:1rem; margin-bottom:4px;">
+                ${item.ok ? '✅' : '❌'} ${item.title}
+              </div>
+              <div style="font-size:0.9rem; font-weight:700; color:#334155;">
+                Tu respuesta: ${item.userSummary}
+              </div>
+              ${!item.ok ? `<div style="font-size:0.9rem; font-weight:800; color:#065f46; margin-top:3px;">Respuesta correcta: ${item.correctSummary}</div>` : ''}
+              <div style="font-size:0.88rem; color:#475569; margin-top:4px; line-height:1.4;">
+                <strong>Explicación:</strong> ${item.explanation}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="actions-row" style="justify-content:center; margin-top:18px;">
+          <button class="btn-3d btn-gray" id="btnRepLobby">🏠 Volver al Lobby</button>
+          <button class="btn-3d btn-blue" id="btnRepMap">🗺️ Practicar otro Nivel</button>
+          <button class="btn-3d btn-green" id="btnRetryExam">🔁 Reintentar Simulacro</button>
+        </div>
+      `;
+
+      document.getElementById('btnRepLobby').onclick = () => renderLobby();
+      document.getElementById('btnRepMap').onclick = () => openModal('modalMap');
+      document.getElementById('btnRetryExam').onclick = () => startLevelIntro(5);
+    }
+
+    /* =========================================================================
+       HELPERS DE INTERFAZ
+       ========================================================================= */
+    function bindSingleChoice(selector, onChange) {
+      const container = document.querySelector(selector);
+      if (!container) return;
+      container.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          container.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'is-wrong', 'is-correct'));
+          btn.classList.add('selected');
+          onChange(btn.dataset.op);
+        });
+      });
+    }
+
+    function markChoiceFeedback(selector, correctVal, pickedVal) {
+      const container = document.querySelector(selector);
+      if (!container) return;
+      container.querySelectorAll('.choice-btn').forEach(b => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (b.dataset.op === pickedVal) {
+          b.classList.add(pickedVal === correctVal ? 'is-correct' : 'is-wrong');
+        }
+      });
+    }
+
+    function markInput(inputEl, isOk) {
+      inputEl.classList.remove('is-correct', 'is-wrong');
+      inputEl.classList.add(isOk ? 'is-correct' : 'is-wrong');
+    }
+
+    /* =========================================================================
+       INICIALIZACIÓN Y EVENTOS GLOBALES
+       ========================================================================= */
+    function init() {
+      loadState();
+
+      document.getElementById('btnHome').addEventListener('click', () => {
+        SoundFX.click();
+        renderLobby();
+      });
+
+      document.getElementById('btnMap').addEventListener('click', () => openModal('modalMap'));
+      document.getElementById('btnTips').addEventListener('click', () => openModal('modalTips'));
+      document.getElementById('btnReset').addEventListener('click', () => openModal('modalReset'));
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        SoundFX.setEnabled(state.soundOn);
+        saveState();
+        updateHUD();
+        if (state.soundOn) SoundFX.click();
+      });
+
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state.mathBux = 0;
+        state.unlockedLevel = 1;
+        state.completedLevels = [];
+        state.currentLevel = 1;
+        state.currentStage = 0;
+        state.examAnswers = [];
+        saveState();
+        closeModal('modalReset');
+        renderLobby();
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      renderLobby();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

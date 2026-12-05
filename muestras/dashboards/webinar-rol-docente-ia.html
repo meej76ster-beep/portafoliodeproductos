@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07142b">
+<title>Dashboard | El rol del docente en ambientes mediados por IA</title>
+<style>
+:root{
+  --bg:#07142b;--bg2:#0b1d3a;--panel:#102545;--panel2:#132d50;--line:rgba(183,207,235,.16);
+  --ink:#f3f7fc;--muted:#a9bbd2;--cyan:#61d7e8;--gold:#d8b36a;--green:#8bd7b3;--red:#ff9b91;
+  --shadow:0 18px 55px rgba(0,0,0,.24);--radius:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 78% 0%,#15345a 0,transparent 30%),linear-gradient(150deg,var(--bg),#050c1a 76%);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}a{color:var(--cyan)}
+.app{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}.app.focus{grid-template-columns:1fr}.app.focus .sidebar{display:none}.app.focus .main{max-width:1320px}
+.sidebar{height:100vh;position:sticky;top:0;overflow:auto;padding:26px 18px 22px;border-right:1px solid var(--line);background:rgba(5,13,28,.78);backdrop-filter:blur(14px)}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#26768f);display:grid;place-items:center;color:#06152a;font-size:21px;font-weight:900;box-shadow:0 8px 24px rgba(97,215,232,.2)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.brand strong{font-size:14px;letter-spacing:.01em}
+.side-label{margin:15px 9px 8px;color:#7188a7;font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+.nav{display:grid;gap:5px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#b6c6da;text-align:left;padding:10px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;transition:.2s}.nav button:hover{background:rgba(255,255,255,.055);color:#fff}.nav button.active{background:linear-gradient(90deg,rgba(97,215,232,.16),rgba(97,215,232,.045));border-color:rgba(97,215,232,.25);color:#fff}.nav .num{width:23px;height:23px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:11px;font-weight:800;color:var(--cyan)}
+.sidebar-foot{margin:28px 8px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}.sidebar-foot b{font-size:12px}.sidebar-foot p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.main{min-width:0;padding:24px clamp(18px,4vw,58px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}.crumb{color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:8px 11px;border-radius:999px;color:#c3d2e4;font-size:11px}.timer{display:flex;align-items:center;gap:9px}.timer strong{font-variant-numeric:tabular-nums;color:var(--gold);font-size:14px;letter-spacing:.06em}.small-btn,.btn{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.06);border-radius:10px;padding:8px 12px;font-size:12px;transition:.2s}.small-btn:hover,.btn:hover{border-color:rgba(97,215,232,.5);background:rgba(97,215,232,.1)}.btn.primary{background:var(--cyan);color:#06152a;border-color:var(--cyan);font-weight:800}.btn.gold{background:var(--gold);color:#1a1a17;border-color:var(--gold);font-weight:800}.btn.ghost{background:transparent}
+.screen{display:none;animation:fade .3s ease}.screen.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;padding:clamp(26px,4.5vw,54px);border-radius:26px;border:1px solid rgba(97,215,232,.22);background:linear-gradient(125deg,rgba(18,48,82,.97),rgba(8,23,45,.95) 62%,rgba(28,56,83,.86));box-shadow:var(--shadow)}.hero:after{content:"IA";position:absolute;right:4%;top:-45px;font-size:clamp(150px,25vw,340px);line-height:1;font-weight:900;color:rgba(97,215,232,.045);pointer-events:none}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:850}.hero h1{position:relative;z-index:1;max-width:850px;font-size:clamp(32px,5.2vw,62px);line-height:1.04;letter-spacing:-.04em;margin:15px 0 17px}.hero h1 span{color:var(--cyan)}.hero .sub{position:relative;z-index:1;color:#bdcce0;font-size:clamp(14px,1.5vw,17px);max-width:750px}.hero-meta{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}.hero-meta span{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);padding:7px 11px;border-radius:999px;font-size:11px;color:#d1dfef}.thesis{margin-top:18px;padding:20px 22px;border-left:3px solid var(--gold);border-radius:0 15px 15px 0;background:rgba(216,179,106,.08);position:relative;z-index:1}.thesis small{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:800}.thesis strong{display:block;margin-top:6px;font-size:clamp(18px,2vw,25px);line-height:1.3;max-width:820px}
+.grid{display:grid;gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,40,70,.92),rgba(11,28,51,.92));border-radius:var(--radius);padding:19px;box-shadow:0 10px 30px rgba(0,0,0,.1)}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.card .kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:850;margin-bottom:8px}.metric{font-size:30px;font-weight:850;letter-spacing:-.04em;color:var(--gold);line-height:1.2}.metric-label{font-size:12px;color:var(--muted);margin-top:5px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:34px 0 16px}.section-head h2{font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.03em;margin:0}.section-head p{margin:7px 0 0;color:var(--muted);max-width:720px;font-size:13px}.section-num{font-size:12px;color:var(--gold);border:1px solid rgba(216,179,106,.3);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.callout{padding:16px 18px;border:1px solid rgba(97,215,232,.23);border-radius:14px;background:rgba(97,215,232,.07);color:#d9e7f5}.callout b{color:var(--cyan)}.callout.gold{border-color:rgba(216,179,106,.28);background:rgba(216,179,106,.08)}.callout.gold b{color:var(--gold)}
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}.stage{padding:15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035)}.stage .stage-no{font-size:10px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-weight:800}.stage h3{margin:6px 0;font-size:14px}.stage p{margin:0;color:var(--muted);font-size:12px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px}.era{padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.035);position:relative}.era:first-child{border-radius:15px 0 0 15px}.era:last-child{border-radius:0 15px 15px 0}.era .era-no{font-size:10px;color:var(--cyan);text-transform:uppercase;font-weight:900;letter-spacing:.12em}.era h3{font-size:16px;margin:7px 0}.era .arrow{font-size:24px;color:var(--gold);margin:3px 0}.era p{color:var(--muted);font-size:12px;margin:0}.era b{color:#eaf3fb}
+.table-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:680px;background:rgba(255,255,255,.025)}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12px}th{color:var(--cyan);background:rgba(97,215,232,.07);font-size:11px;letter-spacing:.04em}td{color:#c4d2e2}td:first-child{color:#fff;font-weight:750}tr:last-child td{border-bottom:0}
+.prompt{padding:21px;border-radius:17px;border:1px solid rgba(216,179,106,.27);background:linear-gradient(125deg,rgba(216,179,106,.11),rgba(255,255,255,.025))}.prompt blockquote{margin:10px 0 15px;font-size:clamp(17px,2vw,22px);line-height:1.42;color:#fff;font-weight:650}.prompt .hint{font-size:12px;color:var(--muted)}.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demo-flow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:15px 0}.demo-flow span{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:11px;color:#dce8f5}.demo-flow i{font-style:normal;color:var(--gold);font-weight:900}
+.checklist{display:grid;gap:9px}.check{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);cursor:pointer}.check input{margin-top:4px;accent-color:var(--cyan);width:16px;height:16px;flex-shrink:0}.check span{font-size:12px;color:#c7d5e5}.check strong{display:block;color:#fff;font-size:13px;margin-bottom:2px}.check:has(input:checked){border-color:rgba(139,215,179,.35);background:rgba(139,215,179,.06)}.progress-line{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:10px 0}.progress-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#b9c9dc;border-radius:10px;padding:9px 12px;font-size:12px}.tab.active{border-color:rgba(97,215,232,.45);background:rgba(97,215,232,.13);color:#fff}.tab-panel{display:none}.tab-panel.active{display:block}.role-card{min-height:190px}.role-letter{font-size:44px;font-weight:900;color:var(--cyan);line-height:1}.role-card h3{margin:9px 0 5px}.role-card p{font-size:13px}
+.phase-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.phase{border:1px solid var(--line);border-radius:14px;padding:15px;background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:inherit;transition:.2s}.phase:hover,.phase.active{border-color:rgba(97,215,232,.5);background:rgba(97,215,232,.09)}.phase .n{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.12em}.phase h3{font-size:14px;line-height:1.25;margin:7px 0}.phase small{color:var(--muted);font-size:11px}.phase-detail{margin-top:13px;padding:19px;border-radius:16px;border:1px solid rgba(97,215,232,.23);background:rgba(97,215,232,.055);min-height:150px}.phase-detail h3{margin:0 0 8px;color:var(--cyan)}.phase-detail p{margin:0;color:#c7d6e6;font-size:13px}.phase-detail .mini-label{display:inline-block;margin:12px 6px 0 0;padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:10px}
+.question-box{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:15px;padding:17px}.question-box h3{font-size:14px;margin:0 0 8px}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:12px;color:#cbd9e8;cursor:pointer}.option input{accent-color:var(--cyan);margin-top:3px}.feedback{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:rgba(139,215,179,.07);font-size:12px;color:#dceee6}.feedback.show{display:block}
+.notes{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}.notes summary{color:var(--gold);font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.03em}.notes p,.notes ul{color:#aebed1;font-size:12px;margin:9px 0 0}.notes li{margin:5px 0}.footer-nav{display:flex;justify-content:space-between;gap:10px;margin-top:35px;padding-top:17px;border-top:1px solid var(--line)}.footer-nav button{min-width:110px}.source-list{columns:2;column-gap:35px;padding-left:18px}.source-list li{break-inside:avoid;color:#c5d4e5;font-size:12px;margin:0 0 9px}.source-list em{color:var(--muted)}
+textarea,input[type=text]{width:100%;background:rgba(4,14,29,.55);border:1px solid var(--line);color:#fff;border-radius:11px;padding:11px 12px;outline:none}textarea:focus,input:focus{border-color:var(--cyan)}textarea{min-height:88px;resize:vertical}.muted{color:var(--muted)}.spacer{height:12px}.hide{display:none!important}.toast{position:fixed;bottom:20px;right:20px;background:#d7f6ef;color:#092a28;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:none}
+@media(max-width:980px){.app{grid-template-columns:220px minmax(0,1fr)}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.app{display:block}.sidebar{height:auto;position:relative;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 12px}.side-label,.sidebar-foot{display:none}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav button{width:auto;white-space:nowrap;padding:8px 10px;font-size:11px}.main{padding:16px 14px 40px}.topbar{align-items:flex-start;flex-direction:column}.grid.two,.grid.three{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:8px}.era,.era:first-child,.era:last-child{border-radius:13px}.stage-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.source-list{columns:1}.phase-list{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.grid.four{grid-template-columns:1fr 1fr}.hero{padding:24px 20px}.phase-list{grid-template-columns:1fr}.pill{font-size:10px}}
+@media print{body{background:#fff;color:#111}.sidebar,.topbar,.footer-nav,.btn,.small-btn{display:none!important}.app{display:block}.main{max-width:none;padding:0}.screen{display:block!important;page-break-after:always}.hero,.card,.era,.phase-detail{background:#fff;color:#111;box-shadow:none;border:1px solid #ccc}.hero .sub,.card p,.era p,.phase-detail p,.source-list li{color:#333}.hero h1,.card h3,.era b{color:#111}.notes{display:block}.notes p,.notes ul{color:#333}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><div><small>Consola del ponente</small><strong>Webinar · Educación + IA</strong></div></div>
+  <div class="side-label">Recorrido de presentación</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-screen="inicio"><span class="num">00</span> Inicio</button>
+    <button data-screen="apertura"><span class="num">01</span> Apertura y demo</button>
+    <button data-screen="contexto"><span class="num">02</span> El cambio de escenario</button>
+    <button data-screen="rol"><span class="num">03</span> Nuevo rol docente</button>
+    <button data-screen="etica"><span class="num">04</span> Filtro ético</button>
+    <button data-screen="aprendizaje"><span class="num">05</span> Aprendizaje real</button>
+    <button data-screen="ciclo"><span class="num">06</span> Colaboración 4D</button>
+    <button data-screen="practica"><span class="num">07</span> La IA en una clase</button>
+    <button data-screen="cierre"><span class="num">08</span> Cierre y compromiso</button>
+    <button data-screen="fuentes"><span class="num">09</span> Fuentes y créditos</button>
+  </nav>
+  <div class="sidebar-foot"><b>Idea fuerza</b><p>La tecnología amplifica nuestras capacidades; la brújula pedagógica sigue siendo humana.</p></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="crumb">WEBINAR / EL ROL DEL DOCENTE EN AMBIENTES MEDIADOS POR IA</div>
+    <div class="top-actions">
+      <span class="pill">Guion integral · 45 min</span>
+      <button class="small-btn" id="focusMode">Modo presentación</button>
+      <div class="pill timer"><span>⏱</span><strong id="timerDisplay">45:00</strong><button class="small-btn" id="timerToggle">Iniciar</button><button class="small-btn" id="timerReset" title="Reiniciar">↺</button></div>
+    </div>
+  </div>
+
+  <!-- INICIO -->
+  <section class="screen active" id="inicio">
+    <div class="hero">
+      <div class="eyebrow">De la fascinación tecnológica al criterio pedagógico</div>
+      <h1>El rol del docente en ambientes mediados por <span>Inteligencia Artificial</span></h1>
+      <p class="sub">Un recorrido para comprender qué cambia, qué permanece y qué decisiones profesionales no debemos delegar cuando integramos IA en entornos presenciales, híbridos y virtuales.</p>
+      <div class="hero-meta"><span>45 minutos</span><span>Audiencia mixta y ampliada</span><span>Marco conceptual + aplicación</span><span>María Esther Espinoza Juárez</span></div>
+      <div class="thesis"><small>Premisa central</small><strong>Cuando la IA puede hacer más, el docente debe decidir mejor.</strong></div>
+    </div>
+    <div class="section-head"><div><h2>Mapa del recorrido</h2><p>Una narrativa que comienza con una experiencia concreta y termina en decisiones aplicables al diseño y conducción de una clase.</p></div><span class="section-num">45 MIN · 9 MOMENTOS</span></div>
+    <div class="grid four">
+      <div class="card"><div class="kicker">00–05 min</div><div class="metric">01</div><h3>Provocar</h3><p>Mostrar la capacidad generativa y abrir la pregunta sobre el rol docente.</p></div>
+      <div class="card"><div class="kicker">05–12 min</div><div class="metric">02</div><h3>Contextualizar</h3><p>Conectar la evolución del acceso al saber, las tecnologías y las generaciones.</p></div>
+      <div class="card"><div class="kicker">12–30 min</div><div class="metric">03</div><h3>Problematizar</h3><p>Revisar el rol docente, la ética y la diferencia entre desempeño y aprendizaje.</p></div>
+      <div class="card"><div class="kicker">30–45 min</div><div class="metric">04</div><h3>Transferir</h3><p>Aplicar el ciclo 4D a las fases de una clase y cerrar con un compromiso.</p></div>
+    </div>
+    <div class="section-head"><div><h2>Resultados esperados</h2><p>Al finalizar, las personas participantes deberían poder:</p></div></div>
+    <div class="grid three">
+      <div class="card"><div class="kicker">Comprender</div><h3>Reubicar el rol docente</h3><p>Pasar de pensar la IA como sustituto o amenaza a analizarla como herramienta de colaboración bajo conducción pedagógica.</p></div>
+      <div class="card"><div class="kicker">Evaluar</div><h3>Aplicar filtros críticos</h3><p>Reconocer riesgos éticos, cognitivos, de privacidad, sesgo y desempeño aparente.</p></div>
+      <div class="card"><div class="kicker">Actuar</div><h3>Diseñar con criterio</h3><p>Usar la IA para apoyar tareas concretas sin delegar propósito, validación ni responsabilidad profesional.</p></div>
+    </div>
+    <div class="callout gold" style="margin-top:16px"><b>Clave de conducción:</b> no presentar la IA como una etapa que borra las anteriores. La guía plantea un continuo acumulativo: ampliamos el repertorio docente e incorporamos nuevas herramientas con criterio.</div>
+    <div class="footer-nav"><span></span><button class="btn primary" data-next="apertura">Comenzar el webinar →</button></div>
+  </section>
+
+  <!-- APERTURA -->
+  <section class="screen" id="apertura">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 01 · 3 a 5 minutos</div><h2>Del asombro a la pregunta pedagógica</h2><p>La demostración no es el destino: es el disparador para desplazar la atención desde lo que la IA produce hacia lo que el docente decide.</p></div><span class="section-num">00–05 MIN</span></div>
+    <div class="grid two">
+      <div class="prompt">
+        <div class="kicker">Consigna para la demostración en vivo</div>
+        <blockquote>«Crea un simulador interactivo sencillo sobre el efecto invernadero para estudiantes de secundaria, donde puedan variar la concentración de gases, observar el cambio en la temperatura global y responder tres preguntas breves de comprobación.»</blockquote>
+        <div class="copyrow"><button class="btn gold" data-copy="Crea un simulador interactivo sencillo sobre el efecto invernadero para estudiantes de secundaria, donde puedan variar la concentración de gases, observar el cambio en la temperatura global y responder tres preguntas breves de comprobación.">Copiar consigna</button><span class="hint">Duración sugerida: 1 minuto de generación.</span></div>
+      </div>
+      <div class="card">
+        <div class="kicker">Pregunta de apertura</div>
+        <h3 style="font-size:19px;line-height:1.35">Ahora que, a través de una oración o un párrafo corto, tenemos la capacidad de desarrollar este tipo de herramientas para nuestros entornos de aprendizaje, ¿cuál será entonces nuestro rol como docentes?</h3>
+        <div class="spacer"></div>
+        <div class="copyrow"><button class="btn" data-copy="Ahora que, a través de una oración o un párrafo corto, tenemos la capacidad de desarrollar este tipo de herramientas para nuestros entornos de aprendizaje, ¿cuál será entonces nuestro rol como docentes?">Copiar pregunta</button><span class="hint">Invitar a responder en una frase por el chat.</span></div>
+      </div>
+    </div>
+    <div class="section-head"><div><h2>Guion de conducción</h2><p>Secuencia breve para que el efecto visual se convierta en reflexión profesional.</p></div></div>
+    <div class="stage-grid">
+      <div class="stage"><div class="stage-no">01 · Generar</div><h3>Mostrar la posibilidad</h3><p>Ejecutar la consigna y observar cómo aparece un prototipo funcional.</p></div>
+      <div class="stage"><div class="stage-no">02 · Preguntar</div><h3>Provocar a la audiencia</h3><p>Lanzar la pregunta de apertura y recoger respuestas breves en el chat.</p></div>
+      <div class="stage"><div class="stage-no">03 · Contrastar</div><h3>Visibilizar los límites</h3><p>Identificar preguntas superficiales o falta de contextualización local.</p></div>
+    </div>
+    <div class="demo-flow"><span>Problema</span><i>→</i><span>Decisión docente</span><i>→</i><span>Instrucción</span><i>→</i><span>Resultado IA</span><i>→</i><span>Discernimiento</span><i>→</i><span>Decisión humana</span></div>
+    <div class="grid two">
+      <div class="question-box"><h3>Pregunta para profundizar</h3><p class="muted" style="font-size:12px">¿Que el simulador sea atractivo y funcione bien garantiza que el estudiante comprenda el fenómeno?</p><button class="small-btn" data-copy="¿Que el simulador sea atractivo y funcione bien garantiza que el estudiante comprenda el fenómeno?">Copiar</button></div>
+      <div class="question-box"><h3>Pregunta de transferencia</h3><p class="muted" style="font-size:12px">¿Qué revisarían primero, qué ajustarían para su grupo y qué decisión nunca delegarían a la IA?</p><button class="small-btn" data-copy="¿Qué revisarían primero, qué ajustarían para su grupo y qué decisión nunca delegarían a la IA?">Copiar</button></div>
+    </div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><ul><li>No extenderse en la explicación técnica de la herramienta: el foco es pedagógico.</li><li>Señalar al menos dos límites observables del recurso “en crudo”: calidad de las preguntas, rigor conceptual, adecuación al contexto y diversidad del grupo.</li><li>Transición sugerida: “La pregunta no es cuánto puede producir la IA, sino qué decisiones necesitamos tomar para que esa producción se convierta en aprendizaje”.</li></ul></details>
+    <div class="footer-nav"><button class="btn" data-prev="inicio">← Anterior</button><button class="btn primary" data-next="contexto">Siguiente: el cambio de escenario →</button></div>
+  </section>
+
+  <!-- CONTEXTO -->
+  <section class="screen" id="contexto">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 02 · 7 minutos</div><h2>Del monopolio del saber al ecosistema de aprendizaje</h2><p>La transformación no es solamente tecnológica: cambia el acceso al conocimiento, las prácticas educativas y las necesidades de mediación.</p></div><span class="section-num">05–12 MIN</span></div>
+    <div class="timeline">
+      <div class="era"><div class="era-no">01 · Imprenta y bibliotecas</div><h3>Conocimiento escaso</h3><div class="arrow">↓</div><p><b>Acceso:</b> centralizado en libros, bibliotecas y cátedras.</p><p style="margin-top:8px"><b>Tecnología:</b> soportes físicos y lectura lineal.</p><p style="margin-top:8px"><b>Rol docente:</b> custodiar, organizar y transmitir.</p></div>
+      <div class="era"><div class="era-no">02 · Internet y redes</div><h3>Conocimiento a un clic</h3><div class="arrow">↓</div><p><b>Acceso:</b> abierto, abundante y deslocalizado.</p><p style="margin-top:8px"><b>Tecnología:</b> TIC/TGISC hacia TAC/TEP.</p><p style="margin-top:8px"><b>Rol docente:</b> orientar, curar fuentes y dinamizar comunidades.</p></div>
+      <div class="era"><div class="era-no">03 · Era de la IA</div><h3>Generación y cocreación</h3><div class="arrow">↓</div><p><b>Acceso:</b> generación de materiales y respuestas en segundos.</p><p style="margin-top:8px"><b>Tecnología:</b> ecosistemas de aprendizaje y Learning Labs.</p><p style="margin-top:8px"><b>Rol docente:</b> gestor del conocimiento, cocreador crítico y garante ético.</p></div>
+    </div>
+    <div class="section-head"><div><h2>La evolución de las tecnologías educativas</h2><p>Las categorías anteriores siguen aportando, pero la IA introduce capacidades generativas y de diálogo.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Enfoque</th><th>Foco de la tecnología</th><th>Rol predominante del docente</th></tr></thead><tbody>
+      <tr><td>TIC / TGISC</td><td>Acceso, almacenamiento, búsqueda y gestión organizada de información.</td><td>Mediador del acceso y orientador en la búsqueda y curaduría de fuentes confiables.</td></tr>
+      <tr><td>TAC y TEP</td><td>Integración didáctica y participación activa en redes para crear y compartir.</td><td>Diseñador de actividades interactivas y dinamizador de comunidades.</td></tr>
+      <tr><td>Ecosistemas de aprendizaje y Learning Labs con IA</td><td>Sistemas generativos y entornos híbridos que cocrean materiales, simulaciones y retroalimentación.</td><td>Gestor del conocimiento, codiseñador crítico y garante del juicio ético y del aprendizaje profundo.</td></tr>
+    </tbody></table></div>
+    <div class="section-head"><div><h2>La brecha generacional: evitar el mito del dominio automático</h2><p>La familiaridad con pantallas no equivale a competencia informacional, pensamiento crítico ni capacidad de aprender sin mediación.</p></div></div>
+    <div class="grid three">
+      <div class="card"><div class="kicker">Culturas de escasez</div><h3>Baby Boomers</h3><p>Trayectorias formativas ligadas a la lectura lineal, los documentos físicos y la autoridad centrada en la cátedra.</p></div>
+      <div class="card"><div class="kicker">Transición digital</div><h3>Gen X y Millennials</h3><p>Generaciones puente entre prácticas analógicas, expansión de Internet y nuevas formas de interacción digital.</p></div>
+      <div class="card"><div class="kicker">Abundancia e inmediatez</div><h3>Gen Z y Alfa</h3><p>Mayor exposición a la multimodalidad y sistemas automatizados; necesitan guía para convertir rapidez en comprensión.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px"><b>Idea para enfatizar:</b> comprender las diferencias generacionales no significa ceder a la inmediatez; significa diseñar experiencias que transformen el acceso instantáneo en pensamiento crítico.</div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>Presentar la línea histórica como una síntesis explicativa, no como una sustitución total de una época por otra. El documento plantea la evolución como acumulativa. Evitar atribuir competencias o déficits homogéneos a personas por su año de nacimiento: las generaciones describen contextos, no capacidades individuales.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="apertura">← Anterior</button><button class="btn primary" data-next="rol">Siguiente: nuevo rol docente →</button></div>
+  </section>
+
+  <!-- ROL -->
+  <section class="screen" id="rol">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 03 · 5 minutos</div><h2>De transmisor a diseñador de experiencias</h2><p>La IA puede automatizar algunas tareas estructuradas, pero el diseño de experiencias requiere intencionalidad, conocimiento del grupo y juicio profesional.</p></div><span class="section-num">12–17 MIN</span></div>
+    <div class="callout gold"><b>Tríada de aprendizaje:</b> Docente ↔ IA ↔ Estudiante. La IA amplifica capacidades; no reemplaza la relación pedagógica ni la responsabilidad de quien enseña.</div>
+    <div class="section-head"><div><h2>Las cinco dimensiones UNESCO</h2><p>Selecciona cada dimensión para revisar la pregunta que permite llevarla a la práctica.</p></div><span class="section-num">MARCO UNESCO · 2024</span></div>
+    <div class="tabs" id="unescoTabs">
+      <button class="tab active" data-tab="u1">1. Humano</button><button class="tab" data-tab="u2">2. Ética</button><button class="tab" data-tab="u3">3. Fundamentos</button><button class="tab" data-tab="u4">4. Pedagogía</button><button class="tab" data-tab="u5">5. Desarrollo</button>
+    </div>
+    <div class="tab-panel active" id="u1"><div class="card role-card"><div class="role-letter">01</div><h3>Mentalidad centrada en el ser humano</h3><p>¿Mi secuencia didáctica prioriza el vínculo pedagógico, la inclusión y la autonomía de mis estudiantes por encima de la novedad tecnológica?</p></div></div>
+    <div class="tab-panel" id="u2"><div class="card role-card"><div class="role-letter">02</div><h3>Ética de la IA</h3><p>¿Anticipo posibles sesgos, criterios de integridad académica y acuerdos de uso transparente antes de llevar la herramienta a clase?</p></div></div>
+    <div class="tab-panel" id="u3"><div class="card role-card"><div class="role-letter">03</div><h3>Fundamentos y aplicaciones</h3><p>¿Comprendo cómo funciona la herramienta elegida y reconozco sus límites reales, como errores conceptuales o alucinaciones?</p></div></div>
+    <div class="tab-panel" id="u4"><div class="card role-card"><div class="role-letter">04</div><h3>Pedagogía de la IA</h3><p>¿Esta herramienta resuelve una dificultad concreta de aprendizaje dentro de mi unidad didáctica o solo añade atractivo superficial?</p></div></div>
+    <div class="tab-panel" id="u5"><div class="card role-card"><div class="role-letter">05</div><h3>Desarrollo profesional</h3><p>¿Pruebo las herramientas en mi propia planificación, reflexiono sobre sus resultados y comparto hallazgos con colegas?</p></div></div>
+    <div class="section-head"><div><h2>Autoevaluación rápida</h2><p>Marca los aspectos que ya tienes incorporados en tu práctica. El indicador se actualiza en tiempo real.</p></div><span class="section-num" id="unescoCount">0 / 5</span></div>
+    <div class="progress-line"><span id="unescoProgress"></span></div>
+    <div class="checklist" id="unescoChecks">
+      <label class="check"><input type="checkbox"><span><strong>Centralidad humana</strong>Priorizo inclusión, vínculo y autonomía.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Ética</strong>Anticipo sesgos, transparencia e integridad.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Comprensión técnica</strong>Conozco límites y posibles errores de la herramienta.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Intencionalidad pedagógica</strong>La IA responde a una necesidad didáctica concreta.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Aprendizaje profesional</strong>Pruebo, reflexiono y comparto hallazgos.</span></label>
+    </div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>El marco UNESCO organiza el desarrollo en tres niveles progresivos —Adquirir, Profundizar y Crear— y cinco dimensiones integradas. Las cinco preguntas de esta pantalla son una traducción al lenguaje de aula basada en la guía, no un instrumento oficial de certificación.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="contexto">← Anterior</button><button class="btn primary" data-next="etica">Siguiente: filtro ético →</button></div>
+  </section>
+
+  <!-- ETICA -->
+  <section class="screen" id="etica">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 04 · 4 minutos</div><h2>Filtro ético, normativo y de derechos</h2><p>Cuando la IA interviene como mediadora cultural, proteger derechos y cuidar el clima educativo se vuelve parte inseparable del diseño.</p></div><span class="section-num">17–21 MIN</span></div>
+    <div class="grid two">
+      <div class="card"><div class="kicker">Antes de llevar una actividad con IA al aula</div><h3>Cuatro verificaciones indispensables</h3><p>Checklist de control para actividades, simuladores, asistentes y recursos generados.</p><div class="spacer"></div>
+        <div class="checklist" id="ethicsChecks">
+          <label class="check"><input type="checkbox"><span><strong>Protección de datos</strong>La actividad no obliga a exponer datos personales, producciones privadas o identidad del estudiante.</span></label>
+          <label class="check"><input type="checkbox"><span><strong>Transparencia pedagógica</strong>El grupo sabe cuándo interactúa con IA y bajo qué acuerdos puede utilizarla.</span></label>
+          <label class="check"><input type="checkbox"><span><strong>Equidad y no discriminación</strong>Ejemplos, lenguaje y respuestas fueron revisados para detectar estereotipos o exclusiones.</span></label>
+          <label class="check"><input type="checkbox"><span><strong>Decisión humana</strong>La calificación definitiva, promoción y alertas relevantes no quedan en piloto automático.</span></label>
+        </div>
+        <div class="progress-line"><span id="ethicsProgress"></span></div><div class="count" id="ethicsCount">0 de 4 criterios verificados</div>
+      </div>
+      <div class="card"><div class="kicker">Resolución clave</div><div class="metric" style="font-size:24px">Supervisión humana</div><h3 style="font-size:20px;line-height:1.3;margin-top:12px">La IA puede aportar insumos o detectar patrones. La responsabilidad educativa no se delega.</h3><p>La decisión profesional sigue siendo del docente y de la institución, dentro del marco normativo que corresponda.</p><div class="spacer"></div><div class="callout gold"><b>Principio rector:</b> automatizar apoyo no equivale a automatizar responsabilidad.</div></div>
+    </div>
+    <div class="section-head"><div><h2>Mini caso para discutir con la audiencia</h2><p>Un recurso adaptativo recomienda que una estudiante reciba actividades de menor complejidad a partir de su historial de respuestas. ¿Qué harías?</p></div></div>
+    <div class="question-box">
+      <div class="options" id="ethicsQuiz">
+        <label class="option"><input type="radio" name="ethicsq" value="a">Aplicar automáticamente la recomendación porque el sistema analizó más datos.</label>
+        <label class="option"><input type="radio" name="ethicsq" value="b">Revisar datos, criterios y contexto; conversar con la estudiante y decidir con fundamento pedagógico.</label>
+        <label class="option"><input type="radio" name="ethicsq" value="c">Descartar toda recomendación algorítmica sin analizarla.</label>
+      </div>
+      <div class="feedback" id="ethicsFeedback">La opción más consistente es la segunda: los datos pueden orientar una hipótesis, pero requieren contextualización, transparencia y juicio humano antes de afectar oportunidades de aprendizaje.</div>
+    </div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>El documento vincula el paso con referencias de Comisión Europea y UNICEF. Presentar el checklist como guía de revisión pedagógica y no como asesoramiento jurídico exhaustivo: la normativa aplicable depende del país, la institución, el tipo de dato y la plataforma.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="rol">← Anterior</button><button class="btn primary" data-next="aprendizaje">Siguiente: aprendizaje real →</button></div>
+  </section>
+
+  <!-- APRENDIZAJE -->
+  <section class="screen" id="aprendizaje">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 05 · 6 minutos</div><h2>Evitar el sedentarismo cognitivo</h2><p>Un resultado impecable puede esconder un proceso de aprendizaje débil. La pregunta clave es qué evidencia tenemos de que el estudiante comprendió.</p></div><span class="section-num">21–27 MIN</span></div>
+    <div class="callout gold"><b>Distinción crítica · Performance ≠ Learning</b><br>Mejorar el desempeño de una entrega no equivale, por sí solo, a producir aprendizaje duradero.</div>
+    <div class="section-head"><div><h2>Del desempeño aparente al aprendizaje observable</h2><p>Explora las tres dimensiones y contrasta el riesgo con una meta pedagógica más robusta.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Dimensión</th><th>Riesgo: desempeño aparente</th><th>Meta: aprendizaje observable</th></tr></thead><tbody>
+      <tr><td>Esfuerzo y andamiaje</td><td>El estudiante delega la resolución o redacción completa y entrega un producto impecable sin comprender.</td><td>Usa la IA para contrastar hipótesis o recibir pistas, pero construye y defiende sus propios argumentos.</td></tr>
+      <tr><td>Evaluación formativa</td><td>Se califica únicamente el archivo o producto final entregado fuera del aula.</td><td>Se evalúa el proceso: borradores, decisiones, justificación oral y análisis de las instrucciones utilizadas.</td></tr>
+      <tr><td>Agencia y metacognición</td><td>La herramienta entrega respuestas cerradas y dirige el recorrido sin fricción intelectual.</td><td>El estudiante verifica fuentes, detecta errores o sesgos y reflexiona sobre lo aprendido y lo pendiente.</td></tr>
+    </tbody></table></div>
+    <div class="section-head"><div><h2>Comprueba el criterio</h2><p>Selecciona la decisión que aporta evidencia más sólida de aprendizaje.</p></div></div>
+    <div class="question-box">
+      <h3>Un estudiante entrega un ensayo excelente generado con IA. ¿Qué evidencia adicional sería más útil?</h3>
+      <div class="options" id="learningQuiz">
+        <label class="option"><input type="radio" name="learnq" value="a">La cantidad de palabras y el formato profesional del documento.</label>
+        <label class="option"><input type="radio" name="learnq" value="b">Una defensa oral breve en la que explique decisiones, contraste fuentes y responda preguntas.</label>
+        <label class="option"><input type="radio" name="learnq" value="c">El nombre de la herramienta utilizada y una captura del prompt.</label>
+      </div>
+      <div class="feedback" id="learningFeedback">La defensa oral, combinada con borradores y reflexión del proceso, permite observar comprensión y agencia. El prompt y el producto final pueden ser evidencias complementarias, pero no bastan por sí solos.</div>
+    </div>
+    <div class="grid three" style="margin-top:15px">
+      <div class="card"><div class="kicker">No basta</div><h3>Un producto correcto</h3><p>La calidad visible puede provenir de la herramienta y no del aprendizaje del estudiante.</p></div>
+      <div class="card"><div class="kicker">Necesitamos</div><h3>Rastros del proceso</h3><p>Borradores, decisiones justificadas, diálogo, revisión y contraste de fuentes.</p></div>
+      <div class="card"><div class="kicker">Buscamos</div><h3>Agencia intelectual</h3><p>Que el estudiante pueda explicar, verificar, defender y transferir lo que aprende.</p></div>
+    </div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>Conectar con Ausubel y el aprendizaje significativo: la nueva información debe relacionarse activamente con los conocimientos previos. Evitar equiparar todo uso de IA con dependencia cognitiva; el punto es cómo se diseña la tarea y qué esfuerzo intelectual se conserva.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="etica">← Anterior</button><button class="btn primary" data-next="ciclo">Siguiente: colaboración 4D →</button></div>
+  </section>
+
+  <!-- 4D -->
+  <section class="screen" id="ciclo">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 06 · 7 minutos</div><h2>El ciclo de colaboración docente–IA: 4D</h2><p>Una práctica deliberada para decidir qué delegar, cómo orientar, cómo validar y cómo asumir la autoría profesional del resultado.</p></div><span class="section-num">27–34 MIN</span></div>
+    <div class="grid four">
+      <div class="card"><div class="metric">D1</div><h3>Delegar</h3><p>Decidir qué tarea repetitiva o borrador conviene encargar a la IA y qué es irrenunciablemente docente.</p></div>
+      <div class="card"><div class="metric">D2</div><h3>Describir</h3><p>Indicar nivel, objetivos, saberes previos, contexto local, tiempo y criterios de logro.</p></div>
+      <div class="card"><div class="metric">D3</div><h3>Discernir</h3><p>Auditar rigor, pertinencia, posibles sesgos, errores y adecuación a la diversidad del grupo.</p></div>
+      <div class="card"><div class="metric">D4</div><h3>Diligencia</h3><p>Asumir autoría profesional, ajustar el recurso y transparentar su uso.</p></div>
+    </div>
+    <div class="section-head"><div><h2>Explora cada decisión</h2><p>Una secuencia de preguntas para aplicar antes, durante y después de colaborar con una IA.</p></div></div>
+    <div class="tabs" id="fourDTabs"><button class="tab active" data-tab="d1">Delegar</button><button class="tab" data-tab="d2">Describir</button><button class="tab" data-tab="d3">Discernir</button><button class="tab" data-tab="d4">Diligencia</button></div>
+    <div class="tab-panel active" id="d1"><div class="card"><div class="kicker">Antes · Alcance de la delegación</div><h3>¿Qué tarea libera tiempo sin transferir la responsabilidad?</h3><p>Ejemplos: generar variantes de ejercicios, primeros esquemas de rúbricas o prototipos de simuladores. El propósito didáctico, la selección de evidencias y el acompañamiento siguen siendo decisiones docentes.</p></div></div>
+    <div class="tab-panel" id="d2"><div class="card"><div class="kicker">Durante · Calidad de la instrucción</div><h3>¿La IA entiende el contexto educativo?</h3><p>Describe nivel educativo, objetivos, conocimientos previos, contexto local, restricciones, necesidades de accesibilidad y criterios de logro. Un prompt detallado no garantiza calidad, pero permite orientar mejor la producción.</p></div></div>
+    <div class="tab-panel" id="d3"><div class="card"><div class="kicker">Durante · Validación especializada</div><h3>¿El resultado es correcto, pertinente y justo?</h3><p>Contrasta fuentes, verifica conceptos, prueba interacciones, revisa lenguaje y supuestos. Identifica errores, sesgos, simplificaciones o barreras para el grupo.</p></div></div>
+    <div class="tab-panel" id="d4"><div class="card"><div class="kicker">Después · Responsabilidad profesional</div><h3>¿Puedo respaldar lo que llevo al aula?</h3><p>Asume la autoría profesional del recurso utilizado: ajusta, documenta, comunica cuándo intervino la IA y mejora a partir de la evidencia recogida.</p></div></div>
+    <div class="section-head"><div><h2>Prueba de formulación</h2><p>Plantilla breve para orientar la descripción de una tarea educativa.</p></div></div>
+    <div class="card">
+      <div class="grid two">
+        <div><label class="kicker" for="levelInput">Nivel / grupo</label><input id="levelInput" type="text" placeholder="Ej.: 2.º año de secundaria"></div>
+        <div><label class="kicker" for="objectiveInput">Objetivo de aprendizaje</label><input id="objectiveInput" type="text" placeholder="Ej.: explicar el efecto invernadero"></div>
+        <div><label class="kicker" for="contextInput">Contexto / saberes previos</label><input id="contextInput" type="text" placeholder="Ej.: conocen clima y temperatura"></div>
+        <div><label class="kicker" for="criteriaInput">Criterio de logro</label><input id="criteriaInput" type="text" placeholder="Ej.: justificar relaciones causa-efecto"></div>
+      </div>
+      <div class="spacer"></div><button class="btn gold" id="buildPrompt">Generar instrucción orientativa</button>
+      <div class="spacer"></div><textarea id="generatedPrompt" readonly placeholder="Aquí aparecerá una instrucción editable para copiar y usar como punto de partida..."></textarea>
+      <div class="copyrow" style="margin-top:8px"><button class="small-btn" id="copyGenerated">Copiar instrucción</button><span class="hint">Revisar y adaptar antes de usar.</span></div>
+    </div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>La guía presenta el marco 4D de Anthropic como complemento práctico, junto con los focos de alfabetización en IA de Google for Education. Diferenciar estos marcos empresariales de la evidencia y orientación de organismos como UNESCO, OCDE, Unión Europea y UNICEF.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="aprendizaje">← Anterior</button><button class="btn primary" data-next="practica">Siguiente: IA en una clase →</button></div>
+  </section>
+
+  <!-- PRACTICA -->
+  <section class="screen" id="practica">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 07 · 5 minutos</div><h2>El ciclo 4D dentro de las fases de una clase</h2><p>La esencia de la planificación y conducción docente permanece. La IA se integra como herramienta aliada en tareas concretas.</p></div><span class="section-num">34–39 MIN</span></div>
+    <div class="phase-list" id="phaseList">
+      <button class="phase active" data-phase="0"><span class="n">FASE 01</span><h3>Diagnóstico y diseño</h3><small>Delegar</small></button>
+      <button class="phase" data-phase="1"><span class="n">FASE 02</span><h3>Preparación de materiales</h3><small>Describir</small></button>
+      <button class="phase" data-phase="2"><span class="n">FASE 03</span><h3>Desarrollo e interacción</h3><small>Discernir</small></button>
+      <button class="phase" data-phase="3"><span class="n">FASE 04</span><h3>Evaluación y mejora</h3><small>Diligencia</small></button>
+    </div>
+    <div class="phase-detail" id="phaseDetail"><div class="kicker">Fase 01 · Delegar</div><h3>Diagnóstico y diseño de la secuencia</h3><p><b>Lo que siempre hacemos:</b> definimos objetivos, identificamos saberes previos y elegimos la estrategia didáctica. <br><br><b>Integración de IA:</b> conservamos la definición del objetivo y el sentido curricular; delegamos lluvia de ideas de preguntas detonadoras, casos situados o borradores de cronograma.</p><span class="mini-label">Objetivo y sentido curricular: decisión docente</span><span class="mini-label">IA: borradores y alternativas</span></div>
+    <div class="section-head"><div><h2>Regla de integración</h2><p>La tecnología puede acelerar tareas y abrir posibilidades; no debe desdibujar quién define el propósito, verifica el contenido y acompaña el aprendizaje.</p></div></div>
+    <div class="grid two">
+      <div class="card"><div class="kicker">Lo que se puede apoyar con IA</div><h3>Producción y organización</h3><p>Ideas iniciales, borradores, variantes de consignas, guías diferenciadas, simulaciones, agrupación de dudas frecuentes y apoyo para preparar materiales.</p></div>
+      <div class="card"><div class="kicker">Lo que permanece bajo criterio humano</div><h3>Juicio y responsabilidad</h3><p>Objetivos, pertinencia curricular, interpretación del contexto, decisiones evaluativas relevantes, acompañamiento empático y responsabilidad por los datos.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px"><b>Nota metodológica:</b> la correspondencia entre fases de clase y ciclo 4D es una adaptación pedagógica para este webinar. Los marcos de Anthropic y Google se presentan como herramientas complementarias de práctica, diferenciadas de la evidencia institucional independiente.</div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>Usar las cuatro fases como mapa de transferencia, no como receta universal. La IA puede aparecer en más de una fase; la correspondencia de la guía organiza la conversación para hacer visibles las decisiones docentes.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="ciclo">← Anterior</button><button class="btn primary" data-next="cierre">Siguiente: cierre →</button></div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="screen" id="cierre">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Momento 08 · 6 minutos</div><h2>De la reflexión al compromiso profesional</h2><p>Cerrar no con una lista de herramientas, sino con una decisión concreta sobre cómo diseñar mejores experiencias de aprendizaje.</p></div><span class="section-num">39–45 MIN</span></div>
+    <div class="hero" style="padding:30px"><div class="eyebrow">Síntesis del webinar</div><h1 style="font-size:clamp(29px,4vw,48px);max-width:780px">La IA puede producir recursos. <span>El docente les da sentido.</span></h1><p class="sub">El criterio profesional convierte la capacidad técnica en una experiencia pertinente, ética y cognitivamente valiosa.</p></div>
+    <div class="section-head"><div><h2>Cuatro ideas para llevar al aula</h2></div></div>
+    <div class="grid four">
+      <div class="card"><div class="metric">01</div><h3>Propósito</h3><p>Partir de una necesidad de aprendizaje, no de la novedad de una herramienta.</p></div>
+      <div class="card"><div class="metric">02</div><h3>Protección</h3><p>Resguardar derechos, datos, equidad y transparencia.</p></div>
+      <div class="card"><div class="metric">03</div><h3>Esfuerzo cognitivo</h3><p>Diseñar evidencias de comprensión y agencia del estudiante.</p></div>
+      <div class="card"><div class="metric">04</div><h3>Responsabilidad</h3><p>Delegar tareas, no el juicio pedagógico ni la autoría profesional.</p></div>
+    </div>
+    <div class="section-head"><div><h2>Invitación final a la audiencia</h2><p>Una pregunta de salida para activar transferencia y metacognición.</p></div></div>
+    <div class="prompt"><blockquote>¿Qué tarea de mi práctica podría apoyar con IA esta semana y qué decisión pedagógica voy a mantener bajo mi responsabilidad?</blockquote><div class="copyrow"><button class="btn gold" data-copy="¿Qué tarea de mi práctica podría apoyar con IA esta semana y qué decisión pedagógica voy a mantener bajo mi responsabilidad?">Copiar pregunta de cierre</button><span class="hint">Invitar a responder por chat o en una nota personal.</span></div></div>
+    <div class="card" style="margin-top:16px">
+      <div class="kicker">Mi siguiente paso</div><h3>Registra un compromiso de aplicación</h3><textarea id="commitment" placeholder="Esta semana voy a usar IA para..., pero mantendré bajo mi responsabilidad..." ></textarea>
+      <div class="copyrow" style="margin-top:9px"><button class="btn" id="copyCommitment">Copiar mi compromiso</button><span class="hint">El texto queda en este navegador mientras mantengas abierta la página.</span></div>
+    </div>
+    <div class="callout gold" style="margin-top:16px"><b>Frase de cierre:</b> “No se trata de competir con la IA en velocidad de producción, sino de ejercer con mayor conciencia aquello que nos corresponde como docentes: decidir para qué, para quién y bajo qué condiciones se aprende”.</div>
+    <details class="notes"><summary>Notas privadas para el ponente</summary><p>Reservar el último minuto para agradecer, recuperar una o dos respuestas del chat y reiterar que el valor docente se desplaza hacia el diseño, la curaduría, la mediación, el discernimiento y la responsabilidad.</p></details>
+    <div class="footer-nav"><button class="btn" data-prev="practica">← Anterior</button><button class="btn primary" data-next="fuentes">Ver fuentes y créditos →</button></div>
+  </section>
+
+  <!-- FUENTES -->
+  <section class="screen" id="fuentes">
+    <div class="section-head" style="margin-top:8px"><div><div class="eyebrow">Apéndice · Referencias</div><h2>Fuentes y créditos</h2><p>Referencias bibliográficas incluidas en la guía de referencia del ponente. Consultar el documento original para los datos editoriales completos.</p></div><span class="section-num">GUÍA · VERSIÓN 4.1</span></div>
+    <div class="grid two">
+      <div class="card"><div class="kicker">Marcos institucionales</div><h3>Referentes de orientación y derechos</h3><ul class="source-list" style="columns:1">
+        <li>UNESCO (2024). <em>Marco de competencias para docentes en materia de IA.</em></li>
+        <li>UNESCO (2005). <em>Hacia las sociedades del conocimiento.</em></li>
+        <li>OCDE (2026). <em>OECD Digital Education Outlook 2026.</em></li>
+        <li>Comisión Europea (2026). <em>Directrices sobre el uso ético de la IA y los datos en la enseñanza y el aprendizaje.</em></li>
+        <li>UNICEF (2026). <em>Guidance on AI and Children 3.0.</em></li>
+        <li>UNESCO Institute for Lifelong Learning. <em>Learning ecosystems.</em></li>
+      </ul></div>
+      <div class="card"><div class="kicker">Investigación y marcos complementarios</div><h3>Aprendizaje, colaboración y tecnologías</h3><ul class="source-list" style="columns:1">
+        <li>Ausubel (1968). <em>Educational psychology: A cognitive view.</em></li>
+        <li>Cabero-Almenara y Barroso-Osuna (2025). Ética de la IA en educación.</li>
+        <li>Cukurova (2024, 2026). Inteligencia híbrida y Teacher-AI Teaming.</li>
+        <li>Ertmer y Newby (2013). Conductismo, cognitivismo y constructivismo.</li>
+        <li>Kirschner y De Bruyckere (2017). Mitos del nativo digital y multitarea.</li>
+        <li>Molenaar (2021). Personalización e inteligencia humano-IA.</li>
+        <li>Reig (2012). <em>Socionomía.</em></li>
+        <li>Siemens (2005). Conectivismo.</li>
+        <li>Skinner (1954). Ciencia del aprendizaje y arte de enseñar.</li>
+        <li>Vygotsky (1978). <em>Mind in society.</em></li>
+        <li>Anthropic (2026). <em>AI Fluency Framework.</em></li>
+        <li>Google for Education (2026). <em>Google AI Educator Series.</em></li>
+      </ul></div>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <div class="kicker">Créditos</div><h3>El Rol del Docente en Ambientes Mediados por Inteligencia Artificial</h3>
+      <p><b>Diseño tecnopedagógico y desarrollo:</b> María Esther Espinoza Juárez — Especialista en Tecnopedagogía e Innovación con IA.</p>
+      <p style="margin-top:6px"><b>Fecha:</b> Noviembre de 2026 · <b>Versión de la guía:</b> 4.1.</p>
+      <p style="margin-top:6px"><b>Licencia:</b> CC BY-NC-SA 4.0 — Atribución, No Comercial, Compartir Igual. Se autoriza el uso y difusión educativa citando siempre a la autora.</p>
+      <p style="margin-top:6px"><b>Metodología:</b> la guía declara el uso asistido de IA generativa como copiloto de síntesis y organización, con intencionalidad formativa, curaduría de fuentes y revisión editorial bajo criterio humano.</p>
+    </div>
+    <div class="footer-nav"><button class="btn" data-prev="cierre">← Volver al cierre</button><button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast">Copiado</div>
+<script>
+(() => {
+  const screens=[...document.querySelectorAll('.screen')];
+  const navButtons=[...document.querySelectorAll('#nav button')];
+  const labels={inicio:'Inicio',apertura:'Apertura y demo',contexto:'El cambio de escenario',rol:'Nuevo rol docente',etica:'Filtro ético',aprendizaje:'Aprendizaje real',ciclo:'Colaboración 4D',practica:'La IA en una clase',cierre:'Cierre y compromiso',fuentes:'Fuentes y créditos'};
+  function showScreen(id){
+    if(!document.getElementById(id))return;
+    screens.forEach(s=>s.classList.toggle('active',s.id===id));
+    navButtons.forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+    document.querySelector('.crumb').textContent='WEBINAR / '+labels[id].toUpperCase();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  navButtons.forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.next)));
+  document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.prev)));
+  // Copy and toast
+  const toast=document.getElementById('toast');let toastTimer;
+  function notify(message='Copiado al portapapeles'){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
+  async function copyText(t){try{await navigator.clipboard.writeText(t);notify()}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();notify()}}
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy)));
+  // Presentation focus mode
+  document.getElementById('focusMode').addEventListener('click',()=>{const active=document.querySelector('.app').classList.toggle('focus');document.getElementById('focusMode').textContent=active?'Mostrar navegación':'Modo presentación'});
+  // 45-minute presenter timer
+  let remaining=45*60, interval=null;
+  const display=document.getElementById('timerDisplay'),toggle=document.getElementById('timerToggle');
+  function renderTimer(){const m=Math.floor(remaining/60),s=remaining%60;display.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');display.style.color=remaining<=300?'#ff9b91':'var(--gold)'}
+  toggle.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;toggle.textContent='Continuar'}else{if(remaining<=0)remaining=45*60;interval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(interval);interval=null;toggle.textContent='Reiniciar';notify('Tiempo del webinar finalizado')}},1000);toggle.textContent='Pausar'}});
+  document.getElementById('timerReset').addEventListener('click',()=>{clearInterval(interval);interval=null;remaining=45*60;toggle.textContent='Iniciar';renderTimer()});renderTimer();
+  // Tabs
+  function bindTabs(root){const host=document.getElementById(root);if(!host)return;host.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{host.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));const screen=host.closest('.screen');screen.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab))}))}
+  bindTabs('unescoTabs');bindTabs('fourDTabs');
+  // Checklist progress
+  function setupChecks(id,barId,countId,total){const host=document.getElementById(id);const checks=[...host.querySelectorAll('input[type=checkbox]')];function update(){const n=checks.filter(x=>x.checked).length;document.getElementById(barId).style.width=(n/total*100)+'%';if(countId){const c=document.getElementById(countId);c.textContent=id==='unescoChecks'?`${n} / ${total}`:`${n} de ${total} criterios verificados`}}checks.forEach(c=>c.addEventListener('change',update));update()}
+  setupChecks('unescoChecks','unescoProgress','unescoCount',5);setupChecks('ethicsChecks','ethicsProgress','ethicsCount',4);
+  // Quiz feedback
+  function quiz(name,feedbackId){document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.addEventListener('change',()=>document.getElementById(feedbackId).classList.add('show')))}
+  quiz('ethicsq','ethicsFeedback');quiz('learnq','learningFeedback');
+  // 4D prompt generator
+  document.getElementById('buildPrompt').addEventListener('click',()=>{
+    const level=document.getElementById('levelInput').value.trim()||'[nivel y grupo]';
+    const objective=document.getElementById('objectiveInput').value.trim()||'[objetivo de aprendizaje]';
+    const context=document.getElementById('contextInput').value.trim()||'[saberes previos y contexto]';
+    const criteria=document.getElementById('criteriaInput').value.trim()||'[criterio de logro]';
+    document.getElementById('generatedPrompt').value=`Actúa como asistente de diseño didáctico. Propón un recurso de aprendizaje para ${level}. Objetivo: ${objective}. Considera estos saberes previos y contexto: ${context}. Diseña una actividad que promueva participación activa, esfuerzo cognitivo y pensamiento crítico; no resuelvas la tarea por el estudiante. Incluye instrucciones accesibles, una instancia de verificación y preguntas que permitan observar comprensión. Criterio de logro: ${criteria}. Señala supuestos, posibles errores y aspectos que el docente debe validar antes de utilizar el recurso.`;
+    notify('Instrucción generada; revisa y adapta el contenido')
+  });
+  document.getElementById('copyGenerated').addEventListener('click',()=>{const t=document.getElementById('generatedPrompt').value;if(t)copyText(t);else notify('Primero genera la instrucción')});
+  // Interactive class phases
+  const phaseData=[
+    {k:'Fase 01 · Delegar',title:'Diagnóstico y diseño de la secuencia',body:'<b>Lo que siempre hacemos:</b> definimos objetivos, identificamos saberes previos y elegimos la estrategia didáctica.<br><br><b>Integración de IA:</b> conservamos la definición del objetivo y el sentido curricular; delegamos lluvia de ideas de preguntas detonadoras, casos situados o borradores de cronograma.',tags:['Objetivo y sentido curricular: decisión docente','IA: borradores y alternativas']},
+    {k:'Fase 02 · Describir',title:'Preparación de materiales y actividades',body:'<b>Lo que siempre hacemos:</b> elaboramos guías, lecturas, ejemplos graduales, ejercicios y recursos visuales adaptados al grupo.<br><br><b>Integración de IA:</b> traducimos la planificación en instrucciones claras —nivel, tiempo, intereses y contexto— para cocrear simuladores, guías diferenciadas o escenarios de práctica.',tags:['Contextualización precisa','IA: prototipos y variantes']},
+    {k:'Fase 03 · Discernir',title:'Desarrollo de la clase e interacción',body:'<b>Lo que siempre hacemos:</b> presentamos el reto, guiamos el diálogo, profundizamos con preguntas y ofrecemos andamiaje.<br><br><b>Integración de IA:</b> filtramos el rigor conceptual del recurso y convertimos la interacción con IA en objeto de análisis: contrastar respuestas, detectar errores y debatir.',tags:['Validación disciplinar','IA: objeto de análisis crítico']},
+    {k:'Fase 04 · Diligencia',title:'Evaluación formativa, cierre y mejora',body:'<b>Lo que siempre hacemos:</b> recogemos evidencias, brindamos retroalimentación oportuna y ajustamos la siguiente clase.<br><br><b>Integración de IA:</b> agilizamos borradores de rúbricas o clasificación de dudas frecuentes, pero reservamos el juicio evaluativo, la retroalimentación humana y la transparencia sobre los datos.',tags:['Juicio evaluativo humano','IA: apoyo y mejora continua']}
+  ];
+  const detail=document.getElementById('phaseDetail');
+  document.querySelectorAll('[data-phase]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-phase]').forEach(x=>x.classList.toggle('active',x===btn));const d=phaseData[Number(btn.dataset.phase)];detail.innerHTML=`<div class="kicker">${d.k}</div><h3>${d.title}</h3><p>${d.body}</p>${d.tags.map(t=>`<span class="mini-label">${t}</span>`).join('')}`}));
+  // Commitments
+  document.getElementById('copyCommitment').addEventListener('click',()=>{const t=document.getElementById('commitment').value.trim();if(t)copyText(t);else notify('Escribe primero tu compromiso')});
+})();
+</script>
+</body>
+</html>

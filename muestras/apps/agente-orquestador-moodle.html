@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agente Orquestador Moodle · Preámbulo Documental, Gamificación y Vacuna Moodle</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografía Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Librerías Client-Side para Markdown, DOCX y PDF (100% en el navegador) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              950: '#070c19',
+              900: '#0f172a',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos tipográficos limpios para entregables Markdown */
+    .md-content h1 { font-size: 1.45rem; font-weight: 800; color: #0f172a; margin: 1.15rem 0 0.65rem; line-height: 1.3; }
+    .md-content h2 { font-size: 1.15rem; font-weight: 700; color: #1e293b; margin: 1.15rem 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e2e8f0; }
+    .md-content h3 { font-size: 0.98rem; font-weight: 700; color: #0e7490; margin: 0.95rem 0 0.35rem; }
+    .md-content p { margin-bottom: 0.7rem; line-height: 1.65; color: #334155; font-size: 0.92rem; }
+    .md-content ul { list-style-type: disc; padding-left: 1.35rem; margin-bottom: 0.8rem; color: #334155; font-size: 0.92rem; }
+    .md-content ol { list-style-type: decimal; padding-left: 1.35rem; margin-bottom: 0.8rem; color: #334155; font-size: 0.92rem; }
+    .md-content li { margin-bottom: 0.3rem; line-height: 1.58; }
+    .md-content blockquote { border-left: 4px solid #06b6d4; background: #ecfeff; padding: 0.7rem 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 0.85rem 0; color: #155e75; font-style: italic; }
+    .md-content code { background: #f1f5f9; color: #0f172a; padding: 0.12rem 0.35rem; border-radius: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+    .md-content pre { background: #0f172a; color: #e2e8f0; padding: 0.95rem; border-radius: 0.75rem; overflow-x: auto; margin: 0.85rem 0; font-size: 0.8rem; }
+    .md-content pre code { background: transparent; color: inherit; padding: 0; }
+    .md-content table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.85rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; overflow: hidden; }
+    .md-content th { background: #f1f5f9; color: #0f172a; font-weight: 700; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #cbd5e1; }
+    .md-content td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: top; }
+    .md-content tr:last-child td { border-bottom: none; }
+    .md-content strong { color: #0f172a; font-weight: 600; }
+
+    /* Zona drag & drop activa */
+    .dropzone-active { border-color: #06b6d4 !important; background-color: #ecfeff !important; }
+
+    /* Scrollbars discretas */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans min-h-screen flex flex-col selection:bg-cyan-200 selection:text-slate-900">
+
+  <!-- ==================== BARRA SUPERIOR EJECUTIVA ==================== -->
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identidad del Agente -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Agente Orquestador Moodle</h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                Human-in-the-Loop · DSC
+              </span>
+              <span id="headerVacunaBadge" class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Vacuna Moodle ON
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Cadena: <span class="text-cyan-300 font-mono">investigadoracademico</span> → <span class="text-indigo-300 font-mono">disenadorinstruccional</span> → <span class="text-emerald-300 font-mono">desarrolladorfrontend</span> → <span class="text-violet-300 font-mono">auditoraccesibilidadiso</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones Globales -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div id="globalStatusPill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200">
+            <span id="globalStatusDot" class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="globalStatusText">Listo en Paso 0</span>
+          </div>
+
+          <button type="button" onclick="openSkillsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100 border border-slate-700 transition">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            Skills (SKILL.md)
+          </button>
+
+          <button type="button" onclick="openApiModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100 border border-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+            </svg>
+            Conexión IA
+          </button>
+
+          <button type="button" onclick="confirmResetWorkflow()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-200 border border-rose-400/30 transition" title="Reiniciar flujo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== RIEL SUPERIOR DEL PIPELINE ==================== -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div id="pipelineStepper" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÁREA DE TRABAJO PRINCIPAL (2 COLUMNAS) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUMNA IZQUIERDA (8/12): Área de la fase activa -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- ==================== PASO 0: PREÁMBULO DOCUMENTAL & ALCANCE ==================== -->
+        <section id="stage0Panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#0f172a] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Paso 0 · Preámbulo Documental, Alcance PACIE y Gamificación</span>
+              <h2 class="text-lg font-bold text-white mt-0.5">Sube tu sílabus, configura la navegación y blinda Moodle</h2>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="loadSampleCase('macro')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-[11px] font-semibold border border-cyan-400/40 transition">
+                Especialización Gamificada
+              </button>
+              <button type="button" onclick="loadSampleCase('academico')" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-[11px] font-semibold border border-indigo-400/40 transition">
+                Bloque Académico
+              </button>
+              <button type="button" onclick="loadSampleCase('cierre')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-[11px] font-semibold border border-emerald-400/40 transition">
+                Bloque de Cierre PACIE
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-6">
+
+            <!-- ========== BLOQUE 1: PREÁMBULO DOCUMENTAL (INGESTA + AHORRO DE TOKENS) ========== -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md bg-[#0f172a] text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">Preámbulo</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Ingesta de Sílabus o Planificación (Limpieza Local · Ahorro de Tokens)</h3>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Procesamos y limpiamos tus archivos 100% en tu navegador antes de enviarlo a Gemini en una sola llamada JSON.
+                  </p>
+                </div>
+                <button type="button" onclick="loadSampleSyllabusMd()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-cyan-50 text-cyan-800 border border-cyan-300 text-xs font-bold shadow-sm transition shrink-0">
+                  <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                  Cargar Sílabus de ejemplo (.md)
+                </button>
+              </div>
+
+              <!-- Zona Drag & Drop -->
+              <div id="fileDropZone"
+                class="relative rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-cyan-400 transition p-5 text-center cursor-pointer"
+                onclick="document.getElementById('syllabusFileInput').click()"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleFileDrop(event)">
+                <input id="syllabusFileInput" type="file" multiple accept=".md,.txt,.docx,.doc,.pdf" class="hidden" onclick="event.stopPropagation()" onchange="handleFileSelect(event)" />
+                <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-2 border border-cyan-100">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                  </svg>
+                </div>
+                <p class="text-xs font-bold text-slate-800">Arrastra aquí tu sílabus o planificación, o haz clic para seleccionar archivos</p>
+                <div class="flex items-center justify-center gap-1.5 flex-wrap mt-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold border border-emerald-200">.md (Óptimo · menor costo)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">.txt</span>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold">.docx (Mammoth)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-semibold">.doc (Heurístico)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-semibold">.pdf (PDF.js)</span>
+                </div>
+              </div>
+
+              <!-- Aviso informativo para .doc legacy (solo visible si se sube .doc) -->
+              <div id="legacyDocNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-[11px] text-amber-900 flex items-start gap-2">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                <span><strong>Archivo .doc binario detectado:</strong> Se aplicó extracción heurística de texto legible en el navegador. Si notas cortes de formato, guárdalo como <code>.docx</code> o <code>.md</code> para máxima fidelidad.</span>
+              </div>
+
+              <!-- Lista de archivos cargados + Métricas de Ahorro de Tokens -->
+              <div id="uploadedFilesSection" class="hidden space-y-3">
+                <div id="uploadedFilesList" class="flex flex-wrap gap-2"></div>
+
+                <!-- Panel de Métricas en vivo -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400">Archivos</span>
+                    <span id="metricFileCount" class="text-sm font-extrabold text-slate-900">0</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400">Tokens Brutos</span>
+                    <span id="metricRawTokens" class="text-sm font-extrabold text-slate-600">0</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-cyan-200 p-2.5">
+                    <span class="block text-[10px] font-bold uppercase text-cyan-600">Tokens Limpios</span>
+                    <span id="metricCleanTokens" class="text-sm font-extrabold text-cyan-700">0</span>
+                  </div>
+                  <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-2.5">
+                    <span class="block text-[10px] font-bold uppercase text-emerald-700">Ahorro Local</span>
+                    <span id="metricSavingsPct" class="text-sm font-extrabold text-emerald-700">0%</span>
+                  </div>
+                </div>
+
+                <!-- Botón Principal de Extracción JSON -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                  <button type="button" onclick="clearUploadedDocs()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline">
+                    Limpiar archivos cargados
+                  </button>
+                  <button type="button" id="btnAnalyzeSyllabus" onclick="analyzeDocumentsAndAutofill()"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0f172a] to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white text-xs font-bold shadow-md transition">
+                    <svg id="analyzeSpinner" class="hidden w-4 h-4 animate-spin text-cyan-300" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span id="analyzeBtnLabel">Analizar documentos y autocompletar Paso 0 (1 llamada JSON)</span>
+                  </button>
+                </div>
+
+                <!-- Diagnóstico de error del Preámbulo si falla la API -->
+                <div id="preambleErrorBox" class="hidden"></div>
+              </div>
+
+              <!-- Ficha Resumida del Sílabus (Editable en Paso 0) -->
+              <div id="step0MemoryBox" class="rounded-xl border border-indigo-200 bg-white p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                    <span class="text-xs font-extrabold text-indigo-950">Ficha Resumida del Sílabus (Memoria Anclada del Proyecto)</span>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Se ancla en Fases 1–4</span>
+                </div>
+                <textarea id="step0MemoryTextarea" rows="4" oninput="syncMemoryFromStep0(this.value)"
+                  placeholder="Al analizar tus archivos se generará aquí una ficha compacta (~150–250 palabras) con datos curriculares, objetivos, módulos y criterios de evaluación. También puedes escribirla o ajustarla manualmente..."
+                  class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-700 focus:bg-white focus:ring-2 focus:ring-indigo-400 outline-none leading-relaxed"></textarea>
+              </div>
+            </div>
+
+            <!-- ========== FORMULARIO PRINCIPAL DEL PASO 0 ========== -->
+            <form id="contextForm" class="space-y-5" onsubmit="handleStartPipeline(event)">
+
+              <!-- SELECTOR DE ALCANCE (MACRO vs MICRO) -->
+              <div class="space-y-2">
+                <span class="block text-xs font-bold uppercase tracking-wide text-slate-600">
+                  1. Nivel de diseño en Moodle (Macro vs. Micro)
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button type="button" id="btnScopeMacro" onclick="setScopeMode('macro')"
+                    class="text-left p-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/60 transition flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-extrabold text-cyan-950">Modo Macro · Estructura General de Navegación</span>
+                      <span class="block text-[11px] text-cyan-800 mt-0.5 leading-snug">Portada maestra de la especialización/curso: Inicio, Bloque Académico iconográfico, Cierre y Gamificación.</span>
+                    </div>
+                  </button>
+
+                  <button type="button" id="btnScopeMicro" onclick="setScopeMode('micro')"
+                    class="text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-extrabold text-slate-900">Modo Micro · Bloque o Recurso Específico</span>
+                      <span class="block text-[11px] text-slate-600 mt-0.5 leading-snug">Bloque Cero, Bloque Académico (Exposición/Rebote o Construcción/Comprobación) o Bloque de Cierre PACIE.</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PANEL MACRO: ESTRUCTURA GENERAL + GAMIFICACIÓN -->
+              <div id="macroOptionsBox" class="rounded-2xl bg-cyan-50/60 border border-cyan-200 p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="text-xs font-extrabold text-cyan-950 uppercase tracking-wide">Arquitectura del Mapa General de Navegación</span>
+                  <span class="text-[11px] font-semibold text-cyan-800 bg-white px-2.5 py-0.5 rounded-full border border-cyan-200">Portada interactiva Moodle</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="ctxNavStyle" class="block text-xs font-bold text-cyan-950 mb-1.5">
+                      Estilo visual de navegación
+                    </label>
+                    <select id="ctxNavStyle" class="w-full rounded-xl border border-cyan-300 px-3.5 py-2.5 text-xs font-medium text-slate-800 bg-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                      <option value="Infografía interactiva clicable">Infografía interactiva clicable</option>
+                      <option value="Tarjetas modulares">Tarjetas modulares</option>
+                      <option value="Iconos circulares">Iconos circulares</option>
+                      <option value="Línea de pasos / Ruta secuencial">Línea de pasos / Ruta secuencial</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-bold text-cyan-950 mb-1.5">Componentes PACIE activables</span>
+                    <div class="space-y-1.5 text-xs text-cyan-950">
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input id="macroIncInicio" type="checkbox" checked class="w-3.5 h-3.5 rounded text-cyan-600 border-cyan-300" />
+                        <span>Inicio / Bienvenida (Bloque Cero)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input id="macroIncAcademico" type="checkbox" checked class="w-3.5 h-3.5 rounded text-cyan-600 border-cyan-300" />
+                        <span>Bloque Académico iconográfico (módulos/cursos)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input id="macroIncCierre" type="checkbox" checked class="w-3.5 h-3.5 rounded text-cyan-600 border-cyan-300" />
+                        <span>Actividades de Cierre (Metacognición, Negociación, Aprobados y Certificado)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label for="ctxModulesList" class="block text-xs font-bold text-cyan-950 mb-1.5">
+                      Lista de módulos / cursos del programa (uno por línea)
+                    </label>
+                    <textarea id="ctxModulesList" rows="3" placeholder="Módulo 1: ...&#10;Módulo 2: ...&#10;Módulo 3: ..."
+                      class="w-full rounded-xl border border-cyan-300 bg-white px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none"></textarea>
+                  </div>
+                </div>
+
+                <!-- SECCIÓN NAVEGACIÓN GAMIFICADA PROFESIONAL (100% VACUNA MOODLE) -->
+                <div class="rounded-xl bg-white border border-indigo-200 p-4 space-y-3 shadow-sm">
+                  <label class="flex items-start justify-between gap-3 cursor-pointer select-none">
+                    <div class="flex items-start gap-2.5">
+                      <input id="ctxGamifiedToggle" type="checkbox" checked onchange="toggleGamificationPanel()" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-xs font-extrabold text-indigo-950">Activar Navegación Gamificada Profesional</span>
+                          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">100% Vacuna Moodle · Sin JS</span>
+                        </div>
+                        <span class="block text-[11px] text-slate-600 mt-0.5">Estética ejecutiva con misiones, niveles, insignias SVG inline y progreso visual inmune a Moodle Purifier.</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <div id="gamificationDetailsBox" class="pt-3 border-t border-indigo-100 space-y-3">
+                    <div>
+                      <label for="ctxGamifiedTheme" class="block text-xs font-bold text-indigo-950 mb-1.5">
+                        Narrativa / Estética profesional
+                      </label>
+                      <select id="ctxGamifiedTheme" class="w-full rounded-xl border border-indigo-300 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-indigo-50/40 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="Híbrido: Laboratorio de Innovación + Desafío por Niveles" selected>Híbrido: Laboratorio de Innovación + Desafío por Niveles (Recomendado)</option>
+                        <option value="Laboratorio de Innovación (Estaciones, prototipos y misiones técnicas)">Laboratorio de Innovación (Estaciones, prototipos y misiones técnicas)</option>
+                        <option value="Desafío por Niveles (Progresión Nivel 1 a N, XP y retos)">Desafío por Niveles (Progresión Nivel 1 a N, XP y retos)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <span class="block text-xs font-bold text-indigo-950 mb-1.5">Mecánicas compatibles con Moodle (100% CSS inline y SVG):</span>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                          <input id="gamMisiones" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                          <span>Misiones por módulo / nivel</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                          <input id="gamInsignias" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                          <span>Insignias vectoriales SVG integradas</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                          <input id="gamXp" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                          <span>Puntos XP y metas de desbloqueo</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                          <input id="gamProgreso" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                          <span>Barra de progreso visual en CSS inline</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer sm:col-span-2">
+                          <input id="gamRetoCierre" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                          <span>Reto Integrador final en el Bloque de Cierre</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL MICRO: BLOQUE ESPECÍFICO PACIE -->
+              <div id="microOptionsBox" class="hidden rounded-2xl bg-indigo-50/50 border border-indigo-200 p-4 space-y-3">
+                <div>
+                  <label for="ctxPacie" class="block text-xs font-bold uppercase tracking-wide text-indigo-950 mb-1.5">
+                    Bloque PACIE / Recurso específico de Moodle
+                  </label>
+                  <select id="ctxPacie" onchange="handlePacieChange()" class="w-full rounded-xl border border-indigo-300 px-3.5 py-2.5 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <option value="Bloque Cero · PACIE (Bienvenida, Información, Comunicación e Interacción)">Bloque Cero · PACIE</option>
+                    <option value="Bloque Académico · Exposición y Rebote (PACIE)" selected>Bloque Académico (Exposición y Rebote)</option>
+                    <option value="Bloque Académico · Construcción y Comprobación (PACIE)">Bloque Académico (Construcción y Comprobación)</option>
+                    <option value="Bloque de Cierre · PACIE">Bloque de Cierre · PACIE</option>
+                  </select>
+                </div>
+
+                <!-- 5 Componentes del Bloque de Cierre PACIE -->
+                <div id="closureComponentsBox" class="hidden rounded-xl bg-white border border-indigo-200 p-3.5 space-y-2">
+                  <span class="block text-xs font-extrabold text-indigo-950">Componentes del Bloque de Cierre · PACIE:</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                    <label class="flex items-start gap-2 cursor-pointer">
+                      <input id="clsMetacognicion" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+                      <span><strong>Foro / Actividad de Metacognición:</strong> síntesis reflexiva y transferencia.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                      <input id="clsNegociacion" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+                      <span><strong>Espacio de Negociación:</strong> flexibilización y seguimiento para ritmos diversos.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                      <input id="clsAprobados" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+                      <span><strong>Pantalla de Lista de Aprobados:</strong> publicación clara del listado oficial.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                      <input id="clsValoracion" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+                      <span><strong>Valora tu curso:</strong> encuesta de evaluación y mejora continua.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer sm:col-span-2">
+                      <input id="clsCertificado" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+                      <span><strong>Opción de Certificado:</strong> criterios de desbloqueo y acceso al certificado digital.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DATOS PEDAGÓGICOS DEL BRIEF -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                  <label for="ctxTema" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Nombre de la especialización, curso o tema *
+                  </label>
+                  <input id="ctxTema" type="text" required placeholder="Ej.: Especialización en IA Agéntica Aplicada a la Docencia Universitaria"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                </div>
+
+                <div>
+                  <label for="ctxNivel" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Nivel educativo y modalidad *
+                  </label>
+                  <input id="ctxNivel" type="text" required placeholder="Ej.: Posgrado / Formación Docente · Virtual Moodle"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                </div>
+
+                <div>
+                  <label for="ctxDuracion" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Tiempo estimado de dedicación *
+                  </label>
+                  <input id="ctxDuracion" type="text" required placeholder="Ej.: 8 semanas (120 h) o 60 min asincrónicos"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                </div>
+
+                <div class="md:col-span-2">
+                  <label for="ctxObjetivo" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Objetivo general / Resultado de aprendizaje oficial *
+                  </label>
+                  <textarea id="ctxObjetivo" rows="2" required placeholder="Describe el verbo de desempeño, el propósito y la evidencia esperada..."
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none"></textarea>
+                </div>
+
+                <div class="md:col-span-2">
+                  <label for="ctxDiversidad" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Perfil del grupo, diversidad y accesibilidad (DUA / Diseño para Todos)
+                  </label>
+                  <textarea id="ctxDiversidad" rows="2" placeholder="Ej.: Grupo diverso con acceso móvil, baja visión, necesidad de lectura fácil (ISO 21801) y navegación por teclado."
+                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none"></textarea>
+                </div>
+              </div>
+
+              <!-- VACUNA MOODLE + GROUNDING + ISO -->
+              <div class="space-y-3">
+                <!-- Banner Vacuna Moodle (SIEMPRE ACTIVA POR DEFECTO) -->
+                <label class="flex items-start justify-between gap-3 cursor-pointer select-none p-3.5 rounded-xl bg-emerald-50 border-2 border-emerald-400">
+                  <div class="flex items-start gap-3">
+                    <input id="ctxVacunaMoodle" type="checkbox" checked onchange="syncVacunaBadge()" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-emerald-400" />
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-extrabold text-emerald-950">Vacuna Moodle: ACTIVA</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">100% CSS Inline · Cero &lt;style&gt; · Cero &lt;script&gt;</span>
+                      </div>
+                      <p class="text-[11px] text-emerald-900 mt-0.5 leading-snug">
+                        Garantiza que Fases 3 y 4 produzcan HTML inmune al filtro HTML Purifier de Moodle (Grid fluido inline, SVG puros, desplegables nativos <code>&lt;details&gt;/&lt;summary&gt;</code> y enlaces <code>target="_parent"</code>).
+                      </p>
+                    </div>
+                  </div>
+                </label>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer select-none p-3 rounded-xl bg-cyan-50/70 border border-cyan-200">
+                    <input id="ctxUseSearch" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-cyan-600 focus:ring-cyan-500 border-slate-300" />
+                    <div>
+                      <span class="block text-xs font-bold text-cyan-950">Búsqueda web (Grounding) en Fase 1</span>
+                      <span class="block text-[11px] text-cyan-800">Contrasta fuentes reales con respaldo automático sin búsqueda si hay límite.</span>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer select-none p-3 rounded-xl bg-violet-50/80 border border-violet-200">
+                    <input id="ctxIsoDesignForAll" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-violet-600 focus:ring-violet-500 border-slate-300" />
+                    <div>
+                      <span class="block text-xs font-bold text-violet-950">Estándar «Diseño para Todos» (ISO)</span>
+                      <span class="block text-[11px] text-violet-800">Audita ISO/IEC 40500, ISO 9241-171, ISO 24751 e ISO 21801 sin JS.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- CTA Inicio Pipeline -->
+              <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
+                <p class="text-xs text-slate-500">
+                  <strong class="text-slate-700">Control Human-in-the-Loop:</strong> Cada skill se detiene obligatoriamente para tu auditoría DSC.
+                </p>
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-sm font-bold shadow-md hover:shadow-lg transition">
+                  <span>Ejecutar Skill 1: Investigador Académico</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== FASES 1 Y 2: DOCUMENTOS MARKDOWN ==================== -->
+        <section id="stageDocPanel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#0f172a] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="docStageBadge" class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">Fase 1</span>
+                <span id="docArtifactName" class="text-xs font-mono text-slate-300">Teoria_Base.md</span>
+              </div>
+              <h2 id="docStageTitle" class="text-lg font-bold text-white mt-1">Skill: investigadoracademico</h2>
+            </div>
+
+            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-auto">
+              <button type="button" id="tabDocPreview" onclick="switchDocTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-white transition">
+                Vista Lectura
+              </button>
+              <button type="button" id="tabDocEdit" onclick="switchDocTab('edit')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                Editar (Agencia Docente)
+              </button>
+            </div>
+          </div>
+
+          <!-- Diagnóstico de error (visible si falla la fase) -->
+          <div id="docErrorBox" class="hidden p-5 pb-0"></div>
+
+          <!-- Estado de carga -->
+          <div id="docLoadingBox" class="hidden p-10 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center mx-auto animate-pulse">
+              <svg class="w-6 h-6 text-cyan-600 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 id="docLoadingTitle" class="text-sm font-bold text-slate-800">Ejecutando skill con Gemini...</h3>
+              <p id="docLoadingSubtitle" class="text-xs text-slate-500 mt-1">Integrando Brief PACIE y Memoria Anclada del Sílabus...</p>
+            </div>
+          </div>
+
+          <!-- Contenido Generado -->
+          <div id="docBodyContainer" class="p-6 space-y-4">
+            <div id="manualEditBanner" class="hidden items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+              <span><strong>Intervención docente registrada:</strong> Tus cambios manuales se inyectarán directamente en la siguiente skill.</span>
+            </div>
+
+            <div id="docPreviewView" class="md-content max-h-[540px] overflow-y-auto pr-2"></div>
+
+            <div id="docEditView" class="hidden space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-600">Edita el entregable en Markdown con total libertad:</span>
+                <button type="button" onclick="saveManualDocEdit()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                  Guardar cambios docentes
+                </button>
+              </div>
+              <textarea id="docEditorTextarea" rows="18" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 font-mono text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none leading-relaxed"></textarea>
+            </div>
+
+            <div id="groundingSourcesBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wide text-slate-600 mb-2">Fuentes web consultadas (Google Search Grounding)</h4>
+              <ul id="groundingSourcesList" class="space-y-1 text-xs text-cyan-800"></ul>
+            </div>
+
+            <!-- Iteración rápida -->
+            <div class="pt-4 border-t border-slate-200">
+              <label for="refineInstruction" class="block text-xs font-bold text-slate-700 mb-1.5">
+                ¿Solicitar una corrección puntual a esta skill antes de aprobar?
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="refineInstruction" type="text" placeholder="Ej.: Ajusta el nivel cognitivo a análisis crítico e incluye un ejemplo situado..."
+                  class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <button type="button" onclick="handleRefineCurrentStage()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+                  Iterar con IA
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="copyCurrentDeliverable()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Copiar Markdown
+              </button>
+              <button type="button" onclick="downloadCurrentDeliverable()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Descargar .md
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== FASE 3: DESARROLLADOR FRONTEND (VACUNA MOODLE) ==================== -->
+        <section id="stage3Panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#0f172a] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Fase 3 · Moodle UI</span>
+                <span class="text-xs font-mono text-slate-300">Recurso_HTML (Vacuna Moodle)</span>
+              </div>
+              <h2 class="text-lg font-bold text-white mt-1">Skill: desarrolladorfrontend</h2>
+            </div>
+
+            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-auto">
+              <button type="button" id="tabMoodlePreview" onclick="switchMoodleTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition">
+                Vista Previa Moodle
+              </button>
+              <button type="button" id="tabMoodleCode" onclick="switchMoodleTab('code')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                Código HTML (Editable)
+              </button>
+            </div>
+          </div>
+
+          <div id="moodleErrorBox" class="hidden p-5 pb-0"></div>
+
+          <div id="moodleLoadingBox" class="hidden p-10 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto animate-pulse">
+              <svg class="w-6 h-6 text-emerald-600 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Compilando Recurso HTML 100% Vacuna Moodle...</h3>
+              <p class="text-xs text-slate-500 mt-1">Aplicando estilos 100% inline, Grid fluido, SVG vectoriales y desplegables nativos sin JS.</p>
+            </div>
+          </div>
+
+          <div id="moodleBodyContainer" class="p-5 space-y-4">
+            <!-- Barra de Auditoría HTML Purifier -->
+            <div id="purifierStatusBar3" class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span id="purifierBadge3" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  Inmune a Moodle Purifier ✓
+                </span>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                  <input id="simPurifierToggle3" type="checkbox" checked onchange="refreshMoodlePreview(3)" class="w-3.5 h-3.5 rounded text-emerald-600 border-slate-300" />
+                  <span>Simular filtro Moodle (Purifier)</span>
+                </label>
+              </div>
+              <button type="button" id="btnInjectVacuna3" onclick="injectVacunaMoodle(3)" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition">
+                Inyectar Vacuna Moodle ahora
+              </button>
+            </div>
+
+            <!-- Alerta Purifier detallada si hay riesgos -->
+            <div id="purifierAlert3" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 space-y-1.5"></div>
+
+            <!-- Vista Previa -->
+            <div id="moodlePreviewView" class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 font-mono text-[11px] text-slate-500">moodle / course / view.php</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="setPreviewWidth('moodlePreviewFrame', '100%')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 shadow-sm border border-slate-200">Escritorio</button>
+                  <button type="button" onclick="setPreviewWidth('moodlePreviewFrame', '768px')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white">Tablet</button>
+                  <button type="button" onclick="setPreviewWidth('moodlePreviewFrame', '390px')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white">Móvil</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-200/70 rounded-xl p-2 sm:p-3 border border-slate-200 flex justify-center overflow-x-auto">
+                <iframe id="moodlePreviewFrame" title="Vista previa Moodle Fase 3" sandbox="allow-same-origin"
+                  class="bg-white rounded-lg shadow-sm border border-slate-300 transition-all duration-300"
+                  style="width: 100%; height: 550px;"></iframe>
+              </div>
+            </div>
+
+            <!-- Editor de Código HTML -->
+            <div id="moodleCodeView" class="hidden space-y-2">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-semibold text-slate-600">Código HTML 100% inline listo para el editor de Moodle (Modo Código):</span>
+                <button type="button" onclick="applyManualHtmlEdit(3)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                  Actualizar Vista Previa
+                </button>
+              </div>
+              <textarea id="moodleHtmlTextarea" rows="19" class="w-full rounded-xl border border-slate-300 bg-[#0f172a] text-cyan-100 p-4 font-mono text-xs outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Iteración rápida -->
+            <div class="pt-3 border-t border-slate-200">
+              <label for="refineHtmlInstruction" class="block text-xs font-bold text-slate-700 mb-1.5">Ajuste rápido sobre el recurso HTML:</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="refineHtmlInstruction" type="text" placeholder="Ej.: Refuerza las tarjetas de misiones con más contraste y añade un bloque de bienvenida más cálido..."
+                  class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none" />
+                <button type="button" onclick="handleRefineCurrentStage()" class="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+                  Ajustar HTML
+                </button>
+              </div>
+            </div>
+
+            <!-- Exportación Fase 3 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
+              <div class="text-xs text-emerald-950">
+                <strong>Recurso HTML generado:</strong> Puedes copiarlo ya o aprobar en la consola DSC para certificarlo en <strong>Fase 4 (Auditoría ISO)</strong>.
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="copyMoodleHtml(3)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+                  Copiar código Moodle
+                </button>
+                <button type="button" onclick="downloadMoodleHtml(3)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
+                  Descargar .html
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== FASE 4: AUDITORÍA DE ACCESIBILIDAD ISO (VACUNA MOODLE) ==================== -->
+        <section id="stage4Panel" class="hidden bg-white rounded-2xl border border-violet-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-[#0f172a] via-indigo-950 to-violet-950 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-violet-500/25 text-violet-200 border border-violet-400/40">Fase 4 · Diseño para Todos (ISO)</span>
+                <span class="text-xs font-mono text-slate-300">ISO/IEC 40500 · 9241-171 · 24751 · 21801</span>
+              </div>
+              <h2 class="text-lg font-bold text-white mt-1">Skill: auditoraccesibilidadiso</h2>
+            </div>
+
+            <div class="flex items-center bg-slate-900/80 p-1 rounded-xl border border-violet-500/30 self-start sm:self-auto">
+              <button type="button" id="tabIsoPreview" onclick="switchIsoTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white transition">
+                Dictamen + Vista Inclusiva
+              </button>
+              <button type="button" id="tabIsoCode" onclick="switchIsoTab('code')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                HTML Certificado
+              </button>
+            </div>
+          </div>
+
+          <div id="isoErrorBox" class="hidden p-5 pb-0"></div>
+
+          <div id="isoLoadingBox" class="hidden p-10 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-violet-50 border border-violet-200 flex items-center justify-center mx-auto animate-pulse">
+              <svg class="w-6 h-6 text-violet-600 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Auditando conformidad ISO, sílabus y Vacuna Moodle...</h3>
+              <p class="text-xs text-slate-500 mt-1">Integrando Guía de Accesibilidad y Lectura Fácil nativa (<code>&lt;details&gt;/&lt;summary&gt;</code>) sin JavaScript.</p>
+            </div>
+          </div>
+
+          <div id="isoBodyContainer" class="p-5 space-y-4">
+            <!-- Barra de Auditoría HTML Purifier Fase 4 -->
+            <div class="rounded-xl border border-violet-200 bg-violet-50/50 p-3 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span id="purifierBadge4" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  Inmune a Moodle Purifier ✓
+                </span>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                  <input id="simPurifierToggle4" type="checkbox" checked onchange="refreshMoodlePreview(4)" class="w-3.5 h-3.5 rounded text-violet-600 border-slate-300" />
+                  <span>Simular filtro Moodle (Purifier)</span>
+                </label>
+              </div>
+              <button type="button" id="btnInjectVacuna4" onclick="injectVacunaMoodle(4)" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition">
+                Inyectar Vacuna Moodle ahora
+              </button>
+            </div>
+
+            <div id="purifierAlert4" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 space-y-1.5"></div>
+
+            <div id="isoPreviewView" class="space-y-4">
+              <!-- Dictamen de Conformidad ISO -->
+              <details open class="rounded-xl border border-violet-200 bg-violet-50/40 overflow-hidden">
+                <summary class="cursor-pointer px-4 py-3 bg-violet-100/70 text-xs font-extrabold text-violet-950 flex items-center justify-between select-none">
+                  <span>Dictamen de Conformidad ISO + Coherencia Curricular (clic para desplegar/ocultar)</span>
+                  <span class="text-[11px] font-mono text-violet-700">Informe técnico</span>
+                </summary>
+                <div id="isoReportView" class="md-content p-4 max-h-72 overflow-y-auto bg-white"></div>
+              </details>
+
+              <!-- Vista Previa Certificada -->
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+                  <div class="flex items-center gap-2 text-xs text-slate-700 font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                    <span>Vista Previa Moodle · Versión Certificada ISO (100% Inline)</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="setPreviewWidth('isoPreviewFrame', '100%')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-800 shadow-sm border border-slate-200">Escritorio</button>
+                    <button type="button" onclick="setPreviewWidth('isoPreviewFrame', '768px')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white">Tablet</button>
+                    <button type="button" onclick="setPreviewWidth('isoPreviewFrame', '390px')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white">Móvil</button>
+                  </div>
+                </div>
+                <div class="bg-slate-200/70 rounded-xl p-2 sm:p-3 border border-slate-200 flex justify-center overflow-x-auto">
+                  <iframe id="isoPreviewFrame" title="Vista previa certificada ISO Moodle" sandbox="allow-same-origin"
+                    class="bg-white rounded-lg shadow-sm border border-slate-300 transition-all duration-300"
+                    style="width: 100%; height: 570px;"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editor HTML Certificado -->
+            <div id="isoCodeView" class="hidden space-y-2">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-semibold text-slate-600">Código HTML Certificado (ISO + Vacuna Moodle):</span>
+                <button type="button" onclick="applyManualHtmlEdit(4)" class="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
+                  Actualizar Vista Previa Inclusiva
+                </button>
+              </div>
+              <textarea id="isoHtmlTextarea" rows="19" class="w-full rounded-xl border border-slate-300 bg-[#0f172a] text-violet-100 p-4 font-mono text-xs outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Re-auditoría -->
+            <div class="pt-3 border-t border-slate-200">
+              <label for="refineIsoInstruction" class="block text-xs font-bold text-slate-700 mb-1.5">Ajuste adicional de accesibilidad inclusiva:</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="refineIsoInstruction" type="text" placeholder="Ej.: Amplía la guía de Lectura Fácil y refuerza el contraste de las insignias..."
+                  class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-violet-500 outline-none" />
+                <button type="button" onclick="handleRefineCurrentStage()" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white text-xs font-semibold transition shrink-0">
+                  Re-auditar con IA
+                </button>
+              </div>
+            </div>
+
+            <!-- Exportación Final -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 bg-violet-50 border border-violet-200 rounded-xl p-3.5">
+              <div class="text-xs text-violet-950">
+                <strong>Listo para pegar en Moodle:</strong> Certificado ISO + Vacuna Moodle (100% CSS inline sin botones rotos).
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="copyMoodleHtml(4)" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition">
+                  Copiar código Moodle (ISO)
+                </button>
+                <button type="button" onclick="downloadMoodleHtml(4)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-violet-100 text-violet-800 border border-violet-300 text-xs font-bold transition">
+                  Descargar .html certificado
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==================== COLUMNA DERECHA (4/12): CONSOLA DSC + MEMORIA + BITÁCORA ==================== -->
+      <aside class="lg:col-span-4 space-y-5">
+
+        <!-- 1. TARJETA JUICIO DOCENTE · FILTRO DSC -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3.5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <h3 class="text-sm font-extrabold tracking-tight">Juicio Docente · Filtro DSC</h3>
+            </div>
+            <span id="auditCounterBadge" class="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">0 / 4</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <p id="auditGuidanceText" class="text-xs text-slate-600 leading-relaxed"></p>
+            <div id="auditChecklistContainer" class="space-y-2"></div>
+
+            <div id="decisionNoteBox" class="hidden space-y-1.5 pt-2 border-t border-slate-100">
+              <label for="teacherDecisionNote" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                Nota de criterio docente (se guarda en bitácora)
+              </label>
+              <input id="teacherDecisionNote" type="text" placeholder="Ej.: Verifiqué coherencia con el sílabus y contraste WCAG."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none" />
+            </div>
+
+            <div id="approveActionBox" class="hidden pt-1">
+              <button type="button" id="approveNextBtn" onclick="handleApproveAndAdvance()"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <span id="approveNextBtnText">Aprobar y avanzar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. TARJETA MEMORIA ANCLADA DEL SÍLABUS -->
+        <div class="bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">
+          <div class="bg-indigo-950 px-5 py-3 text-white flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+              </svg>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider">Memoria Anclada del Sílabus</h3>
+            </div>
+            <span id="sidebarMemoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">
+              Anclada en Fases 1–4
+            </span>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <label class="flex items-center justify-between gap-2 text-xs font-semibold text-indigo-950 bg-indigo-50/70 px-3 py-2 rounded-xl border border-indigo-100 cursor-pointer select-none">
+              <span>Inyectar ficha en Fases 1, 2, 3 y 4</span>
+              <input id="injectMemoryToggle" type="checkbox" checked onchange="toggleMemoryInjection()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            </label>
+
+            <div id="sidebarMemoryEmpty" class="text-xs text-slate-400 italic px-1">
+              Aún no hay ficha del sílabus. Sube un documento en el Paso 0 o carga el Sílabus de ejemplo (.md) para anclarla.
+            </div>
+
+            <div id="sidebarMemoryContentWrap" class="hidden space-y-2">
+              <div id="sidebarMemoryPreview" class="md-content text-xs max-h-44 overflow-y-auto bg-slate-50 rounded-xl p-3 border border-slate-200"></div>
+              <div class="flex justify-end">
+                <button type="button" onclick="toggleSidebarMemoryEdit()" id="btnSidebarMemoryEdit" class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 underline">
+                  Editar ficha anclada
+                </button>
+              </div>
+              <div id="sidebarMemoryEditorBox" class="hidden space-y-2">
+                <textarea id="sidebarMemoryTextarea" rows="6" class="w-full rounded-xl border border-indigo-300 bg-white p-2.5 font-mono text-[11px] text-slate-800 outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleSidebarMemoryEdit(false)" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold text-slate-600">Cancelar</button>
+                  <button type="button" onclick="saveSidebarMemoryEdit()" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Guardar ficha</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BITÁCORA DE AGENCIA HUMANA -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Bitácora de Agencia Humana</h3>
+              <p class="text-[11px] text-slate-400">Trazabilidad transparente DSC</p>
+            </div>
+            <button type="button" onclick="exportFullReport()" class="text-[11px] font-bold text-cyan-800 hover:text-cyan-950 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 px-2.5 py-1.5 rounded-lg transition">
+              Exportar dossier (.md)
+            </button>
+          </div>
+          <div id="traceabilityLog" class="p-4 space-y-2.5 max-h-64 overflow-y-auto"></div>
+        </div>
+
+        <!-- 4. RESUMEN MODELO DSC -->
+        <div class="rounded-2xl bg-[#0f172a] text-slate-200 p-4 border border-slate-800 space-y-2">
+          <div class="text-xs font-bold text-cyan-300">Arquitectura de Co-Orquestación (DSC)</div>
+          <ul class="text-[11px] space-y-1.5 text-slate-300 leading-relaxed">
+            <li><strong class="text-cyan-300">Delegar:</strong> Extracción JSON, síntesis inicial y maquetación inline.</li>
+            <li><strong class="text-amber-300">Supervisar:</strong> Fuentes reales, alineación PACIE, filtro Purifier e ISO.</li>
+            <li><strong class="text-emerald-300">Conservar:</strong> Intencionalidad pedagógica, sílabus y aprobación final.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Agente Orquestador de Recursos Educativos para Moodle · Preámbulo Documental + Vacuna Moodle</span>
+      <span>Human-in-the-Loop · Modelo DSC · PACIE · Normas ISO</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: SKILLS (SKILL.md) ==================== -->
+  <div id="skillsModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-[#0f172a] px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <h3 class="text-base font-bold">Editor de Skills (<span class="font-mono text-cyan-300">SKILL.md</span>)</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Personaliza las reglas pedagógicas y técnicas de cada skill en tiempo real.</p>
+        </div>
+        <button type="button" onclick="closeSkillsModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-4 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+        <button type="button" onclick="selectSkillEditorTab(1)" id="skillTab1" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-cyan-600 text-cyan-700 bg-cyan-50/50 font-mono shrink-0">1. investigadoracademico</button>
+        <button type="button" onclick="selectSkillEditorTab(2)" id="skillTab2" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-mono shrink-0">2. disenadorinstruccional</button>
+        <button type="button" onclick="selectSkillEditorTab(3)" id="skillTab3" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-mono shrink-0">3. desarrolladorfrontend</button>
+        <button type="button" onclick="selectSkillEditorTab(4)" id="skillTab4" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-mono shrink-0">4. auditoraccesibilidadiso</button>
+      </div>
+
+      <div class="p-6 flex-1 overflow-y-auto">
+        <textarea id="skillPromptEditor" rows="14" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-4 font-mono text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none leading-relaxed"></textarea>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button type="button" onclick="restoreDefaultSkill()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 underline">Restaurar defecto</button>
+          <button type="button" onclick="copyCurrentSkillMd()" class="px-3 py-1.5 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-bold transition">Copiar SKILL.md</button>
+          <button type="button" onclick="downloadCurrentSkillMd()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">Descargar .md</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeSkillsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancelar</button>
+          <button type="button" onclick="saveSkillPrompt()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-sm">Guardar Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONEXIÓN IA ==================== -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0f172a] px-6 py-4 flex items-center justify-between text-white">
+        <h3 class="text-base font-bold">Conexión IA · Gemini API</h3>
+        <button type="button" onclick="closeApiModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="rounded-xl bg-cyan-50 border border-cyan-200 p-3.5 text-xs text-cyan-900 leading-relaxed">
+          <strong>Conexión automática (Modo Preview):</strong> Deja la API Key vacía para usar la clave automática del entorno Preview con <code>gemini-3-flash-preview</code>. Si ves <code>HTTP 403</code>, pega tu clave personal gratuita de <strong>Google AI Studio</strong> (<code>aistudio.google.com</code>) para habilitar cualquier modelo sin restricciones.
+        </div>
+
+        <div id="apiStatusIndicator" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-[11px] font-semibold text-slate-700">
+          Modo actual: Conexión automática de Preview (gemini-3-flash-preview)
+        </div>
+
+        <div>
+          <label for="preferredModelSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Modelo preferido</label>
+          <select id="preferredModelSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-cyan-500 outline-none">
+            <option value="auto">Automático (prioriza gemini-3-flash-preview)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview (Recomendado Preview)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Requiere API Key propia)</option>
+            <option value="gemini-2.5-flash-preview-09-2025">gemini-2.5-flash-preview-09-2025</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="customApiKeyInput" class="block text-xs font-bold text-slate-700 mb-1.5">Google AI Studio API Key (opcional)</label>
+          <input id="customApiKeyInput" type="password" placeholder="AIzaSy... (dejar vacío en modo Preview)"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-cyan-500 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            Puedes obtener una clave gratuita en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-cyan-700 font-semibold underline">aistudio.google.com/apikey</a>. Se guarda solo en <code>sessionStorage</code> durante esta sesión.
+          </p>
+        </div>
+
+        <div id="apiTestResult" class="hidden rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"></div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="clearCustomApiKey()" class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline">Usar Preview (limpiar clave)</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btnTestApi" onclick="testGeminiConnection()" class="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-300 text-xs font-bold transition">Probar conexión</button>
+          <button type="button" onclick="closeApiModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Cerrar</button>
+          <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold">Guardar conexión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONFIRMACIÓN ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.543-3.032-1.543-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">¿Reiniciar el flujo completo?</h3>
+          <p class="text-xs text-slate-600 mt-1">Se limpiarán los entregables, archivos cargados y la bitácora actual para comenzar un nuevo proyecto.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancelar</button>
+        <button type="button" id="confirmModalOkBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOASTS ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== SCRIPT PRINCIPAL DEL AGENTE ==================== -->
+  <script>
+    // =========================================================================
+    // 6. MOTOR DE CONEXIÓN GEMINI API (INYECCIÓN PREVIEW + API KEY PROPIA)
+    // =========================================================================
+    function getCustomModelChain() {
+      const baseChain = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.0-flash'];
+      if (appState.preferredModel && appState.preferredModel !== 'auto') {
+        return [appState.preferredModel, ...baseChain.filter(m => m !== appState.preferredModel)];
+      }
+      return baseChain;
+    }
+
+    function formatGeminiHttpError(model, status, errText, hasCustomKey) {
+      let detail = errText.slice(0, 320);
+      try {
+        const parsed = JSON.parse(errText);
+        if (parsed?.error?.message) {
+          detail = `${parsed.error.message} (${parsed.error.status || status})`;
+        }
+      } catch {
+        // Mantener texto plano si no es JSON
+      }
+      const modeTag = hasCustomKey ? 'API Key personal' : 'Modo Preview automático';
+      return `[${modeTag} · ${model}] HTTP ${status}: ${detail}`;
+    }
+
+    async function callGeminiAPI({ systemInstruction, userPrompt, useSearch = false, responseSchema = null }) {
+      // Declaración literal requerida para que el entorno Preview inyecte la clave en gemini-3-flash-preview
+      const apiKey = "";
+      const customKey = (appState.customApiKey || '').trim();
+      const hasCustomKey = customKey.length > 0;
+      const models = hasCustomKey ? getCustomModelChain() : ['gemini-3-flash-preview'];
+      const retryDelays = [1000, 2000, 4000];
+      let lastError = null;
+
+      for (const model of models) {
+        const searchModes = (useSearch && !responseSchema) ? [true, false] : [false];
+        const schemaModes = responseSchema ? [true, false] : [false];
+
+        for (const trySearch of searchModes) {
+          for (const trySchema of schemaModes) {
+            // En modo Preview usamos la URL literal exacta de gemini-3-flash-preview
+            const apiUrl = hasCustomKey
+              ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(customKey)}`
+              : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+              contents: [{ parts: [{ text: userPrompt }] }]
+            };
+
+            if (systemInstruction && systemInstruction.trim()) {
+              payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+            }
+            if (trySearch) {
+              payload.tools = [{ google_search: {} }];
+            }
+            if (trySchema && responseSchema) {
+              payload.generationConfig = {
+                responseMimeType: 'application/json',
+                responseSchema
+              };
+            }
+
+            let attempt = 0;
+            while (attempt <= retryDelays.length) {
+              try {
+                const res = await fetch(apiUrl, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                  const errText = await res.text();
+                  const status = res.status;
+                  lastError = new Error(formatGeminiHttpError(model, status, errText, hasCustomKey));
+
+                  if ((status === 429 || status === 503) && attempt < retryDelays.length) {
+                    await new Promise(r => setTimeout(r, retryDelays[attempt]));
+                    attempt++;
+                    continue;
+                  }
+                  break;
+                }
+
+                const data = await res.json();
+                const candidate = data?.candidates?.[0];
+                const text = (candidate?.content?.parts || [])
+                  .map(p => p.text || '')
+                  .join('')
+                  .trim();
+
+                if (!text) {
+                  lastError = new Error(`El modelo ${model} devolvió una respuesta vacía.`);
+                  break;
+                }
+
+                const rawChunks = candidate?.groundingMetadata?.groundingChunks || [];
+                const sources = rawChunks
+                  .filter(c => c?.web?.uri)
+                  .map(c => ({ title: c.web.title || c.web.uri, uri: c.web.uri }));
+
+                return { text, sources, usedModel: model };
+              } catch (netErr) {
+                lastError = netErr;
+                if (attempt < retryDelays.length) {
+                  await new Promise(r => setTimeout(r, retryDelays[attempt]));
+                  attempt++;
+                } else {
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      throw lastError || new Error('No fue posible conectar con Gemini.');
+    }
+
+    // =========================================================================
+    // 7. PREÁMBULO DOCUMENTAL: LECTURA LOCAL (.md, .txt, .docx, .doc, .pdf)
+    // =========================================================================
+    function estimateTokens(text) {
+      if (!text) return 0;
+      return Math.max(1, Math.ceil(text.trim().length / 4));
+    }
+
+    /**
+     * Limpia ruido estructural (encabezados de página, múltiples espacios, saltos
+     * excesivos y caracteres invisibles) 100% en el navegador para ahorrar tokens.
+     */
+    function cleanDocumentText(rawText) {
+      if (!rawText) return '';
+      return rawText
+        .replace(/\u0000/g, ' ')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .replace(/^\s*(?:p[aá]gina|page)\s+\d+(?:\s*(?:de|of|\/)\s*\d+)?\s*$/gim, '')
+        .replace(/^\s*\d+\s*\/\s*\d+\s*$/gm, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .split('\n')
+        .map(line => line.trim())
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    async function extractDocxText(arrayBuffer) {
+      if (typeof mammoth === 'undefined' || typeof mammoth.extractRawText !== 'function') {
+        throw new Error('La librería Mammoth (.docx) no terminó de cargar. Recarga la vista previa.');
+      }
+      const result = await mammoth.extractRawText({ arrayBuffer });
+      return result?.value || '';
+    }
+
+    async function extractPdfText(arrayBuffer) {
+      if (typeof pdfjsLib === 'undefined' || typeof pdfjsLib.getDocument !== 'function') {
+        throw new Error('La librería PDF.js no terminó de cargar. Recarga la vista previa.');
+      }
+      const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+      const pdf = await loadingTask.promise;
+      const pagesText = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        let pageStr = '';
+        for (const item of content.items) {
+          pageStr += (item.str || '') + (item.hasEOL ? '\n' : ' ');
+        }
+        pagesText.push(pageStr.trim());
+      }
+      return pagesText.join('\n\n');
+    }
+
+    /**
+     * Extracción heurística local para archivos Word binarios antiguos (.doc).
+     */
+    function extractLegacyDocText(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+
+      // Intento 1: bloques UTF-16LE (formato habitual de texto en .doc)
+      let utf16Str = '';
+      try {
+        const dec16 = new TextDecoder('utf-16le', { fatal: false });
+        const raw16 = dec16.decode(bytes);
+        const matches16 = raw16.match(/[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ¿¡.,;:()\-–—/%'"\s]{12,}/g) || [];
+        utf16Str = matches16.join('\n');
+      } catch {
+        utf16Str = '';
+      }
+
+      // Intento 2: bloques Latin-1 / Windows-1252
+      let latinStr = '';
+      try {
+        const decLatin = new TextDecoder('windows-1252', { fatal: false });
+        const rawLatin = decLatin.decode(bytes);
+        const matchesLatin = rawLatin.match(/[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ¿¡.,;:()\-–—/%'"\s]{12,}/g) || [];
+        latinStr = matchesLatin.join('\n');
+      } catch {
+        latinStr = '';
+      }
+
+      const best = utf16Str.length >= latinStr.length ? utf16Str : latinStr;
+      return best
+        .replace(/Microsoft Word|Normal\.dotm?|Times New Roman|Calibri|Cambria|Arial|Root Entry|WordDocument/gi, ' ')
+        .trim();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('fileDropZone').classList.add('dropzone-active');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('fileDropZone').classList.remove('dropzone-active');
+    }
+
+    async function handleFileDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('fileDropZone').classList.remove('dropzone-active');
+      if (e.dataTransfer?.files?.length) {
+        await processIncomingFiles(Array.from(e.dataTransfer.files));
+      }
+    }
+
+    async function handleFileSelect(e) {
+      const files = e.target?.files ? Array.from(e.target.files) : [];
+      if (files.length) {
+        await processIncomingFiles(files);
+      }
+      // Permitir volver a seleccionar el mismo archivo si se limpia
+      if (e.target) e.target.value = '';
+    }
+
+    async function processIncomingFiles(files) {
+      let hasLegacyDoc = false;
+      let addedCount = 0;
+
+      for (const file of files) {
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        try {
+          let rawText = '';
+
+          if (ext === 'md' || ext === 'txt') {
+            rawText = await file.text();
+          } else if (ext === 'docx') {
+            const buf = await file.arrayBuffer();
+            rawText = await extractDocxText(buf);
+          } else if (ext === 'pdf') {
+            const buf = await file.arrayBuffer();
+            rawText = await extractPdfText(buf);
+          } else if (ext === 'doc') {
+            hasLegacyDoc = true;
+            const buf = await file.arrayBuffer();
+            rawText = extractLegacyDocText(buf);
+          } else {
+            showToast(`Formato no soportado: "${file.name}". Usa .md, .txt, .docx, .doc o .pdf.`, 'error');
+            continue;
+          }
+
+          const cleanText = cleanDocumentText(rawText);
+          if (!cleanText || cleanText.length < 15) {
+            showToast(`No se pudo extraer texto legible de "${file.name}". Si es un PDF escaneado, pásalo por OCR o exporta a .md/.docx.`, 'error');
+            continue;
+          }
+
+          const rawTokens = estimateTokens(rawText);
+          const cleanTokens = estimateTokens(cleanText);
+
+          // Evitar duplicar el mismo nombre de archivo reemplazándolo
+          const existingIdx = appState.uploadedDocs.findIndex(d => d.name === file.name);
+          const docRecord = {
+            name: file.name,
+            ext,
+            rawText,
+            cleanText,
+            rawTokens,
+            cleanTokens
+          };
+
+          if (existingIdx >= 0) {
+            appState.uploadedDocs[existingIdx] = docRecord;
+          } else {
+            appState.uploadedDocs.push(docRecord);
+          }
+          addedCount++;
+        } catch (err) {
+          showToast(`Error leyendo "${file.name}": ${err.message}`, 'error');
+          addTraceLog('ERROR', `Fallo de lectura local en "${file.name}": ${err.message}`);
+        }
+      }
+
+      if (hasLegacyDoc) {
+        document.getElementById('legacyDocNotice').classList.remove('hidden');
+      }
+
+      if (addedCount > 0) {
+        renderUploadedFilesUI();
+        addTraceLog('CONSERVADO', `Cargado(s) ${addedCount} archivo(s) en Preámbulo con limpieza local en navegador.`);
+        showToast(`Se procesaron ${addedCount} archivo(s) localmente.`, 'success');
+      }
+    }
+
+    function renderUploadedFilesUI() {
+      const section = document.getElementById('uploadedFilesSection');
+      const listEl = document.getElementById('uploadedFilesList');
+      const docs = appState.uploadedDocs;
+
+      if (!docs.length) {
+        section.classList.add('hidden');
+        document.getElementById('legacyDocNotice').classList.add('hidden');
+        document.getElementById('preambleErrorBox').classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+
+      const totalRaw = docs.reduce((sum, d) => sum + d.rawTokens, 0);
+      const totalClean = docs.reduce((sum, d) => sum + d.cleanTokens, 0);
+      const savingsPct = totalRaw > 0 ? Math.max(0, Math.round(((totalRaw - totalClean) / totalRaw) * 100)) : 0;
+
+      document.getElementById('metricFileCount').textContent = String(docs.length);
+      document.getElementById('metricRawTokens').textContent = totalRaw.toLocaleString('es-ES');
+      document.getElementById('metricCleanTokens').textContent = totalClean.toLocaleString('es-ES');
+      document.getElementById('metricSavingsPct').textContent = `${savingsPct}%`;
+
+      listEl.innerHTML = docs.map((d, idx) => `
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs">
+          <span class="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 font-mono text-[10px] font-bold uppercase">.${escapeHtml(d.ext)}</span>
+          <span class="font-semibold text-slate-800 max-w-[200px] truncate" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</span>
+          <span class="text-[11px] text-slate-400">~${d.cleanTokens.toLocaleString('es-ES')} tok</span>
+          <button type="button" onclick="removeUploadedDoc(${idx})" class="text-slate-400 hover:text-rose-600 ml-1" aria-label="Quitar archivo">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeUploadedDoc(idx) {
+      appState.uploadedDocs.splice(idx, 1);
+      renderUploadedFilesUI();
+      if (!appState.uploadedDocs.some(d => d.ext === 'doc')) {
+        document.getElementById('legacyDocNotice').classList.add('hidden');
+      }
+    }
+
+    function clearUploadedDocs() {
+      appState.uploadedDocs = [];
+      renderUploadedFilesUI();
+      showToast('Archivos del preámbulo eliminados.', 'info');
+    }
+
+    function loadSampleSyllabusMd() {
+      const cleanText = cleanDocumentText(SAMPLE_SYLLABUS_MD);
+      const docRecord = {
+        name: 'Silabus_Especializacion_IA_Agentica_Moodle.md',
+        ext: 'md',
+        rawText: SAMPLE_SYLLABUS_MD,
+        cleanText,
+        rawTokens: estimateTokens(SAMPLE_SYLLABUS_MD),
+        cleanTokens: estimateTokens(cleanText)
+      };
+      appState.uploadedDocs = [docRecord];
+      renderUploadedFilesUI();
+      addTraceLog('SISTEMA', 'Cargado Sílabus de ejemplo (.md) listo para análisis JSON o extracción local.');
+      showToast('Sílabus de ejemplo cargado. Pulsa «Analizar documentos y autocompletar Paso 0».', 'success');
+    }
+
+    // =========================================================================
+    // 8. ANÁLISIS JSON DEL SÍLABUS + EXTRACCIÓN LOCAL DE RESPALDO
+    // =========================================================================
+    async function analyzeDocumentsAndAutofill() {
+      if (!appState.uploadedDocs.length) {
+        showToast('Primero sube al menos un archivo o carga el Sílabus de ejemplo.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeSyllabus');
+      const spinner = document.getElementById('analyzeSpinner');
+      const label = document.getElementById('analyzeBtnLabel');
+      const errBox = document.getElementById('preambleErrorBox');
+
+      errBox.classList.add('hidden');
+      errBox.innerHTML = '';
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Analizando documentos con Gemini...';
+      updateGlobalStatus('Analizando sílabus (JSON)...', 'working');
+      addTraceLog('DELEGADO', 'Analizando sílabus/planificación en 1 llamada JSON estructurada.');
+
+      const combinedText = appState.uploadedDocs
+        .map(d => `### DOCUMENTO: ${d.name}\n${d.cleanText}`)
+        .join('\n\n---\n\n')
+        .slice(0, 26000);
+
+      const responseSchema = {
+        type: 'OBJECT',
+        properties: {
+          tema: { type: 'STRING' },
+          nivel: { type: 'STRING' },
+          duracion: { type: 'STRING' },
+          objetivo: { type: 'STRING' },
+          diversidad: { type: 'STRING' },
+          alcanceSugerido: { type: 'STRING' },
+          modulos: { type: 'ARRAY', items: { type: 'STRING' } },
+          fichaResumida: { type: 'STRING' }
+        },
+        required: ['tema', 'objetivo', 'fichaResumida']
+      };
+
+      const systemInstruction = `Eres un auditor curricular especialista en diseño instruccional para Moodle (PACIE).
+Lee los documentos provistos y devuelve EXCLUSIVAMENTE un objeto JSON válido con estos campos exactos:
+- "tema": nombre completo de la especialización, curso o unidad.
+- "nivel": nivel educativo y modalidad detectados.
+- "duracion": tiempo total o duración detectada.
+- "objetivo": objetivo general o resultado de aprendizaje principal.
+- "diversidad": perfil del grupo, diversidad o necesidades de accesibilidad detectadas.
+- "alcanceSugerido": "macro" si el documento describe una especialización o curso completo con varios módulos/unidades, o "micro" si corresponde a una sola clase/bloque puntual.
+- "modulos": arreglo de strings con cada módulo/curso/unidad detectado en orden.
+- "fichaResumida": síntesis compacta en Markdown (150 a 250 palabras) con programa, objetivos clave, módulos, criterios de evaluación y perfil del grupo para anclarla como memoria en las Fases 1 a 4.
+No inventes información que no esté en el documento; si un dato falta, sugiere una descripción breve aclarando que requiere validación docente.`;
+
+      try {
+        const { text, usedModel } = await callGeminiAPI({
+          systemInstruction,
+          userPrompt: `DOCUMENTOS LIMPIOS DEL DOCENTE:\n\n${combinedText}`,
+          useSearch: false,
+          responseSchema
+        });
+
+        const parsed = parseJsonSafely(text);
+        if (!parsed) {
+          throw new Error('La respuesta de Gemini no devolvió un JSON estructurado válido.');
+        }
+
+        applyExtractedSyllabusData(parsed, `Gemini (${usedModel})`);
+        updateGlobalStatus('Sílabus analizado ✓', 'ready');
+        showToast('Campos del Paso 0 autocompletados y Memoria Anclada lista.', 'success');
+      } catch (err) {
+        addTraceLog('ERROR', `Fallo al analizar sílabus: ${err.message}`);
+        updateGlobalStatus('Error de conexión', 'error');
+        errBox.classList.remove('hidden');
+        errBox.innerHTML = buildErrorCardHtml(
+          'No se pudo analizar el documento con IA en este intento',
+          err.message,
+          'analyzeDocumentsAndAutofill()',
+          `<button type="button" onclick="extractSyllabusLocallyFallback()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Extraer localmente (sin IA)</button>`
+        );
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        label.textContent = 'Analizar documentos y autocompletar Paso 0 (1 llamada JSON)';
+      }
+    }
+
+    function parseJsonSafely(rawText) {
+      if (!rawText) return null;
+      const cleaned = rawText
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch {
+        const match = cleaned.match(/\{[\s\S]*\}/);
+        if (match) {
+          try {
+            return JSON.parse(match[0]);
+          } catch {
+            return null;
+          }
+        }
+        return null;
+      }
+    }
+
+    /**
+     * Plan B instantáneo en el navegador: extrae título, objetivos, módulos y
+     * arma la Ficha Resumida sin gastar tokens ni requerir API Key.
+     */
+    function extractSyllabusLocallyFallback() {
+      if (!appState.uploadedDocs.length) {
+        showToast('No hay documentos cargados para extraer.', 'error');
+        return;
+      }
+
+      const combined = appState.uploadedDocs.map(d => d.cleanText).join('\n\n');
+      const lines = combined.split('\n').map(l => l.trim()).filter(Boolean);
+
+      const headingLine = lines.find(l => /^#\s+/.test(l)) || lines[0] || appState.uploadedDocs[0].name;
+      const tema = headingLine.replace(/^#+\s*/, '').replace(/^(?:s[ií]labus|planificaci[oó]n)\s*(?:oficial)?\s*[·:\-–]\s*/i, '').trim();
+
+      const nivelMatch = combined.match(/(?:nivel|modalidad|dirigido a)\s*[:\-–]\s*(.+)/i);
+      const duracionMatch = combined.match(/(?:duraci[oó]n|tiempo|carga horaria|semanas)\s*[:\-–]\s*(.+)/i);
+      const objMatch = combined.match(/(?:objetivo general|resultado de aprendizaje|prop[oó]sito)\s*[:\-–\n]+\s*(.+)/i);
+      const divMatch = combined.match(/(?:perfil|diversidad|accesibilidad|participantes)\s*[:\-–\n]+\s*(.+)/i);
+
+      const moduleLines = lines
+        .filter(l => /^(?:[-*•]\s*)?(?:\*\*)?(?:m[oó]dulo|unidad|curso|tema|semana|bloque|fase)\s*\d+/i.test(l))
+        .map(l => l.replace(/^[-*•]\s*/, '').replace(/\*\*/g, '').trim())
+        .slice(0, 12);
+
+      const excerpt = lines.slice(0, 14).join('\n').slice(0, 950);
+      const fichaResumida = [
+        `**Programa / Tema:** ${tema}`,
+        nivelMatch ? `**Nivel / Modalidad:** ${nivelMatch[1].trim()}` : '',
+        duracionMatch ? `**Duración:** ${duracionMatch[1].trim()}` : '',
+        objMatch ? `**Objetivo clave:** ${objMatch[1].trim()}` : '',
+        moduleLines.length ? `**Módulos detectados (${moduleLines.length}):**\n${moduleLines.map(m => `- ${m}`).join('\n')}` : `**Extracto base:**\n${excerpt}`
+      ].filter(Boolean).join('\n\n');
+
+      applyExtractedSyllabusData({
+        tema,
+        nivel: nivelMatch ? nivelMatch[1].trim() : 'Educación Superior / Virtual Moodle (validar)',
+        duracion: duracionMatch ? duracionMatch[1].trim() : 'Según calendario institucional (validar)',
+        objetivo: objMatch ? objMatch[1].trim() : `Desarrollar competencias aplicadas en ${tema} con evidencias auténticas de aprendizaje.`,
+        diversidad: divMatch ? divMatch[1].trim() : 'Grupo diverso con acceso móvil y requerimientos de Diseño para Todos (ISO/WCAG 2.2).',
+        alcanceSugerido: moduleLines.length >= 2 ? 'macro' : 'micro',
+        modulos: moduleLines,
+        fichaResumida
+      }, 'Extracción local en navegador');
+
+      document.getElementById('preambleErrorBox').classList.add('hidden');
+      showToast('Extracción local completada. Revisa y ajusta los campos antes de continuar.', 'success');
+    }
+
+    function applyExtractedSyllabusData(data, sourceLabel) {
+      if (data.tema) document.getElementById('ctxTema').value = data.tema;
+      if (data.nivel) document.getElementById('ctxNivel').value = data.nivel;
+      if (data.duracion) document.getElementById('ctxDuracion').value = data.duracion;
+      if (data.objetivo) document.getElementById('ctxObjetivo').value = data.objetivo;
+      if (data.diversidad) document.getElementById('ctxDiversidad').value = data.diversidad;
+
+      if (Array.isArray(data.modulos) && data.modulos.length) {
+        document.getElementById('ctxModulesList').value = data.modulos.join('\n');
+      }
+
+      if (data.alcanceSugerido === 'micro') {
+        setScopeMode('micro', true);
+      } else {
+        setScopeMode('macro', true);
+      }
+
+      if (data.fichaResumida) {
+        appState.syllabusMemory = data.fichaResumida.trim();
+        document.getElementById('step0MemoryTextarea').value = appState.syllabusMemory;
+        renderMemorySidebar();
+      }
+
+      addTraceLog('SUPERVISADO', `Paso 0 autocompletado vía ${sourceLabel}. Ficha Resumida anclada para Fases 1–4.`);
+    }
+
+    // =========================================================================
+    // 9. MEMORIA ANCLADA DEL SÍLABUS (SINCRONIZACIÓN PASO 0 <-> SIDEBAR)
+    // =========================================================================
+    function syncMemoryFromStep0(val) {
+      appState.syllabusMemory = val.trim();
+      renderMemorySidebar();
+    }
+
+    function toggleMemoryInjection() {
+      appState.injectMemory = document.getElementById('injectMemoryToggle').checked;
+      const badge = document.getElementById('sidebarMemoryBadge');
+      if (appState.injectMemory) {
+        badge.textContent = 'Anclada en Fases 1–4';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30';
+      } else {
+        badge.textContent = 'Pausada';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600';
+      }
+      addTraceLog('CONSERVADO', `Inyección de Memoria del Sílabus: ${appState.injectMemory ? 'ACTIVA' : 'PAUSADA'}.`);
+    }
+
+    function renderMemorySidebar() {
+      const emptyEl = document.getElementById('sidebarMemoryEmpty');
+      const wrapEl = document.getElementById('sidebarMemoryContentWrap');
+      const previewEl = document.getElementById('sidebarMemoryPreview');
+      const step0Area = document.getElementById('step0MemoryTextarea');
+
+      if (step0Area && step0Area.value !== appState.syllabusMemory) {
+        step0Area.value = appState.syllabusMemory;
+      }
+
+      if (!appState.syllabusMemory) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+      previewEl.innerHTML = renderMarkdownSafe(appState.syllabusMemory);
+    }
+
+    function toggleSidebarMemoryEdit(forceState) {
+      const box = document.getElementById('sidebarMemoryEditorBox');
+      const isHidden = box.classList.contains('hidden');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (shouldShow) {
+        document.getElementById('sidebarMemoryTextarea').value = appState.syllabusMemory;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function saveSidebarMemoryEdit() {
+      appState.syllabusMemory = document.getElementById('sidebarMemoryTextarea').value.trim();
+      document.getElementById('sidebarMemoryEditorBox').classList.add('hidden');
+      renderMemorySidebar();
+      addTraceLog('CONSERVADO', 'El docente actualizó manualmente la Ficha Resumida del Sílabus.');
+      showToast('Memoria anclada actualizada.', 'success');
+    }
+
+    function getMemoryPromptBlock() {
+      if (!appState.injectMemory || !appState.syllabusMemory) return '';
+      return `\n\n=== MEMORIA ANCLADA DEL SÍLABUS (REFERENCIA OBLIGATORIA) ===\n${appState.syllabusMemory}\n=== FIN MEMORIA ANCLADA ===\n`;
+    }
+
+    // =========================================================================
+    // 10. CONTROLES DEL PASO 0 (MACRO/MICRO, GAMIFICACIÓN, VACUNA, CASOS)
+    // =========================================================================
+    function setScopeMode(mode, silent = false) {
+      appState.context.scopeMode = mode;
+      const btnMacro = document.getElementById('btnScopeMacro');
+      const btnMicro = document.getElementById('btnScopeMicro');
+      const macroBox = document.getElementById('macroOptionsBox');
+      const microBox = document.getElementById('microOptionsBox');
+
+      if (mode === 'macro') {
+        btnMacro.className = 'text-left p-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/60 transition flex items-start gap-3';
+        btnMicro.className = 'text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3';
+        macroBox.classList.remove('hidden');
+        microBox.classList.add('hidden');
+      } else {
+        btnMicro.className = 'text-left p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/60 transition flex items-start gap-3';
+        btnMacro.className = 'text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3';
+        microBox.classList.remove('hidden');
+        macroBox.classList.add('hidden');
+        handlePacieChange();
+      }
+
+      if (!silent) {
+        renderStepper();
+      }
+    }
+
+    function toggleGamificationPanel() {
+      const checked = document.getElementById('ctxGamifiedToggle').checked;
+      const box = document.getElementById('gamificationDetailsBox');
+      if (checked) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function handlePacieChange() {
+      const val = document.getElementById('ctxPacie').value;
+      const closureBox = document.getElementById('closureComponentsBox');
+      if (val.toLowerCase().includes('cierre')) {
+        closureBox.classList.remove('hidden');
+      } else {
+        closureBox.classList.add('hidden');
+      }
+    }
+
+    function syncVacunaBadge() {
+      const active = document.getElementById('ctxVacunaMoodle').checked;
+      appState.context.vacunaMoodle = active;
+      const badge = document.getElementById('headerVacunaBadge');
+      if (active) {
+        badge.textContent = 'Vacuna Moodle ON';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else {
+        badge.textContent = 'Vacuna Moodle OFF';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+      }
+    }
+
+    function loadSampleCase(type) {
+      if (type === 'macro') {
+        setScopeMode('macro');
+        document.getElementById('ctxNavStyle').value = 'Infografía interactiva clicable';
+        document.getElementById('macroIncInicio').checked = true;
+        document.getElementById('macroIncAcademico').checked = true;
+        document.getElementById('macroIncCierre').checked = true;
+        document.getElementById('ctxGamifiedToggle').checked = true;
+        toggleGamificationPanel();
+        document.getElementById('ctxGamifiedTheme').value = 'Híbrido: Laboratorio de Innovación + Desafío por Niveles';
+        document.getElementById('ctxTema').value = 'Especialización en IA Agéntica Aplicada a la Docencia Universitaria';
+        document.getElementById('ctxNivel').value = 'Posgrado / Formación Docente · 100% Virtual en Moodle';
+        document.getElementById('ctxDuracion').value = '8 semanas (120 horas académicas)';
+        document.getElementById('ctxObjetivo').value = 'Diseñar y orquestar recursos y agentes educativos en Moodle bajo supervisión docente (Modelo DSC), asegurando alineación constructiva y accesibilidad universal ISO.';
+        document.getElementById('ctxDiversidad').value = 'Docentes de toda Iberoamérica con agendas laborales exigentes, alto uso de Moodle App móvil, diversidad visual y necesidad de lectura clara (ISO 21801).';
+        document.getElementById('ctxModulesList').value = [
+          'Módulo 1: Cambio de Paradigma — De Asistente Reactivo a Agente Orquestador (Modelo DSC)',
+          'Módulo 2: Arquitectura PACIE y Diseño Inverso con Skills Especializadas',
+          'Módulo 3: Evaluación Auténtica y Prevención del Sedentarismo Cognitivo',
+          'Módulo 4: Despliegue Inclusivo en Moodle (Vacuna Moodle + Estándares ISO)'
+        ].join('\n');
+        showToast('Caso cargado: Especialización Gamificada (Modo Macro).', 'success');
+      } else if (type === 'academico') {
+        setScopeMode('micro');
+        document.getElementById('ctxPacie').value = 'Bloque Académico · Exposición y Rebote (PACIE)';
+        handlePacieChange();
+        document.getElementById('ctxTema').value = 'Evaluación Auténtica y Prevención del Sedentarismo Cognitivo con IA';
+        document.getElementById('ctxNivel').value = 'Educación Superior · Curso Virtual en Moodle';
+        document.getElementById('ctxDuracion').value = '90 minutos asincrónicos + foro de rebote';
+        document.getElementById('ctxObjetivo').value = 'Analizar críticamente tareas vulnerables a delegación cognitiva y rediseñar consignas que hagan visible el razonamiento del estudiante.';
+        document.getElementById('ctxDiversidad').value = 'Estudiantes adultos que acceden desde celular; se requiere microestructura escaneable, alto contraste y navegación por teclado.';
+        showToast('Caso cargado: Bloque Académico Exposición y Rebote (Modo Micro).', 'success');
+      } else if (type === 'cierre') {
+        setScopeMode('micro');
+        document.getElementById('ctxPacie').value = 'Bloque de Cierre · PACIE';
+        handlePacieChange();
+        document.getElementById('clsMetacognicion').checked = true;
+        document.getElementById('clsNegociacion').checked = true;
+        document.getElementById('clsAprobados').checked = true;
+        document.getElementById('clsValoracion').checked = true;
+        document.getElementById('clsCertificado').checked = true;
+        document.getElementById('ctxTema').value = 'Cierre del Diplomado en Diseño Tecnopedagógico con IA';
+        document.getElementById('ctxNivel').value = 'Educación Continua · Aula Virtual Moodle';
+        document.getElementById('ctxDuracion').value = '1 semana de cierre y negociación flexible';
+        document.getElementById('ctxObjetivo').value = 'Consolidar la transferencia del aprendizaje mediante metacognición, negociación empática de entregas, validación de aprobados, valoración del curso y acceso al certificado.';
+        document.getElementById('ctxDiversidad').value = 'Participantes con distintos ritmos de avance que requieren opciones claras de seguimiento, pantalla accesible de aprobados y guía en lectura fácil.';
+        showToast('Caso cargado: Bloque de Cierre PACIE completo.', 'success');
+      }
+    }
+
+    function collectContextFromForm() {
+      const c = appState.context;
+      c.navStyle = document.getElementById('ctxNavStyle').value;
+      c.modulesList = document.getElementById('ctxModulesList').value.trim();
+      c.macroSections = {
+        inicio: document.getElementById('macroIncInicio').checked,
+        academico: document.getElementById('macroIncAcademico').checked,
+        cierre: document.getElementById('macroIncCierre').checked
+      };
+      c.gamified = {
+        enabled: document.getElementById('ctxGamifiedToggle').checked,
+        theme: document.getElementById('ctxGamifiedTheme').value,
+        misiones: document.getElementById('gamMisiones').checked,
+        insignias: document.getElementById('gamInsignias').checked,
+        xp: document.getElementById('gamXp').checked,
+        progreso: document.getElementById('gamProgreso').checked,
+        retoCierre: document.getElementById('gamRetoCierre').checked
+      };
+      c.pacie = document.getElementById('ctxPacie').value;
+      c.closureComponents = {
+        metacognicion: document.getElementById('clsMetacognicion').checked,
+        negociacion: document.getElementById('clsNegociacion').checked,
+        aprobados: document.getElementById('clsAprobados').checked,
+        valoracion: document.getElementById('clsValoracion').checked,
+        certificado: document.getElementById('clsCertificado').checked
+      };
+      c.tema = document.getElementById('ctxTema').value.trim();
+      c.nivel = document.getElementById('ctxNivel').value.trim();
+      c.duracion = document.getElementById('ctxDuracion').value.trim();
+      c.objetivo = document.getElementById('ctxObjetivo').value.trim();
+      c.diversidad = document.getElementById('ctxDiversidad').value.trim();
+      c.vacunaMoodle = document.getElementById('ctxVacunaMoodle').checked;
+      c.useSearch = document.getElementById('ctxUseSearch').checked;
+      c.isoDesignForAll = document.getElementById('ctxIsoDesignForAll').checked;
+      return c;
+    }
+
+    function buildContextSummaryText() {
+      const c = appState.context;
+      const lines = [
+        `- **Tema / Programa:** ${c.tema}`,
+        `- **Nivel y Modalidad:** ${c.nivel}`,
+        `- **Duración / Dedicación:** ${c.duracion}`,
+        `- **Objetivo / Resultado de Aprendizaje:** ${c.objetivo}`,
+        `- **Perfil del Grupo y Diversidad (DUA/ISO):** ${c.diversidad || 'Grupo diverso con acceso móvil y requerimientos de accesibilidad universal.'}`,
+        `- **Vacuna Moodle (100% CSS Inline sin <style> ni <script>):** ${c.vacunaMoodle ? 'ACTIVA (OBLIGATORIA)' : 'Opcional'}`
+      ];
+
+      if (c.scopeMode === 'macro') {
+        const secciones = [
+          c.macroSections.inicio ? 'Inicio/Bienvenida (Bloque Cero)' : null,
+          c.macroSections.academico ? 'Bloque Académico iconográfico' : null,
+          c.macroSections.cierre ? 'Bloque de Cierre PACIE (Metacognición, Negociación, Lista de Aprobados, Valora tu curso, Certificado)' : null
+        ].filter(Boolean).join(', ');
+        lines.push(`- **Alcance:** MODO MACRO — Estructura General de Navegación`);
+        lines.push(`- **Estilo visual de navegación:** ${c.navStyle}`);
+        lines.push(`- **Secciones PACIE incluidas:** ${secciones}`);
+        if (c.modulesList) {
+          lines.push(`- **Módulos / Cursos del Programa:**\n${c.modulesList}`);
+        }
+        if (c.gamified.enabled) {
+          const mecs = [
+            c.gamified.misiones ? 'Misiones por módulo/nivel' : null,
+            c.gamified.insignias ? 'Insignias vectoriales SVG inline' : null,
+            c.gamified.xp ? 'Puntos XP y metas de desbloqueo' : null,
+            c.gamified.progreso ? 'Barra de progreso visual en CSS inline' : null,
+            c.gamified.retoCierre ? 'Reto Integrador en el Cierre' : null
+          ].filter(Boolean).join(', ');
+          lines.push(`- **Navegación Gamificada Profesional:** ACTIVA · Estética: ${c.gamified.theme} · Mecánicas (100% CSS inline sin JS): ${mecs}`);
+        }
+      } else {
+        lines.push(`- **Alcance:** MODO MICRO — Bloque Específico (${c.pacie})`);
+        if (c.pacie.toLowerCase().includes('cierre')) {
+          const comp = [
+            c.closureComponents.metacognicion ? 'Foro/Actividad de Metacognición' : null,
+            c.closureComponents.negociacion ? 'Espacio de Negociación y seguimiento flexible' : null,
+            c.closureComponents.aprobados ? 'Pantalla de Lista de Aprobados' : null,
+            c.closureComponents.valoracion ? 'Valora tu curso' : null,
+            c.closureComponents.certificado ? 'Opción de Certificado' : null
+          ].filter(Boolean).join(', ');
+          lines.push(`- **Componentes del Bloque de Cierre PACIE:** ${comp}`);
+        }
+      }
+
+      return lines.join('\n') + getMemoryPromptBlock();
+    }
+
+    // =========================================================================
+    // 11. EJECUCIÓN DE LAS 4 FASES DEL PIPELINE (SKILLS 1 → 2 → 3 → 4)
+    // =========================================================================
+    async function handleStartPipeline(event) {
+      event.preventDefault();
+      const c = collectContextFromForm();
+
+      if (!c.tema || !c.nivel || !c.duracion || !c.objetivo) {
+        showToast('Completa los campos obligatorios marcados con * antes de iniciar.', 'error');
+        return;
+      }
+
+      appState.stages[0].status = 'approved';
+      const alcanceDesc = c.scopeMode === 'macro'
+        ? `Estructura General (${c.navStyle}${c.gamified.enabled ? ' + Gamificación' : ''})`
+        : c.pacie;
+      addTraceLog('CONSERVADO', `Brief Paso 0 aprobado: ${alcanceDesc} · Vacuna Moodle: ${c.vacunaMoodle ? 'ACTIVA' : 'INACTIVA'} · Tema: "${c.tema}".`);
+
+      appState.currentStage = 1;
+      appState.stages[1].status = 'active';
+      renderAll();
+      await runStage1();
+    }
+
+    async function runStage1(refinement = '', forceNoSearch = false) {
+      appState.isGenerating = true;
+      appState.currentStage = 1;
+      appState.stages[1].status = 'active';
+      appState.stages[1].error = '';
+      renderAll();
+      setStageLoading(1, true, 'Ejecutando Skill 1: investigadoracademico...', 'Contrastando marco conceptual, fuentes verificables y Memoria del Sílabus.');
+      updateGlobalStatus('Skill 1 trabajando...', 'working');
+      addTraceLog('DELEGADO', refinement ? `Iterando Skill 1 con ajuste docente: "${refinement}".` : 'Ejecutando skill "investigadoracademico" con Gemini.');
+
+      let userPrompt = `CONTEXTO PEDAGÓGICO DEL DOCENTE:\n${buildContextSummaryText()}\n\nRedacta el entregable completo **Teoria_Base.md**.`;
+      if (refinement && appState.stages[1].content) {
+        userPrompt += `\n\nBORRADOR ANTERIOR:\n${appState.stages[1].content}\n\nAJUSTE SOLICITADO POR EL DOCENTE:\n${refinement}\nDevuelve la versión completa corregida en Markdown.`;
+      }
+
+      try {
+        const { text, sources, usedModel } = await callGeminiAPI({
+          systemInstruction: appState.skills[1],
+          userPrompt,
+          useSearch: appState.context.useSearch && !forceNoSearch
+        });
+
+        appState.stages[1].content = text;
+        appState.stages[1].sources = sources || [];
+        appState.stages[1].editedByHuman = false;
+        appState.stages[1].status = 'review';
+        addTraceLog('DELEGADO', `Teoria_Base.md generada con ${usedModel} (${sources.length} fuentes web). En pausa para auditoría DSC.`);
+        updateGlobalStatus('Fase 1 en revisión docente', 'review');
+        showToast('Fase 1 lista. Audita Teoria_Base.md en la consola DSC.', 'success');
+      } catch (err) {
+        appState.stages[1].error = err.message;
+        addTraceLog('ERROR', `Fallo en Fase 1: ${err.message}`);
+        updateGlobalStatus('Error en Fase 1', 'error');
+      } finally {
+        appState.isGenerating = false;
+        setStageLoading(1, false);
+        renderAll();
+      }
+    }
+
+    async function runStage2(refinement = '') {
+      appState.isGenerating = true;
+      appState.currentStage = 2;
+      appState.stages[2].status = 'active';
+      appState.stages[2].error = '';
+      renderAll();
+      setStageLoading(2, true, 'Ejecutando Skill 2: disenadorinstruccional...', 'Transformando Teoria_Base aprobada en Guion_Tecnico PACIE.');
+      updateGlobalStatus('Skill 2 trabajando...', 'working');
+      addTraceLog('DELEGADO', refinement ? `Iterando Skill 2 con ajuste docente: "${refinement}".` : 'Inyectando Teoria_Base aprobada en "disenadorinstruccional".');
+
+      let userPrompt = `CONTEXTO PEDAGÓGICO DEL DOCENTE:\n${buildContextSummaryText()}\n\n=== TEORIA_BASE APROBADA POR EL DOCENTE ===\n${appState.stages[1].content}\n=== FIN TEORIA_BASE ===\n\nConstruye el entregable completo **Guion_Tecnico.md** listo para pasar al desarrollador frontend de Moodle.`;
+      if (refinement && appState.stages[2].content) {
+        userPrompt += `\n\nGUION ANTERIOR:\n${appState.stages[2].content}\n\nAJUSTE SOLICITADO POR EL DOCENTE:\n${refinement}\nDevuelve la versión completa actualizada en Markdown.`;
+      }
+
+      try {
+        const { text, usedModel } = await callGeminiAPI({
+          systemInstruction: appState.skills[2],
+          userPrompt,
+          useSearch: false
+        });
+
+        appState.stages[2].content = text;
+        appState.stages[2].editedByHuman = false;
+        appState.stages[2].status = 'review';
+        addTraceLog('DELEGADO', `Guion_Tecnico.md generado con ${usedModel}. En pausa para auditoría DSC.`);
+        updateGlobalStatus('Fase 2 en revisión docente', 'review');
+        showToast('Fase 2 lista. Revisa alineación cognitiva y tiempos antes de producir HTML.', 'success');
+      } catch (err) {
+        appState.stages[2].error = err.message;
+        addTraceLog('ERROR', `Fallo en Fase 2: ${err.message}`);
+        updateGlobalStatus('Error en Fase 2', 'error');
+      } finally {
+        appState.isGenerating = false;
+        setStageLoading(2, false);
+        renderAll();
+      }
+    }
+
+    async function runStage3(refinement = '') {
+      appState.isGenerating = true;
+      appState.currentStage = 3;
+      appState.stages[3].status = 'active';
+      appState.stages[3].error = '';
+      renderAll();
+      setStageLoading(3, true);
+      updateGlobalStatus('Skill 3 generando HTML Moodle...', 'working');
+      addTraceLog('DELEGADO', refinement ? `Iterando Skill 3 (HTML Moodle): "${refinement}".` : 'Inyectando Guion_Tecnico aprobado en "desarrolladorfrontend" con Vacuna Moodle.');
+
+      const vacunaNote = appState.context.vacunaMoodle
+        ? 'RECORDATORIO INNEGOCIABLE: VACUNA MOODLE ACTIVA. Cero <style>, cero <script>, cero <button> con JS, 100% estilos inline con !important en propiedades críticas, grid fluido repeat(auto-fit, minmax(240px, 1fr)), desplegables nativos <details>/<summary>, SVG inline y target="_parent" en todos los <a>.'
+        : 'Genera HTML limpio y responsivo para Moodle.';
+
+      let userPrompt = `CONTEXTO DEL PROYECTO:\n${buildContextSummaryText()}\n\n${vacunaNote}\n\n=== GUION_TECNICO APROBADO POR EL DOCENTE ===\n${appState.stages[2].content}\n=== FIN GUION_TECNICO ===\n\nGenera ÚNICAMENTE el código HTML del recurso listo para pegar en Moodle (sin explicaciones fuera del HTML).`;
+      if (refinement && appState.stages[3].content) {
+        userPrompt += `\n\nCÓDIGO HTML ANTERIOR:\n${appState.stages[3].content}\n\nAJUSTE SOLICITADO:\n${refinement}\nDevuelve el HTML completo actualizado cumpliendo estrictamente la Vacuna Moodle.`;
+      }
+
+      try {
+        const { text, usedModel } = await callGeminiAPI({
+          systemInstruction: appState.skills[3],
+          userPrompt,
+          useSearch: false
+        });
+
+        const html = extractHtmlFromResponse(text);
+        appState.stages[3].content = html;
+        appState.stages[3].editedByHuman = false;
+        appState.stages[3].status = 'review';
+        addTraceLog('DELEGADO', `Recurso_HTML compilado con ${usedModel}. Simulador HTML Purifier ejecutado.`);
+        updateGlobalStatus('Fase 3 en revisión visual', 'review');
+        showToast('Recurso HTML Moodle generado. Revisa el Simulador Purifier antes de pasar a Fase 4.', 'success');
+      } catch (err) {
+        appState.stages[3].error = err.message;
+        addTraceLog('ERROR', `Fallo en Fase 3: ${err.message}`);
+        updateGlobalStatus('Error en Fase 3', 'error');
+      } finally {
+        appState.isGenerating = false;
+        setStageLoading(3, false);
+        renderAll();
+      }
+    }
+
+    async function runStage4(refinement = '') {
+      appState.isGenerating = true;
+      appState.currentStage = 4;
+      appState.stages[4].status = 'active';
+      appState.stages[4].error = '';
+      renderAll();
+      setStageLoading(4, true);
+      updateGlobalStatus('Skill 4 auditando ISO...', 'working');
+      addTraceLog('DELEGADO', refinement ? `Re-auditando Skill 4 (ISO): "${refinement}".` : 'Inyectando HTML aprobado en "auditoraccesibilidadiso" (Diseño para Todos · ISO).');
+
+      let userPrompt = `CONTEXTO DEL PROYECTO:\n${buildContextSummaryText()}\n\n=== CÓDIGO HTML A AUDITAR (FASE 3) ===\n${appState.stages[3].content}\n=== FIN HTML ===\n\nAudita bajo ISO/IEC 40500 (WCAG 2.2 AA), ISO 9241-171, ISO/IEC 24751 e ISO 21801, manteniendo 100% la Vacuna Moodle (cero <style>, cero <script>, cero botones JS). Usa los delimitadores ===INFORME_ISO=== y ===HTML_CERTIFICADO===.`;
+      if (refinement && appState.stages[4].content) {
+        userPrompt += `\n\nHTML CERTIFICADO ANTERIOR:\n${appState.stages[4].content}\n\nAJUSTE ADICIONAL SOLICITADO POR EL DOCENTE:\n${refinement}`;
+      }
+
+      try {
+        const { text, usedModel } = await callGeminiAPI({
+          systemInstruction: appState.skills[4],
+          userPrompt,
+          useSearch: false
+        });
+
+        const { report, html } = splitIsoResponse(text, appState.stages[3].content);
+        appState.stages[4].report = report;
+        appState.stages[4].content = html;
+        appState.stages[4].editedByHuman = false;
+        appState.stages[4].status = 'review';
+        addTraceLog('DELEGADO', `Auditoría ISO completada con ${usedModel}. Dictamen y HTML Certificado listos para validación final.`);
+        updateGlobalStatus('Fase 4 lista para certificación', 'review');
+        showToast('Auditoría ISO completada. Revisa el dictamen y la vista inclusiva.', 'success');
+      } catch (err) {
+        appState.stages[4].error = err.message;
+        addTraceLog('ERROR', `Fallo en Fase 4: ${err.message}`);
+        updateGlobalStatus('Error en Fase 4', 'error');
+      } finally {
+        appState.isGenerating = false;
+        setStageLoading(4, false);
+        renderAll();
+      }
+    }
+
+    function splitIsoResponse(raw, fallbackHtml) {
+      const reportMarker = '===INFORME_ISO===';
+      const htmlMarker = '===HTML_CERTIFICADO===';
+      let report = '';
+      let html = '';
+
+      if (raw.includes(htmlMarker)) {
+        const parts = raw.split(htmlMarker);
+        report = parts[0].replace(reportMarker, '').trim();
+        html = extractHtmlFromResponse(parts[1] || '');
+      } else {
+        const extracted = extractHtmlFromResponse(raw);
+        if (extracted && extracted.includes('<div')) {
+          html = extracted;
+          report = raw.replace(extracted, '').replace(/```html|```/gi, '').trim() || 'Auditoría ISO completada sobre el recurso HTML.';
+        } else {
+          report = raw.trim();
+          html = fallbackHtml || '';
+        }
+      }
+
+      return {
+        report: report || 'Dictamen ISO generado.',
+        html: html || fallbackHtml || ''
+      };
+    }
+
+    function extractHtmlFromResponse(raw) {
+      if (!raw) return '';
+      const fenceMatch = raw.match(/```(?:html)?\s*([\s\S]*?)```/i);
+      let candidate = fenceMatch ? fenceMatch[1].trim() : raw.trim();
+      // Si devolvió documento entero por error, extraer solo el interior de <body>
+      const bodyMatch = candidate.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+      if (bodyMatch) {
+        candidate = bodyMatch[1].trim();
+      }
+      return candidate;
+    }
+
+    // =========================================================================
+    // 12. VACUNA MOODLE: AUDITORÍA, SIMULADOR HTML PURIFIER E INYECCIÓN
+    // =========================================================================
+    function auditHtmlForMoodlePurifier(html) {
+      if (!html) return { isImmune: true, issues: [] };
+      const issues = [];
+      if (/<style\b/i.test(html)) {
+        issues.push('Contiene etiqueta <code>&lt;style&gt;</code> (Moodle HTML Purifier la eliminará al guardar).');
+      }
+      if (/<script\b/i.test(html)) {
+        issues.push('Contiene etiqueta <code>&lt;script&gt;</code> (bloqueada por seguridad en Moodle).');
+      }
+      if (/<link\b[^>]*stylesheet/i.test(html)) {
+        issues.push('Contiene hoja externa <code>&lt;link rel="stylesheet"&gt;</code> (Moodle la elimina).');
+      }
+      if (/\son(?:click|change|input|mouseover|load|submit)\s*=/i.test(html)) {
+        issues.push('Contiene manejadores inline JS (<code>onclick</code>, etc.) que Moodle elimina.');
+      }
+      if (/<button\b/i.test(html)) {
+        issues.push('Contiene etiqueta <code>&lt;button&gt;</code> (sin JS en Moodle queda como botón gris inerte; usa <code>&lt;a target="_parent"&gt;</code> o <code>&lt;details&gt;/&lt;summary&gt;</code>).');
+      }
+      return {
+        isImmune: issues.length === 0,
+        issues
+      };
+    }
+
+    /**
+     * Simula en tiempo real lo que hace Moodle HTML Purifier al guardar un recurso:
+     * elimina <style>, <script>, <link> y eventos on* para que la vista previa sea 100% fiel.
+     */
+    function simulateMoodlePurifier(html) {
+      if (!html) return '';
+      return html
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<link\b[^>]*>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    }
+
+    function refreshMoodlePreview(stageNum) {
+      const html = appState.stages[stageNum].content || '';
+      const frame = document.getElementById(stageNum === 3 ? 'moodlePreviewFrame' : 'isoPreviewFrame');
+      const simToggle = document.getElementById(stageNum === 3 ? 'simPurifierToggle3' : 'simPurifierToggle4');
+      const badge = document.getElementById(stageNum === 3 ? 'purifierBadge3' : 'purifierBadge4');
+      const alertBox = document.getElementById(stageNum === 3 ? 'purifierAlert3' : 'purifierAlert4');
+      const btnInject = document.getElementById(stageNum === 3 ? 'btnInjectVacuna3' : 'btnInjectVacuna4');
+
+      const audit = auditHtmlForMoodlePurifier(html);
+
+      if (audit.isImmune) {
+        badge.textContent = 'Inmune a Moodle Purifier ✓';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        alertBox.classList.add('hidden');
+        alertBox.innerHTML = '';
+        btnInject.classList.add('hidden');
+      } else {
+        badge.textContent = `Riesgo Purifier (${audit.issues.length} alerta${audit.issues.length > 1 ? 's' : ''})`;
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300';
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML = `
+          <div class="font-bold text-rose-950">Se detectaron elementos que Moodle HTML Purifier romperá al pegar:</div>
+          <ul class="list-disc pl-5 space-y-0.5">${audit.issues.map(i => `<li>${i}</li>`).join('')}</ul>
+        `;
+        btnInject.classList.remove('hidden');
+      }
+
+      const renderedFragment = (simToggle && simToggle.checked) ? simulateMoodlePurifier(html) : html;
+      const moodleBoostDoc = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* Simulación fiel del lienzo base de Moodle Boost (el contenido del usuario va sin CSS externo) */
+    body { margin: 0; padding: 18px; background: #ffffff; color: #1d2125; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+    * { box-sizing: border-box; }
+  </style>
+</head>
+<body>${renderedFragment || '<p style="color:#64748b;font-size:13px;">Sin código HTML generado aún.</p>'}</body>
+</html>`;
+
+      frame.srcdoc = moodleBoostDoc;
+    }
+
+    async function injectVacunaMoodle(stageNum) {
+      const currentHtml = appState.stages[stageNum].content;
+      if (!currentHtml) return;
+
+      const instruction = `INYECCIÓN URGENTE DE VACUNA MOODLE: Elimina por completo TODAS las etiquetas <style>, <script>, <link>, atributos onclick/onchange y botones <button>. Convierte absolutamente todos los estilos a atributos inline style="... !important;", usa <details>/<summary> nativos para interactividad y <a href="#" target="_parent" style="..."> para acciones. Conserva íntegro el contenido pedagógico y la estética visual.`;
+
+      if (stageNum === 3) {
+        await runStage3(instruction);
+      } else {
+        await runStage4(instruction);
+      }
+    }
+
+    // =========================================================================
+    // 13. INTERACCIÓN EN FASES, EDICIÓN MANUAL Y APROBACIÓN DSC
+    // =========================================================================
+    function goToStage(stageNum) {
+      if (appState.isGenerating) {
+        showToast('Espera a que la skill activa termine antes de cambiar de pestaña.', 'info');
+        return;
+      }
+      if (stageNum > 0 && appState.stages[stageNum].status === 'pending') {
+        showToast('Debes aprobar la fase anterior en la consola DSC para desbloquear esta etapa.', 'info');
+        return;
+      }
+      appState.currentStage = stageNum;
+      renderAll();
+    }
+
+    function switchDocTab(tab) {
+      const previewBtn = document.getElementById('tabDocPreview');
+      const editBtn = document.getElementById('tabDocEdit');
+      const previewView = document.getElementById('docPreviewView');
+      const editView = document.getElementById('docEditView');
+
+      if (tab === 'preview') {
+        previewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-white transition';
+        editBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        previewView.classList.remove('hidden');
+        editView.classList.add('hidden');
+      } else {
+        editBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-white transition';
+        previewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        editView.classList.remove('hidden');
+        previewView.classList.add('hidden');
+        document.getElementById('docEditorTextarea').value = appState.stages[appState.currentStage].content || '';
+      }
+    }
+
+    function saveManualDocEdit() {
+      const stage = appState.currentStage;
+      const newVal = document.getElementById('docEditorTextarea').value;
+      appState.stages[stage].content = newVal;
+      appState.stages[stage].editedByHuman = true;
+      addTraceLog('CONSERVADO', `Edición manual docente guardada en Fase ${stage}.`);
+      switchDocTab('preview');
+      renderStagePanels();
+      showToast('Cambios docentes guardados. Se inyectarán en la siguiente skill.', 'success');
+    }
+
+    function switchMoodleTab(tab) {
+      const pBtn = document.getElementById('tabMoodlePreview');
+      const cBtn = document.getElementById('tabMoodleCode');
+      const pView = document.getElementById('moodlePreviewView');
+      const cView = document.getElementById('moodleCodeView');
+
+      if (tab === 'preview') {
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition';
+        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        pView.classList.remove('hidden');
+        cView.classList.add('hidden');
+        refreshMoodlePreview(3);
+      } else {
+        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition';
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        cView.classList.remove('hidden');
+        pView.classList.add('hidden');
+        document.getElementById('moodleHtmlTextarea').value = appState.stages[3].content || '';
+      }
+    }
+
+    function switchIsoTab(tab) {
+      const pBtn = document.getElementById('tabIsoPreview');
+      const cBtn = document.getElementById('tabIsoCode');
+      const pView = document.getElementById('isoPreviewView');
+      const cView = document.getElementById('isoCodeView');
+
+      if (tab === 'preview') {
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white transition';
+        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        pView.classList.remove('hidden');
+        cView.classList.add('hidden');
+        refreshMoodlePreview(4);
+      } else {
+        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white transition';
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        cView.classList.remove('hidden');
+        pView.classList.add('hidden');
+        document.getElementById('isoHtmlTextarea').value = appState.stages[4].content || '';
+      }
+    }
+
+    function applyManualHtmlEdit(stageNum) {
+      const areaId = stageNum === 3 ? 'moodleHtmlTextarea' : 'isoHtmlTextarea';
+      appState.stages[stageNum].content = document.getElementById(areaId).value;
+      appState.stages[stageNum].editedByHuman = true;
+      addTraceLog('CONSERVADO', `Ajuste manual sobre el HTML en Fase ${stageNum}.`);
+      if (stageNum === 3) {
+        switchMoodleTab('preview');
+      } else {
+        switchIsoTab('preview');
+      }
+      showToast('Vista previa Moodle actualizada.', 'success');
+    }
+
+    function setPreviewWidth(frameId, widthVal) {
+      const frame = document.getElementById(frameId);
+      if (frame) frame.style.width = widthVal;
+    }
+
+    async function handleRefineCurrentStage() {
+      const stage = appState.currentStage;
+      const inputId = stage === 3 ? 'refineHtmlInstruction' : stage === 4 ? 'refineIsoInstruction' : 'refineInstruction';
+      const inputEl = document.getElementById(inputId);
+      const instruction = (inputEl?.value || '').trim();
+
+      if (!instruction) {
+        showToast('Escribe una instrucción breve de ajuste antes de iterar.', 'info');
+        return;
+      }
+
+      inputEl.value = '';
+      if (stage === 1) await runStage1(instruction);
+      else if (stage === 2) await runStage2(instruction);
+      else if (stage === 3) await runStage3(instruction);
+      else if (stage === 4) await runStage4(instruction);
+    }
+
+    function toggleAuditItem(stageNum, idx) {
+      appState.stages[stageNum].checked[idx] = !appState.stages[stageNum].checked[idx];
+      renderAuditPanel();
+    }
+
+    async function handleApproveAndAdvance() {
+      const stage = appState.currentStage;
+      if (stage === 0) return;
+
+      const noteInput = document.getElementById('teacherDecisionNote');
+      const note = (noteInput?.value || '').trim();
+      appState.stages[stage].note = note;
+      appState.stages[stage].status = 'approved';
+
+      const checkedCount = appState.stages[stage].checked.filter(Boolean).length;
+      const noteSuffix = note ? ` Nota docente: "${note}".` : '';
+      addTraceLog('SUPERVISADO', `Fase ${stage} aprobada (${checkedCount}/4 criterios DSC).${noteSuffix}`);
+
+      if (noteInput) noteInput.value = '';
+
+      if (stage === 1) {
+        await runStage2();
+      } else if (stage === 2) {
+        await runStage3();
+      } else if (stage === 3) {
+        await runStage4();
+      } else if (stage === 4) {
+        updateGlobalStatus('Recurso Certificado ISO ✓', 'ready');
+        renderAll();
+        showToast('¡Flujo completado! Tu recurso Moodle Certificado ISO está listo para copiar.', 'success');
+      }
+    }
+
+    // =========================================================================
+    // 14. RENDERIZADO GENERAL DE UI (STEPPER, PANELES, AUDITORÍA Y BITÁCORA)
+    // =========================================================================
+    function renderAll() {
+      renderStepper();
+      renderStagePanels();
+      renderAuditPanel();
+      renderMemorySidebar();
+      renderTraceLog();
+    }
+
+    function renderStepper() {
+      const container = document.getElementById('pipelineStepper');
+      const steps = [
+        { num: 0, title: 'Paso 0 · Alcance', sub: appState.context.scopeMode === 'macro' ? 'Navegación General' : 'Bloque Específico', file: 'Brief_PACIE' },
+        { num: 1, title: '1. investigadoracademico', sub: 'Fundamento', file: 'Teoria_Base.md' },
+        { num: 2, title: '2. disenadorinstruccional', sub: 'Mapa Maestro', file: 'Guion_Tecnico.md' },
+        { num: 3, title: '3. desarrolladorfrontend', sub: 'Moodle UI', file: 'Recurso_HTML' },
+        { num: 4, title: '4. auditoraccesibilidadiso', sub: 'Diseño para Todos', file: 'ISO_Certificado' }
+      ];
+
+      container.innerHTML = steps.map(s => {
+        const st = appState.stages[s.num].status;
+        const isCurrent = appState.currentStage === s.num;
+
+        let badgeText = 'Pendiente';
+        let badgeCls = 'bg-slate-100 text-slate-500';
+        let cardCls = 'border-slate-200 bg-white text-slate-600 hover:border-slate-300';
+
+        if (st === 'approved') {
+          badgeText = 'Aprobado ✓';
+          badgeCls = 'bg-emerald-100 text-emerald-800';
+          cardCls = isCurrent
+            ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-200 text-slate-900'
+            : 'border-emerald-200 bg-emerald-50/40 text-slate-800 hover:border-emerald-400';
+        } else if (st === 'review') {
+          badgeText = 'Revisar DSC';
+          badgeCls = 'bg-amber-100 text-amber-800';
+          cardCls = isCurrent
+            ? 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-200 text-slate-900'
+            : 'border-amber-200 bg-amber-50/40 text-slate-800';
+        } else if (isCurrent || st === 'active') {
+          badgeText = 'Activo';
+          badgeCls = 'bg-cyan-100 text-cyan-800';
+          cardCls = 'border-cyan-500 bg-cyan-50/60 ring-2 ring-cyan-200 text-slate-900';
+        }
+
+        return `
+          <button type="button" onclick="goToStage(${s.num})" class="text-left p-3 rounded-xl border transition ${cardCls}">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-extrabold truncate">${s.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${badgeCls}">${badgeText}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1 text-[11px] text-slate-500">
+              <span class="truncate">${s.sub}</span>
+              <span class="font-mono text-[10px] text-slate-400 shrink-0">${s.file}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStagePanels() {
+      const stage = appState.currentStage;
+      document.getElementById('stage0Panel').classList.toggle('hidden', stage !== 0);
+      document.getElementById('stageDocPanel').classList.toggle('hidden', stage !== 1 && stage !== 2);
+      document.getElementById('stage3Panel').classList.toggle('hidden', stage !== 3);
+      document.getElementById('stage4Panel').classList.toggle('hidden', stage !== 4);
+
+      if (stage === 1 || stage === 2) {
+        const stObj = appState.stages[stage];
+        document.getElementById('docStageBadge').textContent = `Fase ${stage}`;
+        document.getElementById('docArtifactName').textContent = stage === 1 ? 'Teoria_Base.md' : 'Guion_Tecnico.md';
+        document.getElementById('docStageTitle').textContent = stage === 1 ? 'Skill: investigadoracademico' : 'Skill: disenadorinstruccional';
+
+        const errBox = document.getElementById('docErrorBox');
+        if (stObj.error) {
+          errBox.classList.remove('hidden');
+          const retryCall = stage === 1 ? 'runStage1()' : 'runStage2()';
+          const extraBtn = stage === 1
+            ? `<button type="button" onclick="runStage1('', true)" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">Reintentar sin búsqueda web</button>`
+            : '';
+          errBox.innerHTML = buildErrorCardHtml(`Error al ejecutar la Fase ${stage}`, stObj.error, retryCall, extraBtn);
+        } else {
+          errBox.classList.add('hidden');
+          errBox.innerHTML = '';
+        }
+
+        const editBanner = document.getElementById('manualEditBanner');
+        editBanner.classList.toggle('hidden', !stObj.editedByHuman);
+        editBanner.classList.toggle('flex', stObj.editedByHuman);
+
+        const previewEl = document.getElementById('docPreviewView');
+        previewEl.innerHTML = stObj.content
+          ? renderMarkdownSafe(stObj.content)
+          : '<p class="text-slate-400 italic text-xs">Sin contenido generado aún.</p>';
+
+        const sourcesBox = document.getElementById('groundingSourcesBox');
+        const sourcesList = document.getElementById('groundingSourcesList');
+        if (stage === 1 && stObj.sources && stObj.sources.length) {
+          sourcesBox.classList.remove('hidden');
+          sourcesList.innerHTML = stObj.sources.map(src =>
+            `<li><a href="${escapeHtml(src.uri)}" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium">↗ ${escapeHtml(src.title)}</a></li>`
+          ).join('');
+        } else {
+          sourcesBox.classList.add('hidden');
+        }
+      } else if (stage === 3) {
+        const st3 = appState.stages[3];
+        const errBox = document.getElementById('moodleErrorBox');
+        if (st3.error) {
+          errBox.classList.remove('hidden');
+          errBox.innerHTML = buildErrorCardHtml('Error al generar HTML Moodle (Fase 3)', st3.error, 'runStage3()');
+        } else {
+          errBox.classList.add('hidden');
+          errBox.innerHTML = '';
+        }
+        document.getElementById('moodleHtmlTextarea').value = st3.content || '';
+        refreshMoodlePreview(3);
+      } else if (stage === 4) {
+        const st4 = appState.stages[4];
+        const errBox = document.getElementById('isoErrorBox');
+        if (st4.error) {
+          errBox.classList.remove('hidden');
+          errBox.innerHTML = buildErrorCardHtml('Error en Auditoría ISO (Fase 4)', st4.error, 'runStage4()');
+        } else {
+          errBox.classList.add('hidden');
+          errBox.innerHTML = '';
+        }
+        document.getElementById('isoReportView').innerHTML = st4.report
+          ? renderMarkdownSafe(st4.report)
+          : '<p class="text-slate-400 italic text-xs">Dictamen pendiente de generación.</p>';
+        document.getElementById('isoHtmlTextarea').value = st4.content || '';
+        refreshMoodlePreview(4);
+      }
+    }
+
+    function setStageLoading(stageNum, isLoading, title = '', subtitle = '') {
+      if (stageNum === 1 || stageNum === 2) {
+        document.getElementById('docLoadingBox').classList.toggle('hidden', !isLoading);
+        document.getElementById('docBodyContainer').classList.toggle('hidden', isLoading);
+        if (title) document.getElementById('docLoadingTitle').textContent = title;
+        if (subtitle) document.getElementById('docLoadingSubtitle').textContent = subtitle;
+      } else if (stageNum === 3) {
+        document.getElementById('moodleLoadingBox').classList.toggle('hidden', !isLoading);
+        document.getElementById('moodleBodyContainer').classList.toggle('hidden', isLoading);
+      } else if (stageNum === 4) {
+        document.getElementById('isoLoadingBox').classList.toggle('hidden', !isLoading);
+        document.getElementById('isoBodyContainer').classList.toggle('hidden', isLoading);
+      }
+    }
+
+    function renderAuditPanel() {
+      const stage = appState.currentStage;
+      const criteria = AUDIT_CRITERIA[stage] || [];
+      const stObj = appState.stages[stage];
+      const checkedCount = stObj.checked.filter(Boolean).length;
+
+      document.getElementById('auditCounterBadge').textContent = `${checkedCount} / ${criteria.length}`;
+
+      const guidanceMap = {
+        0: 'Define el punto de partida pedagógico. La IA no decide objetivos ni contexto del aula: eso lo conservas tú.',
+        1: 'Audita la Teoria_Base antes de avanzar: todo sesgo o fuente imprecisa que dejes pasar se propagará al guion y al HTML.',
+        2: 'Revisa el Guion_Tecnico bajo Alineación Constructiva y PACIE: verifica que actividades y evaluación exijan el mismo nivel cognitivo.',
+        3: 'Comprueba la Vista Previa con el Simulador Moodle Purifier activo para garantizar que el diseño no se rompa al pegarlo en tu aula.',
+        4: 'Último filtro humano: revisa el Dictamen ISO y la Guía de Lectura Fácil antes de llevar este recurso a tus estudiantes.'
+      };
+      document.getElementById('auditGuidanceText').textContent = guidanceMap[stage] || '';
+
+      const checklistEl = document.getElementById('auditChecklistContainer');
+      checklistEl.innerHTML = criteria.map((item, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${stObj.checked[idx] ? 'border-emerald-300 bg-emerald-50/60' : 'border-slate-200 bg-slate-50/60'} cursor-pointer hover:border-amber-300 transition">
+          <input type="checkbox" ${stObj.checked[idx] ? 'checked' : ''} onchange="toggleAuditItem(${stage}, ${idx})" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
+          <span class="text-xs text-slate-700 leading-snug">${escapeHtml(item)}</span>
+        </label>
+      `).join('');
+
+      const noteBox = document.getElementById('decisionNoteBox');
+      const actionBox = document.getElementById('approveActionBox');
+      const approveBtn = document.getElementById('approveNextBtn');
+      const approveText = document.getElementById('approveNextBtnText');
+
+      const hasDeliverable = stage > 0 && Boolean(stObj.content);
+      noteBox.classList.toggle('hidden', !hasDeliverable);
+      actionBox.classList.toggle('hidden', !hasDeliverable);
+
+      if (hasDeliverable) {
+        const labels = {
+          1: 'Aprobar Teoria_Base → Skill 2',
+          2: 'Aprobar Guion_Tecnico → Skill 3 (HTML)',
+          3: 'Aprobar HTML → Skill 4 (Auditoría ISO)',
+          4: 'Certificar Recurso Final ✓'
+        };
+        approveText.textContent = labels[stage] || 'Aprobar y avanzar';
+        approveBtn.disabled = appState.isGenerating;
+      }
+    }
+
+    function renderTraceLog() {
+      const container = document.getElementById('traceabilityLog');
+      if (!appState.logs.length) {
+        container.innerHTML = '<p class="text-xs text-slate-400 italic">Sin eventos aún.</p>';
+        return;
+      }
+
+      const tagStyles = {
+        DELEGADO: 'bg-cyan-100 text-cyan-800',
+        SUPERVISADO: 'bg-amber-100 text-amber-800',
+        CONSERVADO: 'bg-emerald-100 text-emerald-800',
+        ERROR: 'bg-rose-100 text-rose-800',
+        SISTEMA: 'bg-slate-100 text-slate-700'
+      };
+
+      container.innerHTML = appState.logs.map(entry => `
+        <div class="border-l-2 border-slate-200 pl-3 py-0.5 space-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${tagStyles[entry.tag] || tagStyles.SISTEMA}">${entry.tag}</span>
+            <span class="text-[10px] font-mono text-slate-400">${entry.time}</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-snug break-words">${escapeHtml(entry.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function addTraceLog(tag, message) {
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 8);
+      appState.logs.unshift({ tag, message, time });
+      if (appState.logs.length > 60) appState.logs.pop();
+      renderTraceLog();
+    }
+
+    function updateGlobalStatus(text, tone = 'ready') {
+      document.getElementById('globalStatusText').textContent = text;
+      const dot = document.getElementById('globalStatusDot');
+      const map = {
+        ready: 'bg-cyan-400',
+        working: 'bg-amber-400 animate-ping',
+        review: 'bg-emerald-400',
+        error: 'bg-rose-500'
+      };
+      dot.className = `w-2 h-2 rounded-full ${map[tone] || map.ready}`;
+    }
+
+    function buildErrorCardHtml(title, errMsg, retryFnCall, extraButtonsHtml = '') {
+      const is403 = /403|PERMISSION_DENIED|ACCESS_DENIED/i.test(errMsg || '');
+      const help403 = is403
+        ? `<div class="mt-2 rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-950 leading-relaxed">
+             <strong>¿Por qué sale HTTP 403?</strong> En este momento el servicio automático del entorno Preview está rechazando la petición sin clave propia (o la clave guardada no tiene permisos). Haz clic en <strong>«Abrir Conexión IA»</strong>, pega tu API Key gratuita de <strong>Google AI Studio</strong> y pulsa <strong>«Probar conexión»</strong>.
+           </div>`
+        : '';
+
+      return `
+        <div class="rounded-xl border border-rose-200 bg-rose-50/90 p-4 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">!</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-extrabold text-rose-900">${escapeHtml(title)}</div>
+              <div class="mt-1.5 rounded-lg bg-white border border-rose-200 p-2.5 font-mono text-[11px] text-rose-800 break-words">${escapeHtml(errMsg)}</div>
+              ${help403}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="${retryFnCall}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">Reintentar</button>
+            ${extraButtonsHtml}
+            <button type="button" onclick="openApiModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 text-xs font-bold transition">Abrir Conexión IA</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 15. MODALES (SKILLS, CONEXIÓN IA, CONFIRMACIÓN REINICIO)
+    // =========================================================================
+    function openSkillsModal() {
+      document.getElementById('skillsModal').classList.remove('hidden');
+      selectSkillEditorTab(appState.activeSkillEditorTab || 1);
+    }
+
+    function closeSkillsModal() {
+      document.getElementById('skillsModal').classList.add('hidden');
+    }
+
+    function selectSkillEditorTab(tabIdx) {
+      appState.activeSkillEditorTab = tabIdx;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`skillTab${i}`);
+        if (i === tabIdx) {
+          btn.className = 'px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-cyan-600 text-cyan-700 bg-cyan-50/50 font-mono shrink-0';
+        } else {
+          btn.className = 'px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-mono shrink-0';
+        }
+      }
+      document.getElementById('skillPromptEditor').value = appState.skills[tabIdx] || '';
+    }
+
+    function saveSkillPrompt() {
+      const idx = appState.activeSkillEditorTab;
+      appState.skills[idx] = document.getElementById('skillPromptEditor').value;
+      addTraceLog('CONSERVADO', `Instrucciones actualizadas para Skill ${idx}.`);
+      closeSkillsModal();
+      showToast(`Skill ${idx} actualizada para este flujo.`, 'success');
+    }
+
+    function restoreDefaultSkill() {
+      const idx = appState.activeSkillEditorTab;
+      appState.skills[idx] = DEFAULT_SKILLS[idx];
+      document.getElementById('skillPromptEditor').value = DEFAULT_SKILLS[idx];
+      showToast(`Skill ${idx} restaurada a su versión original.`, 'info');
+    }
+
+    function copyCurrentSkillMd() {
+      const content = document.getElementById('skillPromptEditor').value;
+      copyToClipboard(content, 'SKILL.md copiado al portapapeles.');
+    }
+
+    function downloadCurrentSkillMd() {
+      const names = { 1: 'investigadoracademico', 2: 'disenadorinstruccional', 3: 'desarrolladorfrontend', 4: 'auditoraccesibilidadiso' };
+      const idx = appState.activeSkillEditorTab;
+      const content = document.getElementById('skillPromptEditor').value;
+      downloadFile(`SKILL_${names[idx]}.md`, content, 'text/markdown;charset=utf-8');
+    }
+
+    function openApiModal() {
+      document.getElementById('customApiKeyInput').value = appState.customApiKey || '';
+      document.getElementById('preferredModelSelect').value = appState.preferredModel || 'auto';
+      const testBox = document.getElementById('apiTestResult');
+      if (testBox) testBox.classList.add('hidden');
+      updateApiStatusIndicator();
+      document.getElementById('apiModal').classList.remove('hidden');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+
+    async function testGeminiConnection() {
+      const btn = document.getElementById('btnTestApi');
+      const box = document.getElementById('apiTestResult');
+      const prevKey = appState.customApiKey;
+      const prevModel = appState.preferredModel;
+
+      // Aplicar temporalmente lo que el usuario escribió en el modal para probarlo
+      appState.customApiKey = document.getElementById('customApiKeyInput').value.trim();
+      appState.preferredModel = document.getElementById('preferredModelSelect').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Probando...';
+      box.className = 'rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700';
+      box.textContent = 'Verificando acceso con Gemini API...';
+      box.classList.remove('hidden');
+
+      try {
+        const { usedModel } = await callGeminiAPI({
+          systemInstruction: 'Responde únicamente con OK.',
+          userPrompt: 'Prueba de conexión.',
+          useSearch: false
+        });
+        safeSessionSet('moodle_agent_api_key', appState.customApiKey);
+        safeSessionSet('moodle_agent_model', appState.preferredModel);
+        updateApiStatusIndicator();
+        box.className = 'rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900 font-semibold';
+        box.textContent = `✓ Conexión exitosa con ${usedModel}. Ya puedes cerrar este cuadro y ejecutar las Fases 1 a 4.`;
+      } catch (err) {
+        // Restaurar valores previos si la prueba falló
+        appState.customApiKey = prevKey;
+        appState.preferredModel = prevModel;
+        box.className = 'rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-900';
+        box.textContent = `✕ Fallo de conexión: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Probar conexión';
+      }
+    }
+
+    function saveApiConfig() {
+      appState.customApiKey = document.getElementById('customApiKeyInput').value.trim();
+      appState.preferredModel = document.getElementById('preferredModelSelect').value;
+      safeSessionSet('moodle_agent_api_key', appState.customApiKey);
+      safeSessionSet('moodle_agent_model', appState.preferredModel);
+      updateApiStatusIndicator();
+      addTraceLog('SISTEMA', appState.customApiKey ? 'Configurada API Key personal de Google AI Studio.' : 'Conexión configurada en modo automático Preview.');
+      closeApiModal();
+      showToast('Configuración de conexión IA guardada.', 'success');
+    }
+
+    function clearCustomApiKey() {
+      appState.customApiKey = '';
+      appState.preferredModel = 'auto';
+      safeSessionSet('moodle_agent_api_key', '');
+      safeSessionSet('moodle_agent_model', 'auto');
+      document.getElementById('customApiKeyInput').value = '';
+      document.getElementById('preferredModelSelect').value = 'auto';
+      updateApiStatusIndicator();
+      showToast('Clave limpiada. Usando modo automático de Preview.', 'info');
+    }
+
+    function confirmResetWorkflow() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      document.getElementById('confirmModalOkBtn').onclick = () => {
+        closeConfirmModal();
+        resetWorkflow();
+      };
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function resetWorkflow() {
+      appState.currentStage = 0;
+      appState.isGenerating = false;
+      appState.uploadedDocs = [];
+      appState.syllabusMemory = '';
+      appState.stages = {
+        0: { status: 'active', checked: [false, false, false, false], error: '' },
+        1: { status: 'pending', content: '', sources: [], editedByHuman: false, checked: [false, false, false, false], note: '', error: '' },
+        2: { status: 'pending', content: '', sources: [], editedByHuman: false, checked: [false, false, false, false], note: '', error: '' },
+        3: { status: 'pending', content: '', sources: [], editedByHuman: false, checked: [false, false, false, false], note: '', error: '' },
+        4: { status: 'pending', content: '', report: '', sources: [], editedByHuman: false, checked: [false, false, false, false], note: '', error: '' }
+      };
+      appState.logs = [];
+      document.getElementById('contextForm').reset();
+      document.getElementById('step0MemoryTextarea').value = '';
+      document.getElementById('ctxVacunaMoodle').checked = true;
+      document.getElementById('ctxGamifiedToggle').checked = true;
+      setScopeMode('macro', true);
+      toggleGamificationPanel();
+      syncVacunaBadge();
+      renderUploadedFilesUI();
+      updateGlobalStatus('Listo en Paso 0', 'ready');
+      addTraceLog('SISTEMA', 'Flujo reiniciado. Listo para un nuevo proyecto Moodle.');
+      renderAll();
+      showToast('Flujo reiniciado correctamente.', 'info');
+    }
+
+    // =========================================================================
+    // 16. PORTAPAPELES, DESCARGAS, EXPORTACIÓN DE DOSSIER Y UTILIDADES
+    // =========================================================================
+    function copyToClipboard(text, successMsg = 'Copiado al portapapeles.') {
+      if (!text) {
+        showToast('No hay contenido para copiar todavía.', 'info');
+        return;
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg, 'success');
+        } else {
+          throw new Error('execCommand devolvió false');
+        }
+      } catch {
+        showToast('No se pudo copiar automáticamente; selecciona el código desde el editor.', 'error');
+      }
+    }
+
+    function downloadFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+      if (!content) {
+        showToast('No hay contenido para descargar todavía.', 'info');
+        return;
+      }
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Descargando ${filename}...`, 'success');
+    }
+
+    function copyCurrentDeliverable() {
+      const stage = appState.currentStage;
+      copyToClipboard(appState.stages[stage]?.content || '', `Entregable de Fase ${stage} copiado.`);
+    }
+
+    function downloadCurrentDeliverable() {
+      const stage = appState.currentStage;
+      const filename = stage === 1 ? 'Teoria_Base.md' : 'Guion_Tecnico.md';
+      downloadFile(filename, appState.stages[stage]?.content || '', 'text/markdown;charset=utf-8');
+    }
+
+    function copyMoodleHtml(stageNum) {
+      const html = appState.stages[stageNum]?.content || '';
+      const label = stageNum === 4 ? 'Código HTML Certificado ISO (Vacuna Moodle) copiado.' : 'Código HTML Moodle copiado.';
+      copyToClipboard(html, label);
+    }
+
+    function downloadMoodleHtml(stageNum) {
+      const html = appState.stages[stageNum]?.content || '';
+      const fname = stageNum === 4 ? 'recurso_moodle_certificado_iso.html' : 'recurso_moodle_vacuna.html';
+      downloadFile(fname, html, 'text/html;charset=utf-8');
+    }
+
+    function exportFullReport() {
+      const c = appState.context;
+      const dossier = [
+        `# Dossier de Co-Orquestación Docente-IA (Modelo DSC · Moodle)`,
+        `Fecha: ${new Date().toLocaleString('es-ES')}`,
+        ``,
+        `## 1. Brief Pedagógico y Alcance PACIE`,
+        buildContextSummaryText(),
+        ``,
+        `## 2. Fase 1 — Teoria_Base.md`,
+        appState.stages[1].content || '_Pendiente_',
+        ``,
+        `## 3. Fase 2 — Guion_Tecnico.md`,
+        appState.stages[2].content || '_Pendiente_',
+        ``,
+        `## 4. Fase 3 — Recurso HTML (Vacuna Moodle)`,
+        appState.stages[3].content ? '```html\n' + appState.stages[3].content + '\n```' : '_Pendiente_',
+        ``,
+        `## 5. Fase 4 — Dictamen ISO y HTML Certificado`,
+        appState.stages[4].report || '_Pendiente_',
+        ``,
+        appState.stages[4].content ? '```html\n' + appState.stages[4].content + '\n```' : '',
+        ``,
+        `## 6. Bitácora de Agencia Humana (Trazabilidad DSC)`,
+        appState.logs.slice().reverse().map(l => `- [${l.time}] **${l.tag}**: ${l.message}`).join('\n')
+      ].join('\n');
+
+      const slug = (c.tema || 'proyecto_moodle').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 36);
+      downloadFile(`dossier_dsc_${slug}.md`, dossier, 'text/markdown;charset=utf-8');
+    }
+
+    function renderMarkdownSafe(md) {
+      if (!md) return '';
+      if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
+        return marked.parse(md);
+      }
+      return `<pre class="whitespace-pre-wrap text-xs">${escapeHtml(md)}</pre>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+        error: 'bg-rose-900 text-rose-50 border-rose-700',
+        info: 'bg-slate-900 text-slate-50 border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 4200);
+    }
+  </script>
+</body>
+</html>

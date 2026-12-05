@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Interactivo: El Nuevo Rol Docente en la Era de la IA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verdeLima: '#7BB11D',
+                        amarilloDorado: '#F0A100',
+                        azulTurquesa: '#26A3C8',
+                        fucsiaAcento: '#E10078',
+                        purpuraClass: '#5C2066'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-gradient {
+            background: linear-gradient(135deg, #26A3C8 0%, #7BB11D 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px -5px rgba(38, 163, 200, 0.15);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <header class="custom-gradient text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-3 md:mb-0">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center font-bold text-xl border border-white/20">
+                    🎓
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight">EpartnerClass <span class="text-amarilloDorado font-light">| Webinar</span></h1>
+                    <p class="text-xs text-slate-100 font-medium">El nuevo rol docente en ambientes mediados por inteligencia artificial</p>
+                </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-center">
+                <p class="text-xs font-semibold text-amarilloDorado tracking-wide uppercase">Tesis Central:</p>
+                <p class="text-xs sm:text-sm font-bold italic">«Cuando la IA puede hacer más, el docente debe decidir mejor.»</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b border-slate-200 shadow-sm sticky top-[72px] z-40 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 md:space-x-4 py-3 whitespace-nowrap">
+            <button onclick="switchTab('portada')" id="btn-portada" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-purpuraClass text-white shadow-sm flex items-center space-x-2">
+                <span>🏠 0. Portada y Agenda</span>
+            </button>
+            <button onclick="switchTab('provocacion')" id="btn-provocacion" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>⚡ 1. Provocación</span>
+            </button>
+            <button onclick="switchTab('nuevorol')" id="btn-nuevorol" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>🧠 2. El Nuevo Rol</span>
+            </button>
+            <button onclick="switchTab('consola')" id="btn-consola" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>🎛️ 3. Consola DSC</span>
+            </button>
+            <button onclick="switchTab('caso')" id="btn-caso" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>💼 4. Caso Práctico</span>
+            </button>
+            <button onclick="switchTab('marcos')" id="btn-marcos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>📚 5. Marcos y Ética</span>
+            </button>
+            <button onclick="switchTab('cierre')" id="btn-cierre" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center space-x-2">
+                <span>🎯 6. Compromiso</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- TAB 0: PORTADA Y AGENDA -->
+        <section id="tab-portada" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100 text-center">
+                <div class="inline-block px-3 py-1 rounded-lg bg-verdeLima/15 text-verdeLima font-bold text-xs uppercase tracking-wider mb-4">
+                    Universidad de Panamá | 6 de Septiembre, 2026
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-purpuraClass mb-4 tracking-tight">El Nuevo Rol Docente en Ambientes Mediados por Inteligencia Artificial</h2>
+                <div class="bg-gradient-to-r from-azulTurquesa/10 to-verdeLima/10 p-6 rounded-2xl max-w-3xl mx-auto my-6 border border-slate-200">
+                    <p class="text-xl sm:text-2xl font-bold text-purpuraClass italic">
+                        «Cuando la IA puede hacer más, el docente debe decidir mejor.»
+                    </p>
+                </div>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Bienvenidas y bienvenidos. Este espacio interactivo servirá como guía central y repositorio vivo para reflexionar sobre la transformación pedagógica ante los sistemas generativos.
+                </p>
+
+                <h3 class="text-xl font-bold text-purpuraClass mb-6">Agenda de la Sesión</h3>
+
+                <!-- Agenda Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left max-w-5xl mx-auto mb-8">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-azulTurquesa transition">
+                        <div class="text-2xl mb-2">⚡ 1. Provocación</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">La Pregunta de Partida</h4>
+                        <p class="text-xs text-slate-600">¿Qué pasa con nuestro rol cuando la IA asume tareas operativas masivas?</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-verdeLima transition">
+                        <div class="text-2xl mb-2">🧠 2. El Nuevo Rol</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">De Transmisores a Diseñadores</h4>
+                        <p class="text-xs text-slate-600">La evolución de la relación educativa a una dinámica de tres bandas: Docente ↔ IA ↔ Estudiante.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amarilloDorado transition">
+                        <div class="text-2xl mb-2">🎛️ 3. Consola DSC</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">Delegar, Supervisar y Conservar</h4>
+                        <p class="text-xs text-slate-600">Auditoría práctica para tomar decisiones profesionales informadas.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-fucsiaAcento transition">
+                        <div class="text-2xl mb-2">💼 4. Caso Práctico</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">«El Atajo Perfecto»</h4>
+                        <p class="text-xs text-slate-600">Análisis dilemático sobre el rendimiento formal versus el aprendizaje real (OECD).</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-purpuraClass transition">
+                        <div class="text-2xl mb-2">📚 5. Marcos y Ética</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">Respaldo Institucional</h4>
+                        <p class="text-xs text-slate-600">UNESCO, OECD, Comisión Europea, UNICEF y las 4D de Anthropic.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-verdeLima transition">
+                        <div class="text-2xl mb-2">🎯 6. Compromiso</div>
+                        <h4 class="font-bold text-purpuraClass text-base mb-1">Plan de Acción Docente</h4>
+                        <p class="text-xs text-slate-600">Selección interactiva de compromisos para aplicar en el aula.</p>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('provocacion')" class="px-8 py-4 bg-verdeLima text-white font-bold rounded-2xl shadow-md hover:bg-lime-600 transition text-base">
+                    Iniciar Webinar 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 1: PROVOCACIÓN -->
+        <section id="tab-provocacion" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+                <div class="inline-block px-3 py-1 rounded-lg bg-amarilloDorado/10 text-amarilloDorado font-bold text-xs uppercase tracking-wider mb-4">
+                    Momento 0–5 Minutos | Apertura
+                </div>
+                <h2 class="text-3xl font-extrabold text-purpuraClass mb-4">La Pregunta Incómoda de Partida</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Para abrir la sesión, no partimos de manuales técnicos, sino de una provocación directa que sacude el statu quo pedagógico.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl border-l-4 border-fucsiaAcento shadow-sm">
+                        <p class="text-slate-800 text-lg italic font-medium">
+                            «¿Qué pasaría si mañana la inteligencia artificial pudiera hacer de manera impecable el 50% de las tareas administrativas y de planificación que realizamos como docentes?»
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl border-l-4 border-verdeLima shadow-sm">
+                        <h3 class="font-bold text-purpuraClass text-lg mb-2">⚠️ El Riesgo Oculto (OCDE)</h3>
+                        <p class="text-slate-700">
+                            <strong>Rendimiento ≠ Aprendizaje.</strong> Un resultado sobresaliente generado por máquinas no garantiza que haya existido fricción cognitiva ni aprendizaje real.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: EL NUEVO ROL -->
+        <section id="tab-nuevorol" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+                <div class="inline-block px-3 py-1 rounded-lg bg-azulTurquesa/10 text-azulTurquesa font-bold text-xs uppercase tracking-wider mb-4">
+                    Transformación Conceptual
+                </div>
+                <h2 class="text-3xl font-extrabold text-purpuraClass mb-4">De «Dueños del Saber» a «Diseñadores Cognitivos»</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    La relación educativa tradicional de dos bandas evoluciona hacia una dinámica relacional de tres bandas: <strong>Docente ↔ IA ↔ Estudiante</strong>.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm card-hover">
+                        <div class="text-3xl mb-3">🏛️</div>
+                        <h3 class="font-bold text-purpuraClass text-lg mb-2">El Rol Tradicional</h3>
+                        <p class="text-slate-600 text-sm">Transmisión de información estática y posesión exclusiva del contenido.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm card-hover">
+                        <div class="text-3xl mb-3">⚙️</div>
+                        <h3 class="font-bold text-purpuraClass text-lg mb-2">La Irrupción de la IA</h3>
+                        <p class="text-slate-600 text-sm">Automatización masiva de borradores, respuestas instantáneas y datos analíticos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-2 border-verdeLima shadow-sm card-hover bg-verdeLima/5">
+                        <div class="text-3xl mb-3">🚀</div>
+                        <h3 class="font-bold text-purpuraClass text-lg mb-2">El Nuevo Rol 4.0</h3>
+                        <p class="text-slate-600 text-sm">Diseño de experiencias de aprendizaje, curaduría ética y activación del pensamiento crítico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONSOLA DSC -->
+        <section id="tab-consola" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+                <div class="inline-block px-3 py-1 rounded-lg bg-verdeLima/15 text-verdeLima font-bold text-xs uppercase tracking-wider mb-4">
+                    Herramienta Central
+                </div>
+                <h2 class="text-3xl font-extrabold text-purpuraClass mb-4">El Modelo DSC: Delegar, Supervisar y Conservar</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Haz clic en cada componente para auditar qué tareas deben delegarse, cuáles supervisarse y cuáles conservar bajo responsabilidad profesional.
+                </p>
+
+                <!-- Interactive DSC Console Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <button onclick="selectDSC('delegar')" id="card-delegar" class="dsc-card p-6 rounded-2xl border-2 border-azulTurquesa bg-azulTurquesa/10 text-left transition-all shadow-sm">
+                        <div class="text-2xl mb-2">🤖 1. DELEGAR</div>
+                        <h3 class="font-bold text-purpuraClass text-lg">Lo que la IA puede hacer</h3>
+                        <p class="text-sm text-slate-600 mt-2">Tareas repetitivas, mecánicas o de primer borrador.</p>
+                    </button>
+                    <button onclick="selectDSC('supervisar')" id="card-supervisar" class="dsc-card p-6 rounded-2xl border-2 border-slate-200 bg-white text-left transition-all shadow-sm hover:border-amarilloDorado">
+                        <div class="text-2xl mb-2">🔍 2. SUPERVISAR</div>
+                        <h3 class="font-bold text-purpuraClass text-lg">Validación Docente</h3>
+                        <p class="text-sm text-slate-600 mt-2">Outputs que exigen juicio clínico y didáctico.</p>
+                    </button>
+                    <button onclick="selectDSC('conservar')" id="card-conservar" class="dsc-card p-6 rounded-2xl border-2 border-slate-200 bg-white text-left transition-all shadow-sm hover:border-fucsiaAcento">
+                        <div class="text-2xl mb-2">❤️ 3. CONSERVAR</div>
+                        <h3 class="font-bold text-purpuraClass text-lg">Responsabilidad Humana</h3>
+                        <p class="text-sm text-slate-600 mt-2">Ética, soporte emocional, vínculo y mentoría.</p>
+                    </button>
+                </div>
+
+                <!-- DSC Dynamic Content Display -->
+                <div id="dsc-display" class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200">
+                    <h3 id="dsc-title" class="text-2xl font-bold text-purpuraClass mb-3">Delegar tareas operativas</h3>
+                    <p id="dsc-desc" class="text-slate-700 text-base mb-4">
+                        Consiste en transferir a la IA tareas de carácter repetitivo o de bajo riesgo donde el resultado es fácilmente verificable y libera tiempo valioso para el profesor.
+                    </p>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <span class="font-semibold text-xs uppercase tracking-wider text-azulTurquesa block mb-1">Ejemplos Prácticos:</span>
+                        <ul id="dsc-examples" class="list-disc list-inside text-slate-700 space-y-1 text-sm">
+                            <li>Generar primeros borradores de planificaciones de unidad.</li>
+                            <li>Proponer alternativas de preguntas rompehielos (warm-ups).</li>
+                            <li>Transformar formatos de texto o estructurar notas dispersas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: CASO PRÁCTICO -->
+        <section id="tab-caso" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+                <div class="inline-block px-3 py-1 rounded-lg bg-fucsiaAcento/10 text-fucsiaAcento font-bold text-xs uppercase tracking-wider mb-4">
+                    Laboratorio Interactivo
+                </div>
+                <h2 class="text-3xl font-extrabold text-purpuraClass mb-4">Caso Práctico: «El Atajo Perfecto»</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Analicemos una situación cotidiana y evalúa cómo responderías utilizando el criterio pedagógico.
+                </p>
+
+                <div class="bg-amber-50 border-l-4 border-amarilloDorado p-6 rounded-2xl mb-6 shadow-sm">
+                    <h3 class="font-bold text-purpuraClass text-lg mb-2">📖 La Situación</h3>
+                    <p class="text-slate-700 leading-relaxed">
+                        Un docente utiliza IA generativa para armar toda la planificación de una cátedra, crear cuestionarios y redactar retroalimentación automática. El resultado es impecable y le ahorra 12 horas de trabajo. Sin embargo, al calificar descubre que los estudiantes usaron exactamente el mismo tipo de IA para responder, entregando trabajos sin esfuerzo cognitivo real. El rendimiento formal subió, pero el aprendizaje se desplomó.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-purpuraClass text-xl">¿Qué acción tomarías ante este dilema? Selecciona tu opción:</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="selectDilemma('A')" id="dilemma-A" class="dilemma-btn p-5 rounded-2xl border-2 border-slate-200 text-left hover:border-purpuraClass transition bg-white shadow-sm">
+                            <span class="font-bold text-purpuraClass block mb-1">Opción A</span>
+                            <span class="text-sm text-slate-600">Prohibir el uso de IA tanto para el docente como para los estudiantes para evitar trampas.</span>
+                        </button>
+                        <button onclick="selectDilemma('B')" id="dilemma-B" class="dilemma-btn p-5 rounded-2xl border-2 border-slate-200 text-left hover:border-purpuraClass transition bg-white shadow-sm">
+                            <span class="font-bold text-purpuraClass block mb-1">Opción B</span>
+                            <span class="text-sm text-slate-600">Delegar la producción a la IA pero rediseñar la evaluación exigiendo defensa oral, metacognición y contraste de fuentes locales.</span>
+                        </button>
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="dilemma-feedback" class="hidden p-6 rounded-2xl bg-slate-50 border border-slate-200 mt-4 transition-all">
+                        <!-- Dynamic content filled via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: MARCOS Y ÉTICA -->
+        <section id="tab-marcos" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+                <div class="inline-block px-3 py-1 rounded-lg bg-purpuraClass/10 text-purpuraClass font-bold text-xs uppercase tracking-wider mb-4">
+                    Respaldo Institucional Internacional
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-purpuraClass mb-4">¿Qué dicen los Organismos Internacionales?</h2>
+                <p class="text-base sm:text-lg text-slate-600 mb-6">
+                    Nuestra postura está respaldada por marcos globales que regulan la transición educativa, la agencia humana y la colaboración inteligente.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                    <!-- UNESCO -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-purpuraClass text-lg mb-2 flex items-center space-x-2">
+                                <span>🏛️</span> <span>UNESCO (Marco de Competencias en IA)</span>
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-3">
+                                Establece una hoja de ruta universal basada en el consenso para estructurar la formación docente más allá del uso instrumental de herramientas.
+                            </p>
+                            <div class="space-y-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-100">
+                                <p class="font-semibold text-purpuraClass">Las 5 Dimensiones Clave:</p>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>Mentalidad centrada en el ser humano y valores inclusivos.</li>
+                                    <li>Ética de la IA, transparencia y rendición de cuentas.</li>
+                                    <li>Fundamentos técnicos y aplicaciones pedagógicas.</li>
+                                    <li>Pedagogía de la IA para activar metodologías activas.</li>
+                                    <li>IA para el aprendizaje profesional continuo del docente.</li>
+                                </ul>
+                                <p class="font-semibold text-purpuraClass mt-2">Niveles de progresión: Adquirir → Profundizar → Crear.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OECD -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-purpuraClass text-lg mb-2 flex items-center space-x-2">
+                                <span>📊</span> <span>OECD (Digital Education Outlook)</span>
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-3">
+                                Advierte sobre los riesgos estructurales de delegar los procesos cognitivos fundamentales en sistemas generativos.
+                            </p>
+                            <div class="space-y-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-100">
+                                <p class="font-semibold text-purpuraClass">Advertencia Central:</p>
+                                <p class="italic mb-2">«Desempeño no es lo mismo que aprendizaje (performance ≠ learning).»</p>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>Previene el sedentarismo y el outsourcing cognitivo del estudiante.</li>
+                                    <li>Exige intencionalidad pedagógica rigurosa en cada tarea evaluativa.</li>
+                                    <li>Garantiza que el esfuerzo intelectual y la autorregulación permanezcan en el alumno.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comisión Europea & UNICEF -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-purpuraClass text-lg mb-2 flex items-center space-x-2">
+                                <span>⚖️</span> <span>Comisión Europea & UNICEF</span>
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-3">
+                                Regulan el uso de la IA en educación bajo criterios estrictos de protección de derechos fundamentales y seguridad.
+                            </p>
+                            <div class="space-y-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-100">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li><strong>Directrices Éticas:</strong> Enfoque en privacidad de datos, transparencia algorítmica y prevención de sesgos.</li>
+                                    <li><strong>Enfoque de Derechos (UNICEF):</strong> Protección integral de niños, niñas y adolescentes frente a sistemas automatizados de alto riesgo evaluativo.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Anthropic 4Ds -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-purpuraClass text-lg mb-2 flex items-center space-x-2">
+                                <span>💡</span> <span>Anthropic (AI Fluency Framework - Las 4 D)</span>
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-2">
+                                Proporciona un marco de fluidez y colaboración práctica entre el educador y la tecnología:
+                            </p>
+                            <ul class="list-disc list-inside text-slate-600 text-xs space-y-1 bg-white p-3 rounded-xl border border-slate-100">
+                                <li><strong>Delegation (Delegación):</strong> Decidir qué tareas operativas transferir a la IA y qué conservar bajo juicio humano.</li>
+                                <li><strong>Description (Descripción):</strong> Comunicar con precisión objetivos, contexto y restricciones mediante prompts intencionados.</li>
+                                <li><strong>Discernment (Discernimiento):</strong> Evaluar críticamente, validar y detectar alucinaciones u outputs algorítmicos sesgados.</li>
+                                <li><strong>Diligence (Diligencia):</strong> Asumir la responsabilidad ética, la privacidad y la rendición de cuentas profesional.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: CIERRE Y COMPROMISO -->
+        <section id="tab-cierre" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100 text-center">
+                <div class="inline-block px-3 py-1 rounded-lg bg-verdeLima/15 text-verdeLima font-bold text-xs uppercase tracking-wider mb-4">
+                    Cierre Interactivo
+                </div>
+                <h2 class="text-3xl font-extrabold text-purpuraClass mb-4">Actividad de Compromiso Profesional</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+                    Selecciona de las siguientes listas desplegables tu plan de acción docente frente a la inteligencia artificial:
+                </p>
+
+                <div class="max-w-xl mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm text-left mb-8 space-y-5">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="text-2xl">🤖</span>
+                            <span class="font-bold text-purpuraClass text-base">Voy a delegar:</span>
+                        </div>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-verdeLima bg-white text-sm text-slate-700">
+                            <option value="">-- Selecciona una tarea operativa --</option>
+                            <option value="1">Borrador de diseño instruccional de un curso</option>
+                            <option value="2">Primeros borradores de planificaciones de unidad y temarios</option>
+                            <option value="3">Propuestas iniciales de preguntas y bancos de reactivos</option>
+                            <option value="4">Estructuras preliminares de rúbricas de evaluación</option>
+                            <option value="5">Transformación y ordenamiento de formatos de texto</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="text-2xl">🔍</span>
+                            <span class="font-bold text-purpuraClass text-base">Voy a supervisar rigurosamente:</span>
+                        </div>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amarilloDorado bg-white text-sm text-slate-700">
+                            <option value="">-- Selecciona qué aspecto validarás --</option>
+                            <option value="1">Pertinencia didáctica y adaptación al contexto universitario real</option>
+                            <option value="2">Sesgos algorítmicos, alucinaciones y validez de la información</option>
+                            <option value="3">Calidad y empatía de las retroalimentaciones automáticas</option>
+                            <option value="4">Garantizar que el esfuerzo cognitivo permanezca en el estudiante</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="text-2xl">❤️</span>
+                            <span class="font-bold text-purpuraClass text-base">Voy a conservar bajo mi responsabilidad:</span>
+                        </div>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-fucsiaAcento bg-white text-sm text-slate-700">
+                            <option value="">-- Selecciona qué conservarás --</option>
+                            <option value="1">Mentoría empática y soporte emocional a estudiantes</option>
+                            <option value="2">Criterio ético, toma de decisiones y evaluación de alto impacto</option>
+                            <option value="3">Diseño del desafío cognitivo y la dirección pedagógica</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-azulTurquesa to-verdeLima text-white p-8 rounded-3xl shadow-lg max-w-3xl mx-auto">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white italic tracking-wide">
+                        «Cuando la IA puede hacer más, el docente debe decidir mejor.»
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center space-y-6 md:space-y-0">
+            <div>
+                <p class="text-sm font-semibold text-white">EpartnerClass Education Webinar</p>
+                <p class="text-xs text-slate-400 mt-1">El nuevo rol docente en ambientes mediados por inteligencia artificial</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1.5 border-t md:border-t-0 pt-4 md:pt-0 border-slate-800 w-full md:w-auto">
+                <p class="font-semibold text-amarilloDorado uppercase tracking-wider mb-2">Bibliografía Consultada:</p>
+                <p>• <strong>UNESCO:</strong> Marco de competencias para docentes en materia de IA.</p>
+                <p>• <strong>OECD:</strong> Digital Education Outlook (Desempeño vs Aprendizaje).</p>
+                <p>• <strong>Informe GEM:</strong> Tecnología en la educación y agencia humana.</p>
+                <p>• <strong>Comisión Europea:</strong> Directrices éticas sobre IA y datos en educación.</p>
+                <p>• <strong>Anthropic:</strong> AI Fluency Framework (The 4 Ds).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-purpuraClass', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-purpuraClass', 'text-white', 'shadow-sm');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize default active tab to portada
+        document.addEventListener("DOMContentLoaded", function() {
+            switchTab('portada');
+        });
+
+        const dscData = {
+            delegar: {
+                title: "Delegar tareas operativas",
+                desc: "Consiste en transferir a la IA tareas de carácter repetitivo o de bajo riesgo donde el resultado es fácilmente verificable y libera tiempo valioso para el profesor.",
+                examples: [
+                    "Generar primeros borradores de planificaciones de unidad.",
+                    "Proponer alternativas de preguntas rompehielos (warm-ups).",
+                    "Transformar formatos de texto o estructurar notas dispersas."
+                ]
+            },
+            supervisar: {
+                title: "Supervisar con criterio pedagógico",
+                desc: "Tareas que la IA puede apoyar o prototipar, pero que exigen obligatoriamente el juicio clínico, la experiencia y la validación didáctica del docente antes de aplicarse.",
+                examples: [
+                    "Diseño de actividades didácticas adaptadas al contexto universitario.",
+                    "Elaboración de rúbricas de evaluación cualitativa y cuantitativa.",
+                    "Validación de retroalimentaciones automáticas para evitar sesgos."
+                ]
+            },
+            conservar: {
+                title: "Conservar la responsabilidad profesional",
+                desc: "Funciones pedagógicas y humanas que son estrictamente indelegables debido a su naturaleza ética, afectiva y relacional. El juicio humano no se terceriza.",
+                examples: [
+                    "Mentoría empática y soporte emocional a estudiantes en riesgo.",
+                    "Definición de propósitos de aprendizaje y toma de decisiones éticas.",
+                    "Evaluación final del desarrollo integral y valores democráticos."
+                ]
+            }
+        };
+
+        function selectDSC(category) {
+            document.querySelectorAll('.dsc-card').forEach(card => {
+                card.classList.remove('border-azulTurquesa', 'border-amarilloDorado', 'border-fucsiaAcento', 'bg-azulTurquesa/10', 'bg-amarilloDorado/10', 'bg-fucsiaAcento/10');
+                card.classList.add('border-slate-200', 'bg-white');
+            });
+
+            const selectedCard = document.getElementById('card-' + category);
+            selectedCard.classList.remove('border-slate-200', 'bg-white');
+            if(category === 'delegar') selectedCard.classList.add('border-azulTurquesa', 'bg-azulTurquesa/10');
+            if(category === 'supervisar') selectedCard.classList.add('border-amarilloDorado', 'bg-amarilloDorado/10');
+            if(category === 'conservar') selectedCard.classList.add('border-fucsiaAcento', 'bg-fucsiaAcento/10');
+
+            const data = dscData[category];
+            document.getElementById('dsc-title').textContent = data.title;
+            document.getElementById('dsc-desc').textContent = data.desc;
+            const examplesList = document.getElementById('dsc-examples');
+            examplesList.innerHTML = '';
+            data.examples.forEach(ex => {
+                const li = document.createElement('li');
+                li.textContent = ex;
+                examplesList.appendChild(li);
+            });
+        }
+
+        function selectDilemma(option) {
+            const feedbackEl = document.getElementById('dilemma-feedback');
+            feedbackEl.classList.remove('hidden');
+
+            document.querySelectorAll('.dilemma-btn').forEach(btn => {
+                btn.classList.remove('border-purpuraClass', 'bg-purpuraClass/5');
+            });
+            document.getElementById('dilemma-' + option).classList.add('border-purpuraClass', 'bg-purpuraClass/5');
+
+            if(option === 'A') {
+                feedbackEl.innerHTML = `
+                    <h4 class="font-bold text-rose-700 text-lg mb-2">❌ Prohibir no es sostenible</h4>
+                    <p class="text-slate-700 text-sm">
+                        La prohibición genera resistencia y desconecta al docente de la realidad digital del estudiante. La IA llegó para quedarse; el desafío es educar el criterio y rediseñar los retos cognitivos.
+                    </p>
+                `;
+            } else {
+                feedbackEl.innerHTML = `
+                    <h4 class="font-bold text-emerald-700 text-lg mb-2">✅ ¡Excelente decisión pedagógica!</h4>
+                    <p class="text-slate-700 text-sm">
+                        Al aplicar el modelo DSC, delegamos la producción del borrador pero <strong>conservamos</strong> el diseño del desafío evaluativo. Exigir defensa oral o pensamiento crítico asegura que el esfuerzo cognitivo permanezca en el alumno.
+                    </p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

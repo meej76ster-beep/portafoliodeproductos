@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FATLA - El Mito del Control Emocional</title>
+    <style>
+        :root {
+            --bg-primary: #0a192f;
+            --bg-card: #172a45;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --color-accent: #f59e0b; /* Ámbar */
+            --color-burgundy: #881337; /* Borgoña */
+            --color-teal: #0d9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 412px;
+            height: 90vh;
+            max-height: 780px;
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .app-header {
+            background-color: rgba(10, 25, 47, 0.8);
+            padding: 15px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--color-accent);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 10;
+        }
+
+        .app-body {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding-bottom: 80px; 
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out forwards;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        h2 span { color: var(--color-accent); }
+        h3 { font-size: 1.1rem; color: var(--color-accent); margin-bottom: 8px; }
+        p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
+
+        .highlight-box {
+            background-color: rgba(136, 19, 55, 0.2);
+            border-left: 4px solid var(--color-burgundy);
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: #0a192f;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            text-decoration: none;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-step {
+            background-color: var(--color-teal);
+            color: var(--text-main);
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            width: auto;
+            align-self: flex-start;
+        }
+
+        .interactive-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .interactive-card:active { background-color: rgba(136, 19, 55, 0.15); border-color: var(--color-burgundy); }
+        .interactive-card p { margin-bottom: 0; color: var(--text-main); font-size: 0.88rem; }
+
+        .custom-input-container {
+            margin-top: 10px;
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+        textarea {
+            width: 100%;
+            height: 60px;
+            background-color: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 8px;
+            font-size: 0.85rem;
+            resize: none;
+            margin-bottom: 8px;
+        }
+        textarea:focus { border-color: var(--color-accent); outline: none; }
+
+        .modules-list div {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .modules-list div::before { content: "•"; color: var(--color-accent); position: absolute; left: 0; }
+
+        .secondary-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .btn-small {
+            flex: 1;
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .btn-small:active {
+            border-color: var(--color-accent);
+            color: var(--text-main);
+        }
+
+        .nav-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-primary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            z-index: 10;
+        }
+
+        .btn-nav {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .btn-nav:disabled { color: rgba(255, 255, 255, 0.1); cursor: not-allowed; }
+
+        .progress-dots { display: flex; gap: 6px; }
+        .dot { width: 6px; height: 6px; background-color: rgba(255, 255, 255, 0.2); border-radius: 50%; }
+        .dot.active { background-color: var(--color-accent); width: 12px; border-radius: 3px; }
+
+        .hidden-step { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .visible-step { display: block; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header" id="app-title">MÓDULO 1: VIAJE INTERIOR</div>
+        
+        <div class="app-body">
+            
+            <!-- PANTALLA 1: EL GANCHO -->
+            <div class="screen active" id="screen1">
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🚦</div>
+                    <h2>¿Realmente tienes el <span>control</span> de lo que sientes?</h2>
+                    <p>El 90% de las personas confunde "inteligencia emocional" con reprimir sus reacciones de forma estricta. Tómate 1 minuto para hackear tu mente con esta microcápsula.</p>
+                </div>
+                <button class="btn-primary" onclick="goToScreen(2)">Iniciar la Experiencia</button>
+            </div>
+
+            <!-- PANTALLA 2: EL ESPEJO -->
+            <div class="screen" id="screen2">
+                <div>
+                    <h2>Tu Espejo Cotidiano</h2>
+                    <p>Selecciona la situación con la que más te identificaste esta semana:</p>
+                    
+                    <div class="interactive-card" onclick="selectOption('work')">
+                        <p><strong>A.</strong> Me tragué una molestia o comentario injusto en el trabajo, sonreí con cortesía y seguí adelante.</p>
+                    </div>
+                    <div class="interactive-card" onclick="selectOption('stress')">
+                        <p><strong>B.</strong> Siento tensión física por el estrés acumulado, pero me digo: <em>"Yo puedo con todo"</em>.</p>
+                    </div>
+                    
+                    <div class="custom-input-container">
+                        <p style="color: var(--text-main); font-size: 0.85rem; margin-bottom: 6px;"><strong>C. Otro escenario:</strong> Si no te identificas, escribe brevemente qué situación te hizo perder la calma:</p>
+                        <textarea id="custom-situation" placeholder="Ej. Discutí con un compañero... o Me estresé por una entrega pendiente..."></textarea>
+                        <button class="btn-primary" style="padding: 10px; font-size: 0.85rem; margin: 0;" onclick="processCustomOption()">Procesar mi situación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 3: LA REVELACIÓN -->
+            <div class="screen" id="screen3">
+                <div>
+                    <h2>¡Estás usando un <span>candado</span>, no una brújula! 💥</h2>
+                    <p id="dynamic-feedback">Al elegir esta opción, estás cayendo en la trampa del Mito del Control Emocional.</p>
+                    <div class="highlight-box">
+                        <strong>La verdad científica:</strong> Tu cerebro emocional no se apaga por decreto. Cuando intentas "controlar" la rabia o ignorar el estrés, la emotion no desaparece; se acumula en tu cuerpo como energía no procesada. Por eso el cuerpo duele o terminas explotando con la persona menos indicada.
+                    </div>
+                    <p>El control estricto y rígido es una ilusión agotadora.</p>
+                </div>
+                <button class="btn-primary" onclick="goToScreen(4)">Ver cómo lograrlo 🧭</button>
+            </div>
+
+            <!-- PANTALLA 4: INFO 1 -->
+            <div class="screen" id="screen4">
+                <div>
+                    <h3>Paso 1: Redefinir la Inteligencia Emocional</h3>
+                    <p>La Inteligencia Emocional no se trata de no sentir. Se refiere explícitamente a la capacidad de <strong>reconocer, comprender y gestionar</strong> de forma efectiva nuestras propias emociones y las de los demás.</p>
+                    <div class="highlight-box" style="background-color: rgba(13, 148, 136, 0.1); border-left-color: var(--color-teal);">
+                        <strong>Componentes clave:</strong> Autoconciencia (para nombrar lo que sientes) y Autorregulación (para guiar tu respuesta sin reprimirte).
+                    </div>
+                    <p>Al comprender esto, dejas de gastar energía intentando bloquear tus impulsos y nubarrones emocionales.</p>
+                </div>
+            </div>
+
+            <!-- PANTALLA 5: INFO 2 -->
+            <div class="screen" id="screen5">
+                <div>
+                    <h3>Paso 2: Impacto en tu "Bien Vivir"</h3>
+                    <p>Las emociones básicas (miedo, rabia, alegría, tristeza) actúan como la brújula del viajero emocional. Cada una trae un mensaje e información crucial para tu supervivencia y bienestar cotidiano.</p>
+                    <p>Cuando aplicas la autoconciencia en tu vida cotidiana, logras mejorar la comunicación asertiva, tomas decisiones mucho más informadas y construyes relaciones más saludables y equilibradas.</p>
+                </div>
+            </div>
+
+            <!-- PANTALLA 6: INFO 3 -->
+            <div class="screen" id="screen6">
+                <div>
+                    <h3>Paso 3: Laboratorio Emocional Activo</h3>
+                    <p>Hagamos una pequeña práctica de introspección inmediata para afinar tu hábito de autoconciencia en este instante:</p>
+                    
+                    <div id="lab-step-1">
+                        <div class="highlight-box" style="background-color: rgba(245, 158, 11, 0.1); border-left-color: var(--color-accent); margin-bottom: 8px;">
+                            <strong>1. Escaneo Corporal:</strong> Cierra los ojos 5 segundos. ¿En qué parte de tu cuerpo se siente tu estado actual? ¿Presión, soltura, calor?
+                        </div>
+                        <button class="btn-step" id="btn-lab-1" onclick="revealLabStep(2)">Terminé la reflexión, continuar</button>
+                    </div>
+
+                    <div id="lab-step-2" class="hidden-step">
+                        <div class="highlight-box" style="background-color: rgba(245, 158, 11, 0.1); border-left-color: var(--color-accent); margin-bottom: 8px;">
+                            <strong>2. Rueda del Nombre:</strong> En lugar de decir "estoy bien o mal", asígnale un nombre preciso a lo que sientes ahora (¿curiosidad, agotamiento, calma, expectativa?).
+                        </div>
+                        <button class="btn-step" id="btn-lab-2" onclick="revealLabStep(3)">Terminé la reflexión, continuar</button>
+                    </div>
+
+                    <div id="lab-step-3" class="hidden-step">
+                        <p style="font-style: italic; font-weight: 600; font-size: 0.92rem; text-align: center; color: var(--color-teal); margin-top: 10px; border: 1px solid rgba(13, 148, 136, 0.3); padding: 10px; border-radius: 8px; background-color: rgba(13, 148, 136, 0.05);">
+                            🎉 ¡Felicidades! Acabas de activar tu autoconciencia emocional sin juzgarte...
+                        </p>
+                        <p style="font-size: 0.85rem; text-align: center; margin-top: 8px; color: var(--text-muted);">Ya puedes avanzar presionando el botón "Siguiente" de abajo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 7: CONVERSIÓN CON URLS CORREGIDAS -->
+            <div class="screen" id="screen7">
+                <div>
+                    <h2>Tu "Viaje Interior" espera 🗺️</h2>
+                    <p>Lo que acabas de experimentar es el desembarco en la costa de tu mundo emocional. El Programa de Experto en Inteligencia Emocional completo de FATLA te guiará a través de 5 módulos transformadores:</p>
+                    <div class="modules-list">
+                        <div><strong>Mód 1:</strong> Fundamentos de la Inteligencia Emocional.</div>
+                        <div><strong>Mód 2:</strong> Habilidades para la Gestión Emocional.</div>
+                        <div><strong>Mód 3:</strong> Comunicación y Relaciones Saludables.</div>
+                        <div><strong>Mód 4:</strong> Autoestima y Bienestar Emocional.</div>
+                        <div><strong>Mód 5:</strong> Inteligencia Emocional en el Liderazgo.</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <a href="https://becas.fatla.org/programa/inteligencia-emocional" target="_blank" class="btn-primary" style="display: block; margin-bottom: 5px;">Quiero iniciar el Programa</a>
+                    
+                    <div class="secondary-actions">
+                        <a href="https://www.fatla.org/certificados" target="_blank" class="btn-small">Quiero el certificado</a>
+                        <a href="https://becas.fatla.org/eventos" target="_blank" class="btn-small">Ver otro evento</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+        <div class="nav-footer" id="app-nav">
+            <button class="btn-nav" id="btn-prev" onclick="navigatePage(-1)" disabled>Anterior</button>
+            <div class="progress-dots" id="dots-container"></div>
+            <button class="btn-nav" id="btn-next" onclick="navigatePage(1)">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        let currentScreenNum = 1;
+        const totalScreens = 7;
+        let labStepReached = 1; 
+
+        const dotsContainer = document.getElementById('dots-container');
+        for (let i = 1; i <= totalScreens; i++) {
+            const dot = document.createElement('div');
+            dot.className = i === 1 ? 'dot active' : 'dot';
+            dot.id = `dot-${i}`;
+            dotsContainer.appendChild(dot);
+        }
+
+        function goToScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen${screenNum}`).classList.add('active');
+            
+            currentScreenNum = screenNum;
+            updateNavigationUI();
+        }
+
+        function navigatePage(direction) {
+            let target = currentScreenNum + direction;
+            if (target >= 1 && target <= totalScreens) {
+                goToScreen(target);
+            }
+        }
+
+        function updateNavigationUI() {
+            document.getElementById('btn-prev').disabled = (currentScreenNum === 1);
+            
+            if (currentScreenNum === 6 && labStepReached < 3) {
+                document.getElementById('btn-next').disabled = true;
+            } else {
+                document.getElementById('btn-next').disabled = (currentScreenNum === totalScreens);
+            }
+
+            document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+            const activeDot = document.getElementById(`dot-${currentScreenNum}`);
+            if (activeDot) activeDot.classList.add('active');
+
+            const title = document.getElementById('app-title');
+            if (currentScreenNum >= 4 && currentScreenNum <= 6) {
+                title.innerText = "CÓMO LOGRARLO: ESTRATEGIAS";
+                title.style.color = "var(--color-teal)";
+            } else {
+                title.innerText = "MÓDULO 1: VIAJE INTERIOR";
+                title.style.color = "var(--color-accent)";
+            }
+        }
+
+        function selectOption(type) {
+            const feedbackText = document.getElementById('dynamic-feedback');
+            if (type === 'work') {
+                feedbackText.innerHTML = "Al <strong>tragarte la molestia en tu entorno</strong>, estás cayendo en la trampa del control estricto. Guardar silencio para mantener las apariencias drena tu autoconciencia.";
+            } else if (type === 'stress') {
+                feedbackText.innerHTML = "Decirte que <strong>'puedes con todo'</strong> censurando el cansancio genera nubarrones en tu salud física. Tu cuerpo está enviando una señal que estás ignorando deliberadamente.";
+            }
+            goToScreen(3);
+        }
+
+        function processCustomOption() {
+            const customText = document.getElementById('custom-situation').value.trim();
+            const feedbackText = document.getElementById('dynamic-feedback');
+            
+            if (customText === "") {
+                feedbackText.innerHTML = "Al intentar <strong>racionalizar o evadir tus vivencias cotidianas</strong>, recurres al aislamiento de la emoción. Intentar ocultar el impacto de las circunstancias es la base del mito del control.";
+            } else {
+                feedbackText.innerHTML = `Al enfrentar la situación de: <em>"${customText}"</em> e intentar reprimir la incomodidad o forzar el control, la emoción se estanca. Forzar una serenidad artificial es parte del mito del control estricto.`;
+            }
+            
+            goToScreen(3); 
+        }
+
+        function revealLabStep(stepNum) {
+            if (stepNum === 2) {
+                document.getElementById('btn-lab-1').style.display = 'none';
+                const nextStep = document.getElementById('lab-step-2');
+                nextStep.classList.add('visible-step');
+                labStepReached = 2;
+            } else if (stepNum === 3) {
+                document.getElementById('btn-lab-2').style.display = 'none';
+                const finalStep = document.getElementById('lab-step-3');
+                finalStep.classList.add('visible-step');
+                labStepReached = 3;
+                
+                document.getElementById('btn-next').disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

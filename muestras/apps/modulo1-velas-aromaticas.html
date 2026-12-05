@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velas Aromáticas — Bases Técnicas y Autoconciencia | Módulo 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES Y RESET
+═══════════════════════════════════════════ */
+:root {
+  --color-fondo: #FDF6EE;
+  --color-primario: #C8873B;
+  --color-secundario: #8B5E3C;
+  --color-acento: #E8C99A;
+  --color-texto: #3D2B1F;
+  --color-verde: #7A9E7E;
+  --color-fondo-card: #FFF8F0;
+  --color-sombra: rgba(200, 135, 59, 0.15);
+  --color-error: #C0392B;
+  --color-exito: #27AE60;
+  --radio: 12px;
+  --sombra: 0 4px 20px var(--color-sombra);
+  --transicion: all 0.3s ease;
+  --fuente-titulo: 'Playfair Display', Georgia, serif;
+  --fuente-cuerpo: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════
+   ENCABEZADO GLOBAL
+═══════════════════════════════════════════ */
+#encabezado-global {
+  background: linear-gradient(135deg, var(--color-secundario) 0%, var(--color-primario) 60%, #D4A055 100%);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+#encabezado-global h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  flex: 1;
+}
+
+#encabezado-global .subtitulo-enc {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  font-weight: 300;
+}
+
+/* Llama SVG animada */
+.llama-svg {
+  width: 36px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   BARRA DE PROGRESO
+═══════════════════════════════════════════ */
+#barra-progreso-wrap {
+  background: rgba(255,255,255,0.2);
+  height: 6px;
+  width: 100%;
+  position: absolute;
+  bottom: 0; left: 0;
+}
+#barra-progreso {
+  height: 100%;
+  background: #FFE082;
+  transition: width 0.5s ease;
+  border-radius: 0 3px 3px 0;
+}
+#pct-texto {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   MENÚ DE NAVEGACIÓN
+═══════════════════════════════════════════ */
+#nav-menu {
+  background: var(--color-fondo-card);
+  border-bottom: 2px solid var(--color-acento);
+  padding: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#nav-menu::-webkit-scrollbar { display: none; }
+
+#nav-menu ul {
+  display: inline-flex;
+  list-style: none;
+  gap: 0;
+  padding: 0 8px;
+}
+
+#nav-menu li button {
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  cursor: pointer;
+  transition: var(--transicion);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#nav-menu li button:hover { color: var(--color-primario); border-bottom-color: var(--color-acento); }
+#nav-menu li button.activo { color: var(--color-primario); border-bottom-color: var(--color-primario); background: rgba(200,135,59,0.07); }
+
+/* ═══════════════════════════════════════════
+   LAYOUT PRINCIPAL
+═══════════════════════════════════════════ */
+#contenido-principal {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ═══════════════════════════════════════════
+   SECCIONES
+═══════════════════════════════════════════ */
+.seccion {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+.seccion.activa { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   TARJETAS Y COMPONENTES
+═══════════════════════════════════════════ */
+.card {
+  background: var(--color-fondo-card);
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: var(--sombra);
+  border: 1px solid rgba(200,135,59,0.12);
+  margin-bottom: 24px;
+}
+
+.card-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  color: var(--color-secundario);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo-seccion {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--color-primario);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.subtitulo-seccion {
+  font-size: 0.95rem;
+  color: var(--color-secundario);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.duracion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-acento);
+  color: var(--color-secundario);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ═══════════════════════════════════════════
+   BOTONES NAVEGACIÓN
+═══════════════════════════════════════════ */
+.nav-botones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-acento);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: var(--transicion);
+  text-decoration: none;
+}
+.btn-primario {
+  background: var(--color-primario);
+  color: white;
+}
+.btn-primario:hover { background: var(--color-secundario); transform: translateY(-1px); box-shadow: 0 4px 12px var(--color-sombra); }
+
+.btn-secundario {
+  background: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+.btn-secundario:hover { background: var(--color-acento); }
+
+.btn-verde {
+  background: var(--color-verde);
+  color: white;
+}
+.btn-verde:hover { background: #5d8561; }
+
+.btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 0 — BIENVENIDA
+═══════════════════════════════════════════ */
+.bienvenida-hero {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(160deg, #FFF8F0 0%, #FDF0DC 100%);
+  border-radius: 16px;
+  border: 2px solid var(--color-acento);
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.bienvenida-hero::before {
+  content: '🕯️';
+  font-size: 5rem;
+  position: absolute;
+  top: -10px; right: 20px;
+  opacity: 0.08;
+  font-style: normal;
+}
+.bienvenida-hero h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--color-primario);
+  margin-bottom: 12px;
+}
+.bienvenida-hero p { color: var(--color-texto); font-size: 1rem; max-width: 600px; margin: 0 auto 8px; }
+
+/* Respiración */
+.respiracion-container {
+  text-align: center;
+  padding: 28px;
+  background: linear-gradient(135deg, #f0f7f0, #e8f4e8);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(122,158,126,0.3);
+}
+.circulo-respiracion {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-verde) 0%, rgba(122,158,126,0.4) 100%);
+  margin: 0 auto 16px;
+  display: flex;align-items:center;justify-content:center;
+  transition: transform 4s ease-in-out, opacity 0.5s;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(122,158,126,0.4);
+}
+.circulo-respiracion.inhala {
+  transform: scale(1.5);
+  box-shadow: 0 0 0 20px rgba(122,158,126,0.15);
+}
+.circulo-respiracion.exhala {
+  transform: scale(1);
+  box-shadow: 0 0 0 0 rgba(122,158,126,0);
+}
+.circulo-texto { font-size: 2rem; user-select: none; }
+.instruccion-resp {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-verde);
+  margin-bottom: 6px;
+  height: 28px;
+}
+.contador-resp { font-size: 2rem; font-weight: 700; color: var(--color-secundario); }
+
+/* Campo de intención */
+.campo-intencion {
+  background: var(--color-fondo-card);
+  border-radius: 12px;
+  padding: 20px;
+  border: 2px solid var(--color-acento);
+  margin-bottom: 24px;
+}
+.campo-intencion label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+.campo-intencion textarea {
+  width: 100%;
+  min-height: 90px;
+  border: 1px solid var(--color-acento);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background: #FFFDF9;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.campo-intencion textarea:focus { outline: none; border-color: var(--color-primario); }
+
+/* Frase inspiradora */
+.frase-inspiradora {
+  text-align: center;
+  padding: 20px;
+  border-left: 4px solid var(--color-primario);
+  background: rgba(200,135,59,0.06);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-secundario);
+  margin: 20px 0;
+}
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 1 — ¿QUÉ ES UNA VELA?
+═══════════════════════════════════════════ */
+.comparativa-velas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.col-industrial { border-left: 4px solid #aaa; padding-left: 14px; }
+.col-artesanal { border-left: 4px solid var(--color-primario); padding-left: 14px; }
+.col-industrial h4 { color: #777; }
+.col-artesanal h4 { color: var(--color-primario); }
+
+/* Línea de tiempo */
+.timeline {
+  position: relative;
+  padding: 10px 0;
+  margin: 20px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--color-acento), var(--color-primario));
+  border-radius: 3px;
+}
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-left: 8px;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+.timeline-item:hover .timeline-content { transform: translateX(4px); }
+.timeline-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  z-index: 1;
+  box-shadow: 0 2px 8px var(--color-sombra);
+  transition: var(--transicion);
+}
+.timeline-item:hover .timeline-dot { transform: scale(1.1); }
+.timeline-content { flex: 1; }
+.timeline-content h4 { font-weight: 700; color: var(--color-secundario); margin-bottom: 2px; }
+.timeline-content p { font-size: 0.88rem; color: var(--color-texto); }
+.timeline-year { font-size: 0.75rem; color: var(--color-primario); font-weight: 700; }
+
+/* Infografía vela */
+.infografia-vela {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.vela-svg-wrap { flex-shrink: 0; }
+.componentes-lista { flex: 1; min-width: 200px; }
+.componente-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: rgba(200,135,59,0.07);
+  border-left: 3px solid var(--color-primario);
+  cursor: pointer;
+  transition: var(--transicion);
+}
+.componente-item:hover { background: rgba(200,135,59,0.15); transform: translateX(4px); }
+.componente-item .comp-emoji { font-size: 1.4rem; }
+.componente-item h5 { font-weight: 700; margin-bottom: 2px; font-size: 0.9rem; }
+.componente-item p { font-size: 0.8rem; color: var(--color-secundario); }
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 2 — MATERIALES
+═══════════════════════════════════════════ */
+.sub-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.sub-tab {
+  padding: 7px 14px;
+  border: 2px solid var(--color-acento);
+  border-radius: 20px;
+  background: none;
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  transition: var(--transicion);
+}
+.sub-tab.activo {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  color: white;
+}
+.sub-tab:hover:not(.activo) { background: var(--color-acento); }
+
+.sub-panel { display: none; }
+.sub-panel.activo { display: block; animation: fadeIn 0.3s ease; }
+
+/* Tabla de ceras */
+.tabla-scroll { overflow-x: auto; }
+table.tabla-ceras {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 620px;
+}
+.tabla-ceras th {
+  background: var(--color-primario);
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+.tabla-ceras td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(200,135,59,0.15);
+}
+.tabla-ceras tr:nth-child(even) { background: rgba(200,135,59,0.05); }
+.tabla-ceras tr:hover { background: rgba(200,135,59,0.1); }
+.tag-recomendado {
+  display: inline-block;
+  background: var(--color-verde);
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* Bloque info cera */
+.cera-detalle-card {
+  background: rgba(200,135,59,0.05);
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-acento);
+  margin: 14px 0;
+  transition: var(--transicion);
+}
+.cera-detalle-card h4 {
+  font-family: var(--fuente-titulo);
+  color: var(--color-primario);
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+.ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.ficha-dato {
+  background: white;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.ficha-dato .dato-valor { font-size: 1.1rem; font-weight: 700; color: var(--color-primario); }
+.ficha-dato .dato-label { font-size: 0.72rem; color: var(--color-secundario); }
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 3 — TEMPERATURAS Y PROCESO
+═══════════════════════════════════════════ */
+.termometro-visual {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.temp-escala {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  min-width: 280px;
+}
+.temp-rango {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: var(--transicion);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 4px solid transparent;
+}
+.temp-rango:hover { filter: brightness(0.92); border-left-color: var(--color-texto); }
+.temp-rango.activo { border-left-color: var(--color-texto) !important; }
+.temp-color { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.temp-label { font-weight: 700; font-size: 0.9rem; flex: 1; }
+.temp-grados { font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 600; }
+
+.temp-detalle {
+  flex: 1;
+  min-width: 200px;
+  background: var(--color-fondo-card);
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-acento);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.temp-detalle-inner h4 { font-family: var(--fuente-titulo); color: var(--color-primario); margin-bottom: 8px; }
+.temp-detalle-inner p { font-size: 0.88rem; }
+
+/* Tarjetas de pasos */
+.pasos-container { counter-reset: paso; }
+.paso-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--color-fondo-card);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(200,135,59,0.12);
+  transition: var(--transicion);
+  cursor: pointer;
+  border-left: 4px solid var(--color-acento);
+}
+.paso-card:hover { border-left-color: var(--color-primario); transform: translateX(4px); box-shadow: var(--sombra); }
+.paso-numero {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: white;
+  display: flex; align-items:center; justify-content:center;
+  font-weight: 700; font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.paso-contenido h4 { font-weight: 700; color: var(--color-secundario); margin-bottom: 4px; }
+.paso-contenido p { font-size: 0.88rem; }
+.paso-alert {
+  display: inline-flex; align-items:center; gap:4px;
+  background: rgba(200,135,59,0.12);
+  padding: 3px 8px; border-radius: 4px;
+  font-size: 0.78rem; font-weight: 700; color: var(--color-primario);
+  margin-top: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 4 — SIMULADOR
+═══════════════════════════════════════════ */
+.simulador-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 640px) { .simulador-grid { grid-template-columns: 1fr; } }
+
+.sim-input-group {
+  margin-bottom: 16px;
+}
+.sim-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--color-secundario);
+}
+.sim-label .valor-badge {
+  background: var(--color-primario);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.sim-select, .sim-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--color-acento);
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  background: #FFFDF9;
+  color: var(--color-texto);
+  transition: border-color 0.2s;
+}
+.sim-select:focus, .sim-input:focus { outline: none; border-color: var(--color-primario); }
+
+.sim-range {
+  width: 100%;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+/* Zona recomendada en slider */
+.slider-wrap { position: relative; }
+.zona-rec {
+  position: absolute;
+  height: 4px;
+  background: rgba(122,158,126,0.4);
+  border-radius: 2px;
+  top: 50%; transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Panel resultados */
+.resultado-panel {
+  background: linear-gradient(135deg, #FDF0DC 0%, #FFF8F0 100%);
+  border-radius: 12px;
+  padding: 20px;
+  border: 2px solid var(--color-acento);
+}
+.resultado-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,135,59,0.15);
+  font-size: 0.88rem;
+}
+.resultado-item:last-child { border-bottom: none; }
+.resultado-item .res-label { color: var(--color-secundario); }
+.resultado-item .res-valor {
+  font-weight: 700;
+  color: var(--color-primario);
+  text-align: right;
+}
+
+/* Comparador */
+.comparador-wrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+.comparador-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 500px;
+}
+.comparador-tabla th { background: var(--color-secundario); color:white; padding: 8px 12px; }
+.comparador-tabla td { padding: 8px 12px; border-bottom: 1px solid var(--color-acento); }
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 5 — QUIZ
+═══════════════════════════════════════════ */
+.quiz-container { max-width: 720px; margin: 0 auto; }
+.quiz-progreso {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.quiz-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--color-secundario);
+  transition: var(--transicion);
+  cursor: default;
+}
+.quiz-dot.correcta { background: var(--color-exito); color: white; }
+.quiz-dot.incorrecta { background: var(--color-error); color: white; }
+.quiz-dot.actual { background: var(--color-primario); color: white; }
+
+.pregunta-card {
+  background: var(--color-fondo-card);
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid var(--color-acento);
+  min-height: 280px;
+}
+.pregunta-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.05rem;
+  color: var(--color-texto);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.opciones-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.opcion-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  border: 2px solid var(--color-acento);
+  background: white;
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  text-align: left;
+  transition: var(--transicion);
+  width: 100%;
+}
+.opcion-btn:hover:not(:disabled) { border-color: var(--color-primario); background: rgba(200,135,59,0.05); }
+.opcion-btn.correcta { border-color: var(--color-exito); background: rgba(39,174,96,0.08); color: #1a6e3c; }
+.opcion-btn.incorrecta { border-color: var(--color-error); background: rgba(192,57,43,0.08); color: #8b1e12; }
+.opcion-letra {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  display: flex; align-items:center; justify-content:center;
+  font-weight: 700; font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.feedback-texto {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: none;
+}
+.feedback-texto.correcto { background: rgba(39,174,96,0.1); color: #1a6e3c; border-left: 3px solid var(--color-exito); }
+.feedback-texto.incorrecto { background: rgba(192,57,43,0.1); color: #8b1e12; border-left: 3px solid var(--color-error); }
+
+/* Drag & Drop */
+.dragdrop-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.drag-item {
+  padding: 10px 14px;
+  background: white;
+  border: 2px solid var(--color-acento);
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transicion);
+}
+.drag-item:active { cursor: grabbing; opacity: 0.7; }
+.drag-item.dragging { opacity: 0.5; border-style: dashed; }
+.drag-item.over { border-color: var(--color-primario); background: rgba(200,135,59,0.08); }
+.drag-handle { color: var(--color-acento); font-size: 1rem; }
+
+/* Match quiz */
+.match-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.match-col h5 { font-weight: 700; margin-bottom: 10px; color: var(--color-secundario); }
+.match-item {
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 2px solid var(--color-acento);
+  background: white;
+  cursor: pointer;
+  margin-bottom: 7px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  transition: var(--transicion);
+}
+.match-item.seleccionado { border-color: var(--color-primario); background: rgba(200,135,59,0.1); }
+.match-item.emparejado { border-color: var(--color-exito); background: rgba(39,174,96,0.08); }
+
+/* Resultado quiz */
+.quiz-resultado {
+  text-align: center;
+  padding: 32px 20px;
+}
+.puntaje-grande {
+  font-family: var(--fuente-titulo);
+  font-size: 4rem;
+  color: var(--color-primario);
+  font-weight: 700;
+  line-height: 1;
+}
+.puntaje-de { font-size: 1.2rem; color: var(--color-secundario); margin-bottom: 16px; }
+.mensaje-resultado {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 20px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(200,135,59,0.08);
+}
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 6 — CHECKLIST
+═══════════════════════════════════════════ */
+.checklist-progreso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(122,158,126,0.1), rgba(200,135,59,0.1));
+  border-radius: 10px;
+  border: 1px solid var(--color-acento);
+}
+.checklist-barra-wrap {
+  flex: 1;
+  height: 10px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.checklist-barra {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-verde), var(--color-primario));
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+.checklist-pct { font-weight: 700; color: var(--color-primario); font-size: 1rem; min-width: 40px; }
+
+.checklist-grupo { margin-bottom: 20px; }
+.checklist-grupo h4 {
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--color-acento);
+  font-size: 0.95rem;
+}
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: white;
+  border: 1px solid rgba(200,135,59,0.15);
+  transition: var(--transicion);
+}
+.checklist-item:hover { background: rgba(200,135,59,0.04); }
+.checklist-item .item-info { flex: 1; }
+.checklist-item .item-nombre { font-weight: 600; font-size: 0.9rem; }
+.checklist-item .item-precio { font-size: 0.78rem; color: var(--color-secundario); }
+.checklist-botones { display: flex; gap: 5px; }
+.check-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicion);
+  font-family: var(--fuente-cuerpo);
+}
+.check-tengo { background: rgba(39,174,96,0.1); color: #1a6e3c; border: 1px solid rgba(39,174,96,0.3); }
+.check-tengo.activo { background: var(--color-exito); color: white; }
+.check-falta { background: rgba(192,57,43,0.1); color: #8b1e12; border: 1px solid rgba(192,57,43,0.3); }
+.check-falta.activo { background: var(--color-error); color: white; }
+.check-opcional { background: rgba(200,135,59,0.1); color: var(--color-secundario); border: 1px solid rgba(200,135,59,0.3); }
+.check-opcional.activo { background: var(--color-acento); color: var(--color-secundario); }
+
+.resumen-compras {
+  background: var(--color-fondo-card);
+  border: 2px dashed var(--color-primario);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 7 — CIERRE
+═══════════════════════════════════════════ */
+.cierre-hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(160deg, var(--color-secundario) 0%, var(--color-primario) 100%);
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 24px;
+}
+.cierre-hero h2 { font-family: var(--fuente-titulo); font-size: 2rem; margin-bottom: 12px; }
+.cierre-hero p { opacity: 0.9; max-width: 500px; margin: 0 auto; }
+
+.modulos-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.modulo-preview-card {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  border: 2px solid var(--color-acento);
+  transition: var(--transicion);
+}
+.modulo-preview-card:hover { border-color: var(--color-primario); transform: translateY(-2px); }
+.modulo-preview-card .mod-num { font-size: 0.75rem; font-weight: 700; color: var(--color-primario); }
+.modulo-preview-card h5 { font-weight: 700; color: var(--color-secundario); margin: 4px 0; font-size: 0.9rem; }
+.modulo-preview-card p { font-size: 0.78rem; color: #777; }
+
+/* ═══════════════════════════════════════════
+   SECCIÓN 8 — MATERIALES DESCARGABLES
+═══════════════════════════════════════════ */
+.material-card {
+  background: var(--color-fondo-card);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--color-acento);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transicion);
+}
+.material-card:hover { box-shadow: var(--sombra); border-color: var(--color-primario); }
+.material-icon { font-size: 2rem; flex-shrink: 0; }
+.material-info { flex: 1; }
+.material-info h4 { font-weight: 700; color: var(--color-secundario); margin-bottom: 4px; }
+.material-info p { font-size: 0.82rem; color: #777; }
+.material-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Print styles para fichas */
+@media print {
+  #encabezado-global, #nav-menu, .nav-botones, .no-print { display: none !important; }
+  body { background: white; font-size: 12pt; }
+  .print-ficha { page-break-after: always; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .titulo-seccion { font-size: 18pt; }
+}
+.print-ficha-content { display: none; }
+.print-ficha-content.activa { display: block; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE MOODLE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #contenido-principal { padding: 16px 14px 50px; }
+  .comparativa-velas { grid-template-columns: 1fr; }
+  .match-container { grid-template-columns: 1fr; }
+  .infografia-vela { flex-direction: column; }
+  .termometro-visual { flex-direction: column; }
+  .ficha-grid { grid-template-columns: repeat(2, 1fr); }
+  .material-card { flex-wrap: wrap; }
+  .nav-botones { flex-direction: column; }
+  .nav-botones .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .checklist-item { flex-wrap: wrap; }
+  .puntaje-grande { font-size: 3rem; }
+  .sub-tabs { gap: 4px; }
+  .sub-tab { font-size: 0.75rem; padding: 6px 10px; }
+}
+
+/* ═══════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════ */
+.texto-verde { color: var(--color-verde); }
+.texto-primario { color: var(--color-primario); }
+.texto-secundario { color: var(--color-secundario); }
+.negrita { font-weight: 700; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.oculto { display: none !important; }
+.aviso-info {
+  background: rgba(122,158,126,0.1);
+  border-left: 3px solid var(--color-verde);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+.aviso-alerta {
+  background: rgba(200,135,59,0.1);
+  border-left: 3px solid var(--color-primario);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+.highlight { background: rgba(200,135,59,0.15); padding: 2px 5px; border-radius: 4px; font-weight: 700; }
+</style>
+</head>
+<body>
+<!-- ═══════════════════════════════════════════
+     ENCABEZADO GLOBAL
+═══════════════════════════════════════════ -->
+<header id="encabezado-global">
+  <svg class="llama-svg" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="18" cy="44" rx="8" ry="3.5" fill="rgba(200,135,59,0.3)"/>
+    <path id="llama-path" d="M18 42 C10 38 6 30 8 20 C10 14 14 10 12 4 C16 8 14 14 18 16 C20 10 22 6 26 2 C24 10 28 16 26 24 C24 30 28 36 28 42 Z" fill="#FFD54F"/>
+    <path d="M18 42 C12 38 10 32 12 24 C14 18 16 14 15 8 C18 12 17 18 19 20 C21 14 22 10 24 6 C22 14 25 20 23 28 C21 34 25 38 26 42 Z" fill="#FF8F00"/>
+    <path d="M18 42 C14 38 14 34 15 28 C16 24 17 20 17 16 C19 18 18 24 19 28 C20 34 22 38 22 42 Z" fill="#FFECB3"/>
+    <!-- vela cuerpo -->
+    <rect x="12" y="42" width="12" height="4" rx="2" fill="#E8D5B7"/>
+  </svg>
+  <div>
+    <h1>🕯️ Velas Aromáticas: Bases Técnicas y Autoconciencia</h1>
+    <div class="subtitulo-seccion" style="margin:0;color:rgba(255,255,255,0.8);font-size:0.75rem;">Módulo 1 · Tecnicatura en Diseño de Velas Artesanales · Diseñado por María Esther Espinoza Juárez</div>
+  </div>
+  <div style="margin-left:auto;min-width:60px">
+    <div id="pct-texto">0%</div>
+    <div id="barra-progreso-wrap">
+      <div id="barra-progreso" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<!-- MENÚ NAVEGACIÓN -->
+<nav id="nav-menu" role="navigation" aria-label="Secciones del módulo">
+  <ul>
+    <li><button onclick="irA(0)" class="activo" id="tab-0">🧘 Bienvenida</button></li>
+    <li><button onclick="irA(1)" id="tab-1">🕯️ ¿Qué es?</button></li>
+    <li><button onclick="irA(2)" id="tab-2">🧪 Materiales</button></li>
+    <li><button onclick="irA(3)" id="tab-3">🌡️ Proceso</button></li>
+    <li><button onclick="irA(4)" id="tab-4">📊 Simulador</button></li>
+    <li><button onclick="irA(5)" id="tab-5">✅ Quiz</button></li>
+    <li><button onclick="irA(6)" id="tab-6">📋 Checklist</button></li>
+    <li><button onclick="irA(7)" id="tab-7">🌸 Cierre</button></li>
+    <li><button onclick="irA(8)" id="tab-8">📥 Materiales</button></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     CONTENIDO PRINCIPAL
+═══════════════════════════════════════════ -->
+<main id="contenido-principal">
+
+<!-- ═══════════════════ SECCIÓN 0 — BIENVENIDA ═══════════════════ -->
+<section class="seccion activa" id="sec-0">
+  <div class="bienvenida-hero">
+    <h2>Bienvenida a tu primer módulo 🌸</h2>
+    <p>Este espacio es tuyo. Aquí aprenderás a transformar materiales simples en velas con intención, belleza y conocimiento técnico.</p>
+    <p style="margin-top:10px; font-size:0.9rem; color:var(--color-secundario);">Diseñado con amor para mujeres que quieren crear con propósito.</p>
+  </div>
+
+  <div class="duracion-badge">⏱️ 3 minutos — Bienvenida e intención</div>
+
+  <div class="card">
+    <div class="card-titulo">🧘 Momento de presencia — Ejercicio de respiración</div>
+    <p style="margin-bottom:16px; font-size:0.9rem;">Antes de explorar el contenido, te invitamos a hacer una pausa. Tres respiraciones conscientes te prepararán para aprender mejor.</p>
+
+    <div class="respiracion-container">
+      <div class="circulo-respiracion" id="circulo-resp" onclick="iniciarRespiracion()">
+        <span class="circulo-texto">🌿</span>
+      </div>
+      <div class="instruccion-resp" id="instruccion-resp">Toca el círculo para comenzar</div>
+      <div class="contador-resp" id="contador-resp"></div>
+      <p style="font-size:0.82rem; color:var(--color-verde); margin-top:8px;" id="resp-ciclo-info"></p>
+    </div>
+  </div>
+
+  <div class="campo-intencion">
+    <label for="intencion-texto">✨ Antes de comenzar, ¿qué emoción o deseo traes hoy a este espacio?</label>
+    <p style="font-size:0.83rem; color:#888; margin-bottom:10px;">Este texto es para ti. Nadie más lo verá. Escribe libremente lo que sientes.</p>
+    <textarea id="intencion-texto" placeholder="Por ejemplo: Hoy traigo curiosidad y ganas de aprender algo nuevo..."></textarea>
+    <button class="btn btn-secundario btn-sm" style="margin-top:10px;" onclick="guardarIntencion()">💾 Guardar mi intención</button>
+    <span id="intencion-guardada" style="display:none; color:var(--color-verde); font-size:0.82rem; margin-left:10px;">✓ Guardada</span>
+  </div>
+
+  <div class="frase-inspiradora">
+    "Cada vela que enciendes es una intención que iluminas. Crear con tus manos es un acto de amor hacia ti misma y hacia quien la recibe."
+  </div>
+
+  <div class="card" style="background: linear-gradient(135deg,rgba(200,135,59,0.05),rgba(122,158,126,0.05));">
+    <div class="card-titulo">🗺️ Lo que aprenderás en este módulo</div>
+    <ul style="list-style:none; display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:10px;">
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-primario); font-size:0.88rem;">🧪 Tipos de ceras y sus propiedades actualizadas al 2026</li>
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-verde); font-size:0.88rem;">🌡️ Temperaturas y procesos paso a paso</li>
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-primario); font-size:0.88rem;">📊 Simulador de fórmulas interactivo</li>
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-verde); font-size:0.88rem;">🌸 Prácticas de autoconciencia e inteligencia emocional</li>
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-primario); font-size:0.88rem;">✅ Quiz evaluativo con retroalimentación inmediata</li>
+      <li style="padding:8px 12px; background:white; border-radius:8px; border-left:3px solid var(--color-verde); font-size:0.88rem;">📋 Checklist de materiales descargable</li>
+    </ul>
+  </div>
+
+  <div class="nav-botones">
+    <div></div>
+    <button class="btn btn-primario" onclick="irA(1)">Comenzar el módulo →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 1 — ¿QUÉ ES? ═══════════════════ -->
+<section class="seccion" id="sec-1">
+  <h2 class="titulo-seccion">🕯️ ¿Qué es una vela artesanal?</h2>
+  <p class="subtitulo-seccion">Conoce la historia, los beneficios y los componentes de las velas</p>
+  <div class="duracion-badge">⏱️ 5 minutos</div>
+
+  <div class="card">
+    <div class="card-titulo">🏭 Industrial vs ✋ Artesanal</div>
+    <div class="comparativa-velas">
+      <div class="col-industrial">
+        <h4>🏭 Vela Industrial</h4>
+        <ul style="font-size:0.88rem; margin-top:8px; padding-left:16px;">
+          <li>Producción masiva y automatizada</li>
+          <li>Parafina pura o con aditivos químicos</li>
+          <li>Fragancias sintéticas de baja calidad</li>
+          <li>Sin control de materias primas</li>
+          <li>Diseño genérico y estandarizado</li>
+          <li>Precio bajo, menor valor percibido</li>
+        </ul>
+      </div>
+      <div class="col-artesanal">
+        <h4>✋ Vela Artesanal</h4>
+        <ul style="font-size:0.88rem; margin-top:8px; padding-left:16px;">
+          <li>Elaboración manual con intención</li>
+          <li>Ceras naturales o vegetales seleccionadas</li>
+          <li>Aceites esenciales o fragancias premium</li>
+          <li>Control total de ingredientes y proceso</li>
+          <li>Diseño único y personalizable</li>
+          <li>Mayor valor percibido y precio diferenciado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aviso-info">🌿 Las velas artesanales con ceras vegetales generan menos hollín y son más amigables con el ambiente interior del hogar.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📅 Línea de tiempo: La historia de las velas</div>
+    <p style="font-size:0.88rem; margin-bottom:16px;">Haz clic en cada período para ver más detalles.</p>
+    <div class="timeline">
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">🦴</div>
+        <div class="timeline-content">
+          <div class="timeline-year">3000 a.C. — Antigüedad</div>
+          <h4>Velas de sebo animal</h4>
+          <p>Las primeras velas se fabricaban con grasa animal (sebo) enrollada en fibras naturales. Usadas en Egipto, Roma y China para iluminación y rituales religiosos.</p>
+        </div>
+      </div>
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">🐝</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Siglo XIII — Edad Media</div>
+          <h4>Cera de abeja</h4>
+          <p>Las iglesias y la nobleza adoptaron la cera de abeja por su aroma natural, llama más limpia y menor humo. Era costosa, símbolo de estatus y espiritualidad.</p>
+        </div>
+      </div>
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">🐳</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Siglo XVIII — Era Industrial</div>
+          <h4>Cera de esperma de ballena y estearina</h4>
+          <p>La caza de ballenas proveyó una cera brillante. Más tarde, Michel Eugène Chevreul desarrolló la estearina (1811), más pura y resistente que el sebo.</p>
+        </div>
+      </div>
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">🛢️</div>
+        <div class="timeline-content">
+          <div class="timeline-year">1850–1990 — Era de la Parafina</div>
+          <h4>Parafina: democratización masiva</h4>
+          <p>Derivada del petróleo, la parafina popularizó las velas a nivel mundial por su bajo costo. Se convirtió en el estándar industrial del siglo XX.</p>
+        </div>
+      </div>
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">🌱</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2000–2020 — Revolución Vegetal</div>
+          <h4>Ceras vegetales: soja, coco, palma</h4>
+          <p>El movimiento orgánico y sustentable impulsó las ceras de origen vegetal. La cera de soja se populariza masivamente. Las artesanas comienzan a crear pequeños negocios.</p>
+        </div>
+      </div>
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot">✨</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2022–2026 — Era Clean Beauty</div>
+          <h4>Innovación, sustentabilidad y bienestar</h4>
+          <p>Mezclas de soja + coco, cera de arroz, cera de candelilla vegana, mechas de madera. Normativa IFRA 2025 para fragancias. Tendencia "clean beauty" y conciencia emocional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🕯️ Anatomía de una vela artesanal</div>
+    <p style="font-size:0.88rem; margin-bottom:16px;">Cada componente cumple un rol esencial. Haz clic en cada uno para aprender más.</p>
+    <div class="infografia-vela">
+      <div class="vela-svg-wrap">
+        <svg width="120" height="220" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Llama -->
+          <ellipse cx="60" cy="38" rx="10" ry="14" fill="#FFD54F" opacity="0.9"/>
+          <ellipse cx="60" cy="42" rx="6" ry="8" fill="#FF8F00"/>
+          <ellipse cx="60" cy="44" rx="3" ry="4" fill="#FFECB3"/>
+          <!-- Mecha -->
+          <line x1="60" y1="52" x2="60" y2="72" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+          <!-- Recipiente -->
+          <rect x="20" y="70" width="80" height="120" rx="6" fill="#E8C99A"/>
+          <rect x="20" y="70" width="80" height="120" rx="6" fill="url(#gradCera)" opacity="0.9"/>
+          <!-- Cera -->
+          <rect x="22" y="72" width="76" height="116" rx="5" fill="#FFF8F0"/>
+          <!-- Colorante (capa de color en la cera) -->
+          <rect x="22" y="72" width="76" height="116" rx="5" fill="rgba(200,135,59,0.12)"/>
+          <!-- Mecha en la cera -->
+          <line x1="60" y1="72" x2="60" y2="188" stroke="#3D2B1F" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>
+          <!-- Recipiente exterior -->
+          <rect x="20" y="70" width="80" height="120" rx="6" fill="none" stroke="#C8873B" stroke-width="2"/>
+          <!-- Etiqueta -->
+          <rect x="32" y="150" width="56" height="28" rx="4" fill="white" opacity="0.85" stroke="#C8873B"/>
+          <text x="60" y="164" text-anchor="middle" font-size="7" fill="#8B5E3C" font-family="serif">vela artesanal</text>
+          <text x="60" y="174" text-anchor="middle" font-size="6" fill="#C8873B">🌿 fragancia natural</text>
+          <defs>
+            <linearGradient id="gradCera" x1="20" y1="70" x2="100" y2="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E8C99A"/>
+              <stop offset="100%" stop-color="#C8873B" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="componentes-lista">
+        <div class="componente-item" onclick="mostrarDetComp('llama')">
+          <span class="comp-emoji">🔥</span>
+          <div><h5>Llama</h5><p>Fuente de calor y luz. Su calidad depende de la mecha y la cera.</p></div>
+        </div>
+        <div class="componente-item" onclick="mostrarDetComp('mecha')">
+          <span class="comp-emoji">🧵</span>
+          <div><h5>Mecha</h5><p>Transporta la cera fundida hacia la llama por capilaridad.</p></div>
+        </div>
+        <div class="componente-item" onclick="mostrarDetComp('cera')">
+          <span class="comp-emoji">🕯️</span>
+          <div><h5>Cera</h5><p>El combustible principal. Define el tiempo de quema y la textura.</p></div>
+        </div>
+        <div class="componente-item" onclick="mostrarDetComp('fragancia')">
+          <span class="comp-emoji">🌸</span>
+          <div><h5>Fragancia</h5><p>Aceite esencial o sintético que perfuma el ambiente.</p></div>
+        </div>
+        <div class="componente-item" onclick="mostrarDetComp('colorante')">
+          <span class="comp-emoji">🎨</span>
+          <div><h5>Colorante</h5><p>Pigmentos especiales compatibles con la cera. Opcional pero decorativo.</p></div>
+        </div>
+        <div class="componente-item" onclick="mostrarDetComp('recipiente')">
+          <span class="comp-emoji">🫙</span>
+          <div><h5>Recipiente / Molde</h5><p>Contiene y da forma a la vela. Vidrio, cerámica, aluminio, silicona.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="det-comp" style="display:none; margin-top:14px; padding:14px; background:rgba(200,135,59,0.08); border-radius:10px; font-size:0.88rem; border-left:4px solid var(--color-primario);">
+      <strong id="det-comp-titulo"></strong>
+      <p id="det-comp-texto" style="margin-top:4px;"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">💚 Beneficios de las velas artesanales</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px;">
+      <div style="padding:14px; background:rgba(122,158,126,0.1); border-radius:10px; text-align:center;">
+        <div style="font-size:2rem;">🧘</div>
+        <h5 style="margin:6px 0 4px; color:var(--color-verde);">Bienestar</h5>
+        <p style="font-size:0.82rem;">La aromaterapia con aceites esenciales impacta positivamente el sistema nervioso y el estado emocional.</p>
+      </div>
+      <div style="padding:14px; background:rgba(200,135,59,0.08); border-radius:10px; text-align:center;">
+        <div style="font-size:2rem;">🎨</div>
+        <h5 style="margin:6px 0 4px; color:var(--color-primario);">Expresión Creativa</h5>
+        <p style="font-size:0.82rem;">Cada vela refleja tu estética, tu historia y tu intención. Es arte funcional y terapéutico.</p>
+      </div>
+      <div style="padding:14px; background:rgba(122,158,126,0.1); border-radius:10px; text-align:center;">
+        <div style="font-size:2rem;">💼</div>
+        <h5 style="margin:6px 0 4px; color:var(--color-verde);">Emprendimiento</h5>
+        <p style="font-size:0.82rem;">El mercado de velas artesanales crece un 8% anual global. Alta demanda en gift stores, spas y comercio electrónico.</p>
+      </div>
+      <div style="padding:14px; background:rgba(200,135,59,0.08); border-radius:10px; text-align:center;">
+        <div style="font-size:2rem;">🌱</div>
+        <h5 style="margin:6px 0 4px; color:var(--color-primario);">Sustentabilidad</h5>
+        <p style="font-size:0.82rem;">Las ceras vegetales son biodegradables y renovables. Una elección consciente para el planeta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(0)">← Bienvenida</button>
+    <button class="btn btn-primario" onclick="irA(2)">Materiales e Insumos →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 2 — MATERIALES ═══════════════════ -->
+<section class="seccion" id="sec-2">
+  <h2 class="titulo-seccion">🧪 Materiales e Insumos</h2>
+  <p class="subtitulo-seccion">Todo lo que necesitas conocer antes de crear tu primera vela</p>
+  <div class="duracion-badge">⏱️ 8 minutos</div>
+
+  <div class="sub-tabs">
+    <button class="sub-tab activo" onclick="activarSubTab(0,'mat')">🕯️ Ceras</button>
+    <button class="sub-tab" onclick="activarSubTab(1,'mat')">🧵 Mechas</button>
+    <button class="sub-tab" onclick="activarSubTab(2,'mat')">🌸 Fragancias</button>
+    <button class="sub-tab" onclick="activarSubTab(3,'mat')">🎨 Colorantes</button>
+    <button class="sub-tab" onclick="activarSubTab(4,'mat')">🫙 Recipientes</button>
+    <button class="sub-tab" onclick="activarSubTab(5,'mat')">🔧 Herramientas</button>
+  </div>
+
+  <!-- BLOQUE 2A — CERAS -->
+  <div class="sub-panel activo" id="mat-0">
+    <div class="card">
+      <div class="card-titulo">🕯️ Tipos de Ceras — Guía Actualizada 2026</div>
+      <div class="aviso-info">🌟 Tendencia 2025-2026: Las mezclas (blends) de soja + coco lideran el mercado artesanal por su excelente rendimiento y acabado.</div>
+      <div class="tabla-scroll" style="margin-top:16px;">
+        <table class="tabla-ceras">
+          <thead>
+            <tr>
+              <th>Cera</th>
+              <th>Origen</th>
+              <th>Fusión (°C/°F)</th>
+              <th>Vertido (°C)</th>
+              <th>% Fragancia máx.</th>
+              <th>Curado mín.</th>
+              <th>Nivel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Soja (soy wax)</strong> <span class="tag-recomendado">Principiante</span></td>
+              <td>Vegetal 🌱</td>
+              <td>48–55°C / 118–131°F</td>
+              <td>55–60°C</td>
+              <td>10–12%</td>
+              <td>7–14 días</td>
+              <td>⭐ Fácil</td>
+            </tr>
+            <tr>
+              <td><strong>Coco (coconut wax)</strong></td>
+              <td>Vegetal 🥥</td>
+              <td>35–46°C / 95–115°F</td>
+              <td>50–55°C</td>
+              <td>10–12%</td>
+              <td>10–14 días</td>
+              <td>⭐⭐ Medio</td>
+            </tr>
+            <tr>
+              <td><strong>Blend Soja + Coco</strong> <span class="tag-recomendado">Popular 2026</span></td>
+              <td>Vegetal 🌱🥥</td>
+              <td>50–55°C / 122–131°F</td>
+              <td>55–60°C</td>
+              <td>10–12%</td>
+              <td>7–10 días</td>
+              <td>⭐ Fácil</td>
+            </tr>
+            <tr>
+              <td><strong>Parafina</strong></td>
+              <td>Petroquímica 🛢️</td>
+              <td>46–68°C / 115–154°F</td>
+              <td>65–75°C</td>
+              <td>6–10%</td>
+              <td>3–5 días</td>
+              <td>⭐ Fácil</td>
+            </tr>
+            <tr>
+              <td><strong>Cera de Abeja (beeswax)</strong></td>
+              <td>Animal 🐝</td>
+              <td>62–65°C / 144–149°F</td>
+              <td>70–75°C</td>
+              <td>3–6%</td>
+              <td>5–7 días</td>
+              <td>⭐⭐⭐ Avanzada</td>
+            </tr>
+            <tr>
+              <td><strong>Candelilla</strong> <span class="tag-recomendado">Vegana</span></td>
+              <td>Vegetal 🌵</td>
+              <td>68–73°C / 154–163°F</td>
+              <td>80–85°C</td>
+              <td>3–6%</td>
+              <td>5–7 días</td>
+              <td>⭐⭐ Medio</td>
+            </tr>
+            <tr>
+              <td><strong>Cera de Arroz</strong> <span class="tag-recomendado">Novedad 2025</span></td>
+              <td>Vegetal 🌾</td>
+              <td>70–79°C / 158–174°F</td>
+              <td>80–85°C</td>
+              <td>8–10%</td>
+              <td>7–10 días</td>
+              <td>⭐⭐ Medio</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="ceras-detalle">
+      <div class="card-titulo">📋 Fichas técnicas detalladas</div>
+      <div class="cera-detalle-card">
+        <h4>🌱 Cera de Soja (Soy Wax) — La favorita de principiantes</h4>
+        <p style="font-size:0.88rem; margin-bottom:10px;">Obtenida del aceite de soja hidrogenado. Es la más usada en el mundo artesanal por su facilidad de trabajo, acabado cremoso opaco y compatibilidad con fragancias. Genera menos hollín que la parafina.</p>
+        <div class="ficha-grid">
+          <div class="ficha-dato"><div class="dato-valor">48–55°C</div><div class="dato-label">Punto de fusión</div></div>
+          <div class="ficha-dato"><div class="dato-valor">55–60°C</div><div class="dato-label">Temperatura vertido</div></div>
+          <div class="ficha-dato"><div class="dato-valor">10–12%</div><div class="dato-label">Fragancia máx.</div></div>
+          <div class="ficha-dato"><div class="dato-valor">7–14 días</div><div class="dato-label">Curado mínimo</div></div>
+        </div>
+        <div class="aviso-info" style="margin-top:10px;">✅ <strong>Marcas comerciales 2026:</strong> Golden Brands 464, EcoSoya CB-Advanced, NatureWax C-3, IGI 6006 (blend soja-parafina).</div>
+      </div>
+
+      <div class="cera-detalle-card">
+        <h4>🥥 Cera de Coco — La premium del mercado</h4>
+        <p style="font-size:0.88rem; margin-bottom:10px;">Derivada del aceite de coco hidrogenado. Excelente distribución de fragancia (hot throw y cold throw superiores), acabado muy suave y brillante. Muy popular en velas de lujo y cosmética natural.</p>
+        <div class="ficha-grid">
+          <div class="ficha-dato"><div class="dato-valor">35–46°C</div><div class="dato-label">Punto de fusión</div></div>
+          <div class="ficha-dato"><div class="dato-valor">50–55°C</div><div class="dato-label">Temperatura vertido</div></div>
+          <div class="ficha-dato"><div class="dato-valor">12%</div><div class="dato-label">Fragancia máx.</div></div>
+          <div class="ficha-dato"><div class="dato-valor">10–14 días</div><div class="dato-label">Curado mínimo</div></div>
+        </div>
+        <div class="aviso-alerta">⚠️ Su punto de fusión bajo requiere recipientes que no se expongan al calor directo. Ideal para velas en contenedor.</div>
+      </div>
+
+      <div class="cera-detalle-card" style="border:2px solid var(--color-verde);">
+        <h4>✨ Blend Soja + Coco — Tendencia líder 2025-2026</h4>
+        <p style="font-size:0.88rem; margin-bottom:10px;">La combinación ideal: la estabilidad de la soja + el poder de fragancia del coco. Acabado suave sin rugosidades, excelente tiempo de quema, más económico que el 100% coco.</p>
+        <div class="ficha-grid">
+          <div class="ficha-dato"><div class="dato-valor">50–55°C</div><div class="dato-label">Punto de fusión</div></div>
+          <div class="ficha-dato"><div class="dato-valor">55–60°C</div><div class="dato-label">Temperatura vertido</div></div>
+          <div class="ficha-dato"><div class="dato-valor">10–12%</div><div class="dato-label">Fragancia máx.</div></div>
+          <div class="ficha-dato"><div class="dato-valor">7–10 días</div><div class="dato-label">Curado mínimo</div></div>
+        </div>
+        <div class="aviso-info">🌟 <strong>Proporción sugerida:</strong> 70% soja + 30% coco para principiantes. Ajustar según clima y preferencia.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2B — MECHAS -->
+  <div class="sub-panel" id="mat-1">
+    <div class="card">
+      <div class="card-titulo">🧵 Tipos de Mechas — Guía 2026</div>
+      <div class="aviso-info">🌟 Tendencia 2025-2026: Las mechas de madera (wood wicks) están en pleno auge por el sonido crepitante que generan al arder.</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:14px; margin:16px 0;">
+        <div style="background:white; border-radius:10px; padding:16px; border:2px solid var(--color-acento);">
+          <h4 style="color:var(--color-primario); margin-bottom:8px;">🧵 Algodón Trenzado <span class="tag-recomendado">Principiante</span></h4>
+          <p style="font-size:0.82rem;">La más común y fácil de usar. Disponible en múltiples tamaños (CD, ECO, LX, HTP). Autoextinguible y muy estable.</p>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--color-secundario);">
+            <div>✅ Ideal para: soja, coco, blends</div>
+            <div>🔥 Llama: Uniforme y estable</div>
+          </div>
+        </div>
+        <div style="background:white; border-radius:10px; padding:16px; border:2px solid var(--color-acento);">
+          <h4 style="color:var(--color-primario); margin-bottom:8px;">🌿 Algodón Plano (Flat Braid)</h4>
+          <p style="font-size:0.82rem;">Mayor absorción de cera. Buena para parafina y mezclas. La variante sin zinc es la recomendada en 2026 por normativa ambiental.</p>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--color-secundario);">
+            <div>✅ Ideal para: parafina, soja-parafina</div>
+            <div>🔥 Llama: Amplia, requiere prueba</div>
+          </div>
+        </div>
+        <div style="background:white; border-radius:10px; padding:16px; border:2px solid var(--color-verde);">
+          <h4 style="color:var(--color-verde); margin-bottom:8px;">🪵 Mecha de Madera <span class="tag-recomendado">Tendencia 2026</span></h4>
+          <p style="font-size:0.82rem;">Produce un crepitar suave al arder (efecto chimenea). Estética rústica-premium. Disponible en madera única o doble capa.</p>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--color-secundario);">
+            <div>✅ Ideal para: coco, blends, soja</div>
+            <div>🔥 Llama: Horizontal, llamativa</div>
+          </div>
+        </div>
+        <div style="background:white; border-radius:10px; padding:16px; border:2px solid var(--color-acento);">
+          <h4 style="color:var(--color-primario); margin-bottom:8px;">📄 Mecha de Papel</h4>
+          <p style="font-size:0.82rem;">Más rígida que el algodón, mantiene mejor la posición vertical. Ideal para velas pilares (sin recipiente). Sin sustancias tóxicas.</p>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--color-secundario);">
+            <div>✅ Ideal para: parafina, pilar</div>
+            <div>🔥 Llama: Moderada y estable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-titulo">📏 Guía de selección de mecha por diámetro</div>
+      <div class="tabla-scroll">
+        <table class="tabla-ceras">
+          <thead>
+            <tr><th>Diámetro recipiente</th><th>Serie recomendada (algodón)</th><th>Mecha de madera</th><th>Cera sugerida</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hasta 5 cm</td><td>CD-8, ECO-2, LX-12</td><td>0.5" simple</td><td>Soja, coco</td></tr>
+            <tr><td>5 – 7 cm</td><td>CD-12, ECO-4, LX-16</td><td>0.625" simple</td><td>Soja, blend</td></tr>
+            <tr><td>7 – 9 cm</td><td>CD-16, ECO-6, LX-20</td><td>0.75" simple o doble</td><td>Blend soja+coco</td></tr>
+            <tr><td>9 – 11 cm</td><td>CD-20, ECO-8, LX-26</td><td>0.875" doble</td><td>Blend, coco</td></tr>
+            <tr><td>Más de 11 cm</td><td>Doble mecha recomendada</td><td>1" doble</td><td>Blend, soja</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso-alerta" style="margin-top:12px;">⚠️ <strong>Importante:</strong> Siempre realizar pruebas de quema (burn tests) con cada combinación de cera + recipiente + mecha. Los catálogos son una guía de inicio, no una fórmula exacta.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2C — FRAGANCIAS -->
+  <div class="sub-panel" id="mat-2">
+    <div class="card">
+      <div class="card-titulo">🌸 Fragancias y Aceites — Normativa IFRA 2025</div>
+      <div class="aviso-info">🌟 <strong>Actualización 2025:</strong> La IFRA (International Fragrance Association) publicó su enmienda 51, restringiendo más de 50 ingredientes en productos para quemar. Al elegir fragancias, verifica que el proveedor cumpla con IFRA 2025.</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin:16px 0;">
+        <div style="background:rgba(122,158,126,0.08); border-radius:10px; padding:16px; border:1px solid rgba(122,158,126,0.3);">
+          <h4 style="color:var(--color-verde); margin-bottom:8px;">🌿 Aceites Esenciales (AE)</h4>
+          <p style="font-size:0.82rem; margin-bottom:8px;">Extractos 100% naturales por destilación al vapor o prensado en frío de plantas, flores, maderas y resinas.</p>
+          <ul style="font-size:0.8rem; padding-left:16px;">
+            <li>Concentración segura en velas: 5–8%</li>
+            <li>Bajo flash point (cuidado con temperatura)</li>
+            <li>Aroma más delicado, menos proyección</li>
+            <li>Mayor costo por ml</li>
+            <li>Verificar toxicidad en quema</li>
+          </ul>
+          <div style="margin-top:8px; font-size:0.78rem;">💚 Lavanda, eucalipto, bergamota, naranja dulce, cedar</div>
+        </div>
+        <div style="background:rgba(200,135,59,0.08); border-radius:10px; padding:16px; border:1px solid rgba(200,135,59,0.3);">
+          <h4 style="color:var(--color-primario); margin-bottom:8px;">⚗️ Aceites de Fragancia Sintéticos</h4>
+          <p style="font-size:0.82rem; margin-bottom:8px;">Mezclas de compuestos aromáticos creados en laboratorio. Mayor poder de fijación y proyección del aroma.</p>
+          <ul style="font-size:0.8rem; padding-left:16px;">
+            <li>Concentración: 8–12% según cera</li>
+            <li>Flash point más alto = más seguro</li>
+            <li>Mayor proyección (throw) del aroma</li>
+            <li>Costo menor, amplia variedad</li>
+            <li>Buscar "fragrance oil for candles"</li>
+          </ul>
+          <div style="margin-top:8px; font-size:0.78rem;">🌸 Rosas, fresa, vainilla, manzana, frutos del bosque</div>
+        </div>
+      </div>
+      <h4 style="margin:16px 0 10px; color:var(--color-secundario);">📊 Porcentajes de fragancia por tipo de cera</h4>
+      <div class="tabla-scroll">
+        <table class="tabla-ceras">
+          <thead><tr><th>Cera</th><th>Mínimo %</th><th>Recomendado %</th><th>Máximo %</th><th>Observación</th></tr></thead>
+          <tbody>
+            <tr><td>Soja 100%</td><td>6%</td><td>8–10%</td><td>12%</td><td>Puede desarrollar manchas con exceso</td></tr>
+            <tr><td>Coco 100%</td><td>6%</td><td>10%</td><td>12%</td><td>Excelente absorción</td></tr>
+            <tr><td>Blend Soja+Coco</td><td>8%</td><td>10%</td><td>12%</td><td>Ideal para fragancias premium</td></tr>
+            <tr><td>Parafina</td><td>3%</td><td>6–8%</td><td>10%</td><td>Fragancias se queman más rápido</td></tr>
+            <tr><td>Cera de Abeja</td><td>2%</td><td>3–5%</td><td>6%</td><td>Ya tiene aroma natural propio</td></tr>
+            <tr><td>Candelilla</td><td>3%</td><td>4–6%</td><td>8%</td><td>Alta temperatura: cuidar flash point</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso-alerta" style="margin-top:12px;">⚠️ <strong>Flash Point:</strong> Siempre verificar la temperatura de inflamación (flash point) de tu fragancia antes de incorporarla. Incorpórala 10–15°C por debajo del flash point para mayor seguridad.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2D — COLORANTES -->
+  <div class="sub-panel" id="mat-3">
+    <div class="card">
+      <div class="card-titulo">🎨 Colorantes para Velas</div>
+      <div class="aviso-alerta">⚠️ No todos los colorantes son aptos para velas. Los colorantes para ropa, alimentos o cosméticos pueden tapar la mecha, generar hollín o cambiar el color al arder.</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px; margin:16px 0;">
+        <div style="padding:14px; background:white; border-radius:10px; border:2px solid var(--color-acento);">
+          <div style="font-size:1.5rem; text-align:center; margin-bottom:8px;">🟦</div>
+          <h5 style="color:var(--color-primario); text-align:center;">En bloque</h5>
+          <p style="font-size:0.8rem; text-align:center;">Alta concentración. Se ralla o corta. Control preciso del color. El más recomendado.</p>
+          <div style="text-align:center; margin-top:6px; font-size:0.75rem; color:var(--color-verde);">0.05–0.1% del peso de cera</div>
+        </div>
+        <div style="padding:14px; background:white; border-radius:10px; border:2px solid var(--color-acento);">
+          <div style="font-size:1.5rem; text-align:center; margin-bottom:8px;">💧</div>
+          <h5 style="color:var(--color-primario); text-align:center;">Líquido</h5>
+          <p style="font-size:0.8rem; text-align:center;">Fácil de incorporar, muy uniforme. Ideal para colores vivos. Puede alterar ligeramente la fragancia.</p>
+          <div style="text-align:center; margin-top:6px; font-size:0.75rem; color:var(--color-verde);">0.05–0.5% del peso de cera</div>
+        </div>
+        <div style="padding:14px; background:white; border-radius:10px; border:2px solid var(--color-acento);">
+          <div style="font-size:1.5rem; text-align:center; margin-bottom:8px;">✨</div>
+          <h5 style="color:var(--color-primario); text-align:center;">Mica perlada</h5>
+          <p style="font-size:0.8rem; text-align:center;">Brillo metálico o nacarado. Tendencia 2025-2026. Solo para velas de contenedor o decoración exterior.</p>
+          <div style="text-align:center; margin-top:6px; font-size:0.75rem; color:var(--color-primario);">0.1–2% del peso de cera</div>
+        </div>
+        <div style="padding:14px; background:white; border-radius:10px; border:2px solid rgba(200,57,43,0.3);">
+          <div style="font-size:1.5rem; text-align:center; margin-bottom:8px;">❌</div>
+          <h5 style="color:var(--color-error); text-align:center;">No aptos</h5>
+          <p style="font-size:0.8rem; text-align:center;">Crayones, tintes de ropa, pigmentos acuosos, glitter plástico. Tapan la mecha y generan humo tóxico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2E — RECIPIENTES -->
+  <div class="sub-panel" id="mat-4">
+    <div class="card">
+      <div class="card-titulo">🫙 Recipientes y Moldes</div>
+      <div class="tabla-scroll">
+        <table class="tabla-ceras">
+          <thead><tr><th>Material</th><th>Tipo</th><th>Ventajas</th><th>Desventajas</th><th>Preparación</th></tr></thead>
+          <tbody>
+            <tr><td><strong>🫙 Vidrio</strong> <span class="tag-recomendado">Más popular</span></td><td>Contenedor</td><td>Estético, reciclable, permite ver la vela</td><td>Se puede quebrar con temperatura brusca</td><td>Limpiar con alcohol, precalentar a 40°C</td></tr>
+            <tr><td><strong>🥫 Aluminio</strong></td><td>Contenedor</td><td>Liviano, no se rompe, ideal para viaje</td><td>No permite ver el interior</td><td>Limpiar, centrar mecha con adhesivo</td></tr>
+            <tr><td><strong>🏺 Cerámica / Barro</strong></td><td>Contenedor</td><td>Muy estético y artesanal, absorbe calor lento</td><td>Poroso, puede requerir impermeabilización</td><td>Sellar poros, temperatura uniforme</td></tr>
+            <tr><td><strong>🟠 Silicona</strong></td><td>Molde pilar</td><td>Flexible, desmolde fácil, reutilizable</td><td>No apto para contenedor de quema</td><td>No requiere desmoldante</td></tr>
+            <tr><td><strong>🪵 Madera</strong></td><td>Contenedor</td><td>Estético rústico, tendencia 2025-2026</td><td>Debe estar impermeabilizado internamente</td><td>Aplicar resina epoxi interior</td></tr>
+            <tr><td><strong>🔘 Hormigón / Cemento</strong></td><td>Contenedor</td><td>Tendencia industrial-minimal</td><td>Pesado, necesita curado previo</td><td>Curar con agua, impermeabilizar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso-info" style="margin-top:12px;">🌟 <strong>Tendencia Clean Beauty 2026:</strong> Contenedores de vidrio esmerilado, cerámica artesanal o cemento texturado con etiquetas minimalistas en papel kraft.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2F — HERRAMIENTAS -->
+  <div class="sub-panel" id="mat-5">
+    <div class="card">
+      <div class="card-titulo">🔧 Herramientas y Equipamiento — Checklist Básico</div>
+      <div id="herramientas-lista">
+        <!-- JS generated -->
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📱 Tecnología accesible para artesanas (2026)</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px;">
+        <div style="padding:12px; background:rgba(200,135,59,0.07); border-radius:8px; font-size:0.85rem;">
+          <div style="font-size:1.3rem; margin-bottom:4px;">🌡️</div>
+          <strong>Termómetros digitales infrarrojos</strong><br>
+          Sin contacto, resultado instantáneo. Rango hasta 300°C. Desde USD 12–20.
+        </div>
+        <div style="padding:12px; background:rgba(200,135,59,0.07); border-radius:8px; font-size:0.85rem;">
+          <div style="font-size:1.3rem; margin-bottom:4px;">⚖️</div>
+          <strong>Balanzas de precisión 0.1g</strong><br>
+          Fundamentales para reproducir fórmulas exactas. Rango 0.1–5000g recomendado.
+        </div>
+        <div style="padding:12px; background:rgba(200,135,59,0.07); border-radius:8px; font-size:0.85rem;">
+          <div style="font-size:1.3rem; margin-bottom:4px;">📱</div>
+          <strong>Apps de registro de fórmulas</strong><br>
+          Notion, Google Sheets, CandleScience Recipe Calculator. Gratis o bajo costo.
+        </div>
+        <div style="padding:12px; background:rgba(200,135,59,0.07); border-radius:8px; font-size:0.85rem;">
+          <div style="font-size:1.3rem; margin-bottom:4px;">📸</div>
+          <strong>Registro fotográfico</strong><br>
+          Documenta cada lote: fotografía del proceso, resultado y burn test. Esencial para escalar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(1)">← ¿Qué es?</button>
+    <button class="btn btn-primario" onclick="irA(3)">Temperaturas y Proceso →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 3 — TEMPERATURAS Y PROCESO ═══════════════════ -->
+<section class="seccion" id="sec-3">
+  <h2 class="titulo-seccion">🌡️ Temperaturas y Proceso</h2>
+  <p class="subtitulo-seccion">El control de la temperatura es la clave del éxito en tu primera vela</p>
+  <div class="duracion-badge">⏱️ 7 minutos</div>
+
+  <div class="card">
+    <div class="card-titulo">🌡️ Mapa de Temperaturas — Haz clic para ver detalles</div>
+    <div class="termometro-visual">
+      <div class="temp-escala">
+        <div class="temp-rango" style="background:#4CAF50; color:white; border-radius:8px 8px 0 0;" onclick="mostrarTempDet(0)" id="tr-0">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">✅ Curado / Ambiente</span>
+          <span class="temp-grados">20–25°C</span>
+        </div>
+        <div class="temp-rango" style="background:#8BC34A; color:white;" onclick="mostrarTempDet(1)" id="tr-1">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">🌡️ Inicio de fusión (soja)</span>
+          <span class="temp-grados">48–55°C</span>
+        </div>
+        <div class="temp-rango" style="background:#FFC107; color:white;" onclick="mostrarTempDet(2)" id="tr-2">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">🎨 Agregar colorante</span>
+          <span class="temp-grados">60–65°C</span>
+        </div>
+        <div class="temp-rango" style="background:#FF9800; color:white;" onclick="mostrarTempDet(3)" id="tr-3">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">🌸 Agregar fragancia</span>
+          <span class="temp-grados">55–65°C</span>
+        </div>
+        <div class="temp-rango" style="background:#FF6F00; color:white;" onclick="mostrarTempDet(4)" id="tr-4">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">🫙 Temperatura de vertido</span>
+          <span class="temp-grados">55–75°C (según cera)</span>
+        </div>
+        <div class="temp-rango" style="background:#F44336; color:white;" onclick="mostrarTempDet(5)" id="tr-5">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">⚠️ Fusión de cera de abeja</span>
+          <span class="temp-grados">62–75°C</span>
+        </div>
+        <div class="temp-rango" style="background:#B71C1C; color:white; border-radius:0 0 8px 8px;" onclick="mostrarTempDet(6)" id="tr-6">
+          <div class="temp-color" style="background:rgba(255,255,255,0.4); border-radius:50%;"></div>
+          <span class="temp-label">🚫 Zona de peligro</span>
+          <span class="temp-grados">&gt;85°C</span>
+        </div>
+      </div>
+      <div class="temp-detalle" id="temp-detalle-panel">
+        <div class="temp-detalle-inner">
+          <h4>👆 Selecciona un rango</h4>
+          <p>Haz clic en cualquier rango de temperatura para ver información detallada sobre qué ocurre en ese punto del proceso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📋 Proceso paso a paso — Tu primera vela artesanal</div>
+    <div class="pasos-container" id="pasos-proceso">
+      <!-- JS generated -->
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">⏱️ Tiempos de referencia</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:14px;">
+      <div>
+        <h5 style="color:var(--color-secundario); margin-bottom:8px;">Tiempo de fusión estimado</h5>
+        <div class="tabla-scroll">
+          <table class="tabla-ceras" style="min-width:unset;">
+            <thead><tr><th>Cantidad</th><th>Tiempo aprox.</th></tr></thead>
+            <tbody>
+              <tr><td>100–300g</td><td>10–15 min</td></tr>
+              <tr><td>300–700g</td><td>15–25 min</td></tr>
+              <tr><td>700g–1.5kg</td><td>25–40 min</td></tr>
+              <tr><td>1.5–5kg</td><td>40–90 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h5 style="color:var(--color-secundario); margin-bottom:8px;">Tiempo de curado por cera</h5>
+        <div class="tabla-scroll">
+          <table class="tabla-ceras" style="min-width:unset;">
+            <thead><tr><th>Cera</th><th>Curado mín.</th></tr></thead>
+            <tbody>
+              <tr><td>Soja</td><td>7–14 días</td></tr>
+              <tr><td>Coco</td><td>10–14 días</td></tr>
+              <tr><td>Blend S+C</td><td>7–10 días</td></tr>
+              <tr><td>Parafina</td><td>3–5 días</td></tr>
+              <tr><td>Abeja</td><td>5–7 días</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h5 style="color:var(--color-secundario); margin-bottom:8px;">Primera quema (burn time)</h5>
+        <div class="tabla-scroll">
+          <table class="tabla-ceras" style="min-width:unset;">
+            <thead><tr><th>Tipo de vela</th><th>Horas totales</th></tr></thead>
+            <tbody>
+              <tr><td>Pequeña (150ml)</td><td>20–30 hs</td></tr>
+              <tr><td>Mediana (250ml)</td><td>40–50 hs</td></tr>
+              <tr><td>Grande (400ml)</td><td>60–80 hs</td></tr>
+              <tr><td>Pilar 7cm</td><td>50–70 hs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(2)">← Materiales</button>
+    <button class="btn btn-primario" onclick="irA(4)">Simulador de Fórmulas →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 4 — SIMULADOR ═══════════════════ -->
+<section class="seccion" id="sec-4">
+  <h2 class="titulo-seccion">📊 Simulador de Fórmulas</h2>
+  <p class="subtitulo-seccion">Calcula tu primera fórmula de vela artesanal en tiempo real</p>
+  <div class="duracion-badge">⏱️ 8 minutos — Actividad práctica</div>
+
+  <div class="card">
+    <div class="simulador-grid">
+      <!-- Entradas -->
+      <div>
+        <h4 style="color:var(--color-secundario); margin-bottom:16px; font-family:var(--fuente-titulo);">⚙️ Configura tu fórmula</h4>
+
+        <div class="sim-input-group">
+          <div class="sim-label">🕯️ Tipo de cera <span class="valor-badge" id="badge-cera">Soja</span></div>
+          <select class="sim-select" id="sim-cera" onchange="calcularFormula()">
+            <option value="soja">Cera de Soja</option>
+            <option value="coco">Cera de Coco</option>
+            <option value="blend_sc">Blend Soja + Coco (recomendado)</option>
+            <option value="parafina">Parafina</option>
+            <option value="abeja">Cera de Abeja</option>
+            <option value="candelilla">Candelilla (vegana)</option>
+            <option value="arroz">Cera de Arroz</option>
+          </select>
+        </div>
+
+        <div class="sim-input-group">
+          <div class="sim-label">⚖️ Cantidad total de cera (g) <span class="valor-badge" id="badge-gramos">300g</span></div>
+          <input type="number" class="sim-input" id="sim-gramos" value="300" min="100" max="5000" step="50" oninput="calcularFormula()">
+        </div>
+
+        <div class="sim-input-group">
+          <div class="sim-label">🌸 Porcentaje de fragancia <span class="valor-badge" id="badge-frag">8%</span></div>
+          <div class="slider-wrap">
+            <input type="range" class="sim-range" id="sim-frag" min="3" max="12" value="8" step="0.5" oninput="calcularFormula()">
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--color-secundario); margin-top:2px;">
+            <span>3%</span><span style="color:var(--color-verde);">⬆ Zona óptima</span><span>12%</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <div class="sim-label">🎨 Porcentaje de colorante <span class="valor-badge" id="badge-color">0.1%</span></div>
+          <input type="range" class="sim-range" id="sim-color" min="0.05" max="2" value="0.1" step="0.05" oninput="calcularFormula()">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--color-secundario); margin-top:2px;"><span>0.05%</span><span>2%</span></div>
+        </div>
+
+        <div class="sim-input-group">
+          <div class="sim-label">🫙 Diámetro del recipiente (cm) <span class="valor-badge" id="badge-diam">7 cm</span></div>
+          <input type="range" class="sim-range" id="sim-diam" min="4" max="15" value="7" step="0.5" oninput="calcularFormula()">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--color-secundario); margin-top:2px;"><span>4cm</span><span>15cm</span></div>
+        </div>
+
+        <div class="sim-input-group">
+          <div class="sim-label">🕯️ Número de velas <span class="valor-badge" id="badge-nvelas">3</span></div>
+          <input type="number" class="sim-input" id="sim-nvelas" value="3" min="1" max="500" oninput="calcularFormula()">
+        </div>
+
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:0.88rem; color:var(--color-primario);">💰 Calcular costo estimado (opcional)</summary>
+          <div style="margin-top:10px;">
+            <div class="sim-input-group">
+              <div class="sim-label">Precio cera (por kg, en tu moneda)</div>
+              <input type="number" class="sim-input" id="sim-precio-cera" value="0" min="0" step="100" oninput="calcularFormula()">
+            </div>
+            <div class="sim-input-group">
+              <div class="sim-label">Precio fragancia (por 100ml)</div>
+              <input type="number" class="sim-input" id="sim-precio-frag" value="0" min="0" step="100" oninput="calcularFormula()">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Resultados -->
+      <div>
+        <h4 style="color:var(--color-secundario); margin-bottom:16px; font-family:var(--fuente-titulo);">📋 Tu fórmula calculada</h4>
+        <div class="resultado-panel" id="resultado-panel">
+          <!-- Generado por JS -->
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-verde btn-sm" onclick="guardarFormula()">💾 Guardar fórmula</button>
+          <button class="btn btn-secundario btn-sm" onclick="copiarFormula()">📋 Copiar resultado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="comparador-card">
+    <div class="card-titulo">📊 Comparador de fórmulas</div>
+    <p style="font-size:0.88rem; margin-bottom:14px;">Guarda hasta 3 fórmulas para comparar lado a lado.</p>
+    <div id="formulas-guardadas-lista" style="font-size:0.85rem; color:#888; font-style:italic;">Aún no guardaste ninguna fórmula. Usa el botón "Guardar fórmula" para comenzar.</div>
+    <div class="comparador-wrap">
+      <table class="comparador-tabla" id="tabla-comparador" style="display:none;">
+        <thead id="comp-thead"></thead>
+        <tbody id="comp-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(3)">← Temperaturas</button>
+    <button class="btn btn-primario" onclick="irA(5)">Quiz Evaluativo →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 5 — QUIZ ═══════════════════ -->
+<section class="seccion" id="sec-5">
+  <h2 class="titulo-seccion">✅ Quiz Evaluativo</h2>
+  <p class="subtitulo-seccion">Comprueba todo lo que aprendiste en este módulo</p>
+  <div class="duracion-badge">⏱️ 5 minutos — Actividad evaluable</div>
+
+  <div class="quiz-container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <span style="font-weight:700; color:var(--color-secundario);">Pregunta <span id="q-actual">1</span> de 10</span>
+        <span style="font-size:0.82rem; color:#888; margin-left:10px;">Intento <span id="q-intento">1</span> de 2</span>
+      </div>
+      <div id="puntaje-parcial" style="font-weight:700; color:var(--color-primario);"></div>
+    </div>
+
+    <div class="quiz-progreso" id="quiz-dots">
+      <!-- JS generated -->
+    </div>
+
+    <div class="pregunta-card" id="pregunta-card">
+      <!-- JS generated -->
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" id="quiz-nav-btns">
+      <button class="btn btn-primario" id="btn-siguiente-q" onclick="siguientePreg()" style="display:none;">Siguiente →</button>
+      <button class="btn btn-verde" id="btn-finalizar-q" onclick="finalizarQuiz()" style="display:none;">Ver mis resultados 🎉</button>
+    </div>
+
+    <div id="quiz-resultado-panel" style="display:none;">
+      <!-- JS generated -->
+    </div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(4)">← Simulador</button>
+    <button class="btn btn-primario" onclick="irA(6)">Checklist →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 6 — CHECKLIST ═══════════════════ -->
+<section class="seccion" id="sec-6">
+  <h2 class="titulo-seccion">📋 Checklist de Materiales</h2>
+  <p class="subtitulo-seccion">¿Qué tenés y qué te falta para crear tu primera vela?</p>
+
+  <div class="checklist-progreso">
+    <span style="font-weight:700; font-size:0.9rem;">Mi preparación:</span>
+    <div class="checklist-barra-wrap">
+      <div class="checklist-barra" id="cl-barra" style="width:0%"></div>
+    </div>
+    <span class="checklist-pct" id="cl-pct">0%</span>
+    <span style="font-size:0.78rem; color:var(--color-secundario);">(ítems que tenés)</span>
+  </div>
+
+  <div id="checklist-contenido">
+    <!-- JS generated -->
+  </div>
+
+  <div class="resumen-compras" id="resumen-compras-panel">
+    <h4 style="font-weight:700; color:var(--color-primario); margin-bottom:10px;">🛒 Mi lista de compras pendientes</h4>
+    <div id="lista-falta" style="font-size:0.88rem; color:#888; font-style:italic;">Marca los ítems como "Falta" para que aparezcan aquí.</div>
+    <button class="btn btn-secundario btn-sm" style="margin-top:12px;" onclick="copiarListaCompras()">📋 Copiar lista</button>
+  </div>
+
+  <div class="aviso-info" style="margin-top:16px;">
+    💡 <strong>Nota sobre precios:</strong> Los precios indicados son referenciales en dólares estadounidenses y pueden variar significativamente según región, proveedor y momento de compra. Consultá tiendas de artes y manualidades, distribuidores locales de insumos para velas o proveedores en línea.
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(5)">← Quiz</button>
+    <button class="btn btn-primario" onclick="irA(7)">Cierre del módulo →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 7 — CIERRE ═══════════════════ -->
+<section class="seccion" id="sec-7">
+  <div class="cierre-hero">
+    <h2>🌸 ¡Completaste el Módulo 1!</h2>
+    <p>Has dado el primer paso en tu camino como artesana de velas con conciencia e inteligencia emocional. Estamos orgullosas de ti.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🔄 Reflexión de cierre — Inteligencia Emocional</div>
+    <div id="intencion-inicio-muestra" style="display:none; padding:12px; background:rgba(200,135,59,0.08); border-radius:8px; margin-bottom:14px; border-left:3px solid var(--color-primario);">
+      <p style="font-size:0.82rem; color:var(--color-secundario); margin-bottom:4px;">📝 Tu intención al comenzar el módulo:</p>
+      <p id="intencion-inicio-texto" style="font-style:italic; font-size:0.9rem;"></p>
+    </div>
+    <label style="display:block; font-weight:700; color:var(--color-secundario); margin-bottom:10px;" for="reflexion-cierre">
+      🌟 ¿Qué aprendiste hoy? ¿Qué emoción o sensación te lleva este módulo?
+    </label>
+    <textarea id="reflexion-cierre" style="width:100%; min-height:90px; border:1px solid var(--color-acento); border-radius:8px; padding:12px; font-family:var(--fuente-cuerpo); font-size:0.95rem; background:#FFFDF9; resize:vertical;" placeholder="Escribe libremente tu reflexión de cierre..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📊 Tu resumen de resultados</div>
+    <div id="resumen-resultados-cierre" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:12px;">
+      <!-- JS generated -->
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🗺️ Próximos módulos del Primer Año</div>
+    <div class="modulos-preview">
+      <div class="modulo-preview-card">
+        <div class="mod-num">MÓDULO 2</div>
+        <h5>Técnicas de vertido y acabados</h5>
+        <p>Vetas, capas, incrustaciones y efectos visuales avanzados.</p>
+      </div>
+      <div class="modulo-preview-card">
+        <div class="mod-num">MÓDULO 3</div>
+        <h5>Aromaterapia y emociones</h5>
+        <p>Aceites esenciales según estados emocionales. Blends terapéuticos.</p>
+      </div>
+      <div class="modulo-preview-card">
+        <div class="mod-num">MÓDULO 4</div>
+        <h5>Branding y emprendimiento</h5>
+        <p>Diseño de etiquetas, packaging, precio de venta y canales de distribución.</p>
+      </div>
+      <div class="modulo-preview-card">
+        <div class="mod-num">MÓDULO 5</div>
+        <h5>Velas con cristales y botánica</h5>
+        <p>Incorporación de piedras, flores secas, hierbas y elementos naturales.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="frase-inspiradora" style="font-size:1.2rem; padding:24px;">
+    "Transformar cera en luz es también transformar emociones en arte. Cada vela que creas lleva una parte de tu esencia al mundo."
+    <br><span style="font-size:0.8rem; margin-top:8px; display:block; opacity:0.8;">— María Esther Espinoza Juárez</span>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(6)">← Checklist</button>
+    <button class="btn btn-verde" onclick="irA(8)">📥 Descargar materiales</button>
+    <button class="btn btn-primario" onclick="reiniciarModulo()">🔄 Reiniciar módulo</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECCIÓN 8 — MATERIALES DESCARGABLES ═══════════════════ -->
+<section class="seccion" id="sec-8">
+  <h2 class="titulo-seccion">📥 Materiales de Estudio</h2>
+  <p class="subtitulo-seccion">Descargá e imprimí fichas clave para tener a mano mientras fabricás tus velas</p>
+
+  <div class="card">
+    <div class="card-titulo">📄 Fichas para descargar e imprimir</div>
+    <div class="aviso-info">💡 Haz clic en "Ver ficha" para previsualizar o en "Imprimir" para imprimir directamente desde tu navegador.</div>
+
+    <div class="material-card">
+      <div class="material-icon">🌡️</div>
+      <div class="material-info">
+        <h4>Ficha de Temperaturas por Tipo de Cera</h4>
+        <p>Tabla completa con puntos de fusión, temperatura de vertido y de incorporación de fragancia para cada tipo de cera. Ideal para tener pegada en tu área de trabajo.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-secundario btn-sm" onclick="verFicha('temp')">👁️ Ver ficha</button>
+        <button class="btn btn-primario btn-sm" onclick="imprimirFicha('temp')">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    <div class="material-card">
+      <div class="material-icon">📏</div>
+      <div class="material-info">
+        <h4>Guía de Selección de Mechas</h4>
+        <p>Tabla de referencia cruzada: tipo de cera × diámetro del recipiente → mecha recomendada. Incluye mechas de algodón, madera y papel.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-secundario btn-sm" onclick="verFicha('mechas')">👁️ Ver ficha</button>
+        <button class="btn btn-primario btn-sm" onclick="imprimirFicha('mechas')">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    <div class="material-card">
+      <div class="material-icon">📊</div>
+      <div class="material-info">
+        <h4>Calculadora de Fórmulas — Hoja imprimible</h4>
+        <p>Hoja de cálculo manual para registrar tus fórmulas en papel. Incluye espacios para anotar cera, fragancia, colorante, temperaturas y resultados del burn test.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-secundario btn-sm" onclick="verFicha('formula')">👁️ Ver ficha</button>
+        <button class="btn btn-primario btn-sm" onclick="imprimirFicha('formula')">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    <div class="material-card">
+      <div class="material-icon">🔧</div>
+      <div class="material-info">
+        <h4>Checklist de Materiales y Herramientas</h4>
+        <p>Lista completa para verificar que tienes todo lo necesario antes de comenzar a fabricar. Incluye precios referenciales y fuentes de compra.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-secundario btn-sm" onclick="verFicha('checklist')">👁️ Ver ficha</button>
+        <button class="btn btn-primario btn-sm" onclick="imprimirFicha('checklist')">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    <div class="material-card">
+      <div class="material-icon">🛡️</div>
+      <div class="material-info">
+        <h4>Guía de Seguridad y Etiquetado 2026</h4>
+        <p>Normativas básicas de seguridad en el área de trabajo, consideraciones IFRA 2025 y requisitos mínimos de etiquetado para velas artesanales comerciales.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-secundario btn-sm" onclick="verFicha('seguridad')">👁️ Ver ficha</button>
+        <button class="btn btn-primario btn-sm" onclick="imprimirFicha('seguridad')">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    <div class="material-card">
+      <div class="material-icon">📖</div>
+      <div class="material-info">
+        <h4>📦 Imprimir TODAS las fichas</h4>
+        <p>Imprime el kit completo de materiales del Módulo 1 en una sola acción. Recomendado para tener tu carpeta de estudio física.</p>
+      </div>
+      <div class="material-acciones">
+        <button class="btn btn-verde" onclick="imprimirTodo()">🖨️ Imprimir todo el kit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel de fichas -->
+  <div class="card" id="ficha-preview-panel" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+      <div class="card-titulo" id="ficha-preview-titulo" style="margin:0;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primario btn-sm" id="btn-imprimir-preview" onclick="">🖨️ Imprimir esta ficha</button>
+        <button class="btn btn-secundario btn-sm" onclick="cerrarFicha()">✕ Cerrar</button>
+      </div>
+    </div>
+    <div id="ficha-preview-contenido"></div>
+  </div>
+
+  <div class="nav-botones">
+    <button class="btn btn-secundario" onclick="irA(7)">← Cierre</button>
+    <button class="btn btn-primario" onclick="irA(0)">🏠 Volver al inicio</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT PRINCIPAL
+═══════════════════════════════════════════ -->
+<script>
+// ═══ ESTADO GLOBAL ═══
+const estado = {
+  seccionActual: 0,
+  seccionesVisitadas: new Set([0]),
+  intencion: '',
+  quizPuntaje: 0,
+  quizCompletado: false,
+  quizIntento: 1,
+  formulasGuardadas: [],
+  checklistEstado: {}
+};
+
+// Cargar desde localStorage
+try {
+  const guardado = localStorage.getItem('modulo-velas-estado');
+  if (guardado) {
+    const data = JSON.parse(guardado);
+    if (data.intencion) estado.intencion = data.intencion;
+    if (data.seccionesVisitadas) estado.seccionesVisitadas = new Set(data.seccionesVisitadas);
+    if (data.quizPuntaje) estado.quizPuntaje = data.quizPuntaje;
+    if (data.quizCompletado) estado.quizCompletado = data.quizCompletado;
+    if (data.formulasGuardadas) estado.formulasGuardadas = data.formulasGuardadas;
+    if (data.checklistEstado) estado.checklistEstado = data.checklistEstado;
+  }
+} catch(e) {}
+
+function guardarEstado() {
+  try {
+    localStorage.setItem('modulo-velas-estado', JSON.stringify({
+      intencion: estado.intencion,
+      seccionesVisitadas: [...estado.seccionesVisitadas],
+      quizPuntaje: estado.quizPuntaje,
+      quizCompletado: estado.quizCompletado,
+      formulasGuardadas: estado.formulasGuardadas,
+      checklistEstado: estado.checklistEstado
+    }));
+  } catch(e) {}
+}
+
+// ═══ NAVEGACIÓN ═══
+const TOTAL_SECS = 9;
+
+function irA(idx) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+  document.querySelectorAll('#nav-menu button').forEach(b => b.classList.remove('activo'));
+  document.getElementById('sec-' + idx).classList.add('activa');
+  document.getElementById('tab-' + idx).classList.add('activo');
+  estado.seccionActual = idx;
+  estado.seccionesVisitadas.add(idx);
+  actualizarProgreso();
+  guardarEstado();
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // Inicializar secciones
+  if (idx === 2) initHerramientas();
+  if (idx === 3) initPasos();
+  if (idx === 4) calcularFormula();
+  if (idx === 5) initQuiz();
+  if (idx === 6) initChecklist();
+  if (idx === 7) initCierre();
+}
+
+function actualizarProgreso() {
+  const pct = Math.round((estado.seccionesVisitadas.size / TOTAL_SECS) * 100);
+  document.getElementById('barra-progreso').style.width = pct + '%';
+  document.getElementById('pct-texto').textContent = pct + '%';
+}
+
+// Tabs secciones
+function activarSubTab(idx, grupo) {
+  document.querySelectorAll('#sec-2 .sub-tab').forEach((t, i) => {
+    t.classList.toggle('activo', i === idx);
+  });
+  document.querySelectorAll('#sec-2 .sub-panel').forEach((p, i) => {
+    p.classList.toggle('activo', i === idx);
+  });
+  if (idx === 5) initHerramientas();
+}
+
+// ═══ SECCIÓN 0 — RESPIRACIÓN ═══
+let respiracionActiva = false, respTimer, respCiclo = 0, totalCiclos = 3, respFase = 0, respContador;
+const fases = [
+  {label:'Inhala... 🌬️', dur:4, clase:'inhala'},
+  {label:'Sostén... ✨', dur:4, clase:''},
+  {label:'Exhala... 🌊', dur:6, clase:'exhala'}
+];
+
+function iniciarRespiracion() {
+  if (respiracionActiva) return;
+  respiracionActiva = true;
+  respCiclo = 0; respFase = 0;
+  document.getElementById('instruccion-resp').textContent = '';
+  document.getElementById('resp-ciclo-info').textContent = `Ciclo 1 de ${totalCiclos}`;
+  ejecutarFase();
+}
+
+function ejecutarFase() {
+  if (respCiclo >= totalCiclos) {
+    document.getElementById('circulo-resp').className = 'circulo-respiracion';
+    document.getElementById('instruccion-resp').textContent = '¡Excelente! Estás lista para aprender. 🌸';
+    document.getElementById('contador-resp').textContent = '';
+    document.getElementById('resp-ciclo-info').textContent = '';
+    respiracionActiva = false;
+    return;
+  }
+  const fase = fases[respFase];
+  const circ = document.getElementById('circulo-resp');
+  circ.className = 'circulo-respiracion ' + fase.clase;
+  document.getElementById('instruccion-resp').textContent = fase.label;
+  let seg = fase.dur;
+  document.getElementById('contador-resp').textContent = seg;
+  clearInterval(respContador);
+  respContador = setInterval(() => {
+    seg--;
+    document.getElementById('contador-resp').textContent = seg > 0 ? seg : '';
+    if (seg <= 0) {
+      clearInterval(respContador);
+      respFase++;
+      if (respFase >= fases.length) { respFase = 0; respCiclo++; }
+      document.getElementById('resp-ciclo-info').textContent = respCiclo < totalCiclos ? `Ciclo ${respCiclo+1} de ${totalCiclos}` : '¡Último ciclo!';
+      setTimeout(ejecutarFase, 300);
+    }
+  }, 1000);
+}
+
+function guardarIntencion() {
+  const val = document.getElementById('intencion-texto').value.trim();
+  if (!val) return;
+  estado.intencion = val;
+  guardarEstado();
+  document.getElementById('intencion-guardada').style.display = 'inline';
+  setTimeout(() => document.getElementById('intencion-guardada').style.display = 'none', 2500);
+}
+
+// ═══ SECCIÓN 1 ═══
+const compDetalles = {
+  llama: { titulo:'🔥 La Llama', texto:'La llama es el resultado del proceso de combustión: la cera se funde, sube por la mecha y se vaporiza al contacto con el calor. Una llama perfecta es estable, de tamaño medio y sin humo excesivo. Si flamea mucho, la mecha puede ser demasiado gruesa. Si se apaga sola, puede ser muy fina o haber exceso de fragancia.' },
+  mecha: { titulo:'🧵 La Mecha', texto:'La mecha transporta cera fundida hacia la llama por capilaridad (como cuando una esponja absorbe agua). Su tamaño determina el diámetro del pozo de fusión (melt pool). Si la mecha es demasiado pequeña, la vela no se derrite uniformemente. Si es muy grande, la llama es peligrosamente alta y produce humo.' },
+  cera: { titulo:'🕯️ La Cera', texto:'La cera es el combustible de la vela. Se funde con el calor de la llama, es absorbida por la mecha y se vaporiza para alimentar la combustión. El tipo de cera determina la textura, el tiempo de quema, la cantidad de fragancia que puede absorber y el aspecto estético final de la vela.' },
+  fragancia: { titulo:'🌸 La Fragancia', texto:'Los aceites aromáticos se incorporan a la cera fundida y quedan atrapados en ella. Al arder, el calor libera las moléculas de olor al ambiente. La cantidad correcta de fragancia es clave: poco y no perfuma, demasiado y puede afectar la quema, tapar la mecha o crear una película de aceite en la superficie.' },
+  colorante: { titulo:'🎨 El Colorante', texto:'Los colorantes para velas son pigmentos solubles en cera (no en agua). Se disuelven en la cera fundida a temperatura controlada. La mica se usa solo como decoración exterior porque tiende a tapar la mecha si se incorpora en exceso a la masa. Los colores visibles en frío pueden verse diferentes al encender la vela.' },
+  recipiente: { titulo:'🫙 El Recipiente', texto:'El recipiente no solo contiene la vela, sino que afecta la quema: el vidrio transfiere calor diferente que el aluminio o la cerámica. La temperatura del recipiente antes del vertido influye en la adhesión de la cera a las paredes (si está muy frío, puede haber "shrinkage" o despegue). El diámetro del recipiente determina qué mecha usar.' }
+};
+function mostrarDetComp(tipo) {
+  const d = compDetalles[tipo];
+  document.getElementById('det-comp').style.display = 'block';
+  document.getElementById('det-comp-titulo').textContent = d.titulo;
+  document.getElementById('det-comp-texto').textContent = d.texto;
+}
+function toggleTimeline(el) {
+  el.style.backgroundColor = el.style.backgroundColor ? '' : 'rgba(200,135,59,0.07)';
+}
+
+// ═══ SECCIÓN 2 — HERRAMIENTAS ═══
+const herramientas = [
+  { cat:'⭐ Esencial — No puedes hacer una vela sin esto', items: [
+    { n:'Termómetro digital (infrarojo o de sonda)', p:'USD 8–20', emoji:'🌡️' },
+    { n:'Balanza de precisión (0.1g, hasta 2–5kg)', p:'USD 10–25', emoji:'⚖️' },
+    { n:'Jarra de vertido (aluminio o acero inox)', p:'USD 8–15', emoji:'🫗' },
+    { n:'Olla para baño maría', p:'USD 5–12', emoji:'🍳' },
+    { n:'Espátulas de silicona o madera (no metal)', p:'USD 3–8', emoji:'🥄' },
+    { n:'Soporte de mechas (clothespins o palitos)', p:'USD 1–3', emoji:'🪢' },
+    { n:'Adhesivo de mecha (sticker o silicona)', p:'USD 2–5', emoji:'🔘' },
+    { n:'Mechas pre-centradas (tamaño adecuado)', p:'USD 3–10 /pack', emoji:'🧵' },
+    { n:'Recipientes o moldes (vidrio, cerámica, aluminio)', p:'USD 2–8 /u', emoji:'🫙' }
+  ]},
+  { cat:'📦 Materiales de producción', items: [
+    { n:'Cera elegida (soja, coco, blend, etc.)', p:'USD 8–20 /kg', emoji:'🕯️' },
+    { n:'Aceite de fragancia o esencial', p:'USD 8–25 /100ml', emoji:'🌸' },
+    { n:'Colorante para velas (bloque o líquido)', p:'USD 3–10', emoji:'🎨' }
+  ]},
+  { cat:'🏷️ Acabados y presentación', items: [
+    { n:'Etiquetas (papel o sticker)', p:'USD 2–6', emoji:'🏷️' },
+    { n:'Papel kraft o envoltorio', p:'USD 2–5', emoji:'📦' },
+    { n:'Caja de regalo', p:'USD 1–5 /u', emoji:'🎁' }
+  ]},
+  { cat:'📱 Tecnología y registro', items: [
+    { n:'Cuaderno de recetas y fórmulas', p:'USD 2–5', emoji:'📓' },
+    { n:'Cámara / celular para burn tests', p:'Ya lo tienes 📱', emoji:'📸' },
+    { n:'App de registro (Notion, Google Sheets)', p:'Gratis', emoji:'💻' }
+  ]}
+];
+
+function initHerramientas() {
+  const cont = document.getElementById('herramientas-lista');
+  if (!cont || cont.children.length > 0) return;
+  herramientas.forEach(grupo => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:16px;';
+    div.innerHTML = `<h5 style="color:var(--color-secundario);margin-bottom:8px;font-size:0.88rem;">${grupo.cat}</h5>`;
+    grupo.items.forEach(item => {
+      const it = document.createElement('div');
+      it.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 12px;background:white;border-radius:8px;margin-bottom:5px;border:1px solid rgba(200,135,59,0.15);';
+      it.innerHTML = `<span style="font-size:1.3rem;">${item.emoji}</span><span style="flex:1;font-size:0.87rem;">${item.n}</span><span style="font-size:0.78rem;color:var(--color-verde);font-weight:700;white-space:nowrap;">${item.p}</span>`;
+      div.appendChild(it);
+    });
+    cont.appendChild(div);
+  });
+}
+
+// ═══ SECCIÓN 3 — TEMPERATURAS ═══
+const tempDetalles = [
+  { titulo:'✅ Curado y ambiente (20–25°C)', texto:'Temperatura ambiente ideal para el reposo y curado de la vela después del vertido. Evitar corrientes de aire o cambios bruscos de temperatura durante el curado. En zonas muy cálidas (>28°C) refrigerar levemente puede ayudar al acabado.' },
+  { titulo:'🌡️ Inicio de fusión — Cera de soja (48–55°C)', texto:'La cera de soja comienza a fundirse entre 48 y 55°C según la marca. La parafina a 46–68°C. El blend soja+coco a 50–55°C. La cera de coco a 35–46°C. Controlar siempre con termómetro para no superar innecesariamente la temperatura.' },
+  { titulo:'🎨 Temperatura de colorante (60–65°C)', texto:'Agregar el colorante cuando la cera esté completamente fundida y a esta temperatura. El colorante en bloque se disuelve mejor a mayor temperatura. Mezclar bien con espátula de madera o silicona para distribución uniforme.' },
+  { titulo:'🌸 Temperatura de fragancia (55–65°C)', texto:'¡Rango crítico! La fragancia debe incorporarse cuando la cera esté en este rango. Si la temperatura es muy alta, la fragancia se volatiliza (se pierde) antes de que la cera solidifique. Si es muy baja, la fragancia no se integra bien y puede quedarse en la superficie.' },
+  { titulo:'🫙 Temperatura de vertido (55–75°C según cera)', texto:'Soja: verter a 55–60°C. Coco: 50–55°C. Blend S+C: 55–60°C. Parafina: 65–75°C. Cera de abeja: 70–75°C. Candelilla: 80–85°C. Verter más caliente genera más burbujas; más frío puede producir superficie irregular. Experimentar con tu cera específica.' },
+  { titulo:'⚠️ Fusión de cera de abeja y candelilla (62–80°C)', texto:'Estas ceras requieren temperaturas más altas por su punto de fusión elevado. Requieren mayor cuidado con el termómetro. La cera de abeja es muy pegajosa a altas temperaturas. Usar guantes y no dejar la fusión sin atender.' },
+  { titulo:'🚫 ZONA DE PELIGRO — No superar (>85°C)', texto:'¡ALERTA! Superar esta temperatura puede: volatilizar la fragancia por completo, degradar la cera y cambiar sus propiedades, producir vapores dañinos, y aumentar el riesgo de incendio especialmente con fragancias de bajo flash point. NUNCA fundir a fuego directo sin control de temperatura.' }
+];
+
+function mostrarTempDet(idx) {
+  document.querySelectorAll('.temp-rango').forEach((r, i) => r.classList.toggle('activo', i === idx));
+  const panel = document.getElementById('temp-detalle-panel');
+  panel.innerHTML = `<div class="temp-detalle-inner"><h4>${tempDetalles[idx].titulo}</h4><p style="font-size:0.88rem;">${tempDetalles[idx].texto}</p></div>`;
+}
+
+const pasos = [
+  { titulo:'Preparación del área de trabajo', desc:'Limpia y despeja la superficie de trabajo. Coloca papel o mantelería protectora (la cera mancha). Ten a mano todos los materiales antes de comenzar: recipientes, mechas, termómetro, balanza. Asegura buena ventilación. Nunca dejes la cera al fuego sin supervisión.', alerta:'🛡️ Seguridad primero: nunca dejes la cera sola en el fuego', emoji:'🛡️' },
+  { titulo:'Pesado de materiales', desc:'Usa la balanza de precisión para pesar la cera, la fragancia y el colorante. Anota todo en tu cuaderno o app. La repetibilidad de una buena vela depende de la precisión en el pesado. Ejemplo: si tienes 300g de cera al 10% de fragancia = 30g de fragancia exactos.', alerta:'⚖️ Sin balanza no hay fórmula reproducible', emoji:'⚖️' },
+  { titulo:'Fusión de la cera — Baño María', desc:'Coloca la cera en la jarra de vertido dentro de una olla con agua (baño maría). Calienta a fuego medio. NO derretir directamente en llama o con calor muy alto. El baño maría garantiza una temperatura pareja y controlada. Revuelve suavemente.', alerta:'🍳 Baño María: la técnica más segura para principiantes', emoji:'🔥' },
+  { titulo:'Control con termómetro', desc:'Monitorea la temperatura constantemente. Apaga la fuente de calor cuando llegues a 10°C por encima de la temperatura objetivo de incorporación de fragancia. La inercia térmica hará subir un poco más la temperatura. Sé paciente.', alerta:'🌡️ No dar la espalda al termómetro nunca', emoji:'🌡️' },
+  { titulo:'Incorporación del colorante', desc:'Cuando la cera está completamente fundida y a 60–65°C, agrega el colorante. Mezcla bien durante 2–3 minutos con espátula de madera hasta que el color sea completamente uniforme y no queden grumos o vetas (a menos que quieras efecto veteado intencional).', alerta:'🎨 El colorante no afecta el aroma pero sí la estética', emoji:'🎨' },
+  { titulo:'Enfriamiento e incorporación de fragancia', desc:'Baja la temperatura a entre 55–65°C (según tu cera y la fragancia). Este es el momento exacto para agregar la fragancia. Incorpora lentamente mientras mezclas durante 2 minutos. No uses batidora eléctrica ya que incorpora burbujas de aire.', alerta:'🌸 Este es el paso más delicado: temperatura exacta para la fragancia', emoji:'🌸' },
+  { titulo:'Centrado y fijación de la mecha', desc:'Pega el adhesivo de mecha en el fondo del recipiente. Coloca la mecha bien centrada. Usa un soporte (palito, clothespin) en la boca del recipiente para mantener la mecha recta durante el vertido y el enfriamiento. La mecha debe quedar EXACTAMENTE en el centro.', alerta:'🎯 La mecha centrada = quema perfecta sin "tunnel"', emoji:'🧵' },
+  { titulo:'Vertido en el recipiente', desc:'Vierte la cera lentamente y en hilo continuo. Deja entre 1–2cm de espacio desde la boca del recipiente. Si ves burbujas, puedes usar un secador de pelo a distancia corta para eliminarlas suavemente. Vierte con calma para evitar descentrar la mecha.', alerta:'🫙 Vierte lento: la paciencia aquí hace la diferencia', emoji:'🫙' },
+  { titulo:'Reposo y curado', desc:'Deja reposar la vela a temperatura ambiente sin moverla. En las primeras 2 horas es crítico no tocarla. Algunas ceras de soja forman "sinkholes" (hundimientos) al centro: puedes hacer un segundo vertido pequeño una vez fría. El curado completo requiere de 7 a 14 días.', alerta:'⏱️ El curado hace la diferencia en el aroma y la quema', emoji:'⏱️' },
+  { titulo:'Acabado y etiquetado', desc:'Una vez curada, corta la mecha a 5–7mm. Aplica tu etiqueta con nombre, ingredientes, peso neto, fecha de elaboración y advertencias de seguridad (etiquetado IFRA 2025). Embolsa o envuelve para regalo. ¡Tu primera vela artesanal está lista!', alerta:'🏷️ El etiquetado profesional agrega valor y es requerido por normativa', emoji:'✨' }
+];
+
+function initPasos() {
+  const cont = document.getElementById('pasos-proceso');
+  if (!cont || cont.children.length > 0) return;
+  pasos.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'paso-card';
+    div.innerHTML = `
+      <div class="paso-numero">${p.emoji}</div>
+      <div class="paso-contenido">
+        <h4>Paso ${i+1}: ${p.titulo}</h4>
+        <p>${p.desc}</p>
+        <div class="paso-alert">${p.alerta}</div>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+// ═══ SECCIÓN 4 — SIMULADOR ═══
+const datosCeras = {
+  soja:      { fusion:[48,55], vertido:[55,60], frag:[55,65], fragMax:12, curado:14, burn:1 },
+  coco:      { fusion:[35,46], vertido:[50,55], frag:[50,60], fragMax:12, curado:14, burn:0.9 },
+  blend_sc:  { fusion:[50,55], vertido:[55,60], frag:[55,65], fragMax:12, curado:10, burn:1 },
+  parafina:  { fusion:[46,68], vertido:[65,75], frag:[60,70], fragMax:10, curado:4,  burn:1.2 },
+  abeja:     { fusion:[62,65], vertido:[70,75], frag:[65,70], fragMax:6,  curado:6,  burn:1.1 },
+  candelilla:{ fusion:[68,73], vertido:[80,85], frag:[75,80], fragMax:8,  curado:6,  burn:0.8 },
+  arroz:     { fusion:[70,79], vertido:[80,85], frag:[75,80], fragMax:10, curado:10, burn:1 }
+};
+const nombresCeras = { soja:'Soja', coco:'Coco', blend_sc:'Blend Soja+Coco', parafina:'Parafina', abeja:'Cera de Abeja', candelilla:'Candelilla', arroz:'Cera de Arroz' };
+const mechasSugeridas = [
+  { d:5, mecha:'CD-8 / ECO-2 / Madera 0.5"' },
+  { d:7, mecha:'CD-12 / ECO-4 / Madera 0.625"' },
+  { d:9, mecha:'CD-16 / ECO-6 / Madera 0.75"' },
+  { d:11, mecha:'CD-20 / ECO-8 / Madera doble' },
+  { d:99, mecha:'Doble mecha recomendada' }
+];
+
+let resultadoActual = {};
+
+function calcularFormula() {
+  const cera = document.getElementById('sim-cera').value;
+  const gramos = parseFloat(document.getElementById('sim-gramos').value) || 300;
+  const fragPct = parseFloat(document.getElementById('sim-frag').value);
+  const colorPct = parseFloat(document.getElementById('sim-color').value);
+  const diam = parseFloat(document.getElementById('sim-diam').value);
+  const nvelas = parseInt(document.getElementById('sim-nvelas').value) || 1;
+  const pCera = parseFloat(document.getElementById('sim-precio-cera')?.value) || 0;
+  const pFrag = parseFloat(document.getElementById('sim-precio-frag')?.value) || 0;
+
+  const d = datosCeras[cera];
+  const fragGr = gramos * (fragPct / 100);
+  const colorGr = gramos * (colorPct / 100);
+  const ceraXvela = gramos / nvelas;
+  const fragXvela = fragGr / nvelas;
+  const colorXvela = colorGr / nvelas;
+  const mecha = mechasSugeridas.find(m => diam <= m.d)?.mecha || 'Doble mecha';
+  const burnHrs = Math.round((ceraXvela / 30) * 8 * d.burn);
+
+  let costoTotal = 0;
+  if (pCera > 0) costoTotal += (gramos / 1000) * pCera;
+  if (pFrag > 0) costoTotal += (fragGr / 100) * pFrag;
+  const costoXvela = nvelas > 0 ? costoTotal / nvelas : 0;
+
+  // Actualizar badges
+  document.getElementById('badge-cera').textContent = nombresCeras[cera];
+  document.getElementById('badge-gramos').textContent = gramos + 'g';
+  document.getElementById('badge-frag').textContent = fragPct + '%';
+  document.getElementById('badge-color').textContent = colorPct.toFixed(2) + '%';
+  document.getElementById('badge-diam').textContent = diam + ' cm';
+  document.getElementById('badge-nvelas').textContent = nvelas;
+
+  // Alerta si % supera el máximo
+  const alertaFrag = fragPct > d.fragMax ? ` ⚠️ Supera el máximo recomendado (${d.fragMax}%)` : '';
+
+  const panel = document.getElementById('resultado-panel');
+  panel.innerHTML = `
+    <h5 style="color:var(--color-primario);margin-bottom:12px;font-family:var(--fuente-titulo);">📋 ${nombresCeras[cera]} · ${nvelas} vela${nvelas>1?'s':''}</h5>
+    <div class="resultado-item"><span class="res-label">Cera por vela</span><span class="res-valor">${ceraXvela.toFixed(1)}g</span></div>
+    <div class="resultado-item"><span class="res-label">Fragancia total</span><span class="res-valor">${fragGr.toFixed(1)}g${alertaFrag}</span></div>
+    <div class="resultado-item"><span class="res-label">Fragancia por vela</span><span class="res-valor">${fragXvela.toFixed(1)}g (${fragPct}%)</span></div>
+    <div class="resultado-item"><span class="res-label">Colorante total</span><span class="res-valor">${colorGr.toFixed(2)}g</span></div>
+    <div class="resultado-item"><span class="res-label">Colorante por vela</span><span class="res-valor">${colorXvela.toFixed(2)}g</span></div>
+    <div class="resultado-item"><span class="res-label">🌡️ Temperatura de fusión</span><span class="res-valor">${d.fusion[0]}–${d.fusion[1]}°C</span></div>
+    <div class="resultado-item"><span class="res-label">🌸 Agregar fragancia a</span><span class="res-valor">${d.frag[0]}–${d.frag[1]}°C</span></div>
+    <div class="resultado-item"><span class="res-label">🫙 Temperatura de vertido</span><span class="res-valor">${d.vertido[0]}–${d.vertido[1]}°C</span></div>
+    <div class="resultado-item"><span class="res-label">⏱️ Curado mínimo</span><span class="res-valor">${d.curado} días</span></div>
+    <div class="resultado-item"><span class="res-label">🕯️ Tiempo de quema est.</span><span class="res-valor">${burnHrs} horas/vela</span></div>
+    <div class="resultado-item"><span class="res-label">🧵 Mecha sugerida</span><span class="res-valor">${mecha}</span></div>
+    ${costoTotal > 0 ? `<div class="resultado-item"><span class="res-label">💰 Costo estimado total</span><span class="res-valor">${costoTotal.toFixed(0)}</span></div>` : ''}
+    ${costoXvela > 0 ? `<div class="resultado-item"><span class="res-label">💰 Costo por vela</span><span class="res-valor">${costoXvela.toFixed(0)}</span></div>` : ''}
+  `;
+
+  resultadoActual = { cera: nombresCeras[cera], gramos, fragPct, colorPct, diam, nvelas, ceraXvela, fragGr, fragXvela, colorGr, colorXvela, fusion:`${d.fusion[0]}–${d.fusion[1]}°C`, fragTemp:`${d.frag[0]}–${d.frag[1]}°C`, vertido:`${d.vertido[0]}–${d.vertido[1]}°C`, curado:d.curado, burnHrs, mecha };
+}
+
+function guardarFormula() {
+  if (estado.formulasGuardadas.length >= 3) {
+    alert('Máximo 3 fórmulas guardadas. Elimina una para continuar.');
+    return;
+  }
+  const f = {...resultadoActual, id: Date.now()};
+  estado.formulasGuardadas.push(f);
+  guardarEstado();
+  renderComparador();
+  alert('✅ Fórmula guardada correctamente.');
+}
+
+function copiarFormula() {
+  const r = resultadoActual;
+  const texto = `🕯️ FÓRMULA DE VELA ARTESANAL
+Cera: ${r.cera} (${r.gramos}g total, ${r.nvelas} velas)
+Por vela: ${r.ceraXvela?.toFixed(1)}g cera | ${r.fragXvela?.toFixed(1)}g fragancia (${r.fragPct}%) | ${r.colorXvela?.toFixed(2)}g colorante
+Temperaturas: Fusión ${r.fusion} | Fragancia a ${r.fragTemp} | Vertido ${r.vertido}
+Curado: ${r.curado} días | Quema estimada: ${r.burnHrs}h | Mecha: ${r.mecha}`;
+  navigator.clipboard?.writeText(texto).then(() => alert('✅ Fórmula copiada al portapapeles.')).catch(() => alert('No se pudo copiar. Por favor, copia manualmente.'));
+}
+
+function renderComparador() {
+  const lista = document.getElementById('formulas-guardadas-lista');
+  const tabla = document.getElementById('tabla-comparador');
+  if (estado.formulasGuardadas.length === 0) {
+    lista.style.display = 'block'; tabla.style.display = 'none'; return;
+  }
+  lista.style.display = 'none'; tabla.style.display = 'table';
+  const campos = [['Cera','cera'],['Total cera (g)','gramos'],['Fragancia %','fragPct'],['Fragancia/vela (g)','fragXvela'],['Colorante/vela (g)','colorXvela'],['T° fusión','fusion'],['T° fragancia','fragTemp'],['T° vertido','vertido'],['Curado (días)','curado'],['Quema (hs)','burnHrs'],['Mecha','mecha']];
+  const thead = document.getElementById('comp-thead');
+  const tbody = document.getElementById('comp-tbody');
+  thead.innerHTML = '<tr><th>Parámetro</th>' + estado.formulasGuardadas.map((f,i) => `<th>Fórmula ${i+1} <button onclick="eliminarFormula(${f.id})" style="background:none;border:none;color:#ff9999;cursor:pointer;font-size:0.75rem;margin-left:4px;">✕</button></th>`).join('') + '</tr>';
+  tbody.innerHTML = campos.map(([label,key]) => `<tr><td style="font-weight:700;">${label}</td>${estado.formulasGuardadas.map(f => `<td>${typeof f[key] === 'number' ? (Number.isInteger(f[key]) ? f[key] : f[key].toFixed ? f[key].toFixed(2) : f[key]) : (f[key]||'—')}</td>`).join('')}</tr>`).join('');
+}
+
+function eliminarFormula(id) {
+  estado.formulasGuardadas = estado.formulasGuardadas.filter(f => f.id !== id);
+  guardarEstado();
+  renderComparador();
+}
+
+// ═══ SECCIÓN 5 — QUIZ ═══
+const preguntasQuiz = [
+  {
+    tipo:'opcion',
+    texto:'¿Cuál es el punto de fusión aproximado de la cera de soja?',
+    opciones:['28–35°C','48–55°C','68–73°C','80–90°C'],
+    correcta:1,
+    feedback:'La cera de soja funde entre 48 y 55°C, lo que la hace manejable y segura para principiantes. La parafina funde más alto (46–68°C) y la cera de abeja a 62–65°C.'
+  },
+  {
+    tipo:'opcion',
+    texto:'¿A qué temperatura se incorpora generalmente la fragancia en una vela de soja?',
+    opciones:['Cuando la cera hierve (100°C)','Antes de fundir la cera','Entre 55 y 65°C, cuando la cera está fundida','A temperatura ambiente (20°C)'],
+    correcta:2,
+    feedback:'La fragancia se incorpora entre 55 y 65°C. A mayor temperatura se volatiliza antes de que la cera solidifique, perdiendo su efectividad aromática.'
+  },
+  {
+    tipo:'opcion',
+    texto:'¿Qué porcentaje máximo de fragancia se recomienda para la cera de coco?',
+    opciones:['3%','6%','12%','20%'],
+    correcta:2,
+    feedback:'La cera de coco acepta hasta un 12% de fragancia, lo que la hace ideal para velas muy aromáticas. Sin embargo, siempre testar el flash point de la fragancia elegida.'
+  },
+  {
+    tipo:'opcion',
+    texto:'¿Cuál de estas mechas es la más recomendada para principiantes?',
+    opciones:['Mecha de papel para velas pilares','Mecha de algodón trenzado en recipiente circular','Mecha de cobre con núcleo de zinc','Mecha de pabilo de lino grueso'],
+    correcta:1,
+    feedback:'La mecha de algodón trenzado en contenedor circular es la más estable, fácil de conseguir y mejor documentada para principiantes. La de madera también es buena opción, pero más cara.'
+  },
+  {
+    tipo:'opcion',
+    texto:'¿Cuántos días mínimos debe curar una vela de soja antes de su primera quema?',
+    opciones:['1 día (con 24 horas es suficiente)','3 días máximo','7 días como mínimo','Solo 2 horas después del vertido'],
+    correcta:2,
+    feedback:'La cera de soja requiere al menos 7 días de curado para que los aceites de fragancia se integren completamente y la quema sea óptima. Lo ideal son 14 días.'
+  },
+  {
+    tipo:'opcion',
+    texto:'¿Qué herramienta es INDISPENSABLE para controlar la temperatura de la cera?',
+    opciones:['Un reloj de pared','Un termómetro digital (de sonda o infrarojo)','Una regla de madera','El tacto con la mano'],
+    correcta:1,
+    feedback:'El termómetro digital es imprescindible. Nunca uses el tacto para medir temperatura de ceras calientes: quema. Los termómetros infrarrojos son los más prácticos y económicos.'
+  },
+  {
+    tipo:'vf',
+    texto:'VERDADERO o FALSO: La parafina es una cera de origen vegetal.',
+    opciones:['Verdadero','Falso'],
+    correcta:1,
+    feedback:'FALSO. La parafina es un derivado petroquímico (del petróleo), no vegetal. Las ceras vegetales son la soja, el coco, la candelilla, la palma y la cera de arroz.'
+  },
+  {
+    tipo:'dragdrop',
+    texto:'Ordena los siguientes pasos del proceso de fabricación de velas del PRIMERO al ÚLTIMO:',
+    items:['Agregar fragancia','Fundir la cera','Preparar el área de trabajo','Pesar materiales','Verter en el recipiente','Período de curado'],
+    ordenCorrecto:[2,3,1,0,4,5]
+  },
+  {
+    tipo:'match',
+    texto:'Empareja cada cera con su punto de fusión correcto:',
+    pares:[
+      {izq:'Cera de Soja',der:'48–55°C'},
+      {izq:'Cera de Abeja',der:'62–65°C'},
+      {izq:'Cera de Coco',der:'35–46°C'},
+      {izq:'Candelilla',der:'68–73°C'}
+    ]
+  },
+  {
+    tipo:'opcion',
+    texto:'¿Cuál es la diferencia principal entre aceite esencial y aceite de fragancia para velas?',
+    opciones:['No hay diferencia, son exactamente lo mismo','El aceite esencial es 100% natural y tiene menor proyección; el aceite de fragancia es sintético o compuesto y mayor proyección','El aceite de fragancia es siempre más caro que el esencial','Los aceites esenciales son siempre mejores para velas'],
+    correcta:1,
+    feedback:'El aceite esencial es de origen 100% natural (destilación de plantas). El aceite de fragancia es sintético o compuesto, con mayor "throw" (proyección del aroma) y menor costo. Ambos son válidos para velas artesanales.'
+  }
+];
+
+let qActual = 0, qRespuestas = [], qCompletado = false;
+let dragData = { items:[], orden:[] };
+let matchData = { selIzq:-1, selDer:-1, pares:[], emparejados:[] };
+
+function initQuiz() {
+  if (qCompletado && estado.quizCompletado) { mostrarResultadoQuiz(); return; }
+  qActual = 0; qRespuestas = [];
+  renderDots();
+  renderPregunta();
+  document.getElementById('quiz-resultado-panel').style.display = 'none';
+  document.getElementById('pregunta-card').style.display = 'block';
+}
+
+function renderDots() {
+  const dots = document.getElementById('quiz-dots');
+  dots.innerHTML = preguntasQuiz.map((_, i) => {
+    let cls = 'quiz-dot';
+    if (i < qActual) cls += qRespuestas[i]?.correcta ? ' correcta' : ' incorrecta';
+    if (i === qActual) cls += ' actual';
+    return `<div class="${cls}">${i+1}</div>`;
+  }).join('');
+}
+
+function renderPregunta() {
+  const q = preguntasQuiz[qActual];
+  document.getElementById('q-actual').textContent = qActual + 1;
+  document.getElementById('q-intento').textContent = estado.quizIntento;
+  document.getElementById('btn-siguiente-q').style.display = 'none';
+  document.getElementById('btn-finalizar-q').style.display = 'none';
+
+  let html = `<div class="pregunta-titulo">${q.texto}</div>`;
+
+  if (q.tipo === 'opcion' || q.tipo === 'vf') {
+    html += `<div class="opciones-grid">`;
+    q.opciones.forEach((op, i) => {
+      const letra = ['A','B','C','D'][i];
+      html += `<button class="opcion-btn" id="opcion-${i}" onclick="responderOpcion(${i})"><span class="opcion-letra">${letra}</span>${op}</button>`;
+    });
+    html += '</div>';
+    html += '<div class="feedback-texto" id="feedback-q"></div>';
+  } else if (q.tipo === 'dragdrop') {
+    dragData.items = [...q.items];
+    dragData.orden = dragData.items.map((_, i) => i).sort(() => Math.random() - 0.5);
+    html += '<p style="font-size:0.82rem;color:var(--color-secundario);margin-bottom:10px;">Arrastra para reordenar los pasos:</p>';
+    html += '<div class="dragdrop-lista" id="dd-lista">';
+    dragData.orden.forEach((origIdx, posIdx) => {
+      html += `<div class="drag-item" draggable="true" data-idx="${posIdx}" data-orig="${origIdx}" ondragstart="ddStart(event)" ondragover="ddOver(event)" ondrop="ddDrop(event)"><span class="drag-handle">⠿</span>${q.items[origIdx]}</div>`;
+    });
+    html += '</div>';
+    html += `<button class="btn btn-primario btn-sm" onclick="verificarDragDrop()" style="margin-top:10px;">✅ Verificar orden</button>`;
+    html += '<div class="feedback-texto" id="feedback-q"></div>';
+  } else if (q.tipo === 'match') {
+    matchData.selIzq = -1; matchData.selDer = -1;
+    matchData.pares = [...q.pares].sort(() => Math.random() - 0.5);
+    matchData.paresIzq = matchData.pares.map(p => p.izq).sort(() => Math.random() - 0.5);
+    matchData.paresDer = matchData.pares.map(p => p.der).sort(() => Math.random() - 0.5);
+    matchData.emparejados = [];
+    html += '<div class="match-container"><div class="match-col"><h5>Tipo de Cera</h5>';
+    matchData.paresIzq.forEach((izq, i) => {
+      html += `<div class="match-item" id="mizq-${i}" onclick="matchSelIzq(${i})">${izq}</div>`;
+    });
+    html += '</div><div class="match-col"><h5>Punto de Fusión</h5>';
+    matchData.paresDer.forEach((der, i) => {
+      html += `<div class="match-item" id="mder-${i}" onclick="matchSelDer(${i})">${der}</div>`;
+    });
+    html += '</div></div>';
+    html += `<button class="btn btn-primario btn-sm" onclick="verificarMatch()" style="margin-top:10px;">✅ Verificar emparejamiento</button>`;
+    html += '<div class="feedback-texto" id="feedback-q"></div>';
+  }
+
+  document.getElementById('pregunta-card').innerHTML = html;
+  renderDots();
+}
+
+function responderOpcion(opIdx) {
+  const q = preguntasQuiz[qActual];
+  const correcta = opIdx === q.correcta;
+  qRespuestas[qActual] = { correcta, respuesta: opIdx };
+
+  document.querySelectorAll('.opcion-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correcta) btn.classList.add('correcta');
+    else if (i === opIdx && !correcta) btn.classList.add('incorrecta');
+  });
+
+  const fb = document.getElementById('feedback-q');
+  fb.className = 'feedback-texto ' + (correcta ? 'correcto' : 'incorrecto');
+  fb.textContent = (correcta ? '✅ ' : '❌ ') + q.feedback;
+  fb.style.display = 'block';
+
+  mostrarBtnSiguiente();
+  renderDots();
+}
+
+function ddStart(e) { e.dataTransfer.setData('text/plain', e.target.dataset.idx); e.target.classList.add('dragging'); }
+function ddOver(e) { e.preventDefault(); }
+function ddDrop(e) {
+  e.preventDefault();
+  const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+  const toEl = e.target.closest('.drag-item');
+  if (!toEl) return;
+  const toIdx = parseInt(toEl.dataset.idx);
+  const lista = document.getElementById('dd-lista');
+  const items = [...lista.querySelectorAll('.drag-item')];
+  if (fromIdx === toIdx) return;
+  const fromEl = items.find(el => parseInt(el.dataset.idx) === fromIdx);
+  document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('dragging','over'));
+  // Swap
+  const fromPos = items.indexOf(fromEl);
+  const toPos = items.indexOf(toEl);
+  if (fromPos < toPos) lista.insertBefore(fromEl, toEl.nextSibling);
+  else lista.insertBefore(fromEl, toEl);
+  // Update indices
+  [...lista.querySelectorAll('.drag-item')].forEach((el, i) => el.dataset.idx = i);
+}
+
+function verificarDragDrop() {
+  const q = preguntasQuiz[qActual];
+  const lista = document.getElementById('dd-lista');
+  const items = [...lista.querySelectorAll('.drag-item')];
+  const origenOrden = items.map(el => parseInt(el.dataset.orig));
+  // Orden correcto esperado
+  const esperado = q.ordenCorrecto;
+  const correcto = origenOrden.every((v, i) => v === esperado[i]);
+  qRespuestas[qActual] = { correcta: correcto };
+  const fb = document.getElementById('feedback-q');
+  fb.className = 'feedback-texto ' + (correcto ? 'correcto' : 'incorrecto');
+  fb.textContent = correcto ? '✅ ¡Perfecto! El orden del proceso es correcto.' : `❌ El orden correcto es: ${esperado.map(i => q.items[i]).join(' → ')}`;
+  fb.style.display = 'block';
+  items.forEach(el => el.draggable = false);
+  document.querySelector('[onclick="verificarDragDrop()"]').disabled = true;
+  mostrarBtnSiguiente();
+  renderDots();
+}
+
+function matchSelIzq(i) {
+  if (matchData.emparejados.some(e => e.izqIdx === i)) return;
+  matchData.selIzq = i;
+  document.querySelectorAll('[id^="mizq-"]').forEach(el => el.classList.remove('seleccionado'));
+  document.getElementById('mizq-' + i).classList.add('seleccionado');
+  if (matchData.selDer !== -1) verificarPar();
+}
+function matchSelDer(i) {
+  if (matchData.emparejados.some(e => e.derIdx === i)) return;
+  matchData.selDer = i;
+  document.querySelectorAll('[id^="mder-"]').forEach(el => el.classList.remove('seleccionado'));
+  document.getElementById('mder-' + i).classList.add('seleccionado');
+  if (matchData.selIzq !== -1) verificarPar();
+}
+function verificarPar() {
+  const izq = matchData.paresIzq[matchData.selIzq];
+  const der = matchData.paresDer[matchData.selDer];
+  const correcto = matchData.pares.some(p => p.izq === izq && p.der === der);
+  if (correcto) {
+    document.getElementById('mizq-' + matchData.selIzq).classList.add('emparejado');
+    document.getElementById('mder-' + matchData.selDer).classList.add('emparejado');
+    matchData.emparejados.push({ izqIdx: matchData.selIzq, derIdx: matchData.selDer });
+  } else {
+    document.getElementById('mizq-' + matchData.selIzq).style.borderColor = 'var(--color-error)';
+    document.getElementById('mder-' + matchData.selDer).style.borderColor = 'var(--color-error)';
+    setTimeout(() => {
+      document.getElementById('mizq-' + matchData.selIzq).style.borderColor = '';
+      document.getElementById('mder-' + matchData.selDer).style.borderColor = '';
+    }, 800);
+  }
+  matchData.selIzq = -1; matchData.selDer = -1;
+  document.querySelectorAll('.match-item').forEach(el => el.classList.remove('seleccionado'));
+}
+function verificarMatch() {
+  const q = preguntasQuiz[qActual];
+  const total = q.pares.length;
+  const acertados = matchData.emparejados.filter(e => {
+    const izq = matchData.paresIzq[e.izqIdx];
+    const der = matchData.paresDer[e.derIdx];
+    return matchData.pares.some(p => p.izq === izq && p.der === der);
+  }).length;
+  const correcto = acertados === total;
+  qRespuestas[qActual] = { correcta: correcto, parcial: acertados / total };
+  const fb = document.getElementById('feedback-q');
+  fb.className = 'feedback-texto ' + (correcto ? 'correcto' : 'incorrecto');
+  fb.textContent = correcto ? `✅ ¡Perfecto! Todas las ceras coinciden con su punto de fusión.` : `❌ Acertaste ${acertados} de ${total}. Revisa la tabla de temperaturas en la sección de materiales.`;
+  fb.style.display = 'block';
+  mostrarBtnSiguiente();
+  renderDots();
+}
+
+function mostrarBtnSiguiente() {
+  if (qActual < preguntasQuiz.length - 1) {
+    document.getElementById('btn-siguiente-q').style.display = 'inline-flex';
+  } else {
+    document.getElementById('btn-finalizar-q').style.display = 'inline-flex';
+  }
+}
+
+function siguientePreg() {
+  qActual++;
+  document.getElementById('btn-siguiente-q').style.display = 'none';
+  renderPregunta();
+}
+
+function finalizarQuiz() {
+  const correctas = qRespuestas.filter(r => r.correcta).length;
+  const parciales = qRespuestas.filter(r => r.parcial).reduce((s, r) => s + (r.parcial || 0), 0);
+  const puntaje = Math.round(((correctas + parciales * 0.5) / preguntasQuiz.length) * 100);
+  estado.quizPuntaje = puntaje;
+  estado.quizCompletado = true;
+  qCompletado = true;
+  guardarEstado();
+  mostrarResultadoQuiz();
+}
+
+function mostrarResultadoQuiz() {
+  document.getElementById('pregunta-card').style.display = 'none';
+  document.getElementById('quiz-nav-btns').style.display = 'none';
+
+  const p = estado.quizPuntaje;
+  let emoji, mensaje, cls;
+  if (p >= 90) { emoji='🌟'; mensaje='¡Excelente! Ya tienes bases sólidas para crear tu primera vela. Estás lista para avanzar al siguiente módulo con confianza.'; cls='correcto'; }
+  else if (p >= 70) { emoji='👍'; mensaje='Muy bien. Con un poco más de repaso en los detalles técnicos estarás completamente lista. ¡Lo estás haciendo genial!'; cls=''; }
+  else if (p >= 50) { emoji='📚'; mensaje='Buen inicio. Te recomendamos revisar las secciones de materiales y proceso antes de avanzar. ¡El aprendizaje es un camino!'; cls=''; }
+  else { emoji='💪'; mensaje='No te preocupes, cada aprendizaje tiene su tiempo. Vuelve a revisar el módulo con calma. ¡Puedes hacerlo!'; cls='incorrecto'; }
+
+  const panel = document.getElementById('quiz-resultado-panel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="quiz-resultado">
+      <div style="font-size:3rem;">${emoji}</div>
+      <div class="puntaje-grande">${p}</div>
+      <div class="puntaje-de">puntos de 100</div>
+      <div class="mensaje-resultado">${mensaje}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        ${estado.quizIntento < 2 ? `<button class="btn btn-secundario" onclick="reiniciarQuiz()">🔄 Segundo intento (${2-estado.quizIntento} restante)</button>` : ''}
+        <button class="btn btn-primario" onclick="irA(6)">Continuar al Checklist →</button>
+      </div>
+    </div>`;
+}
+
+function reiniciarQuiz() {
+  if (estado.quizIntento >= 2) { alert('Has alcanzado el máximo de intentos (2).'); return; }
+  estado.quizIntento++;
+  qCompletado = false;
+  estado.quizCompletado = false;
+  estado.quizPuntaje = 0;
+  guardarEstado();
+  document.getElementById('quiz-resultado-panel').style.display = 'none';
+  document.getElementById('quiz-nav-btns').style.display = 'flex';
+  document.getElementById('pregunta-card').style.display = 'block';
+  qActual = 0; qRespuestas = [];
+  renderPregunta();
+}
+
+// ═══ SECCIÓN 6 — CHECKLIST ═══
+const checklistItems = {
+  'Esenciales 🔴': [
+    { id:'termometro', n:'Termómetro digital (infrarrojo o de sonda)', p:'USD 8–20' },
+    { id:'balanza', n:'Balanza de precisión 0.1g (hasta 2kg)', p:'USD 10–25' },
+    { id:'jarra', n:'Jarra de vertido de aluminio o acero', p:'USD 8–15' },
+    { id:'olla', n:'Olla para baño maría', p:'USD 5–12' },
+    { id:'espatula', n:'Espátulas de silicona o madera', p:'USD 3–8' },
+    { id:'soporte', n:'Soporte para mechas (palitos o clothespins)', p:'USD 1–3' },
+    { id:'adhesivo', n:'Adhesivo de mecha (sticker doble faz)', p:'USD 2–5' },
+    { id:'mechas', n:'Mechas de algodón trenzado (tamaño adecuado)', p:'USD 3–10' },
+    { id:'recipiente', n:'Recipientes o moldes (vidrio, cerámica, aluminio)', p:'USD 2–8/u' }
+  ],
+  'Materias Primas 🟡': [
+    { id:'cera', n:'Cera elegida (soja, coco, blend, etc.)', p:'USD 8–20 /kg' },
+    { id:'fragancia', n:'Aceite de fragancia o esencial', p:'USD 8–25 /100ml' },
+    { id:'colorante', n:'Colorante para velas en bloque o líquido', p:'USD 3–10' }
+  ],
+  'Acabados y Presentación 🟢': [
+    { id:'etiquetas', n:'Etiquetas (papel o sticker autoadhesivo)', p:'USD 2–6' },
+    { id:'papel_kraft', n:'Papel kraft para envolver', p:'USD 2–5' },
+    { id:'cajas', n:'Cajas de regalo', p:'USD 1–5/u' }
+  ],
+  'Registro y Seguridad 🔵': [
+    { id:'cuaderno', n:'Cuaderno de recetas y fórmulas', p:'USD 2–5' },
+    { id:'guantes', n:'Guantes de silicona resistentes al calor', p:'USD 3–8' },
+    { id:'delantal', n:'Delantal o ropa de trabajo', p:'Ya lo tienes' },
+    { id:'extintor', n:'Extintor o bicarbonato de sodio accesible', p:'USD 10–20' }
+  ]
+};
+
+function initChecklist() {
+  const cont = document.getElementById('checklist-contenido');
+  if (!cont || cont.children.length > 0) return;
+
+  Object.entries(checklistItems).forEach(([grupo, items]) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-grupo';
+    div.innerHTML = `<h4>${grupo}</h4>`;
+    items.forEach(item => {
+      const est = estado.checklistEstado[item.id] || 'none';
+      div.innerHTML += `
+        <div class="checklist-item" id="ci-${item.id}">
+          <div class="item-info">
+            <div class="item-nombre">${item.n}</div>
+            <div class="item-precio">💰 Precio ref.: ${item.p}</div>
+          </div>
+          <div class="checklist-botones">
+            <button class="check-btn check-tengo ${est==='tengo'?'activo':''}" onclick="setCheck('${item.id}','tengo')">✅ Tengo</button>
+            <button class="check-btn check-falta ${est==='falta'?'activo':''}" onclick="setCheck('${item.id}','falta')">❌ Falta</button>
+            <button class="check-btn check-opcional ${est==='opcional'?'activo':''}" onclick="setCheck('${item.id}','opcional')">⭕ Opcional</button>
+          </div>
+        </div>`;
+    });
+    cont.appendChild(div);
+  });
+  actualizarChecklist();
+}
+
+function setCheck(id, estado_item) {
+  estado.checklistEstado[id] = estado_item;
+  guardarEstado();
+  // Update buttons
+  const ci = document.getElementById('ci-' + id);
+  if (!ci) return;
+  ci.querySelectorAll('.check-btn').forEach(b => b.classList.remove('activo'));
+  const btns = { tengo: '.check-tengo', falta: '.check-falta', opcional: '.check-opcional' };
+  ci.querySelector(btns[estado_item])?.classList.add('activo');
+  actualizarChecklist();
+}
+
+function actualizarChecklist() {
+  const todos = Object.values(checklistItems).flat().map(i => i.id);
+  const tengo = todos.filter(id => estado.checklistEstado[id] === 'tengo').length;
+  const pct = Math.round((tengo / todos.length) * 100);
+  document.getElementById('cl-barra').style.width = pct + '%';
+  document.getElementById('cl-pct').textContent = pct + '%';
+  // Lista de falta
+  const falta = todos.filter(id => estado.checklistEstado[id] === 'falta');
+  const listaDiv = document.getElementById('lista-falta');
+  if (falta.length === 0) {
+    listaDiv.innerHTML = '<span style="color:var(--color-verde);">✅ ¡Todo listo! No tienes ítems pendientes.</span>';
+  } else {
+    const nombresF = falta.map(id => {
+      const item = Object.values(checklistItems).flat().find(i => i.id === id);
+      return `<div style="padding:5px 0;border-bottom:1px solid rgba(200,135,59,0.15);">• ${item?.n} — <em>${item?.p}</em></div>`;
+    }).join('');
+    listaDiv.innerHTML = nombresF;
+  }
+}
+
+function copiarListaCompras() {
+  const todos = Object.values(checklistItems).flat();
+  const falta = todos.filter(i => estado.checklistEstado[i.id] === 'falta');
+  if (!falta.length) { alert('No tienes ítems marcados como "Falta".'); return; }
+  const texto = '🛒 MI LISTA DE COMPRAS — Módulo Velas Artesanales\n\n' + falta.map(i => `• ${i.n} (${i.p})`).join('\n');
+  navigator.clipboard?.writeText(texto).then(() => alert('✅ Lista copiada al portapapeles.')).catch(() => alert('Copia manual:\n' + texto));
+}
+
+// ═══ SECCIÓN 7 — CIERRE ═══
+function initCierre() {
+  // Mostrar intención inicial
+  if (estado.intencion) {
+    document.getElementById('intencion-inicio-muestra').style.display = 'block';
+    document.getElementById('intencion-inicio-texto').textContent = estado.intencion;
+  }
+  // Resumen resultados
+  const res = document.getElementById('resumen-resultados-cierre');
+  if (res) {
+    res.innerHTML = `
+      <div style="text-align:center;padding:16px;background:rgba(200,135,59,0.08);border-radius:10px;border:1px solid var(--color-acento);">
+        <div style="font-size:2rem;font-weight:700;color:var(--color-primario);">${estado.quizPuntaje || 0}</div>
+        <div style="font-size:0.8rem;color:var(--color-secundario);">Puntaje quiz</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:rgba(122,158,126,0.1);border-radius:10px;border:1px solid rgba(122,158,126,0.3);">
+        <div style="font-size:2rem;font-weight:700;color:var(--color-verde);">${estado.seccionesVisitadas.size}</div>
+        <div style="font-size:0.8rem;color:var(--color-secundario);">Secciones visitadas</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:rgba(200,135,59,0.08);border-radius:10px;border:1px solid var(--color-acento);">
+        <div style="font-size:2rem;font-weight:700;color:var(--color-primario);">${estado.formulasGuardadas.length}</div>
+        <div style="font-size:0.8rem;color:var(--color-secundario);">Fórmulas guardadas</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:rgba(122,158,126,0.1);border-radius:10px;border:1px solid rgba(122,158,126,0.3);">
+        <div style="font-size:2rem;font-weight:700;color:var(--color-verde);">${Object.values(estado.checklistEstado).filter(v=>v==='tengo').length}</div>
+        <div style="font-size:0.8rem;color:var(--color-secundario);">Materiales listos</div>
+      </div>`;
+  }
+}
+
+function reiniciarModulo() {
+  if (!confirm('¿Deseas reiniciar el módulo? Se perderá tu progreso guardado.')) return;
+  localStorage.removeItem('modulo-velas-estado');
+  location.reload();
+}
+
+// ═══ SECCIÓN 8 — FICHAS DESCARGABLES ═══
+const fichas = {
+  temp: {
+    titulo: '🌡️ Ficha de Temperaturas por Tipo de Cera',
+    html: `
+<div class="print-encabezado" style="text-align:center;margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#C8873B,#8B5E3C);color:white;border-radius:8px;">
+<h2 style="font-family:var(--fuente-titulo);margin:0;">🌡️ Temperaturas de Trabajo por Tipo de Cera</h2>
+<p style="margin:4px 0 0;opacity:0.9;font-size:0.85rem;">Módulo 1 — Tecnicatura en Diseño de Velas Artesanales | Actualizado 2026</p>
+</div>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+<thead><tr style="background:#C8873B;color:white;">
+<th style="padding:10px;text-align:left;">Cera</th>
+<th style="padding:10px;">Fusión (°C)</th>
+<th style="padding:10px;">Fragancia (°C)</th>
+<th style="padding:10px;">Vertido (°C)</th>
+<th style="padding:10px;">Curado mín.</th>
+</tr></thead>
+<tbody>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">🌱 Soja</td><td style="padding:9px;text-align:center;">48–55</td><td style="padding:9px;text-align:center;">55–65</td><td style="padding:9px;text-align:center;">55–60</td><td style="padding:9px;text-align:center;">7–14 días</td></tr>
+<tr><td style="padding:9px 10px;font-weight:700;">🥥 Coco</td><td style="padding:9px;text-align:center;">35–46</td><td style="padding:9px;text-align:center;">50–60</td><td style="padding:9px;text-align:center;">50–55</td><td style="padding:9px;text-align:center;">10–14 días</td></tr>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">✨ Blend S+C</td><td style="padding:9px;text-align:center;">50–55</td><td style="padding:9px;text-align:center;">55–65</td><td style="padding:9px;text-align:center;">55–60</td><td style="padding:9px;text-align:center;">7–10 días</td></tr>
+<tr><td style="padding:9px 10px;font-weight:700;">🛢️ Parafina</td><td style="padding:9px;text-align:center;">46–68</td><td style="padding:9px;text-align:center;">60–70</td><td style="padding:9px;text-align:center;">65–75</td><td style="padding:9px;text-align:center;">3–5 días</td></tr>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">🐝 Abeja</td><td style="padding:9px;text-align:center;">62–65</td><td style="padding:9px;text-align:center;">65–70</td><td style="padding:9px;text-align:center;">70–75</td><td style="padding:9px;text-align:center;">5–7 días</td></tr>
+<tr><td style="padding:9px 10px;font-weight:700;">🌵 Candelilla</td><td style="padding:9px;text-align:center;">68–73</td><td style="padding:9px;text-align:center;">75–80</td><td style="padding:9px;text-align:center;">80–85</td><td style="padding:9px;text-align:center;">5–7 días</td></tr>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">🌾 Arroz</td><td style="padding:9px;text-align:center;">70–79</td><td style="padding:9px;text-align:center;">75–80</td><td style="padding:9px;text-align:center;">80–85</td><td style="padding:9px;text-align:center;">7–10 días</td></tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:16px;padding:12px;background:rgba(192,57,43,0.08);border-left:4px solid #C0392B;border-radius:0 8px 8px 0;font-size:0.85rem;">
+🚫 <strong>ZONA DE PELIGRO:</strong> Nunca superes los 85°C. A mayor temperatura se volatiliza la fragancia y aumenta el riesgo de incendio.
+</div>
+<div style="margin-top:10px;padding:10px;background:rgba(122,158,126,0.08);border-left:4px solid #7A9E7E;border-radius:0 8px 8px 0;font-size:0.82rem;">
+💡 <strong>Regla de oro:</strong> Incorpora la fragancia SIEMPRE 10–15°C por debajo del flash point del aceite usado.
+</div>`
+  },
+  mechas: {
+    titulo: '📏 Guía de Selección de Mechas',
+    html: `
+<div class="print-encabezado" style="text-align:center;margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#C8873B,#8B5E3C);color:white;border-radius:8px;">
+<h2 style="font-family:var(--fuente-titulo);margin:0;">🧵 Guía de Selección de Mechas</h2>
+<p style="margin:4px 0 0;opacity:0.9;font-size:0.85rem;">Módulo 1 — Tecnicatura en Diseño de Velas Artesanales | Actualizado 2026</p>
+</div>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:0.85rem;margin-bottom:16px;">
+<thead><tr style="background:#C8873B;color:white;">
+<th style="padding:10px;text-align:left;">Diámetro recipiente</th>
+<th style="padding:10px;">Algodón trenzado</th>
+<th style="padding:10px;">Madera (wood wick)</th>
+<th style="padding:10px;">Cera ideal</th>
+</tr></thead>
+<tbody>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">Hasta 5 cm</td><td style="padding:9px;text-align:center;">CD-8 / ECO-2 / LX-12</td><td style="padding:9px;text-align:center;">0.5" simple</td><td style="padding:9px;text-align:center;">Soja, Coco</td></tr>
+<tr><td style="padding:9px 10px;font-weight:700;">5 – 7 cm</td><td style="padding:9px;text-align:center;">CD-12 / ECO-4 / LX-16</td><td style="padding:9px;text-align:center;">0.625" simple</td><td style="padding:9px;text-align:center;">Soja, Blend</td></tr>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">7 – 9 cm</td><td style="padding:9px;text-align:center;">CD-16 / ECO-6 / LX-20</td><td style="padding:9px;text-align:center;">0.75" simple/doble</td><td style="padding:9px;text-align:center;">Blend S+C</td></tr>
+<tr><td style="padding:9px 10px;font-weight:700;">9 – 11 cm</td><td style="padding:9px;text-align:center;">CD-20 / ECO-8 / LX-26</td><td style="padding:9px;text-align:center;">0.875" doble</td><td style="padding:9px;text-align:center;">Blend, Coco</td></tr>
+<tr style="background:#fff8f0;"><td style="padding:9px 10px;font-weight:700;">Más de 11 cm</td><td style="padding:9px;text-align:center;">Doble mecha</td><td style="padding:9px;text-align:center;">1" doble</td><td style="padding:9px;text-align:center;">Blend, Soja</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+<div style="padding:12px;background:#fff8f0;border-radius:8px;border:1px solid #E8C99A;">
+<h4 style="color:#C8873B;margin-bottom:8px;">🧵 Tipos de mecha</h4>
+<ul style="font-size:0.82rem;padding-left:16px;line-height:1.7;">
+<li><strong>Algodón trenzado:</strong> más versátil ⭐</li>
+<li><strong>Algodón plano:</strong> mayor absorción</li>
+<li><strong>Madera:</strong> crepitante, efecto chimenea</li>
+<li><strong>Papel:</strong> rígida, ideal para pilares</li>
+</ul>
+</div>
+<div style="padding:12px;background:#f0f7f0;border-radius:8px;border:1px solid rgba(122,158,126,0.3);">
+<h4 style="color:#7A9E7E;margin-bottom:8px;">✅ Reglas de oro</h4>
+<ul style="font-size:0.82rem;padding-left:16px;line-height:1.7;">
+<li>Siempre realiza burn tests</li>
+<li>Cortar mecha a 5–7mm antes de quemar</li>
+<li>Primera quema: melt pool completo</li>
+<li>Sin zinc en la mecha (normativa 2026)</li>
+</ul>
+</div>
+</div>`
+  },
+  formula: {
+    titulo: '📊 Hoja de Registro de Fórmulas',
+    html: `
+<div class="print-encabezado" style="text-align:center;margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#C8873B,#8B5E3C);color:white;border-radius:8px;">
+<h2 style="font-family:var(--fuente-titulo);margin:0;">📊 Hoja de Registro de Fórmulas</h2>
+<p style="margin:4px 0 0;opacity:0.9;font-size:0.85rem;">Módulo 1 — Tecnicatura en Diseño de Velas Artesanales | Actualizado 2026</p>
+</div>
+${[1,2].map(n => `
+<div style="border:2px solid #C8873B;border-radius:10px;padding:16px;margin-bottom:16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #E8C99A;">
+<h4 style="color:#C8873B;margin:0;">FÓRMULA N° ${n}</h4>
+<div style="font-size:0.82rem;color:#8B5E3C;">Fecha: ________________  Artesana: ________________</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Tipo de cera</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Cera total (g)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">N° de velas</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Fragancia (nombre)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Fragancia (g / %)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Colorante (g / %)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">T° fusión (°C)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">T° fragancia (°C)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">T° vertido (°C)</div>
+<div style="height:24px;border-bottom:1px solid #C8873B;"></div>
+</div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;margin-bottom:10px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:6px;">🔥 RESULTADO DEL BURN TEST</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+<div><div style="font-size:0.75rem;color:#8B5E3C;">Melt pool (completo/parcial)</div><div style="height:20px;border-bottom:1px solid #C8873B;"></div></div>
+<div><div style="font-size:0.75rem;color:#8B5E3C;">Aroma (1–10)</div><div style="height:20px;border-bottom:1px solid #C8873B;"></div></div>
+<div><div style="font-size:0.75rem;color:#8B5E3C;">Hollín (sí/no)</div><div style="height:20px;border-bottom:1px solid #C8873B;"></div></div>
+</div>
+</div>
+<div style="padding:10px;background:#FFF8F0;border-radius:6px;">
+<div style="font-weight:700;font-size:0.8rem;color:#8B5E3C;margin-bottom:4px;">Observaciones</div>
+<div style="height:40px;border-bottom:1px solid #C8873B;"></div>
+</div>
+</div>`).join('')}`
+  },
+  checklist: {
+    titulo: '🔧 Checklist Completo de Materiales y Herramientas',
+    html: `
+<div class="print-encabezado" style="text-align:center;margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#C8873B,#8B5E3C);color:white;border-radius:8px;">
+<h2 style="font-family:var(--fuente-titulo);margin:0;">🔧 Checklist de Materiales y Herramientas</h2>
+<p style="margin:4px 0 0;opacity:0.9;font-size:0.85rem;">Módulo 1 — Tecnicatura en Diseño de Velas Artesanales | Actualizado 2026</p>
+</div>
+${Object.entries(checklistItems).map(([grupo, items]) => `
+<div style="margin-bottom:16px;">
+<h4 style="color:#8B5E3C;border-bottom:2px solid #E8C99A;padding-bottom:6px;margin-bottom:10px;font-size:0.95rem;">${grupo}</h4>
+${items.map(item => `
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:white;border-radius:6px;margin-bottom:5px;border:1px solid rgba(200,135,59,0.2);">
+<div style="display:flex;gap:6px;">
+<div style="width:20px;height:20px;border:2px solid #27AE60;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#27AE60;">✓</div>
+<div style="width:20px;height:20px;border:2px solid #C0392B;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#C0392B;">✗</div>
+</div>
+<div style="flex:1;font-size:0.85rem;">${item.n}</div>
+<div style="font-size:0.75rem;color:#7A9E7E;font-weight:700;">${item.p}</div>
+</div>`).join('')}
+</div>`).join('')}
+<div style="margin-top:12px;padding:10px;background:rgba(122,158,126,0.08);border-radius:8px;font-size:0.82rem;">
+💡 <strong>Nota:</strong> Los precios son referenciales en USD. Consulta tiendas de manualidades, insumos para candlemaking o distribuidores locales.
+</div>`
+  },
+  seguridad: {
+    titulo: '🛡️ Guía de Seguridad y Etiquetado 2026',
+    html: `
+<div class="print-encabezado" style="text-align:center;margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#C8873B,#8B5E3C);color:white;border-radius:8px;">
+<h2 style="font-family:var(--fuente-titulo);margin:0;">🛡️ Seguridad y Etiquetado en Velas Artesanales</h2>
+<p style="margin:4px 0 0;opacity:0.9;font-size:0.85rem;">Módulo 1 — Tecnicatura en Diseño de Velas Artesanales | Normativa 2026</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+<div style="padding:14px;background:#fff8f0;border-radius:8px;border:2px solid #C0392B;">
+<h4 style="color:#C0392B;margin-bottom:10px;">🚨 Normas de Seguridad en Producción</h4>
+<ul style="font-size:0.82rem;padding-left:16px;line-height:1.9;">
+<li>Nunca dejes la cera fundida sin supervisión</li>
+<li>Usa termómetro SIEMPRE — no confíes en la vista</li>
+<li>Baño María o calentador eléctrico (no llama directa)</li>
+<li>Ten bicarbonato o extintor de CO₂ accesible</li>
+<li>Usa guantes de silicona resistentes al calor</li>
+<li>Trabaja en área ventilada (no habitación cerrada)</li>
+<li>Nunca verter agua sobre cera en llamas</li>
+<li>Aleja a niños y mascotas del área de trabajo</li>
+</ul>
+</div>
+<div style="padding:14px;background:#f0f7f0;border-radius:8px;border:2px solid #7A9E7E;">
+<h4 style="color:#7A9E7E;margin-bottom:10px;">🏷️ Etiquetado Básico (normativa 2026)</h4>
+<ul style="font-size:0.82rem;padding-left:16px;line-height:1.9;">
+<li>Nombre del producto y tipo de vela</li>
+<li>Ingredientes principales (tipo de cera, fragancia)</li>
+<li>Peso neto en gramos</li>
+<li>Nombre del fabricante / marca artesanal</li>
+<li>País de elaboración</li>
+<li>Fecha de elaboración / lote</li>
+<li>Instrucciones de uso y advertencias de seguridad</li>
+<li>Cumplimiento IFRA 2025 (si venta al público)</li>
+</ul>
+</div>
+</div>
+<div style="padding:14px;background:#fff8f0;border-radius:8px;border:1px solid #E8C99A;margin-bottom:14px;">
+<h4 style="color:#C8873B;margin-bottom:8px;">⚠️ Advertencias mínimas en etiqueta</h4>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.82rem;">
+<div>• No dejar encendida sin supervisión</div>
+<div>• Mantener lejos de corrientes de aire</div>
+<div>• No quemar más de 4 horas seguidas</div>
+<div>• Mantener lejos del alcance de niños</div>
+<div>• Colocar sobre superficie resistente al calor</div>
+<div>• No usar si el recipiente está dañado</div>
+</div>
+</div>
+<div style="padding:14px;background:rgba(200,135,59,0.08);border-radius:8px;border:1px solid #E8C99A;">
+<h4 style="color:#8B5E3C;margin-bottom:8px;">🌡️ IFRA 2025 — Fragrance Guidelines para velas</h4>
+<p style="font-size:0.82rem;line-height:1.7;">La IFRA (International Fragrance Association) establece límites máximos de uso de ingredientes aromáticos en productos que se queman. Al comprar fragancias, verifica que el proveedor incluya el "IFRA Certificate" o indique cumplimiento con la enmienda 51 (2025). Las restricciones principales afectan: musks sintéticos, ciertos aldehídos, oak moss y hidrocarburos poliaromáticos. Prefiere siempre fragancias específicamente formuladas para velas (candle-safe).</p>
+</div>`
+  }
+};
+
+function verFicha(tipo) {
+  const f = fichas[tipo];
+  document.getElementById('ficha-preview-panel').style.display = 'block';
+  document.getElementById('ficha-preview-titulo').textContent = f.titulo;
+  document.getElementById('ficha-preview-contenido').innerHTML = f.html;
+  document.getElementById('btn-imprimir-preview').onclick = () => imprimirFicha(tipo);
+  document.getElementById('ficha-preview-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function cerrarFicha() {
+  document.getElementById('ficha-preview-panel').style.display = 'none';
+}
+
+function imprimirFicha(tipo) {
+  const f = fichas[tipo];
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${f.titulo}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;padding:24px;color:#3D2B1F;font-size:13pt;line-height:1.6;}
+h2,h4{font-family:'Playfair Display',serif;}
+table{width:100%;border-collapse:collapse;}
+th{background:#C8873B;color:white;padding:9px;text-align:left;}
+td{padding:8px;border-bottom:1px solid #E8C99A;}
+tr:nth-child(even){background:#FFF8F0;}
+@media print{body{padding:12px;}}
+</style></head><body>${f.html}</body></html>`);
+  win.document.close();
+  setTimeout(() => { win.focus(); win.print(); }, 500);
+}
+
+function imprimirTodo() {
+  const win = window.open('', '_blank');
+  const todosHtml = Object.values(fichas).map(f =>
+    `<div class="page-break"><h2 style="font-family:'Playfair Display',serif;color:#C8873B;margin-bottom:16px;">${f.titulo}</h2>${f.html}</div>`
+  ).join('');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Kit Completo — Módulo Velas Artesanales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;padding:20px;color:#3D2B1F;font-size:12pt;line-height:1.6;}
+h2,h4{font-family:'Playfair Display',serif;}
+table{width:100%;border-collapse:collapse;}
+th{background:#C8873B;color:white;padding:8px;text-align:left;}
+td{padding:7px;border-bottom:1px solid #E8C99A;}
+tr:nth-child(even){background:#FFF8F0;}
+.page-break{page-break-after:always;margin-bottom:30px;padding-bottom:30px;}
+.page-break:last-child{page-break-after:auto;}
+</style></head><body>${todosHtml}</body></html>`);
+  win.document.close();
+  setTimeout(() => { win.focus(); win.print(); }, 800);
+}
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded', () => {
+  actualizarProgreso();
+  if (estado.intencion) document.getElementById('intencion-texto').value = estado.intencion;
+  calcularFormula();
+  renderComparador();
+  // Restaurar sección
+  const sec = parseInt(new URLSearchParams(location.search).get('sec') || '0');
+  if (sec > 0 && sec < TOTAL_SECS) irA(sec);
+});
+
+// Animación llama SVG
+(function animarLlama() {
+  const path = document.getElementById('llama-path');
+  if (!path) return;
+  let t = 0;
+  setInterval(() => {
+    t += 0.15;
+    const scale = 1 + Math.sin(t) * 0.04;
+    const tx = Math.sin(t * 0.7) * 1.5;
+    path.setAttribute('transform', `translate(${tx},0) scale(1,${scale})`);
+  }, 50);
+})();
+</script>
+</body>
+</html>

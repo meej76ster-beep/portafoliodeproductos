@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosistema de Soporte Emocional - Planeta FATLA</title>
+    <!-- Tailwind CSS para garantizar adaptabilidad móvil y estética premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Paleta cálida y suave que induce a la calma fisiológica y reduce el estrés visual */
+        body {
+            background-color: #fdf6e2; 
+            color: #4a3728;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .breathe-indicator {
+            transition: transform 4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- ENCABEZADO OFICIAL ACADÉMICO -->
+    <header class="bg-[#f5e6c8] border-b border-[#e6d0a8] p-4 text-center shadow-sm">
+        <h1 class="text-xl font-bold tracking-tight text-[#4a3728]">Ecosistema de Soporte Emocional</h1>
+        <p class="text-xs text-[#7c5e43] mt-1">Planeta FATLA • Experto en Inteligencia Emocional • Módulo I</p>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL DEL ECOSISTEMA (TABS RESPONSIVOS) -->
+    <main class="max-w-md w-full mx-auto px-4 py-4 flex-grow flex flex-col gap-4">
+        
+        <div class="grid grid-cols-5 bg-[#ecdab3] p-1 rounded-xl shadow-inner text-[10px] font-bold text-center">
+            <button onclick="switchTab('inicio')" id="tab-inicio" class="py-2.5 rounded-lg bg-[#fdf6e2] shadow-sm transition-all text-[#4a3728]">Inicio</button>
+            <button onclick="switchTab('calma')" id="tab-calma" class="py-2.5 rounded-lg text-[#7c5e43] hover:text-[#4a3728] transition-all">Calma</button>
+            <button onclick="switchTab('bitacora')" id="tab-bitacora" class="py-2.5 rounded-lg text-[#7c5e43] hover:text-[#4a3728] transition-all">Bitácora</button>
+            <button onclick="switchTab('preview')" id="tab-preview" class="py-2.5 rounded-lg text-[#7c5e43] hover:text-[#4a3728] transition-all">Previsualizar</button>
+            <button onclick="switchTab('comunidad')" id="tab-comunidad" class="py-2.5 rounded-lg text-[#7c5e43] hover:text-[#4a3728] transition-all">Comunidad</button>
+        </div>
+
+        <!-- ==================== TAB 1: INICIO (FARO EMOCIONAL & TEORÍA) ==================== -->
+        <section id="content-inicio" class="tab-content flex flex-col gap-4">
+            <div class="bg-white p-4 rounded-xl border border-[#e6d0a8] shadow-sm">
+                <h2 class="font-bold text-sm text-[#4a3728] mb-1 flex items-center gap-1.5">🧭 Faro Emocional</h2>
+                <p class="text-xs text-[#614d3c] leading-relaxed">
+                    Bienvenidos, Exploradores. Este ecosistema está diseñado como un refugio digital interactivo para la descompresión psicológica posterior al sismo, alineado con las prácticas de nuestro programa experto.
+                </p>
+            </div>
+
+            <!-- Apuntes Teóricos Módulo 1 -->
+            <div class="bg-[#fcfcfc]/80 p-4 rounded-xl border border-[#e6d0a8] space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-[#7c5e43] border-b border-[#e6d0a8] pb-1">Apuntes de Bolsillo - Unidad II</h3>
+                
+                <div class="space-y-2.5 text-xs text-[#614d3c] leading-relaxed">
+                    <p><strong>🧠 Cerebro Triuno en Crisis:</strong> El impacto del terremoto activa inmediatamente el cerebro reptiliano y el complejo amigdalino. Este "secuestro amigdalar" bloquea de forma temporal el procesamiento racional, manifestándose en hipervigilancia, insomnio o entumecimiento emocional.</p>
+                    <p><strong>👥 Dominios del Ser:</strong> Reconocer cómo el desastre altera nuestra corporalidad (tensión muscular, temblores) y nuestro lenguaje es fundamental para iniciar la autorregulación emocional.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#f5e6c8] p-3 rounded-xl border border-[#e6d0a8] text-center">
+                <p class="text-xs font-semibold text-[#7c5e43]">📅 Cronograma de Soporte Comunitario</p>
+                <p class="text-[11px] text-[#614d3c] mt-0.5">Fase de Estabilización • Duración: Tres semanas de contención activa.</p>
+            </div>
+
+            <button onclick="switchTab('calma')" class="w-full bg-[#7c5e43] hover:bg-[#614d3c] text-white py-3 rounded-xl text-xs font-bold shadow-md transition-all">
+                Paso 1: Realizar Pausa Fisiológica ➔
+            </button>
+        </section>
+
+        <!-- ==================== TAB 2: CALMA (RITMO DE ESTABILIZACIÓN & GROUNDING) ==================== -->
+        <section id="content-calma" class="tab-content hidden flex flex-col items-center text-center gap-4">
+            <div class="bg-white p-4 rounded-xl border border-[#e6d0a8] shadow-sm w-full">
+                <h2 class="text-sm font-bold text-[#4a3728]">Regulación del Sistema Nervioso</h2>
+                <p class="text-xs text-[#614d3c] mt-1 leading-relaxed">
+                    Usa este bucle de respiración asistida para disminuir la hiperactivación biológica.
+                </p>
+            </div>
+
+            <!-- Indicador Visual de Respiración Cuadrada (Loop 4s) -->
+            <div class="relative w-44 h-44 flex items-center justify-center my-2">
+                <div id="breath-circle" class="w-20 h-20 bg-[#e8a382] rounded-full opacity-60 breathe-indicator absolute"></div>
+                <div class="w-24 h-24 border border-[#cfa584] rounded-full absolute border-dashed"></div>
+                <span id="breath-text" class="absolute font-bold text-xs text-[#4a3728] select-none tracking-wider">Inhala</span>
+            </div>
+
+            <!-- Ejercicio de Anclaje Grounding 5-4-3-2-1 -->
+            <div class="bg-white p-3.5 rounded-xl border border-[#e6d0a8] text-left text-[11px] space-y-1.5 w-full">
+                <p class="font-bold text-xs text-[#7c5e43] border-b border-[#e6d0a8] pb-1 text-center">Ejercicio de Anclaje Cognitivo (Grounding)</p>
+                <p><strong>5 cosas:</strong> Observa a tu alrededor e identifica cinco objetos estructuralmente estables.</p>
+                <p><strong>4 cosas:</strong> Toca texturas físicas seguras (el suelo bajo tus pies, una mesa o tu ropa).</p>
+                <p><strong>3 sonidos:</strong> Escucha detenidamente y reconoce tres sonidos reales del presente.</p>
+                <p><strong>2 olores:</strong> Enfócate en capturar dos fragancias o aromas en tu entorno actual.</p>
+                <p><strong>1 sensación:</strong> Nota el contacto físico y el peso de tu propio cuerpo en este instante.</p>
+            </div>
+
+            <button onclick="switchTab('bitacora')" class="w-full bg-[#7c5e43] hover:bg-[#614d3c] text-white py-3 rounded-xl text-xs font-bold shadow-md transition-all">
+                Paso 2: Registrar en la Bitácora ➔
+            </button>
+        </section>
+
+        <!-- ==================== TAB 3: BITÁCORA (DESAHOGO ESCRITO Y POR VOZ) ==================== -->
+        <section id="content-bitacora" class="tab-content hidden flex flex-col gap-4">
+            <div class="bg-white p-3.5 rounded-xl border border-[#e6d0a8] shadow-sm text-center">
+                <h2 class="text-sm font-bold text-[#4a3728]">Guía Práctica 2: Reconocimiento Emocional</h2>
+                <p class="text-[11px] text-[#614d3c]">Sincérate sobre tus sensaciones y las reacciones observadas a tu alrededor.</p>
+            </div>
+
+            <!-- Identificación del estudiante -->
+            <div class="flex flex-col gap-1">
+                <label for="student-name" class="text-[10px] font-bold uppercase tracking-wider text-[#7c5e43]">Nombre o Identificación del Estudiante:</label>
+                <input type="text" id="student-name" oninput="actualizarPrevisualizacion()" placeholder="Escribe tu nombre completo o seudónimo..." class="w-full p-2.5 rounded-lg border border-[#cfa584] bg-white text-xs focus:ring-1 focus:ring-[#7c5e43] focus:outline-none">
+            </div>
+
+            <!-- Formulario con Dictado por Voz por Pregunta -->
+            <div class="space-y-3.5">
+                <!-- Pregunta 1 -->
+                <div class="bg-[#fcfcfc]/60 p-3 rounded-lg border border-[#e6d0a8] flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold text-[#4a3728]">1. Propias: ¿Qué pensamientos dominan tu mente y qué reacciones físicas notas en tu cuerpo tras el sismo?</label>
+                    <div class="relative">
+                        <textarea id="p1-text" oninput="actualizarPrevisualizacion()" rows="3" placeholder="Describe cómo está reaccionando tu cuerpo y tu mente..." class="w-full p-2.5 pr-10 rounded-lg border border-[#cfa584] bg-white text-xs resize-none focus:outline-none focus:ring-1 focus:ring-[#7c5e43]"></textarea>
+                        <button onclick="toggleSpeech('p1-text', this)" class="absolute right-2 top-2 bg-[#f5e6c8] hover:bg-[#ecdab3] p-1.5 rounded-full border border-[#cfa584] text-xs transition-all" title="Grabar por Voz">🎤</button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-[#fcfcfc]/60 p-3 rounded-lg border border-[#e6d0a8] flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold text-[#4a3728]">2. Ajenas: ¿Qué comportamientos o crisis de angustia has observado en tus familiares o compañeros de refugio?</label>
+                    <div class="relative">
+                        <textarea id="p2-text" oninput="actualizarPrevisualizacion()" rows="3" placeholder="Registra las reacciones conductuales que notas a tu alrededor..." class="w-full p-2.5 pr-10 rounded-lg border border-[#cfa584] bg-white text-xs resize-none focus:outline-none focus:ring-1 focus:ring-[#7c5e43]"></textarea>
+                        <button onclick="toggleSpeech('p2-text', this)" class="absolute right-2 top-2 bg-[#f5e6c8] hover:bg-[#ecdab3] p-1.5 rounded-full border border-[#cfa584] text-xs transition-all" title="Grabar por Voz">🎤</button>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-[#fcfcfc]/60 p-3 rounded-lg border border-[#e6d0a8] flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold text-[#4a3728]">3. Estabilización: ¿Qué pequeñas redes de apoyo, gestos de solidaridad o rutinas mínimas están aplicando hoy?</label>
+                    <div class="relative">
+                        <textarea id="p3-text" oninput="actualizarPrevisualizacion()" rows="3" placeholder="Qué personas, palabras o actividades te regresan un sentido de control..." class="w-full p-2.5 pr-10 rounded-lg border border-[#cfa584] bg-white text-xs resize-none focus:outline-none focus:ring-1 focus:ring-[#7c5e43]"></textarea>
+                        <button onclick="toggleSpeech('p3-text', this)" class="absolute right-2 top-2 bg-[#f5e6c8] hover:bg-[#ecdab3] p-1.5 rounded-full border border-[#cfa584] text-xs transition-all" title="Grabar por Voz">🎤</button>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="switchTab('preview')" class="w-full bg-[#7c5e43] hover:bg-[#614d3c] text-white py-3 rounded-xl text-xs font-bold shadow-md transition-all">
+                Paso 3: Ver Vista Previa del Documento ➔
+            </button>
+        </section>
+
+        <!-- ==================== TAB 4: VISTA PREVIA (RENDERIZADO DINÁMICO EN TIEMPO REAL) ==================== -->
+        <section id="content-preview" class="tab-content hidden flex flex-col gap-4">
+            <div class="bg-white p-3 rounded-xl border border-[#e6d0a8] shadow-sm text-center">
+                <h2 class="text-sm font-bold text-[#4a3728]">Vista Previa en Tiempo Real</h2>
+                <p class="text-[11px] text-[#614d3c]">Simulación del reporte oficial antes de su exportación y entrega.</p>
+            </div>
+
+            <!-- SIMULACIÓN DE HOJA ACADÉMICA WORD (.DOC) -->
+            <div class="bg-white border-2 border-[#e6d0a8] rounded-xl p-5 shadow-inner text-left space-y-4 max-h-[350px] overflow-y-auto">
+                <div class="border-b-2 border-[#7c5e43] pb-3 text-center">
+                    <h3 class="text-xs font-bold tracking-widest text-[#4a3728] uppercase">PLANETA FATLA</h3>
+                    <p class="text-[9px] font-semibold text-[#7c5e43]">EXPERTO EN INTELIGENCIA EMOCIONAL</p>
+                    <p class="text-[9px] text-[#8c7a6b] mt-1">Guía Práctica 2 • Soporte de Descompresión</p>
+                </div>
+
+                <div class="space-y-1">
+                    <p class="text-[10px] text-[#4a3728]"><strong>Estudiante:</strong> <span id="view-student" class="text-[#7c5e43] italic">[Sin registrar]</span></p>
+                    <p class="text-[10px] text-[#4a3728]"><strong>Ecosistema Académico:</strong> Programa Especial de Estabilización</p>
+                </div>
+
+                <div class="space-y-3 pt-2 text-[10px] border-t border-dashed border-[#e6d0a8]">
+                    <div>
+                        <h4 class="font-bold text-[#7c5e43]">1. Reacciones y Respuestas Propias:</h4>
+                        <p id="view-p1" class="text-[#614d3c] italic mt-1 leading-relaxed bg-[#fdf6e2]/50 p-2 rounded border border-[#e6d0a8]/60">[Completa este campo en la pestaña de Bitácora]</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#7c5e43]">2. Observaciones de Reacciones Ajenas:</h4>
+                        <p id="view-p2" class="text-[#614d3c] italic mt-1 leading-relaxed bg-[#fdf6e2]/50 p-2 rounded border border-[#e6d0a8]/60">[Completa este campo en la pestaña de Bitácora]</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#7c5e43]">3. Estrategias de Estabilización Comunitarias:</h4>
+                        <p id="view-p3" class="text-[#614d3c] italic mt-1 leading-relaxed bg-[#fdf6e2]/50 p-2 rounded border border-[#e6d0a8]/60">[Completa este campo en la pestaña de Bitácora]</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#e6d0a8] pt-2 text-center">
+                    <p class="text-[8px] text-[#8c7a6b] italic">Este reporte es 100% compatible con Microsoft Word y Google Docs.</p>
+                </div>
+            </div>
+
+            <!-- ACCIONES DEL PANEL DE CONTROL -->
+            <div class="flex flex-col gap-2.5 pt-1">
+                <button onclick="verificarYEjecutar(descargarWord)" class="w-full bg-[#4a3728] hover:bg-[#38291e] text-[#fdf6e2] py-3 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <span>📄</span> Descargar Bitácora Oficial en Word (.doc)
+                </button>
+                <button onclick="verificarYEjecutar(enviarTextoWhatsApp)" class="w-full bg-[#25d366] hover:bg-[#1ebd58] text-white py-3 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <span>💬</span> Compartir por WhatsApp (Mensaje de Texto)
+                </button>
+                <button onclick="verificarYEjecutar(abrirGoogleDrive)" class="w-full bg-[#fbbc05] hover:bg-[#e5a900] text-[#4a3728] py-3 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <span>📂</span> Guardar en Google Drive Compartido
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: COMUNIDAD (CAFÉ EMOCIONAL & ENLACES) ==================== -->
+        <section id="content-comunidade" class="tab-content hidden flex flex-col gap-4">
+            <div class="bg-white p-4 rounded-xl border border-[#e6d0a8] shadow-sm">
+                <h2 class="font-bold text-sm text-[#4a3728] mb-1 flex items-center gap-1.5">☕ Café Emocional</h2>
+                <p class="text-xs text-[#614d3c] leading-relaxed">
+                    Nuestra tertulia comunitaria virtual. Un espacio abierto de contención y ayuda colectiva para compartir el avance de tu "Viaje Interior" y coordinar tareas prácticas de soporte presencial.
+                </p>
+            </div>
+
+            <div class="bg-[#fcfcfc]/80 p-4 rounded-xl border border-[#e6d0a8] space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-[#7c5e43] border-b border-[#e6d0a8] pb-1">Normas de Apoyo Crítico</h3>
+                <ul class="text-xs space-y-2 text-[#614d3c] list-disc list-inside">
+                    <li><strong>Respeto y Confidencialidad:</strong> Lo compartido en el Café se queda en el Café.</li>
+                    <li><strong>Escucha Activa:</strong> Valida los sentimientos de dolor o miedo de tus compañeros sin intentar silenciarlos.</li>
+                    <li><strong>Constructividad:</strong> Enfoquémonos en tejer redes sólidas de resiliencia comunitaria.</li>
+                </ul>
+            </div>
+
+            <div class="bg-[#f5e6c8] p-4 rounded-xl border border-[#e6d0a8] space-y-3">
+                <p class="text-xs font-bold text-[#7c5e43] text-center uppercase tracking-wide">Vías Directas de Interacción</p>
+                <div class="flex flex-col gap-2">
+                    <a href="https://chat.whatsapp.com/BsLCXD5X94aKOpttJ5qGfW?s=cl&p=a&ilr=4" target="_blank" class="bg-white border border-[#cfa584] text-[#7c5e43] p-3 rounded-lg text-xs font-semibold text-center shadow-sm hover:bg-[#ecdab3] block transition-all">
+                        👉 Grupo Oficial de WhatsApp para Contención Colectiva
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/19ipakAfYU7D0izvAfEuSkUQ18zH7zvrG?usp=drive_link" target="_blank" class="bg-white border border-[#cfa584] text-[#7c5e43] p-3 rounded-lg text-xs font-semibold text-center shadow-sm hover:bg-[#ecdab3] block transition-all">
+                        📁 Carpeta Virtual Comandada de Google Drive
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ESTABILIZACIÓN ACÚSTICA ACTIVA (WEB AUDIO API) -->
+    <footer class="bg-[#f5e6c8] border-t border-[#e6d0a8] p-3.5 flex flex-col items-center gap-2 shadow-inner">
+        <div class="flex items-center gap-3 w-full max-w-xs justify-between">
+            <span class="text-[11px] font-semibold text-[#7c5e43]">Frecuencia de Estabilización Sónica</span>
+            <button id="audio-toggle" onclick="toggleAudio()" class="bg-[#7c5e43] hover:bg-[#614d3c] text-white text-xs px-3.5 py-1.5 rounded-lg font-bold transition-all">
+                Activar Sonido
+            </button>
+        </div>
+    </footer>
+
+    <!-- MODAL DE CONTROL DE PROGRESO Y CONFIRMACIÓN REFLEXIVA -->
+    <div id="validation-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#fdf6e2] border-2 border-[#cfa584] rounded-2xl max-w-sm w-full p-5 shadow-2xl flex flex-col gap-4">
+            <h3 id="modal-title" class="text-sm font-bold text-[#4a3728]">Validación de la Bitácora</h3>
+            <p id="modal-message" class="text-xs text-[#614d3c] leading-relaxed">Petición.</p>
+            <div id="modal-buttons" class="flex gap-2 justify-end text-xs"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE INTELIGENCIA OPERATIVA E INTERFAZ REACTIVA -->
+    <script>
+        // --- NAVEGACIÓN ENTRE SECCIONES ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            
+            // Tratamiento de ID de comunidad para evitar colisiones
+            const mappedId = tabId === 'comunidad' ? 'comunidade' : tabId;
+            document.getElementById(`content-${mappedId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('div button').forEach(btn => {
+                if(btn.id.startsWith('tab-')) {
+                    btn.classList.remove('bg-[#fdf6e2]', 'shadow-sm', 'text-[#4a3728]');
+                    btn.classList.add('text-[#7c5e43]');
+                }
+            });
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            if(activeTab) {
+                activeTab.classList.remove('text-[#7c5e43]');
+                activeTab.classList.add('bg-[#fdf6e2]', 'shadow-sm', 'text-[#4a3728]');
+            }
+        }
+
+        // --- SISTEMA DE PREVISUALIZACIÓN EN TIEMPO REAL ---
+        function actualizarPrevisualizacion() {
+            const nombre = document.getElementById('student-name').value.trim();
+            const p1 = document.getElementById('p1-text').value.trim();
+            const p2 = document.getElementById('p2-text').value.trim();
+            const p3 = document.getElementById('p3-text').value.trim();
+
+            document.getElementById('view-student').innerText = nombre ? nombre : "[Sin registrar]";
+            document.getElementById('view-p1').innerText = p1 ? p1 : "[Completa este campo en la pestaña de Bitácora]";
+            document.getElementById('view-p2').innerText = p2 ? p2 : "[Completa este campo en la pestaña de Bitácora]";
+            document.getElementById('view-p3').innerText = p3 ? p3 : "[Completa este campo en la pestaña de Bitácora]";
+        }
+
+        // --- RITMO VISUAL DE RESPIRACIÓN CONTROLADA ---
+        let breathState = 0;
+        const breathCircle = document.getElementById('breath-circle');
+        const breathText = document.getElementById('breath-text');
+
+        setInterval(() => {
+            if (breathState === 0) {
+                breathCircle.style.transform = 'scale(1.5)';
+                breathText.innerText = 'Inhala';
+                breathState = 1;
+            } else if (breathState === 1) {
+                breathText.innerText = 'Retén';
+                breathState = 2;
+            } else if (breathState === 2) {
+                breathCircle.style.transform = 'scale(1.0)';
+                breathText.innerText = 'Exhala';
+                breathState = 3;
+            } else {
+                breathText.innerText = 'Pausa';
+                breathState = 0;
+            }
+        }, 4000);
+
+        // --- RECONOCIMIENTO DE VOZ ASÍNCRONO DE HARDWARE ---
+        let recognition;
+        let isRecording = false;
+
+        async function toggleSpeech(targetId, button) {
+            if (isRecording) {
+                if (recognition) recognition.stop();
+                return;
+            }
+            try {
+                // Forzar petición expresa de micrófono al sistema operativo para eludir bloqueos de iFrames
+                await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    showCustomAlert("Falla de Navegador", "Tu navegador actual no soporta el reconocimiento de voz por API. Por favor, escribe manualmente.", false);
+                    return;
+                }
+
+                recognition = new SpeechRecognition();
+                recognition.lang = 'es-ES';
+                
+                recognition.onstart = () => {
+                    isRecording = true;
+                    button.innerText = '🛑';
+                    button.classList.add('bg-red-500', 'text-white', 'animate-pulse');
+                };
+                recognition.onresult = (e) => {
+                    const text = e.results[0][0].transcript;
+                    const el = document.getElementById(targetId);
+                    el.value = el.value ? el.value + " " + text : text;
+                    actualizarPrevisualizacion();
+                };
+                recognition.onend = () => {
+                    isRecording = false;
+                    button.innerText = '🎤';
+                    button.classList.remove('bg-red-500', 'text-white', 'animate-pulse');
+                };
+                recognition.start();
+            } catch (err) {
+                showCustomAlert("Permisos denegados", "No es posible realizar el dictado si cancelas o bloqueas los permisos del micrófono.", false);
+            }
+        }
+
+        // --- SISTEMA GENERATIVO ACÚSTICO DE ESTABILIZACIÓN SÓNICA (WEB AUDIO API) ---
+        let audioCtx, filter, intervalOsc, isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                if (audioCtx) audioCtx.close();
+                document.getElementById('audio-toggle').innerText = "Activar Sonido";
+                document.getElementById('audio-toggle').className = "bg-[#7c5e43] text-white text-xs px-3.5 py-1.5 rounded-lg font-bold transition-all";
+                clearInterval(intervalOsc);
+                isPlaying = false;
+                return;
+            }
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                filter = audioCtx.createBiquadFilter();
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(160, audioCtx.currentTime); // Filtro paso bajo para tonos envolventes oscuros
+
+                function tone() {
+                    if(!isPlaying) return;
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(110 + (Math.random() * 4), audioCtx.currentTime); // Frecuencia fundamental armónica
+                    gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 2);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 4);
+                    osc.connect(gain).connect(filter).connect(audioCtx.destination);
+                    osc.start(); 
+                    osc.stop(audioCtx.currentTime + 4);
+                }
+                isPlaying = true;
+                tone();
+                intervalOsc = setInterval(tone, 3950);
+                document.getElementById('audio-toggle').innerText = "Sonando ❖";
+                document.getElementById('audio-toggle').className = "bg-emerald-700 text-white text-xs px-3.5 py-1.5 rounded-lg font-bold transition-all";
+            } catch(e) { console.error(e); }
+        }
+
+        // --- VALIDACIÓN DE INTROSPECCIÓN ANTES DE ACCIONES ---
+        function verificarYEjecutar(callback) {
+            const name = document.getElementById('student-name').value.trim();
+            const p1 = document.getElementById('p1-text').value.trim();
+            const p2 = document.getElementById('p2-text').value.trim();
+            const p3 = document.getElementById('p3-text').value.trim();
+
+            if(!name || !p1 || !p2 || !p3) {
+                showCustomAlert("Campos Vacíos ⚠️", "Por favor, completa todas tus descargas emocionales y registra tu nombre en la pestaña 'Bitácora' antes de guardar.", false);
+                return;
+            }
+            showCustomAlert("Confirmación de Consciencia", "¿Consideras que has completado tu ejercicio reflexivo y estás listo para guardar tu bitácora de descompresión?", true, callback);
+        }
+
+        function showCustomAlert(title, message, isConfirm, callback = null) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            const container = document.getElementById('modal-buttons');
+            container.innerHTML = "";
+
+            if(isConfirm) {
+                const cBtn = document.createElement('button');
+                cBtn.className = "bg-[#ecdab3] px-3.5 py-2 rounded-lg text-[#4a3728] font-semibold";
+                cBtn.innerText = "Revisar";
+                cBtn.onclick = () => document.getElementById('validation-modal').classList.add('hidden');
+                
+                const oBtn = document.createElement('button');
+                oBtn.className = "bg-[#7c5e43] text-white px-3.5 py-2 rounded-lg font-semibold shadow-sm";
+                oBtn.innerText = "Sí, Guardar";
+                oBtn.onclick = () => {
+                    document.getElementById('validation-modal').classList.add('hidden');
+                    if(callback) callback();
+                };
+                container.appendChild(cBtn);
+                container.appendChild(oBtn);
+            } else {
+                const b = document.createElement('button');
+                b.className = "bg-[#7c5e43] text-white px-5 py-2 rounded-lg font-semibold shadow-sm";
+                b.innerText = "Entendido";
+                b.onclick = () => document.getElementById('validation-modal').classList.add('hidden');
+                container.appendChild(b);
+            }
+            document.getElementById('validation-modal').classList.remove('hidden');
+        }
+
+        // --- SISTEMAS DE EXPORTACIÓN Y ENVÍO ---
+        function getPayload() {
+            return {
+                name: document.getElementById('student-name').value.trim(),
+                p1: document.getElementById('p1-text').value.trim(),
+                p2: document.getElementById('p2-text').value.trim(),
+                p3: document.getElementById('p3-text').value.trim()
+            };
+        }
+
+        function descargarWord() {
+            const data = getPayload();
+            const content = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Guía Práctica 2 - Planeta FATLA</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 25px; color: #333333; }
+                    .header { text-align: center; border-bottom: 2px solid #7c5e43; padding-bottom: 12px; margin-bottom: 25px; }
+                    h1 { color: #4a3728; font-size: 16pt; margin: 0; }
+                    .subtitle { font-size: 10pt; color: #7c5e43; font-style: italic; }
+                    .meta { font-size: 10pt; margin-bottom: 20px; }
+                    .field { font-weight: bold; margin-top: 18px; color: #7c5e43; font-size: 11pt; }
+                    .box { background: #fafafa; padding: 12px; border: 1px solid #dddddd; margin-top: 6px; font-size: 10.5pt; text-align: justify; }
+                </style>
+                </head>
+                <body>
+                    <div class='header'>
+                        <h1>GUÍA PRÁCTICA 2: RECONOCE LAS EMOCIONES EN CRISIS</h1>
+                        <div class='subtitle'>Planeta FATLA - Experto en Inteligencia Emocional</div>
+                    </div>
+                    <div class='meta'>
+                        <p><strong>Estudiante:</strong> ${data.name}</p>
+                        <p><strong>Programa:</strong> Soporte de Descompresión Psicológica (Fase de Estabilización)</p>
+                    </div>
+                    <div class='field'>1. Respuestas Emocionales Propias (Corporalidad y Pensamiento):</div>
+                    <div class='box'>${data.p1}</div>
+                    <div class='field'>2. Observación de Reacciones Ajenas (Comportamiento de Crisis):</div>
+                    <div class='box'>${data.p2}</div>
+                    <div class='field'>3. Estrategias de Estabilización y Apoyo Comunitario:</div>
+                    <div class='box'>${data.p3}</div>
+                </body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff' + content], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; 
+            a.download = `Bitacora_FATLA_M1_${data.name.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(a); 
+            a.click(); 
+            document.body.removeChild(a);
+        }
+
+        function enviarTextoWhatsApp() {
+            const data = getPayload();
+            let msg = `*PLANETA FATLA - EXPERTO EN INTELIGENCIA EMOCIONAL*\n`;
+            msg += `_Guía Práctica 2: Descompresión de Emergencia_\n\n`;
+            msg += `*Estudiante:* ${data.name}\n\n`;
+            msg += `*1. Propias (Cuerpo y Mente):* ${data.p1}\n\n`;
+            msg += `*2. Ajenas (Comportamiento):* ${data.p2}\n\n`;
+            msg += `*3. Estabilización (Soporte):* ${data.p3}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function abrirGoogleDrive() {
+            descargarWord();
+            setTimeout(() => {
+                window.open("https://drive.google.com/drive/folders/19ipakAfYU7D0izvAfEuSkUQ18zH7zvrG?usp=drive_link", "_blank");
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docencia en Foco: Técnicas de Grabación, Iluminación y Edición Ágil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        input, textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        /* Watermark overlay pattern */
+        .watermark-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015) 100px, transparent 100px, transparent 200px);
+            z-index: 30;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-full flex flex-col overflow-x-hidden" oncontextmenu="return false;" ondragstart="return false;" ondrop="return false;">
+
+    <script>
+        // Advanced Security Measures against copying, inspecting, and keyboard shortcuts
+        document.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            showSecurityWarning("Clic derecho bloqueado por seguridad.");
+            return false;
+        });
+
+        // Block copy, cut, and paste outside inputs
+        document.addEventListener('copy', e => {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                showSecurityWarning("Copia de contenido restringida.");
+            }
+        });
+
+        document.addEventListener('cut', e => {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', e => e.preventDefault());
+        
+        document.addEventListener('keydown', e => {
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+C, Ctrl+A, Ctrl+P, Ctrl+S, Ctrl+Shift+C
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'K')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 'c' || e.key === 'a' || e.key === 'p' || e.key === 's' || e.key === 'h' || e.key === 'e'))
+            ) {
+                // Allow inside input/textarea for normal typing if needed, except inspect/view-source/save
+                if ((e.key === 'c' || e.key === 'a') && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+                    return true;
+                }
+                e.preventDefault();
+                showSecurityWarning("Combinación de teclas bloqueada por protección de autor.");
+                return false;
+            }
+        });
+
+        function showSecurityWarning(msg) {
+            const warning = document.getElementById('security-warning');
+            warning.innerHTML = `<i class="fa-solid fa-shield-halved"></i><span>${msg}</span>`;
+            warning.classList.remove('opacity-0', 'translate-y-4');
+            warning.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                warning.classList.remove('opacity-100', 'translate-y-0');
+                warning.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+
+    <div id="security-warning" class="fixed bottom-6 right-6 z-50 bg-rose-600 text-white px-4 py-3 rounded-xl shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300 text-sm font-medium flex items-center space-x-2">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Contenido protegido contra copias y descargas no autorizadas.</span>
+    </div>
+
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-amber-500 to-orange-600 p-2.5 rounded-xl shadow-lg text-white">
+                    <i class="fa-solid fa-video text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Capacitación Docente Mlearning</span>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-100 leading-tight">Docencia en Foco: Técnicas de Grabación, Iluminación y Edición Ágil</h1>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="bg-slate-700/60 px-3.5 py-1.5 rounded-full border border-slate-600 text-xs text-slate-300 flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Unidad 1: Preparación de la Clase</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <aside class="lg:col-span-4 bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between shadow-xl backdrop-blur-sm">
+            <div>
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-700">
+                    <h2 class="font-bold text-slate-200 text-sm uppercase tracking-wider flex items-center space-x-2">
+                        <i class="fa-solid fa-list-check text-amber-400"></i>
+                        <span>Módulos de Videoclases</span>
+                    </h2>
+                    <span id="progress-text" class="text-xs font-semibold bg-slate-700 text-amber-300 px-2.5 py-1 rounded-full">0/6 Completados</span>
+                </div>
+
+                <!-- Playlist Navigation Buttons -->
+                <nav class="space-y-2.5" id="nav-list">
+                    <!-- Dynamic buttons injected or defined below -->
+                    <button onclick="selectLesson(0)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-amber-500/10 border border-amber-500/40 text-amber-300" data-index="0">
+                        <div class="mt-0.5 bg-amber-500/20 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-amber-400">🚀</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-amber-400 font-semibold block">Bloque 0</span>
+                            <span class="text-sm font-medium leading-snug text-slate-100">Inicio: Presentación del Curso</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectLesson(1)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300" data-index="1">
+                        <div class="mt-0.5 bg-slate-700 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">1️⃣</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-slate-400 font-semibold block">Sub tema 1</span>
+                            <span class="text-sm font-medium leading-snug">Qué tipo de video grabar</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectLesson(2)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300" data-index="2">
+                        <div class="mt-0.5 bg-slate-700 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">2️⃣</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-slate-400 font-semibold block">Sub tema 2</span>
+                            <span class="text-sm font-medium leading-snug">Duración ideal y ritmo didáctico</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectLesson(3)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300" data-index="3">
+                        <div class="mt-0.5 bg-slate-700 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">3️⃣</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-slate-400 font-semibold block">Sub tema 3</span>
+                            <span class="text-sm font-medium leading-snug">Guion simple vs. Improvisación</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectLesson(4)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300" data-index="4">
+                        <div class="mt-0.5 bg-slate-700 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">4️⃣</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-slate-400 font-semibold block">Sub tema 4</span>
+                            <span class="text-sm font-medium leading-snug">Organización del espacio de grabación</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectLesson(5)" class="lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300" data-index="5">
+                        <div class="mt-0.5 bg-slate-700 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">🏁</div>
+                        <div class="flex-1">
+                            <span class="text-xs text-slate-400 font-semibold block">Cierre</span>
+                            <span class="text-sm font-medium leading-snug">Conclusión y Tareas Prácticas</span>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700">
+                <button onclick="markCurrentCompleted()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-sm">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span id="complete-btn-text">Marcar lección como vista</span>
+                </button>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-8 flex flex-col space-y-6">
+            
+            <!-- Video Player Box -->
+            <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-4 shadow-xl backdrop-blur-sm relative overflow-hidden">
+                <div class="watermark-overlay"></div>
+                <div class="absolute top-2 left-3 z-30 pointer-events-none text-[10px] text-slate-500/60 font-mono tracking-widest uppercase">Docencia en Foco • Uso Exclusivo</div>
+                <div class="relative w-full max-w-xs mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-slate-950 border border-slate-700 shadow-inner flex items-center justify-center">
+                    <!-- Google Drive Iframe embedded with preview support -->
+                    <iframe id="lesson-iframe" class="w-full h-full absolute inset-0" src="https://drive.google.com/file/d/1yzkVtjA_GyMZ89Ubjoh-VlW2vqtuwF-S/preview" title="Videoclase Docencia en Foco" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span id="video-tag" class="text-xs uppercase font-bold text-amber-400 tracking-wider">Inicio del Curso</span>
+                        <h3 id="video-title" class="text-lg font-bold text-slate-100">Presentación Oficial: Curso Gratuito de Iniciación a la Videografía y Mlearning</h3>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-600"><i class="fa-regular fa-clock mr-1.5 text-amber-400"></i><span id="video-duration">5 min</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-6 shadow-xl backdrop-blur-sm flex-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open text-amber-400"></i>
+                        <span>Resumen Tecnopedagógico y Puntos Clave</span>
+                    </h4>
+                    <span class="text-xs text-slate-400 font-medium">Unidad 1 - Tema 1</span>
+                </div>
+                
+                <div id="content-description" class="prose prose-invert max-w-none text-slate-300 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Bienvenido al curso <strong>Docencia en Foco: Técnicas de Grabación, Iluminación y Edición Ágil</strong>. En esta primera sesión exploraremos los fundamentos de la preproducción educativa móvil.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60">
+                        <h5 class="font-bold text-amber-300 text-sm mb-2 flex items-center"><i class="fa-solid fa-lightbulb mr-2"></i>Objetivo del Módulo</h5>
+                        <p class="text-slate-300 text-sm">Planificar adecuadamente la fase de preproducción audiovisual definiendo el propósito didáctico, el tipo de video, la estructura narrativa mediante un guion y el acondicionamiento óptimo del espacio físico antes del rodaje.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Notes & Reflection Box -->
+                <div class="mt-6 pt-6 border-t border-slate-700">
+                    <label for="user-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Cuaderno de Apuntes del Docente (Privado)</label>
+                    <textarea id="user-notes" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-all resize-none" placeholder="Escribe aquí tus reflexiones pedagógicas o ideas para tu próximo video..."></textarea>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        const lessons = [
+            {
+                tag: "Bloque 0",
+                title: "Inicio: Presentación del Curso y Dinámica de Mlearning",
+                duration: "5 min",
+                embedUrl: "https://drive.google.com/file/d/1yzkVtjA_GyMZ89Ubjoh-VlW2vqtuwF-S/preview",
+                content: `
+                    <p>Bienvenido al curso <strong>Docencia en Foco: Técnicas de Grabación, Iluminación y Edición Ágil</strong>. Este espacio está diseñado para dotar a los educadores de herramientas audiovisuales profesionales optimizadas para entornos de aprendizaje móvil.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                        <h5 class="font-bold text-amber-300 text-sm flex items-center"><i class="fa-solid fa-compass mr-2"></i>Enfoque del Programa</h5>
+                        <p class="text-slate-300 text-sm">El vídeo educativo no es un adorno, es un idioma con intencionalidad pedagógica clara. Aprenderás a producir piezas de alto impacto sin invertir horas excesivas en postproducción.</p>
+                    </div>
+                `
+            },
+            {
+                tag: "Sub tema 1",
+                title: "Qué tipo de video grabar (Clase, Tutorial, Demostración)",
+                duration: "8 min",
+                embedUrl: "https://drive.google.com/file/d/1Q8oxI0XdRfKEPZnV4hb3cIBegR7IDGDJ/preview",
+                content: `
+                    <p>La elección del formato audiovisual debe responder directamente al objetivo de aprendizaje del estudiante:</p>
+                    <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm">
+                        <li><strong>Clase sintética / Lección conceptual:</strong> Enfocada en explicar teorías, marcos de trabajo o conceptos clave con síntesis argumental y autoridad comunicativa.</li>
+                        <li><strong>Tutorial procedimental:</strong> Diseñado para guiar paso a paso en el manejo de herramientas o softwares de edición (ej. CapCut).</li>
+                        <li><strong>Demostración práctica:</strong> Muestra la ejecución en vivo de un proceso o experimento en un entorno real o simulado.</li>
+                    </ul>
+                `
+            },
+            {
+                tag: "Sub tema 2",
+                title: "Duración ideal y ritmo didáctico en Mlearning",
+                duration: "6 min",
+                embedUrl: "https://drive.google.com/file/d/1SfdjZEy9Y6wiZ-UQTE4KldQIUMACsqgX/preview",
+                content: `
+                    <p>En el aprendizaje móvil, los tiempos de atención son reducidos y existe alto riesgo de abandono si el contenido no es conciso.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                        <h5 class="font-bold text-amber-300 text-sm flex items-center"><i class="fa-solid fa-bullseye mr-2"></i>La Regla del Mensaje Único</h5>
+                        <p class="text-slate-300 text-sm">Antes de grabar, sintetiza la enseñanza en una frase corta de máximo 15 palabras que vertebre toda la producción. Se recomiendan píldoras de <strong>2 a 5 minutos</strong>.</p>
+                    </div>
+                `
+            },
+            {
+                tag: "Sub tema 3",
+                title: "Guion simple vs. Improvisación pedagógica",
+                duration: "10 min",
+                embedUrl: "https://drive.google.com/file/d/1pwxeXhjo0OxCbNcE0w2Y8zzl6CxeRAcq/preview",
+                content: `
+                    <p>La improvisación genera vacíos narrativos y pérdida de ritmo docente. El guion o escaleta actúa como la hoja de ruta indispensable.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                        <h5 class="font-bold text-amber-300 text-sm flex items-center"><i class="fa-solid fa-list-ol mr-2"></i>Estructura Storytelling en 4 Momentos</h5>
+                        <ol class="list-decimal pl-5 space-y-1 text-slate-300 text-sm">
+                            <li><strong>Gancho inicial:</strong> Capturar la atención planteando un desafío o pregunta.</li>
+                            <li><strong>Contexto:</strong> Ubicar la temática en el módulo.</li>
+                            <li><strong>Solución didáctica:</strong> Explicar el concepto central con ejemplos.</li>
+                            <li><strong>Cierre / CTA:</strong> Resumir y plantear la tarea práctica.</li>
+                        </ol>
+                    </div>
+                `
+            },
+            {
+                tag: "Sub tema 4",
+                title: "Organización del espacio y control técnico inicial",
+                duration: "9 min",
+                embedUrl: "https://drive.google.com/file/d/16eQZ_MkXRSR1FiOO45mfqObnfbZV_bsi/preview",
+                content: `
+                    <p>El entorno físico comunica autoridad y profesionalismo pedagógico:</p>
+                    <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm">
+                        <li><strong>Fondo limpio:</strong> Evitar desorden visual; la utilería debe aportar contexto sin distraer.</li>
+                        <li><strong>Iluminación frontal / 45°:</strong> Evitar la iluminación cenital directa de techos que genera sombras oscuras bajo los ojos.</li>
+                        <li><strong>Control acústico:</strong> Grabar en espacios cerrados sin eco, cerrando puertas y manteniendo el micrófono cerca.</li>
+                    </ul>
+                `
+            },
+            {
+                tag: "Cierre",
+                title: "Conclusión de Unidad y Tareas Asincrónicas",
+                duration: "5 min",
+                embedUrl: "https://drive.google.com/file/d/114Ezuu71tumDnPPYi-Im5dG3BA7ualj3/preview",
+                content: `
+                    <p>Has finalizado el recorrido conceptual de la Unidad 1. Es momento de llevar la teoría a la práctica docente.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                        <h5 class="font-bold text-emerald-400 text-sm flex items-center"><i class="fa-solid fa-tasks mr-2"></i>Actividades Asignadas</h5>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-300 text-sm">
+                            <li><strong>Tarea 1:</strong> Redactar el guion/escaleta de tu próximo microvideo educativo (2-3 min).</li>
+                            <li><strong>Tarea 2:</strong> Auditoría de locación (prueba de 15s analizando fondo, luz y sonido).</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        let currentLessonIndex = 0;
+        const completedLessons = new Set();
+
+        function selectLesson(index) {
+            currentLessonIndex = index;
+            const lesson = lessons[index];
+
+            // Update UI elements
+            document.getElementById('video-tag').innerText = lesson.tag;
+            document.getElementById('video-title').innerText = lesson.title;
+            document.getElementById('video-duration').innerText = lesson.duration;
+            document.getElementById('content-description').innerHTML = lesson.content;
+            document.getElementById('lesson-iframe').src = lesson.embedUrl;
+
+            // Highlight active button in sidebar
+            const buttons = document.querySelectorAll('.lesson-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-amber-500/10 border border-amber-500/40 text-amber-300";
+                    btn.querySelector('div').className = "mt-0.5 bg-amber-500/20 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 text-amber-400";
+                } else {
+                    const isCompleted = completedLessons.has(idx);
+                    btn.className = `lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 ${isCompleted ? 'bg-emerald-950/30 border border-emerald-800/50 text-emerald-300' : 'bg-slate-700/40 hover:bg-slate-700/80 border border-slate-700 text-slate-300'}`;
+                    btn.querySelector('div').className = `mt-0.5 ${isCompleted ? 'bg-emerald-900/50 text-emerald-400' : 'bg-slate-700 text-slate-300'} w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0`;
+                }
+            });
+
+            // Update completion button state
+            const completeBtnText = document.getElementById('complete-btn-text');
+            if (completedLessons.has(index)) {
+                completeBtnText.innerText = "Lección completada ✓";
+            } else {
+                completeBtnText.innerText = "Marcar lección como vista";
+            }
+        }
+
+        function markCurrentCompleted() {
+            completedLessons.add(currentLessonIndex);
+            document.getElementById('complete-btn-text').innerText = "Lección completada ✓";
+            document.getElementById('progress-text').innerText = `${completedLessons.size}/6 Completados`;
+            
+            // Update button style in list
+            const activeBtn = document.querySelector(`.lesson-btn[data-index="${currentLessonIndex}"]`);
+            if (activeBtn) {
+                activeBtn.className = "lesson-btn w-full text-left p-3.5 rounded-xl transition-all flex items-start space-x-3 bg-emerald-950/40 border border-emerald-600/50 text-emerald-300";
+            }
+        }
+    </script>
+
+</body>
+</html>

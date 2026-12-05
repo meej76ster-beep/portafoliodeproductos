@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Moodle Responsivo · Socio Digital</title>
+  <style>html,body{margin:0;padding:18px;background:#F8FAFC;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box;}</style>
+</head>
+<body>
+<!-- 
+  Socio Digital FATLA - Dashboard de Recursos para Moodle (M-Learning)
+  Optimizado contra colisiones de CSS y deformaciones en dispositivos móviles.
+  Instrucciones: Copia este código por completo y pégalo usando el botón de código fuente (<>) 
+  en el editor de texto de la sección General o Etiqueta de tu curso en Moodle.
+-->
+
+<div id="fatla-moodle-container">
+    <style>
+        /* Contenedor Aislado con Estilo Premium */
+        #fatla-moodle-container {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+            max-width: 900px !important;
+            margin: 20px auto !important;
+            padding: 24px !important;
+            box-sizing: border-box !important;
+            background-color: #F5F5F5 !important;
+            background-image: radial-gradient(circle at 100% 100%, rgba(79, 195, 247, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 0% 0%, rgba(194, 24, 139, 0.05) 0%, transparent 50%) !important;
+            border-radius: 24px !important;
+            border: 2px solid rgba(194, 24, 139, 0.1) !important;
+            display: block !important;
+            clear: both !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        /* Forzar reseteos del Editor de Moodle */
+        #fatla-moodle-container p,
+        #fatla-moodle-container h2,
+        #fatla-moodle-container h3 {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+
+        /* Encabezado Principal */
+        #fatla-moodle-container .fatla-header-block {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            border-bottom: 3px solid #C2188B !important;
+            padding-bottom: 20px !important;
+            margin-bottom: 25px !important;
+            flex-wrap: wrap !important;
+            gap: 15px !important;
+        }
+
+        #fatla-moodle-container .fatla-header-text {
+            flex: 1 !important;
+            min-width: 250px !important;
+            text-align: left !important;
+        }
+
+        #fatla-moodle-container .fatla-header-tag {
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            color: #C2188B !important;
+            background: rgba(194, 24, 139, 0.1) !important;
+            border: 1px solid rgba(194, 24, 139, 0.2) !important;
+            padding: 4px 10px !important;
+            border-radius: 6px !important;
+            display: inline-block !important;
+            letter-spacing: 1.5px !important;
+            margin-bottom: 10px !important;
+            text-transform: uppercase !important;
+            line-height: 1 !important;
+        }
+
+        #fatla-moodle-container .fatla-header-subtitle {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #718096 !important;
+            letter-spacing: 3px !important;
+            margin-bottom: 6px !important;
+            text-transform: uppercase !important;
+            line-height: 1.2 !important;
+        }
+
+        #fatla-moodle-container .fatla-header-title {
+            font-size: 26px !important;
+            font-weight: 900 !important;
+            line-height: 1.1 !important;
+            text-transform: uppercase !important;
+            color: #C2188B !important;
+        }
+
+        /* Escudo de la Identidad */
+        #fatla-moodle-container .fatla-header-badge {
+            width: 80px !important;
+            height: 80px !important;
+            background: #FFFFFF !important;
+            border: 3px solid #C2188B !important;
+            border-radius: 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            box-shadow: 0 8px 16px rgba(194, 24, 139, 0.1) !important;
+        }
+
+        #fatla-moodle-container .fatla-badge-acronym {
+            font-size: 28px !important;
+            font-weight: 900 !important;
+            color: #C2188B !important;
+            line-height: 1 !important;
+            letter-spacing: -1px !important;
+        }
+
+        #fatla-moodle-container .fatla-badge-brand {
+            font-size: 9px !important;
+            color: #4FC3F7 !important;
+            letter-spacing: 1.5px !important;
+            font-weight: 800 !important;
+            margin-top: 2px !important;
+            text-transform: uppercase !important;
+        }
+
+        /* Grid Responsivo para M-learning */
+        #fatla-moodle-container .fatla-grid-buttons {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 16px !important;
+            margin-bottom: 25px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Botones de Recursos Aislados de los Estilos de Moodle */
+        #fatla-moodle-container .fatla-card-action {
+            background-color: #FFFFFF !important;
+            border: 2px solid rgba(226, 232, 240, 0.8) !important;
+            border-radius: 20px !important;
+            padding: 24px 16px !important;
+            text-align: center !important;
+            text-decoration: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            min-height: 200px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02) !important;
+            box-sizing: border-box !important;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+            outline: none !important;
+        }
+
+        #fatla-moodle-container .fatla-card-action:hover,
+        #fatla-moodle-container .fatla-card-action:focus {
+            transform: translateY(-5px) !important;
+            text-decoration: none !important;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        /* Variantes de Color por Acción */
+        #fatla-moodle-container .fatla-btn-leo:hover {
+            border-color: #C2188B !important;
+        }
+        #fatla-moodle-container .fatla-btn-comunidad:hover {
+            border-color: #7ED321 !important;
+        }
+        #fatla-moodle-container .fatla-btn-certificado:hover {
+            border-color: #F4B400 !important;
+        }
+
+        /* Contenedores de Iconos */
+        #fatla-moodle-container .fatla-icon-box {
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 12px !important;
+            transition: transform 0.25s ease !important;
+        }
+
+        #fatla-moodle-container .fatla-card-action:hover .fatla-icon-box {
+            transform: scale(1.1) !important;
+        }
+
+        /* Textos de Botones */
+        #fatla-moodle-container .fatla-card-title {
+            font-size: 15px !important;
+            font-weight: 800 !important;
+            color: #1A202C !important;
+            margin-bottom: 4px !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1.2 !important;
+        }
+
+        #fatla-moodle-container .fatla-card-desc {
+            font-size: 11px !important;
+            color: #718096 !important;
+            line-height: 1.3 !important;
+            height: 34px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+        }
+
+        #fatla-moodle-container .fatla-card-label {
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            margin-top: 10px !important;
+            padding: 4px 10px !important;
+            border-radius: 6px !important;
+            line-height: 1 !important;
+        }
+
+        /* Etiquetas Temáticas de Estado */
+        #fatla-moodle-container .label-leo {
+            background-color: rgba(194, 24, 139, 0.1) !important;
+            color: #C2188B !important;
+        }
+        #fatla-moodle-container .label-comunidad {
+            background-color: rgba(126, 211, 33, 0.1) !important;
+            color: #7ED321 !important;
+        }
+        #fatla-moodle-container .label-certificado {
+            background-color: rgba(244, 180, 0, 0.1) !important;
+            color: #D49B00 !important;
+        }
+
+        /* Pie de Página */
+        #fatla-moodle-container .fatla-footer-bar {
+            background: linear-gradient(90deg, rgba(194, 24, 139, 0.05) 0%, rgba(79, 195, 247, 0.1) 50%, rgba(194, 24, 139, 0.05) 100%) !important;
+            border: 1px solid rgba(194, 24, 139, 0.15) !important;
+            border-radius: 12px !important;
+            padding: 12px !important;
+            text-align: center !important;
+        }
+
+        #fatla-moodle-container .fatla-footer-brand {
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            color: #4A5568 !important;
+            letter-spacing: 1.5px !important;
+            text-transform: uppercase !important;
+            margin-bottom: 2px !important;
+        }
+
+        #fatla-moodle-container .fatla-footer-text {
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            color: #C2188B !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+        }
+
+        /* Ajustes para Pantallas de Celulares (M-learning) */
+        @media (max-width: 600px) {
+            #fatla-moodle-container {
+                padding: 14px !important;
+                border-radius: 16px !important;
+            }
+            #fatla-moodle-container .fatla-header-block {
+                padding-bottom: 14px !important;
+                margin-bottom: 16px !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+            #fatla-moodle-container .fatla-header-text {
+                text-align: center !important;
+            }
+            #fatla-moodle-container .fatla-header-title {
+                font-size: 20px !important;
+            }
+            #fatla-moodle-container .fatla-grid-buttons {
+                grid-template-columns: 1fr !important; /* Colapsa forzosamente a una columna */
+                gap: 12px !important;
+            }
+            #fatla-moodle-container .fatla-card-action {
+                min-height: 180px !important;
+                padding: 20px 12px !important;
+            }
+        }
+    </style>
+
+    <!-- Encabezado del Curso -->
+    <div class="fatla-header-block">
+        <div class="fatla-header-text">
+            <span class="fatla-header-tag">M-learning Activo</span>
+            <div class="fatla-header-subtitle">Inteligencia Artificial</div>
+            <h2 class="fatla-header-title">Diseño de tu Socio Digital</h2>
+        </div>
+
+        <div class="fatla-header-badge">
+            <span class="fatla-badge-acronym">IA</span>
+            <span class="fatla-badge-brand">FATLA</span>
+        </div>
+    </div>
+
+    <!-- 3 Iconos Responsivos para Enlaces -->
+    <div class="fatla-grid-buttons">
+
+        <!-- 1. Leo y aprendo (Magenta) -->
+        <!-- NOTA: Reemplazar el href="#" con el enlace de Moodle correspondiente al recurso -->
+        <a href="#" class="fatla-card-action fatla-btn-leo">
+            <div class="fatla-icon-box" style="background: rgba(194, 24, 139, 0.08) !important; border: 1.5px solid #C2188B !important; color: #C2188B !important;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+            </div>
+            <div class="fatla-card-title">Leo y aprendo</div>
+            <div class="fatla-card-desc">Material de estudio y guías del experto de esta semana.</div>
+            <span class="fatla-card-label label-leo">Estudio</span>
+        </a>
+
+        <!-- 2. Comunidad (Verde Lima) -->
+        <!-- NOTA: Reemplazar el href="#" con el enlace de Moodle correspondiente al recurso -->
+        <a href="#" class="fatla-card-action fatla-btn-comunidad">
+            <div class="fatla-icon-box" style="background: rgba(126, 211, 33, 0.08) !important; border: 1.5px solid #7ED321 !important; color: #7ED321 !important;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+            <div class="fatla-card-title">Comunidad</div>
+            <div class="fatla-card-desc">Interactúa, comparte resultados y participa en foros.</div>
+            <span class="fatla-card-label label-comunidad">Social</span>
+        </a>
+
+        <!-- 3. Certificado (Amarillo Dorado) -->
+        <!-- NOTA: Reemplazar el href="#" con el enlace de Moodle correspondiente al recurso -->
+        <a href="#" class="fatla-card-action fatla-btn-certificado">
+            <div class="fatla-icon-box" style="background: rgba(244, 180, 0, 0.08) !important; border: 1.5px solid #F4B400 !important; color: #D49B00 !important;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <div class="fatla-card-title">Certificado</div>
+            <div class="fatla-card-desc">Descarga tu acreditación al concluir el curso.</div>
+            <span class="fatla-card-label label-certificado">Acreditación</span>
+        </a>
+
+    </div>
+
+    <!-- Pie de Página -->
+    <div class="fatla-footer-bar">
+        <div class="fatla-footer-brand">Programa de Experto en Gestión con IA</div>
+        <div class="fatla-footer-text">Dirección de Desarrollo Organizacional • FATLA</div>
+    </div>
+</div>
+</body>
+</html>
