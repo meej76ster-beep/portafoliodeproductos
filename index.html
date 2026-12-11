@@ -699,231 +699,597 @@
     }
     .portfolio-quote-author { font-size: 0.84rem; font-weight: 700; color: var(--dorado-texto); }
 
-    /* Bento Visual de 6 Categorías */
-    .bento-categories {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+    /* =========================================================================
+       ESTUDIO INTERACTIVO DE 3 PANELES (PORTAFOLIO 60-30-10)
+       ========================================================================= */
+    .pf-studio-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #F4FAFC 0%, #EBF7FB 100%);
+      border: 1.5px solid #C6E3EE;
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--sombra-elevada);
     }
 
-    .bento-cat-card {
+    .pf-studio-banner {
+      background: linear-gradient(135deg, #0B192C 0%, #133655 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 22px;
+      margin-bottom: 14px;
+      text-align: center;
+      border-bottom: 3px solid var(--dorado);
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.14);
+    }
+    .pf-studio-kicker {
+      display: inline-block;
+      background: rgba(38, 163, 200, 0.22);
+      border: 1px solid rgba(217, 155, 28, 0.55);
+      color: #FDE68A;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pf-studio-title {
+      margin: 7px 0 3px;
+      font-size: clamp(1.14rem, 1.9vw, 1.48rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+    .pf-studio-sub {
+      margin: 0 auto;
+      font-size: 0.84rem;
+      color: #DCECF4;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .pf-studio-grid {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) 318px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .pf-studio-grid.is-inspector-closed {
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+    .pf-studio-grid.is-inspector-closed .pf-right-panel {
+      display: none;
+    }
+
+    /* Panel Izquierdo: Categorías */
+    .pf-left-panel {
       background: #FFFFFF;
-      border: 1px solid var(--borde-suave);
-      border-radius: 16px;
-      padding: 16px 18px;
+      border: 1px solid #CBE7F0;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra-card);
+    }
+    .pf-left-head {
+      background: linear-gradient(135deg, #146B8C 0%, #26A3C8 100%);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pf-left-head-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .pf-left-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .pf-left-hint {
+      font-size: 0.75rem;
+      color: var(--texto-secundario);
+      margin: 0;
+      line-height: 1.38;
+    }
+
+    .pf-studio-search {
+      width: 100%;
+      padding: 8px 11px 8px 32px;
+      border-radius: 11px;
+      border: 1px solid #CBE7F0;
+      font-family: inherit;
+      font-size: 0.79rem;
+      color: var(--marino-sello);
+      background: var(--lienzo-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23146B8C' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .pf-studio-search::placeholder { color: #6B859E; }
+    .pf-studio-search:focus { outline: none; border-color: var(--azul-turquesa); background-color: #FFFFFF; }
+
+    .pf-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pf-cat-item {
+      width: 100%;
       text-align: left;
+      background: #FFFFFF;
+      border: 1px solid #D6ECF3;
+      border-radius: 12px;
+      padding: 8px 10px;
       cursor: pointer;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-family: inherit;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-      position: relative;
-      overflow: hidden;
+      transition: all 0.16s ease;
     }
-    .bento-cat-card::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--cat-color, var(--azul-turquesa));
-    }
-    .bento-cat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--sombra-card);
+    .pf-cat-item:hover {
       border-color: var(--azul-turquesa);
+      background: var(--lienzo-suave);
+      transform: translateX(2px);
     }
-    .bento-cat-card.active {
+    .pf-cat-item--star {
+      background: #FFFDF7;
+      border-color: #EED9A4;
+    }
+    .pf-cat-item.active {
       background: var(--azul-clarito);
       border-color: var(--azul-turquesa);
-      box-shadow: 0 10px 24px rgba(38, 163, 200, 0.14);
+      border-left: 4px solid var(--dorado);
+      box-shadow: 0 5px 14px rgba(20, 107, 140, 0.12);
     }
-
-    .bento-cat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--cat-soft, var(--azul-clarito));
-      color: var(--cat-color, var(--turquesa-profundo));
-      border: 1px solid rgba(38, 163, 200, 0.22);
-    }
-
-    .bento-cat-info { flex: 1; min-width: 0; }
-    .bento-cat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .bento-cat-title { font-size: 0.93rem; font-weight: 800; color: var(--marino-sello); line-height: 1.25; }
-    .bento-cat-count {
-      font-size: 0.74rem;
+    .pf-cat-info { min-width: 0; flex: 1; }
+    .pf-cat-kicker {
+      display: block;
+      font-size: 0.63rem;
       font-weight: 800;
-      padding: 3px 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--turquesa-profundo);
+      margin-bottom: 1px;
+    }
+    .pf-cat-item--star .pf-cat-kicker { color: var(--dorado-texto); }
+    .pf-cat-name {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--marino-sello);
+      line-height: 1.25;
+    }
+    .pf-cat-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #FFF8E6;
       border: 1px solid #EED9A4;
       color: var(--dorado-texto);
       flex-shrink: 0;
     }
-    .bento-cat-desc { font-size: 0.79rem; color: var(--texto-secundario); margin-top: 4px; line-height: 1.4; }
 
-    /* Barra de control inteligente */
-    .portfolio-toolbar {
-      background: #FFFFFF;
-      border: 1px solid var(--borde-suave);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--sombra-card);
-    }
-
-    .portfolio-filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-
-    .pf-filter-btn {
-      background: var(--lienzo-suave);
-      border: 1px solid var(--borde-suave);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--marino-sello);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .pf-filter-btn:hover { border-color: var(--azul-turquesa); color: var(--turquesa-profundo); background: #FFFFFF; }
-    .pf-filter-btn.active { background: var(--marino-sello); color: #FFFFFF; border-color: var(--marino-sello); }
-    .pf-filter-btn--star.active { background: var(--dorado); border-color: var(--dorado); color: var(--marino-sello); }
-
-    .portfolio-search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 260px;
-      max-width: 360px;
-    }
-    .portfolio-search-input {
+    .pf-left-inspector-btn {
+      margin-top: auto;
       width: 100%;
-      padding: 9px 14px 9px 36px;
-      border-radius: 999px;
-      border: 1px solid #CBE7F0;
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: var(--marino-sello);
-      background: var(--lienzo-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23146B8C' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 12px center;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .portfolio-search-input::placeholder { color: #6B859E; }
-    .portfolio-search-input:focus { outline: none; border-color: var(--azul-turquesa); background-color: #FFFFFF; }
-
-    .results-counter {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--texto-secundario);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .pf-card {
-      background: #FFFFFF;
-      border: 1px solid var(--borde-suave);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--sombra-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .pf-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-elevada); border-color: var(--azul-turquesa); }
-
-    /* Escenarios Visuales 60% Blanco/Azul Clarito + 30% Marino/Turquesa + 10% Dorado */
-    .pf-embed-stage {
-      position: relative;
-      height: 204px;
-      width: 100%;
-      overflow: hidden;
-      background: var(--azul-clarito);
-      border-bottom: 1px solid var(--borde-suave);
-      cursor: pointer;
-    }
-
-    .pf-visual-stage {
-      position: absolute;
-      inset: 0;
-      padding: 14px 16px 46px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .pf-stage--pantallas,
-    .pf-stage--dashboards,
-    .pf-stage--apps,
-    .pf-stage--juegos,
-    .pf-stage--certificacion {
-      background: linear-gradient(135deg, #E8F6FB 0%, #F5FBFD 58%, #FFFDF7 100%);
-    }
-    .pf-stage--pantallas { box-shadow: inset 0 3px 0 var(--azul-turquesa); }
-    .pf-stage--dashboards { box-shadow: inset 0 3px 0 var(--marino-sello); }
-    .pf-stage--apps { box-shadow: inset 0 3px 0 var(--verde-lima); }
-    .pf-stage--juegos { box-shadow: inset 0 3px 0 var(--fucsia-acento); }
-    .pf-stage--certificacion { box-shadow: inset 0 3px 0 var(--dorado); }
-    .pf-stage--videos { background: linear-gradient(135deg, #0B192C 0%, #146B8C 100%); color: #FFFFFF; box-shadow: inset 0 3px 0 var(--dorado); }
-
-    /* Mockups en blanco limpio */
-    .stage-chrome-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #FFFFFF;
-      border: 1px solid var(--borde-suave);
-      border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--marino-sello);
-    }
-    .stage-dots { display: inline-flex; gap: 4px; }
-    .stage-dots span { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-
-    .stage-mockup-body {
-      background: #FFFFFF;
-      border: 1px solid var(--borde-suave);
+      background: var(--marino-sello);
+      color: #FFFFFF;
+      border: 1.5px solid var(--oro-sello);
       border-radius: 12px;
       padding: 10px 12px;
-      box-shadow: 0 6px 14px rgba(20, 107, 140, 0.06);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .pf-left-inspector-btn:hover { background: var(--turquesa-profundo); transform: translateY(-1px); }
+
+    /* Panel Central: Pestañas + Escenario Interactivo */
+    .pf-center-panel {
+      background: #FFFFFF;
+      border: 1px solid #CBE7F0;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra-card);
+      min-width: 0;
+    }
+    .pf-center-head {
+      background: linear-gradient(135deg, #146B8C 0%, #26A3C8 100%);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pf-center-heading { min-width: 0; flex: 1 1 240px; }
+    .pf-center-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FDE68A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pf-center-title {
+      margin: 2px 0 0;
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pf-center-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pf-tool-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .pf-tool-btn:hover,
+    .pf-tool-btn.active {
+      background: #FFFFFF;
+      color: var(--marino-sello);
+      border-color: #FFFFFF;
+    }
+    .pf-tool-btn--gold {
+      background: var(--dorado);
+      color: var(--marino-sello);
+      border-color: var(--dorado-brillo);
+      font-weight: 800;
+    }
+    .pf-tool-btn--gold:hover { background: #FFF8E6; color: var(--marino-sello); }
+
+    /* Barra superior de pestañas pequeñas del trabajo activo */
+    .pf-work-tabs-wrap {
+      background: var(--lienzo-suave);
+      border-bottom: 1px solid #CBE7F0;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pf-tab-scroll-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #CBE7F0;
+      background: #FFFFFF;
+      color: var(--marino-sello);
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .pf-tab-scroll-btn:hover { background: var(--azul-clarito); border-color: var(--azul-turquesa); }
+
+    .pf-work-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex: 1;
+      scroll-behavior: smooth;
+      padding: 2px 1px;
+      scrollbar-width: thin;
+      scrollbar-color: #B4DCEA transparent;
+    }
+    .pf-work-tabs-row::-webkit-scrollbar { height: 5px; }
+    .pf-work-tabs-row::-webkit-scrollbar-thumb { background: #B4DCEA; border-radius: 999px; }
+
+    .pf-work-tab {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid #CBE7F0;
+      background: #FFFFFF;
+      color: var(--marino-sello);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pf-work-tab:hover { border-color: var(--azul-turquesa); background: var(--azul-clarito); }
+    .pf-work-tab.active {
+      background: var(--marino-sello);
+      color: #FFFFFF;
+      border-color: var(--marino-sello);
+      box-shadow: inset 0 -3px 0 var(--dorado), 0 4px 10px rgba(11, 25, 44, 0.15);
     }
 
-    .stage-mockup-title {
-      font-size: 0.82rem;
+    /* Escenario Central Interactivo */
+    .pf-center-stage {
+      flex: 1;
+      min-height: 540px;
+      height: 560px;
+      background: #F4FAFC;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .pf-stage-notice {
+      background: #FFF8E6;
+      border-bottom: 1px solid #EED9A4;
+      color: var(--dorado-texto);
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pf-stage-iframe-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow: auto;
+      background: #EBF7FB;
+    }
+    .pf-stage-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+      transition: width 0.24s ease;
+    }
+    .pf-stage-iframe.is-mobile-vp {
+      width: 390px;
+      max-width: 100%;
+      border-left: 1px solid #CBE7F0;
+      border-right: 1px solid #CBE7F0;
+      box-shadow: 0 12px 32px rgba(11, 25, 44, 0.14);
+    }
+    .pf-stage-video-wrap {
+      flex: 1;
+      background: linear-gradient(135deg, #0B192C 0%, #146B8C 100%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+    .pf-stage-card-wrap {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F4FAFC 0%, #EBF7FB 60%, #FFFDF7 100%);
+    }
+    .pf-stage-showcase {
+      max-width: 680px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid #CBE7F0;
+      border-top: 4px solid var(--dorado);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--sombra-elevada);
+    }
+
+    .pf-center-footer {
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid #CBE7F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pf-center-counter {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--texto-secundario);
+    }
+    .pf-nav-btn {
+      background: var(--lienzo-suave);
+      color: var(--marino-sello);
+      border: 1px solid #CBE7F0;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pf-nav-btn:hover { background: var(--azul-clarito); border-color: var(--azul-turquesa); }
+    .pf-nav-btn--primary {
+      background: var(--turquesa-profundo);
+      color: #FFFFFF;
+      border-color: var(--turquesa-profundo);
+    }
+    .pf-nav-btn--primary:hover { background: var(--marino-sello); border-color: var(--marino-sello); }
+
+    /* Panel Derecho Plegable: Cómo se construyó */
+    .pf-right-panel {
+      background: #FFFFFF;
+      border: 1px solid #CBE7F0;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra-card);
+    }
+    .pf-right-head {
+      background: var(--marino-sello);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2.5px solid var(--dorado);
+    }
+    .pf-right-head-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .pf-right-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-right-close:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .pf-inspector-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 10px 12px 8px;
+      background: var(--lienzo-suave);
+      border-bottom: 1px solid #D6ECF3;
+    }
+    .pf-insp-tab {
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .pf-insp-tab--resumen { background: #EBF7FB; color: #146B8C; border-color: #BFE3EF; }
+    .pf-insp-tab--resumen.active { background: var(--turquesa-profundo); color: #FFFFFF; border-color: var(--turquesa-profundo); }
+    .pf-insp-tab--ux { background: #FFF8E6; color: #7A5200; border-color: #EED9A4; }
+    .pf-insp-tab--ux.active { background: var(--dorado); color: var(--marino-sello); border-color: var(--dorado); }
+    .pf-insp-tab--tech { background: #EEF4F8; color: var(--marino-sello); border-color: #CBD8E4; }
+    .pf-insp-tab--tech.active { background: var(--marino-sello); color: #FFFFFF; border-color: var(--marino-sello); }
+
+    .pf-right-body {
+      padding: 13px;
+      overflow-y: auto;
+      max-height: 615px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .pf-insp-intro {
+      background: #F4FAFC;
+      border: 1.5px solid #BFE3EF;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .pf-insp-intro h4 {
+      margin: 7px 0 5px;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--marino-sello);
-      line-height: 1.25;
-      margin-bottom: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      line-height: 1.3;
+    }
+    .pf-insp-intro p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--texto-secundario);
+      line-height: 1.48;
+    }
+    .pf-insp-card {
+      background: #FFFFFF;
+      border: 1px solid #D6ECF3;
+      border-left: 3.5px solid var(--azul-turquesa);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .pf-insp-card--gold {
+      border-left-color: var(--dorado);
+      background: #FFFDF7;
+    }
+    .pf-insp-card--navy {
+      border-left-color: var(--marino-sello);
+    }
+    .pf-insp-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--turquesa-profundo);
+      margin-bottom: 4px;
+    }
+    .pf-insp-card--gold .pf-insp-label { color: var(--dorado-texto); }
+    .pf-insp-card--navy .pf-insp-label { color: var(--marino-sello); }
+    .pf-insp-text {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--texto-principal);
+      line-height: 1.48;
     }
 
     .pf-arch-pills { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -942,40 +1308,6 @@
       color: #FFFFFF;
     }
 
-    .pf-video-play-circle {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--dorado-brillo);
-      color: var(--marino-sello);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: 0 8px 22px rgba(11, 25, 44, 0.35);
-      border: 2px solid #FFFFFF;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-    .pf-embed-stage:hover .pf-video-play-circle { transform: scale(1.1); background: #FFFFFF; }
-
-    .pf-embed-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(11, 25, 44, 0.02) 0%, rgba(11, 25, 44, 0.0) 65%, rgba(11, 25, 44, 0.16) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 12px;
-      transition: background 0.2s ease;
-      pointer-events: none;
-    }
-    .pf-embed-stage:hover .pf-embed-overlay {
-      background: linear-gradient(180deg, rgba(11, 25, 44, 0.04) 0%, rgba(11, 25, 44, 0.02) 45%, rgba(11, 25, 44, 0.56) 100%);
-    }
-
-    .pf-overlay-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-
     .pf-type-tag {
       font-size: 0.7rem;
       font-weight: 800;
@@ -988,35 +1320,6 @@
       border: 1px solid #CBE7F0;
       width: fit-content;
     }
-
-    .pf-star-badge {
-      font-size: 0.69rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #FFF8E6;
-      color: var(--dorado-texto);
-      border: 1px solid var(--dorado);
-      box-shadow: 0 4px 10px rgba(11, 25, 44, 0.10);
-    }
-
-    .pf-embed-cta-pill {
-      align-self: flex-end;
-      background: #FFFFFF;
-      color: var(--marino-sello);
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 6px 13px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.16);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pf-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .pf-body h4 { margin: 0 0 7px; font-size: 1.03rem; font-weight: 800; color: var(--marino-sello); line-height: 1.28; }
-    .pf-body p { margin: 0 0 11px; font-size: 0.88rem; color: var(--texto-secundario); line-height: 1.52; }
 
     .pf-meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 11px; }
     .pf-meta-chip { font-size: 0.71rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #F0F9FC; color: var(--turquesa-profundo); border: 1px solid #CBE7F0; }
@@ -1034,8 +1337,6 @@
       border-radius: 0 10px 10px 0;
       margin-bottom: 13px;
     }
-
-    .pf-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #EAF4F8; flex-wrap: wrap; }
 
     .pf-detail-btn {
       background: var(--lienzo-suave);
@@ -1070,13 +1371,14 @@
     .pf-open-resource-btn:hover { filter: brightness(1.04); }
 
     .empty-results-box {
-      grid-column: 1 / -1;
       background: #FFFFFF;
       border: 1.5px dashed #B8DFEC;
       border-radius: 20px;
       padding: 36px 24px;
       text-align: center;
       color: var(--texto-secundario);
+      margin: auto;
+      max-width: 480px;
     }
 
     /* ==========================================================================
@@ -1411,17 +1713,31 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
-      .pf-card, .bento-cat-card, .door-card { transition: none; }
+      .pf-cat-item, .pf-work-tab, .door-card { transition: none; }
     }
 
     /* ==========================================================================
        7. RESPONSIVIDAD
        ========================================================================== */
+    @media (max-width: 1120px) {
+      .pf-studio-grid { grid-template-columns: 230px minmax(0, 1fr); }
+      .pf-right-panel { grid-column: 1 / -1; }
+      .pf-right-body { max-height: none; }
+    }
+
     @media (max-width: 1060px) {
-      .bento-categories, .doors-grid, .dsc-grid, .portfolio-grid, .cards-grid-3, .creds-grid, .moodle-blocks-row {
+      .doors-grid, .dsc-grid, .cards-grid-3, .creds-grid, .moodle-blocks-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .impact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .pf-studio-shell { padding: 10px; border-radius: 20px; }
+      .pf-studio-grid,
+      .pf-studio-grid.is-inspector-closed { grid-template-columns: 1fr; }
+      .pf-cat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .pf-center-stage { min-height: 440px; height: 480px; }
     }
 
     @media (max-width: 768px) {
@@ -1432,13 +1748,17 @@
       .ba-layer { grid-template-columns: 1fr; gap: 0; padding: 24px; }
       .ba-visual-col { display: none; }
       .ba-handle { width: 40px; height: 40px; font-size: 0.92rem; }
-      .bento-categories, .doors-grid, .dsc-grid, .portfolio-grid, .cards-grid-3, .creds-grid,
+      .doors-grid, .dsc-grid, .cards-grid-3, .creds-grid,
       .live-builder-grid, .moodle-blocks-row, .eplab-pillars-grid, .projects-highlight-grid {
         grid-template-columns: 1fr;
       }
       .viewer-viewport-group { display: none; }
       .contact-box { padding: 24px 20px; }
       .floating-live-btn { right: 14px; bottom: 14px; padding: 11px 16px; font-size: 0.82rem; }
+    }
+
+    @media (max-width: 480px) {
+      .pf-cat-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 420px) {
@@ -1667,7 +1987,7 @@
     <div class="container">
       <div class="section-eyebrow">Ecosistema vivo · Galería interactiva</div>
       <h2 class="section-heading">Explora mi trabajo en cada aspecto: pantallas, dashboards, apps, juegos, videos y cierre</h2>
-      <p class="section-lead">Cada tarjeta abre el recurso real en un <strong>Estudio Interactivo</strong> con vista Escritorio, Tablet y Móvil, ficha técnica y metodología tecnopedagógica.</p>
+      <p class="section-lead">Elige una categoría en el panel izquierdo, selecciona cualquier muestra en las pestañas superiores para interactuar con ella en vivo en el centro y abre el panel derecho para descubrir cómo se construyó.</p>
 
       <div class="eco-tabs" role="tablist" aria-label="Dimensiones del ecosistema">
         <button id="ecoTabPortfolio" class="eco-tab active" data-eco="portafolio" type="button">Portafolio Interactivo (61)</button>
@@ -3338,7 +3658,7 @@
     })();
 
     // =========================================================================
-    // 6. RENDERIZADO DEL ECOSISTEMA Y GALERÍA VISUAL
+    // 6. RENDERIZADO DEL ECOSISTEMA Y ESTUDIO INTERACTIVO DE 3 PANELES
     // =========================================================================
     let currentFilteredList = PORTFOLIO_ITEMS.slice();
 
@@ -3346,8 +3666,13 @@
       const ecoTabs = document.querySelectorAll('.eco-tab');
       const ecoArea = document.getElementById('ecoContentArea');
       let currentEco = 'portafolio';
-      let currentFilter = 'todos';
+      let currentCategory = 'destacados';
+      let activeProjectId = null;
       let searchQuery = '';
+      let isInspectorOpen = window.innerWidth >= 1120;
+      let inspectorTab = 'resumen';
+      let centerViewport = 'desktop';
+      let lastRenderedStageKey = null;
 
       function countByCat(cat) {
         return PORTFOLIO_ITEMS.filter(i => i.category === cat).length;
@@ -3357,170 +3682,416 @@
         return PORTFOLIO_ITEMS.filter(i => i.featured).length;
       }
 
-      function renderStageVisual(item) {
-        if (item.category === 'videos') {
-          return `
-            <div class="pf-visual-stage pf-stage--videos">
-              <div style="display:flex; align-items:center; gap:12px; margin-top:16px;">
-                <span class="pf-video-play-circle" aria-hidden="true">▶</span>
-                <div>
-                  <div style="font-size:0.72rem; font-weight:800; color:#FDE68A; text-transform:uppercase; letter-spacing:0.06em;">Video Educativo · ${item.videoDuration || 'MP4'}</div>
-                  <div style="font-size:0.9rem; font-weight:800; color:#FFFFFF; line-height:1.25;">${item.title}</div>
-                </div>
-              </div>
-              <div class="pf-arch-pills">
-                ${(item.stagePills || []).map(p => `<span class="pf-arch-pill pf-arch-pill--dark">${p}</span>`).join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        const stageClass = `pf-stage--${item.category}`;
-        const dotsColors = item.category === 'juegos'
-          ? ['#E10078', '#F0A100', '#7BB11D']
-          : (item.category === 'certificacion'
-            ? ['#D4A853', '#5C2066', '#26A3C8']
-            : ['#7BB11D', '#F0A100', '#26A3C8']);
-
-        const sourceTag = item.archCase
-          ? 'Caso Documentado LMS'
-          : (item.externalUrl ? (item.externalUrl.includes('articulate') ? 'Articulate 360' : (item.externalUrl.includes('github') ? 'Web App Live' : 'Genially Live')) : 'HTML5 Interactivo');
-
-        return `
-          <div class="pf-visual-stage ${stageClass}">
-            <div class="stage-chrome-bar" style="margin-top:22px;">
-              <span class="stage-dots">
-                <span style="background:${dotsColors[0]};"></span>
-                <span style="background:${dotsColors[1]};"></span>
-                <span style="background:${dotsColors[2]};"></span>
-              </span>
-              <span>${sourceTag}</span>
-            </div>
-            <div class="stage-mockup-body">
-              <div class="stage-mockup-title">${item.title}</div>
-              <div class="pf-arch-pills">
-                ${(item.stagePills || []).map(p => `<span class="pf-arch-pill">${p}</span>`).join('')}
-              </div>
-            </div>
-          </div>
-        `;
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      function getFilteredItems() {
+      function shortTabLabel(title) {
+        const clean = String(title || '').replace(/\s+/g, ' ').trim();
+        return clean.length > 26 ? `${clean.slice(0, 25)}…` : clean;
+      }
+
+      function itemTypeIcon(item) {
+        if (item.videoSrc) return '▶';
+        if (item.archCase) return '📐';
+        if (item.externalUrl) return '🌐';
+        return '🖥️';
+      }
+
+      function getCategoryLabel(catId) {
+        if (catId === 'destacados') return '★ Destacados';
+        const found = CATEGORIES_META.find(c => c.id === catId);
+        return found ? found.title : 'Portafolio';
+      }
+
+      function getStudioItems() {
         const q = searchQuery.trim().toLowerCase();
-        return PORTFOLIO_ITEMS.filter(item => {
-          const matchesCat = currentFilter === 'todos'
-            ? true
-            : (currentFilter === 'destacados' ? !!item.featured : item.category === currentFilter);
-          if (!matchesCat) return false;
-          if (!q) return true;
-          const haystack = [
-            item.title,
-            item.summary,
-            item.typeLabel,
-            ...(item.methodChips || []),
-            ...(item.stagePills || [])
-          ].join(' ').toLowerCase();
-          return haystack.includes(q);
-        });
+        if (q) {
+          return PORTFOLIO_ITEMS.filter(item => {
+            const haystack = [
+              item.title,
+              item.summary,
+              item.typeLabel,
+              ...(item.methodChips || []),
+              ...(item.stagePills || []),
+              item.pedagogicalMethod,
+              item.uiUxMethod,
+              item.buildMethod
+            ].join(' ').toLowerCase();
+            return haystack.includes(q);
+          });
+        }
+        if (currentCategory === 'destacados') {
+          return PORTFOLIO_ITEMS.filter(i => !!i.featured);
+        }
+        return PORTFOLIO_ITEMS.filter(i => i.category === currentCategory);
       }
 
-      function renderCardsGrid(items) {
-        currentFilteredList = items;
-        const countSpan = document.getElementById('pfResultsCount');
-        if (countSpan) {
-          countSpan.innerHTML = `Mostrando <strong>${items.length}</strong> de <strong>${PORTFOLIO_ITEMS.length}</strong> muestras reales`;
-        }
-
-        const grid = document.getElementById('pfCardsGrid');
-        if (!grid) return;
-
-        if (items.length === 0) {
-          grid.innerHTML = `
-            <div class="empty-results-box">
-              <h4 style="margin:0 0 6px; color:var(--marino-sello);">No encontramos muestras con esa búsqueda</h4>
-              <p style="margin:0 0 14px; font-size:0.9rem;">Prueba con palabras como <em>Moodle</em>, <em>IA</em>, <em>Genially</em>, <em>Obby</em>, <em>Velas</em> o <em>Gmail</em>.</p>
-              <button id="resetSearchBtn" type="button" class="btn-turquesa-outline">Ver las ${PORTFOLIO_ITEMS.length} muestras</button>
+      function buildStageContent(item, stageEl) {
+        if (!item) {
+          stageEl.innerHTML = `
+            <div class="pf-stage-card-wrap">
+              <div class="empty-results-box">
+                <h4 style="margin:0 0 6px; color:var(--marino-sello);">No encontramos muestras con esa búsqueda</h4>
+                <p style="margin:0 0 14px; font-size:0.88rem;">Prueba con palabras como <em>Moodle</em>, <em>IA</em>, <em>Genially</em>, <em>Obby</em>, <em>Velas</em> o <em>Gmail</em>.</p>
+                <button id="studioResetSearchBtn" type="button" class="btn-turquesa-outline">Limpiar búsqueda</button>
+              </div>
             </div>`;
-          const rst = document.getElementById('resetSearchBtn');
-          if (rst) rst.addEventListener('click', () => {
-            currentFilter = 'todos';
-            searchQuery = '';
-            renderEco();
-          });
+          const rst = document.getElementById('studioResetSearchBtn');
+          if (rst) {
+            rst.addEventListener('click', () => {
+              searchQuery = '';
+              const input = document.getElementById('pfStudioSearch');
+              if (input) input.value = '';
+              lastRenderedStageKey = null;
+              updateStudioPanels(false);
+            });
+          }
           return;
         }
 
-        grid.innerHTML = items.map(item => {
-          const resUrl = getResourceUrl(item);
-          const isExternal = !!item.externalUrl;
-          const isArchCase = !!item.archCase;
-          const isDirectNewTab = !!item.openDirectNewTab;
-          const isVideo = !!item.videoSrc;
+        const url = getResourceUrl(item);
 
-          const ctaLabel = isVideo
-            ? 'Reproducir video ▶'
-            : (isArchCase
-              ? 'Ver arquitectura →'
-              : (isDirectNewTab ? 'Abrir en nueva pestaña ↗' : (isExternal ? 'Abrir e interactuar ↗' : 'Probar en vivo →')));
-
-          const stageHeader = isDirectNewTab
-            ? `<a href="${resUrl}" target="_blank" rel="noopener noreferrer" class="pf-embed-stage" style="display:block; text-decoration:none;" title="Abrir ${item.title} en una nueva pestaña">
-                ${renderStageVisual(item)}
-                <div class="pf-embed-overlay">
-                  <div class="pf-overlay-top">
-                    <span class="pf-type-tag">${item.typeLabel}</span>
-                    ${item.featured ? '<span class="pf-star-badge">★ Destacado</span>' : ''}
-                  </div>
-                  <span class="pf-embed-cta-pill">${ctaLabel}</span>
+        if (item.archCase) {
+          stageEl.innerHTML = `
+            <div class="pf-stage-card-wrap">
+              <div class="pf-stage-showcase">
+                <span class="pf-type-tag">${escapeHtml(item.archCase.badge)}</span>
+                <h4 style="margin:12px 0 8px; font-size:1.18rem; font-weight:800; color:var(--marino-sello);">${escapeHtml(item.title)}</h4>
+                <p style="margin:0 0 14px; font-size:0.9rem; color:var(--texto-secundario); line-height:1.55;">${escapeHtml(item.summary)}</p>
+                <div class="pf-arch-pills" style="margin-bottom:14px;">
+                  ${(item.stagePills || []).map(p => `<span class="pf-arch-pill">${escapeHtml(p)}</span>`).join('')}
                 </div>
-              </a>`
-            : `<div class="pf-embed-stage" data-launch-pf="${item.id}" title="Clic para abrir ${item.title}">
-                ${renderStageVisual(item)}
-                <div class="pf-embed-overlay">
-                  <div class="pf-overlay-top">
-                    <span class="pf-type-tag">${item.typeLabel}</span>
-                    ${item.featured ? '<span class="pf-star-badge">★ Destacado</span>' : ''}
-                  </div>
-                  <span class="pf-embed-cta-pill">${ctaLabel}</span>
-                </div>
-              </div>`;
-
-          return `
-            <article class="pf-card">
-              <div>
-                ${stageHeader}
-                <div class="pf-body">
-                  <div>
-                    <h4>${item.title}</h4>
-                    <p>${item.summary}</p>
-                    ${item.methodChips ? `
-                      <div class="pf-meta-chips">
-                        <span class="pf-meta-chip">${item.methodChips[0]}</span>
-                        <span class="pf-meta-chip pf-meta-chip--ux">${item.methodChips[1]}</span>
-                      </div>
-                    ` : ''}
-                    <div class="pf-quote-mini">${item.quote}</div>
-                  </div>
-                  <div class="pf-actions">
-                    <button class="pf-detail-btn" data-open-pf="${item.id}" type="button">Cómo se construyó</button>
-                    ${isDirectNewTab
-                      ? `<a href="${resUrl}" target="_blank" rel="noopener noreferrer" class="pf-open-resource-btn">Abrir recurso ↗</a>`
-                      : `<button class="pf-open-resource-btn" data-launch-pf="${item.id}" type="button">${isVideo ? 'Ver video ▶' : (isArchCase ? 'Ver arquitectura →' : 'Abrir en vivo →')}</button>`
-                    }
-                  </div>
+                <ul style="margin:0 0 16px; padding-left:18px; display:grid; gap:7px; font-size:0.87rem; color:var(--texto-principal); line-height:1.45;">
+                  ${item.archCase.details.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+                </ul>
+                <div class="pf-quote-mini">${escapeHtml(item.quote)}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                  <button type="button" class="btn-purpura-solid" id="studioArchContactBtn">Solicitar arquitectura similar →</button>
+                  <button type="button" class="btn-turquesa-outline" id="studioArchHowBtn">Ver ficha técnica en panel derecho</button>
                 </div>
               </div>
-            </article>
-          `;
-        }).join('');
+            </div>`;
+          const contactBtn = document.getElementById('studioArchContactBtn');
+          if (contactBtn) contactBtn.addEventListener('click', () => openModal('contactModal'));
+          const howBtn = document.getElementById('studioArchHowBtn');
+          if (howBtn) howBtn.addEventListener('click', () => { isInspectorOpen = true; updateStudioPanels(false); });
+          return;
+        }
 
-        grid.querySelectorAll('[data-open-pf]').forEach(btn => {
-          btn.addEventListener('click', () => openProjectModal(btn.dataset.openPf));
+        if (item.videoSrc) {
+          stageEl.innerHTML = `
+            <div class="pf-stage-video-wrap">
+              <div style="width:100%; max-width:740px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                  <span style="font-size:0.75rem; font-weight:800; color:#FDE68A; text-transform:uppercase; letter-spacing:0.06em;">Video Educativo · ${escapeHtml(item.videoDuration || 'MP4')}</span>
+                  <div class="pf-arch-pills">
+                    ${(item.stagePills || []).map(p => `<span class="pf-arch-pill pf-arch-pill--dark">${escapeHtml(p)}</span>`).join('')}
+                  </div>
+                </div>
+                <video id="studioVideoPlayer" controls playsinline preload="metadata" style="width:100%; max-height:420px; border-radius:14px; background:#000; box-shadow:0 14px 34px rgba(0,0,0,0.4);">
+                  Tu navegador no admite reproducción de video HTML5.
+                </video>
+                <div id="studioVideoHint" style="font-size:0.78rem; color:#DCECF4; text-align:center;">
+                  Reproduciendo: <strong>${escapeHtml(item.videoSrc)}</strong> · Duración: ${escapeHtml(item.videoDuration || 'MP4')}
+                </div>
+              </div>
+            </div>`;
+          const videoEl = document.getElementById('studioVideoPlayer');
+          const hintEl = document.getElementById('studioVideoHint');
+          if (videoEl) {
+            let triedFallback = false;
+            videoEl.onerror = () => {
+              if (!triedFallback && item.localFallbackSrc) {
+                triedFallback = true;
+                videoEl.src = encodeURI(item.localFallbackSrc);
+                if (hintEl) hintEl.innerHTML = `Cargando copia local de respaldo: <strong>${escapeHtml(item.localFallbackSrc)}</strong>`;
+              } else if (item.overGithubLimit) {
+                if (hintEl) hintEl.innerHTML = `⚠️ <strong>Nota sobre GitHub Pages:</strong> Este video supera el límite de 100 MB de GitHub (archivo original: <code>${escapeHtml(item.localFallbackSrc || item.videoSrc)}</code>). Comprímelo debajo de 95 MB en <code>videos/</code> o enlázalo desde YouTube/Drive para reproducirlo online.`;
+              } else if (hintEl) {
+                hintEl.innerHTML = `No se pudo cargar el video <code>${escapeHtml(item.videoSrc)}</code>. Verifica que la carpeta <code>videos/</code> esté publicada junto a <code>index.html</code>.`;
+              }
+            };
+            videoEl.src = item.videoSrc;
+          }
+          return;
+        }
+
+        if (item.openDirectNewTab) {
+          stageEl.innerHTML = `
+            <div class="pf-stage-card-wrap">
+              <div class="pf-stage-showcase">
+                <span class="pf-type-tag">${escapeHtml(item.typeLabel)}</span>
+                <h4 style="margin:12px 0 8px; font-size:1.18rem; font-weight:800; color:var(--marino-sello);">${escapeHtml(item.title)}</h4>
+                <p style="margin:0 0 14px; font-size:0.9rem; color:var(--texto-secundario); line-height:1.55;">${escapeHtml(item.summary)}</p>
+                <div class="pf-arch-pills" style="margin-bottom:16px;">
+                  ${(item.stagePills || []).map(p => `<span class="pf-arch-pill">${escapeHtml(p)}</span>`).join('')}
+                </div>
+                <div class="pf-quote-mini">${escapeHtml(item.quote)}</div>
+                <p style="margin:0 0 14px; font-size:0.81rem; color:var(--dorado-texto); background:#FFF8E6; border:1px solid #EED9A4; border-radius:10px; padding:9px 12px;">
+                  Este recurso externo se abre directamente en una pestaña dedicada del navegador para ofrecer la experiencia interactiva completa sin restricciones de iframe.
+                </p>
+                <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn-purpura-solid">Abrir recurso interactivo en nueva pestaña ↗</a>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const isExternal = !!item.externalUrl;
+        const noticeHTML = isExternal
+          ? `<div class="pf-stage-notice">
+               <span>Recurso externo interactivo: si el proveedor limita la vista integrada, ábrelo en pestaña nueva.</span>
+               <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--turquesa-profundo); font-weight:800; text-decoration:underline;">Abrir en nueva pestaña ↗</a>
+             </div>`
+          : '';
+
+        stageEl.innerHTML = `
+          ${noticeHTML}
+          <div class="pf-stage-iframe-wrap">
+            <iframe class="pf-stage-iframe ${centerViewport === 'mobile' ? 'is-mobile-vp' : ''}" src="${escapeHtml(url)}" title="${escapeHtml(item.title)}" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+          </div>`;
+      }
+
+      function renderRightPanelContent(item) {
+        const rightBody = document.getElementById('pfRightBody');
+        if (!rightBody) return;
+
+        if (!item) {
+          rightBody.innerHTML = `<p style="font-size:0.84rem; color:var(--texto-secundario); margin:0;">Selecciona una muestra en la barra superior para consultar cómo se diseñó y construyó.</p>`;
+          return;
+        }
+
+        const url = getResourceUrl(item);
+        const sourceFormat = item.archCase
+          ? 'Caso de Arquitectura LMS Documentado'
+          : (item.videoSrc
+            ? `Video MP4 (${item.videoDuration || 'Microlearning'})`
+            : (item.externalUrl
+              ? (item.externalUrl.includes('articulate') ? 'Articulate 360 Externo' : (item.externalUrl.includes('github') ? 'Web App GitHub Pages' : 'Genially Interactivo Live'))
+              : `Recurso HTML5 Autónomo (${item.localPath})`));
+
+        const introBlock = `
+          <div class="pf-insp-intro">
+            <span class="pf-type-tag">${escapeHtml(item.typeLabel)}</span>
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.summary)}</p>
+          </div>`;
+
+        if (inspectorTab === 'resumen') {
+          rightBody.innerHTML = `
+            ${introBlock}
+            <div class="pf-insp-card">
+              <div class="pf-insp-label">Metodología tecnopedagógica</div>
+              <p class="pf-insp-text">${escapeHtml(item.pedagogicalMethod)}</p>
+            </div>
+            <div class="pf-insp-card pf-insp-card--gold">
+              <div class="pf-insp-label">Diseño UI / UX</div>
+              <p class="pf-insp-text">${escapeHtml(item.uiUxMethod)}</p>
+            </div>
+            <div class="pf-insp-card pf-insp-card--navy">
+              <div class="pf-insp-label">Construcción técnica</div>
+              <p class="pf-insp-text">${escapeHtml(item.buildMethod)}</p>
+            </div>
+            <div class="pf-quote-mini" style="margin-bottom:2px;">${escapeHtml(item.quote)}</div>`;
+        } else if (inspectorTab === 'ux') {
+          rightBody.innerHTML = `
+            <div class="pf-insp-card">
+              <div class="pf-insp-label">Diseño instruccional aplicado</div>
+              <p class="pf-insp-text">${escapeHtml(item.pedagogicalMethod)}</p>
+            </div>
+            <div class="pf-insp-card pf-insp-card--gold">
+              <div class="pf-insp-label">Experiencia UI / UX y accesibilidad</div>
+              <p class="pf-insp-text">${escapeHtml(item.uiUxMethod)}</p>
+            </div>
+            ${item.methodChips ? `
+              <div>
+                <div class="pf-insp-label" style="margin-bottom:6px;">Pilares metodológicos</div>
+                <div class="pf-meta-chips" style="margin-bottom:0;">
+                  <span class="pf-meta-chip">${escapeHtml(item.methodChips[0])}</span>
+                  <span class="pf-meta-chip pf-meta-chip--ux">${escapeHtml(item.methodChips[1])}</span>
+                </div>
+              </div>` : ''}
+            <div>
+              <div class="pf-insp-label" style="margin-bottom:6px;">Componentes clave</div>
+              <div class="pf-arch-pills">
+                ${(item.stagePills || []).map(p => `<span class="pf-arch-pill">${escapeHtml(p)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="pf-quote-mini" style="margin-bottom:0;">${escapeHtml(item.quote)}</div>`;
+        } else {
+          rightBody.innerHTML = `
+            <div class="pf-insp-card pf-insp-card--navy">
+              <div class="pf-insp-label">Stack y construcción</div>
+              <p class="pf-insp-text">${escapeHtml(item.buildMethod)}</p>
+            </div>
+            <div class="pf-insp-card">
+              <div class="pf-insp-label">Formato y entrega</div>
+              <p class="pf-insp-text">${escapeHtml(sourceFormat)}</p>
+            </div>
+            ${item.archCase ? `
+              <div class="pf-insp-card pf-insp-card--gold">
+                <div class="pf-insp-label">${escapeHtml(item.archCase.badge)}</div>
+                <ul style="margin:4px 0 0; padding-left:16px; font-size:0.8rem; color:var(--texto-principal); display:grid; gap:4px;">
+                  ${item.archCase.details.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+              ${!item.openDirectNewTab ? `<button type="button" id="pfRightExpandBtn" class="pf-detail-btn" style="width:100%;">⛶ Abrir en Estudio Ampliado</button>` : ''}
+              ${(!item.videoSrc && !item.archCase) ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="pf-open-resource-btn" style="justify-content:center; width:100%;">Abrir recurso en pestaña nueva ↗</a>` : ''}
+            </div>`;
+          const expandBtn = document.getElementById('pfRightExpandBtn');
+          if (expandBtn) expandBtn.addEventListener('click', () => launchResourceViewer(item.id));
+        }
+      }
+
+      function scrollActiveTabIntoView() {
+        const row = document.getElementById('pfWorkTabsRow');
+        if (!row) return;
+        const activeTab = row.querySelector('.pf-work-tab.active');
+        if (!activeTab) return;
+        const targetLeft = activeTab.offsetLeft - (row.clientWidth / 2) + (activeTab.offsetWidth / 2);
+        row.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+
+      function updateStudioPanels(shouldScrollTab) {
+        const items = getStudioItems();
+        currentFilteredList = items;
+
+        if (!items.length) {
+          activeProjectId = null;
+        } else if (!activeProjectId || !items.some(i => i.id === activeProjectId)) {
+          activeProjectId = items[0].id;
+        }
+
+        const activeItem = items.find(i => i.id === activeProjectId) || null;
+        const activeIndex = activeItem ? items.findIndex(i => i.id === activeItem.id) : -1;
+
+        const gridEl = document.getElementById('pfStudioGrid');
+        if (gridEl) {
+          gridEl.classList.toggle('is-inspector-closed', !isInspectorOpen);
+        }
+
+        const leftToggleBtn = document.getElementById('pfLeftToggleInspector');
+        if (leftToggleBtn) {
+          leftToggleBtn.textContent = isInspectorOpen ? 'Ocultar ficha «Cómo se construyó» ←' : 'Cómo se construyó →';
+        }
+
+        const qActive = searchQuery.trim().length > 0;
+        document.querySelectorAll('#pfCatList .pf-cat-item').forEach(btn => {
+          btn.classList.toggle('active', !qActive && btn.dataset.studioCat === currentCategory);
         });
-        grid.querySelectorAll('[data-launch-pf]').forEach(el => {
-          el.addEventListener('click', () => launchResourceViewer(el.dataset.launchPf));
+
+        const workTabsRow = document.getElementById('pfWorkTabsRow');
+        if (workTabsRow) {
+          workTabsRow.innerHTML = items.length
+            ? items.map(item => `
+                <button type="button"
+                  class="pf-work-tab ${item.id === activeProjectId ? 'active' : ''}"
+                  data-work-id="${escapeHtml(item.id)}"
+                  role="tab"
+                  aria-selected="${item.id === activeProjectId}"
+                  title="${escapeHtml(item.title)}">
+                  <span aria-hidden="true">${itemTypeIcon(item)}</span>
+                  <span>${escapeHtml(shortTabLabel(item.title))}</span>
+                </button>`).join('')
+            : `<span style="font-size:0.78rem; color:var(--texto-secundario); padding:4px 8px;">Sin coincidencias para «${escapeHtml(searchQuery)}»</span>`;
+
+          workTabsRow.querySelectorAll('.pf-work-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+              activeProjectId = tab.dataset.workId;
+              updateStudioPanels(true);
+            });
+          });
+          if (shouldScrollTab) scrollActiveTabIntoView();
+        }
+
+        const centerHead = document.getElementById('pfCenterHead');
+        if (centerHead) {
+          if (!activeItem) {
+            centerHead.innerHTML = `
+              <div class="pf-center-heading">
+                <div class="pf-center-kicker">Sin resultados</div>
+                <h3 class="pf-center-title">Ajusta tu búsqueda o elige una categoría</h3>
+              </div>`;
+          } else {
+            const url = getResourceUrl(activeItem);
+            const canToggleVp = !activeItem.videoSrc && !activeItem.archCase && !activeItem.openDirectNewTab;
+            centerHead.innerHTML = `
+              <div class="pf-center-heading">
+                <div class="pf-center-kicker">
+                  <span>${escapeHtml(activeItem.typeLabel)}</span>
+                  ${activeItem.featured ? '<span style="background:#FFF8E6; color:#7A5200; padding:1px 7px; border-radius:999px;">★ Destacado</span>' : ''}
+                </div>
+                <h3 class="pf-center-title" title="${escapeHtml(activeItem.title)}">${escapeHtml(activeItem.title)}</h3>
+              </div>
+              <div class="pf-center-tools">
+                ${canToggleVp ? `
+                  <button type="button" class="pf-tool-btn ${centerViewport === 'desktop' ? 'active' : ''}" data-studio-vp="desktop" title="Vista Escritorio">🖥️ Escritorio</button>
+                  <button type="button" class="pf-tool-btn ${centerViewport === 'mobile' ? 'active' : ''}" data-studio-vp="mobile" title="Vista Móvil">📱 Móvil</button>
+                ` : ''}
+                ${!activeItem.openDirectNewTab ? `<button type="button" class="pf-tool-btn" id="pfCenterExpandBtn" title="Abrir en pantalla amplia">⛶ Ampliar</button>` : ''}
+                ${(!activeItem.videoSrc && !activeItem.archCase) ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="pf-tool-btn" title="Abrir en nueva pestaña">↗ Pestaña</a>` : ''}
+                <button type="button" class="pf-tool-btn pf-tool-btn--gold ${isInspectorOpen ? 'active' : ''}" id="pfCenterInspectorBtn">🛠️ Ficha</button>
+              </div>`;
+
+            centerHead.querySelectorAll('[data-studio-vp]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                centerViewport = btn.dataset.studioVp;
+                updateStudioPanels(false);
+              });
+            });
+            const expandBtn = document.getElementById('pfCenterExpandBtn');
+            if (expandBtn) expandBtn.addEventListener('click', () => launchResourceViewer(activeItem.id));
+            const inspBtn = document.getElementById('pfCenterInspectorBtn');
+            if (inspBtn) inspBtn.addEventListener('click', () => {
+              isInspectorOpen = !isInspectorOpen;
+              updateStudioPanels(false);
+            });
+          }
+        }
+
+        const stageEl = document.getElementById('pfCenterStage');
+        const nextStageKey = activeItem ? `${activeItem.id}|${centerViewport}` : 'empty';
+        if (stageEl && lastRenderedStageKey !== nextStageKey) {
+          lastRenderedStageKey = nextStageKey;
+          buildStageContent(activeItem, stageEl);
+        }
+
+        const centerFooter = document.getElementById('pfCenterFooter');
+        if (centerFooter) {
+          const catLabel = qActive ? `Búsqueda: «${escapeHtml(searchQuery)}»` : escapeHtml(getCategoryLabel(currentCategory));
+          centerFooter.innerHTML = items.length ? `
+            <button type="button" id="pfPrevWorkBtn" class="pf-nav-btn">← Anterior</button>
+            <span class="pf-center-counter">Muestra <strong>${activeIndex + 1}</strong> de <strong>${items.length}</strong> · ${catLabel}</span>
+            <button type="button" id="pfNextWorkBtn" class="pf-nav-btn pf-nav-btn--primary">Siguiente →</button>
+          ` : `<span></span><span class="pf-center-counter">0 muestras encontradas</span><span></span>`;
+
+          const prevBtn = document.getElementById('pfPrevWorkBtn');
+          const nextBtn = document.getElementById('pfNextWorkBtn');
+          if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+              const prevIdx = (activeIndex - 1 + items.length) % items.length;
+              activeProjectId = items[prevIdx].id;
+              updateStudioPanels(true);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+              const nextIdx = (activeIndex + 1) % items.length;
+              activeProjectId = items[nextIdx].id;
+              updateStudioPanels(true);
+            });
+          }
+        }
+
+        document.querySelectorAll('#pfRightPanel .pf-insp-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.inspTab === inspectorTab);
         });
+        renderRightPanelContent(activeItem);
       }
 
       function renderPortfolioHTML() {
@@ -3530,44 +4101,76 @@
             <div class="portfolio-quote-author">— María Esther Espinoza Juárez · Cita de autoría (recursos diseñados y co-prototipados con criterio tecnopedagógico)</div>
           </div>
 
-          <div class="bento-categories" role="region" aria-label="Categorías visuales del portafolio">
-            ${CATEGORIES_META.map(cat => `
-              <button type="button"
-                class="bento-cat-card ${currentFilter === cat.id ? 'active' : ''}"
-                data-bento-cat="${cat.id}"
-                style="--cat-color:${cat.color}; --cat-soft:${cat.soft};">
-                <span class="bento-cat-icon">${cat.icon}</span>
-                <span class="bento-cat-info">
-                  <span class="bento-cat-top">
-                    <span class="bento-cat-title">${cat.title}</span>
-                    <span class="bento-cat-count">${countByCat(cat.id)}</span>
-                  </span>
-                  <div class="bento-cat-desc">${cat.desc}</div>
-                </span>
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="portfolio-toolbar">
-            <div class="portfolio-filter-row" role="tablist" aria-label="Filtrar portafolio">
-              <button class="pf-filter-btn ${currentFilter === 'todos' ? 'active' : ''}" data-pf="todos" type="button">Todos (${PORTFOLIO_ITEMS.length})</button>
-              <button class="pf-filter-btn pf-filter-btn--star ${currentFilter === 'destacados' ? 'active' : ''}" data-pf="destacados" type="button">★ Destacados (${countFeatured()})</button>
-              ${CATEGORIES_META.map(cat => `
-                <button class="pf-filter-btn ${currentFilter === cat.id ? 'active' : ''}" data-pf="${cat.id}" type="button">${cat.shortTitle} (${countByCat(cat.id)})</button>
-              `).join('')}
+          <div class="pf-studio-shell" role="region" aria-label="Estudio Interactivo del Portafolio">
+            <div class="pf-studio-banner">
+              <span class="pf-studio-kicker">Portafolio Interactivo · ${PORTFOLIO_ITEMS.length} Muestras Reales</span>
+              <h3 class="pf-studio-title">Estudio Tecnopedagógico · Navegación en Vivo</h3>
+              <p class="pf-studio-sub">Elige una categoría a la izquierda, selecciona una pestaña arriba para probar el recurso al centro y abre la ficha «Cómo se construyó» a la derecha.</p>
             </div>
 
-            <div class="portfolio-search-wrap">
-              <input id="pfSearchInput" class="portfolio-search-input" type="search" value="${searchQuery.replace(/"/g, '&quot;')}" placeholder="Buscar por tema, Moodle, IA, Obby, Genially..." aria-label="Buscar en el portafolio" />
+            <div id="pfStudioGrid" class="pf-studio-grid ${isInspectorOpen ? '' : 'is-inspector-closed'}">
+              <!-- PANEL IZQUIERDO: CATEGORÍAS -->
+              <aside class="pf-left-panel" aria-label="Categorías del portafolio">
+                <div class="pf-left-head">
+                  <span>📂 Categorías</span>
+                  <span class="pf-left-head-pill">${PORTFOLIO_ITEMS.length}</span>
+                </div>
+                <div class="pf-left-body">
+                  <p class="pf-left-hint">Elige una categoría o busca por tema para listar sus pestañas en el centro.</p>
+                  <input id="pfStudioSearch" class="pf-studio-search" type="search" value="${escapeHtml(searchQuery)}" placeholder="Buscar: Moodle, IA, Obby..." aria-label="Buscar en el portafolio" />
+
+                  <div id="pfCatList" class="pf-cat-list">
+                    <button type="button" class="pf-cat-item pf-cat-item--star" data-studio-cat="destacados">
+                      <span class="pf-cat-info">
+                        <span class="pf-cat-kicker">Selección Curada</span>
+                        <span class="pf-cat-name">★ Destacados</span>
+                      </span>
+                      <span class="pf-cat-badge">${countFeatured()}</span>
+                    </button>
+                    ${CATEGORIES_META.map((cat, idx) => `
+                      <button type="button" class="pf-cat-item" data-studio-cat="${cat.id}">
+                        <span class="pf-cat-info">
+                          <span class="pf-cat-kicker">Bloque ${idx + 1}</span>
+                          <span class="pf-cat-name">${cat.shortTitle}</span>
+                        </span>
+                        <span class="pf-cat-badge">${countByCat(cat.id)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <button type="button" id="pfLeftToggleInspector" class="pf-left-inspector-btn">Cómo se construyó →</button>
+                </div>
+              </aside>
+
+              <!-- PANEL CENTRAL: PESTAÑAS + ESCENARIO INTERACTIVO -->
+              <div class="pf-center-panel">
+                <div id="pfCenterHead" class="pf-center-head"></div>
+
+                <div class="pf-work-tabs-wrap" aria-label="Trabajos de la categoría seleccionada">
+                  <button type="button" id="pfTabsScrollLeft" class="pf-tab-scroll-btn" aria-label="Desplazar pestañas a la izquierda">‹</button>
+                  <div id="pfWorkTabsRow" class="pf-work-tabs-row" role="tablist"></div>
+                  <button type="button" id="pfTabsScrollRight" class="pf-tab-scroll-btn" aria-label="Desplazar pestañas a la derecha">›</button>
+                </div>
+
+                <div id="pfCenterStage" class="pf-center-stage"></div>
+                <div id="pfCenterFooter" class="pf-center-footer"></div>
+              </div>
+
+              <!-- PANEL DERECHO PLEGABLE: CÓMO SE CONSTRUYÓ -->
+              <aside id="pfRightPanel" class="pf-right-panel" aria-label="Ficha de cómo se construyó">
+                <div class="pf-right-head">
+                  <h4 class="pf-right-head-title">🛠️ Cómo se construyó</h4>
+                  <button type="button" id="pfCloseRightBtn" class="pf-right-close" aria-label="Cerrar panel de ficha">✕</button>
+                </div>
+                <div class="pf-inspector-tabs" role="tablist" aria-label="Vistas de la ficha">
+                  <button type="button" class="pf-insp-tab pf-insp-tab--resumen active" data-insp-tab="resumen">Resumen</button>
+                  <button type="button" class="pf-insp-tab pf-insp-tab--ux" data-insp-tab="ux">Diseño y UX</button>
+                  <button type="button" class="pf-insp-tab pf-insp-tab--tech" data-insp-tab="tech">Técnico</button>
+                </div>
+                <div id="pfRightBody" class="pf-right-body"></div>
+              </aside>
             </div>
           </div>
-
-          <div class="results-counter">
-            <span id="pfResultsCount"></span>
-            <span style="font-size:0.78rem; color:var(--texto-secundario);">Clic en cualquier tarjeta para probarla en el Estudio Interactivo</span>
-          </div>
-
-          <div id="pfCardsGrid" class="portfolio-grid"></div>
         `;
       }
 
@@ -3660,40 +4263,76 @@
       function renderAlliancesHTML() {
         return `
           <div class="cards-grid-3">
-            <div class="info-card"><h4>eUDI · Universo Digital Interactivo</h4><p>Liderazgo en proyectos tecnopedagógicos, despliegue de aulas CEPAF y automatización modular.</p></div>
+            <div class="info-card"><h4>eUDI · Universo Digital Interactivo</h4><p>Nodo de capacitaciones, talleres y laboratorios de conocimiento.</p></div>
             <div class="info-card"><h4>Planeta FATLA</h4><p>Dirección de programas, tutoría internacional, estándares de calidad y certificación virtual.</p></div>
-            <div class="info-card"><h4>Virtual Web Class</h4><p>Articulación en entornos virtuales, aulas en Moodle y soporte formativo.</p></div>
+            <div class="info-card"><h4>Virtual Web Class</h4><p>Soporte y asistencia administrativa de plataformas educativas.</p></div>
             <div class="info-card"><h4>Aprende y Prospera LatAm</h4><p>Participación en diseño instruccional, comunidades de aprendizaje y formación en IA agéntica.</p></div>
             <div class="info-card"><h4>Ariel Díaz Coach</h4><p>Sinergia en desarrollo humano, liderazgo consciente y transformación personal.</p></div>
-            <div class="info-card" style="border-style:dashed; border-color:var(--azul-turquesa);"><h4>VL Soluciones &amp; Red Institucional</h4><p>Colaboración en transmisiones, proyectos con UNESCO, IDAAN–ADAGUA, INADEH, MICI y alianzas académicas.</p></div>
+            <div class="info-card" style="border-style:dashed; border-color:var(--azul-turquesa);"><h4>VL Soluciones</h4><p>Colaboración en transmisiones, crecimiento de marca y alianzas académicas.</p></div>
           </div>`;
       }
 
+      function bindStudioEvents() {
+        document.querySelectorAll('#pfCatList .pf-cat-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentCategory = btn.dataset.studioCat;
+            searchQuery = '';
+            const searchEl = document.getElementById('pfStudioSearch');
+            if (searchEl) searchEl.value = '';
+            activeProjectId = null;
+            updateStudioPanels(true);
+          });
+        });
+
+        const searchEl = document.getElementById('pfStudioSearch');
+        if (searchEl) {
+          searchEl.addEventListener('input', e => {
+            searchQuery = e.target.value;
+            activeProjectId = null;
+            updateStudioPanels(false);
+          });
+        }
+
+        const leftToggleBtn = document.getElementById('pfLeftToggleInspector');
+        if (leftToggleBtn) {
+          leftToggleBtn.addEventListener('click', () => {
+            isInspectorOpen = !isInspectorOpen;
+            updateStudioPanels(false);
+          });
+        }
+
+        const closeRightBtn = document.getElementById('pfCloseRightBtn');
+        if (closeRightBtn) {
+          closeRightBtn.addEventListener('click', () => {
+            isInspectorOpen = false;
+            updateStudioPanels(false);
+          });
+        }
+
+        document.querySelectorAll('#pfRightPanel .pf-insp-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            inspectorTab = tab.dataset.inspTab;
+            updateStudioPanels(false);
+          });
+        });
+
+        const scrollLeftBtn = document.getElementById('pfTabsScrollLeft');
+        const scrollRightBtn = document.getElementById('pfTabsScrollRight');
+        const workTabsRow = document.getElementById('pfWorkTabsRow');
+        if (scrollLeftBtn && workTabsRow) {
+          scrollLeftBtn.addEventListener('click', () => workTabsRow.scrollBy({ left: -240, behavior: 'smooth' }));
+        }
+        if (scrollRightBtn && workTabsRow) {
+          scrollRightBtn.addEventListener('click', () => workTabsRow.scrollBy({ left: 240, behavior: 'smooth' }));
+        }
+      }
+
       function renderEco() {
+        lastRenderedStageKey = null;
         if (currentEco === 'portafolio') {
           ecoArea.innerHTML = renderPortfolioHTML();
-          renderCardsGrid(getFilteredItems());
-
-          ecoArea.querySelectorAll('[data-bento-cat]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const cat = btn.dataset.bentoCat;
-              currentFilter = (currentFilter === cat) ? 'todos' : cat;
-              renderEco();
-            });
-          });
-          ecoArea.querySelectorAll('.pf-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              currentFilter = btn.dataset.pf;
-              renderEco();
-            });
-          });
-          const searchInput = document.getElementById('pfSearchInput');
-          if (searchInput) {
-            searchInput.addEventListener('input', e => {
-              searchQuery = e.target.value;
-              renderCardsGrid(getFilteredItems());
-            });
-          }
+          bindStudioEvents();
+          updateStudioPanels(false);
         } else if (currentEco === 'epartnerlab') {
           ecoArea.innerHTML = renderEpartnerLabHTML();
           ecoArea.querySelectorAll('[data-eplab-contact]').forEach(btn => {
