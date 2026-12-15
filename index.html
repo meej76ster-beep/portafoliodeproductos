@@ -1,3 +1,4 @@
+<!-- © 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados. -->
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -5,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>María Esther Espinoza · Consultoría en Tecnopedagogía, IA Ética &amp; EpartnerLAB</title>
   <meta name="description" content="Transformo cursos estáticos y procesos complejos en experiencias interactivas con IA, preservando el criterio humano. Consultoría en tecnopedagogía, diseño instruccional, Portafolio de 21 recursos y EpartnerLAB." />
+  <meta name="author" content="María Esther Espinoza Juárez" />
+  <meta name="copyright" content="© 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados." />
+  <meta name="robots" content="index, follow, noarchive" />
 
   <!-- Favicon SVG dinámico -->
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%231F3D3A'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23E6A23C'%3EME%3C/text%3E%3C/svg%3E" />
@@ -826,7 +830,7 @@
         <a href="#inicio" class="hover:text-azul-noche transition-colors">Inicio</a>
         <a href="portafolio.html" class="hover:text-azul-noche transition-colors">Portafolio</a>
         <a href="epartnerlab.html" class="font-bold text-dorado-profundo hover:text-azul-noche transition-colors">EpartnerLAB</a>
-        <button id="footerPrivacyBtn" type="button" class="hover:text-azul-noche underline underline-offset-2 transition-colors">Política de Privacidad</button>
+        <button id="footerPrivacyBtn" type="button" class="hover:text-azul-noche underline underline-offset-2 transition-colors">Privacidad y Aviso Legal</button>
         <button id="footerSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-white hover:border-dorado-sello px-3.5 py-1.5 text-xs font-bold text-azul-noche transition-colors">
           <span class="seal-dot w-2 h-2 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
           <span class="seal-label">Azul + Oro</span>
@@ -902,20 +906,14 @@
         <fieldset class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4 space-y-3">
           <legend class="text-xs font-extrabold text-azul-noche px-1">Política de Privacidad y Seguridad de Datos</legend>
           <p class="text-xs text-texto-secundario leading-relaxed">
-            Para responder a tu consulta necesitamos tu aprobación expresa.
-            <button id="toggleInlinePolicy" type="button" class="text-dorado-profundo font-bold underline underline-offset-2 ml-1">Leer política completa</button>
+            Para atender tu consulta necesitamos tu confirmación expresa (+18 años).
+            <button id="toggleInlinePolicy" type="button" class="text-dorado-profundo font-bold underline underline-offset-2 ml-1">Leer Política de Privacidad y Aviso Legal</button>
           </p>
-
-          <div id="inlinePolicyBox" class="hidden rounded-xl bg-white border border-borde-suave p-3 text-xs text-texto-secundario leading-relaxed space-y-1.5">
-            <p><strong>Responsable:</strong> María Esther Espinoza Juárez (www.mariaestherespinoza.com).</p>
-            <p><strong>Finalidad exclusiva:</strong> Los datos proporcionados se emplean únicamente para atender tu consulta profesional, preparar una propuesta o coordinar una reunión.</p>
-            <p><strong>Seguridad y derechos:</strong> No vendemos ni cedemos datos a terceros. Puedes solicitar acceso, rectificación o eliminación en cualquier momento escribiendo a <strong>mestherespinoza@gmail.com</strong>.</p>
-          </div>
 
           <div class="flex flex-wrap gap-4 pt-1">
             <label class="inline-flex items-center gap-2 text-xs font-bold text-azul-noche cursor-pointer">
-              <input type="radio" name="privacyConsent" value="si" checked class="accent-azul-noche" />
-              <span>Sí, apruebo</span>
+              <input type="radio" name="privacyConsent" value="si" class="accent-azul-noche" />
+              <span>Sí, soy mayor de 18 años y apruebo la política</span>
             </label>
             <label class="inline-flex items-center gap-2 text-xs font-bold text-texto-secundario cursor-pointer">
               <input type="radio" name="privacyConsent" value="no" class="accent-azul-noche" />
@@ -930,16 +928,49 @@
 
         <!-- Botones de envío (Correo + WhatsApp) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button id="contactSubmitBtn" type="submit" class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3.5 px-4 text-xs sm:text-sm border border-dorado-sello/45 shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="contactSubmitBtn" type="submit" disabled class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3.5 px-4 text-xs sm:text-sm border border-dorado-sello/45 shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             Preparar correo
           </button>
-          <button id="contactWhatsappBtn" type="button" class="rounded-full bg-dorado-suave hover:bg-dorado-champan/70 text-azul-noche border border-dorado-sello/60 font-bold py-3.5 px-4 text-xs sm:text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="contactWhatsappBtn" type="button" disabled class="rounded-full bg-dorado-suave hover:bg-dorado-champan/70 text-azul-noche border border-dorado-sello/60 font-bold py-3.5 px-4 text-xs sm:text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             Enviar resumen por WhatsApp ↗
           </button>
         </div>
 
         <p id="contactFormStatus" class="text-xs font-bold text-dorado-profundo text-center min-h-[18px]" aria-live="polite"></p>
       </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: POLÍTICA DE PRIVACIDAD, SEGURIDAD DE DATOS Y AVISO LEGAL
+       ========================================================================= -->
+  <div id="legalPrivacyModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-azul-noche/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyTitle">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-dorado-sello/45">
+      <div class="bg-azul-noche text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-dorado-champan">Transparencia y Derechos</span>
+          <h3 id="legalPrivacyTitle" class="text-lg sm:text-xl font-extrabold text-white">Política de Privacidad y Aviso Legal</h3>
+        </div>
+        <button id="closeLegalPrivacyModal" type="button" aria-label="Cerrar aviso legal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-texto-secundario leading-relaxed">
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-azul-noche">1. Política de Privacidad y Seguridad de Datos</h4>
+          <p><strong>Responsable:</strong> María Esther Espinoza Juárez (<em>mestherespinoza@gmail.com</em> · www.mariaestherespinoza.com).</p>
+          <p><strong>Finalidad y minimización:</strong> Los datos que proporciones voluntariamente en formularios (nombre, correo y descripción de tu consulta) se utilizan únicamente para responderte, preparar propuestas o coordinar sesiones.</p>
+          <p><strong>Protección de menores (+18):</strong> El envío de formularios y el registro de cuentas están reservados exclusivamente a personas <strong>mayores de 18 años</strong> (docentes, directivos, padres o tutores legales).</p>
+          <p><strong>No cesión y derechos ARCO:</strong> Nunca vendemos ni cedemos tus datos a terceros. Puedes solicitar acceso, rectificación o eliminación total escribiendo a <strong>mestherespinoza@gmail.com</strong>.</p>
+        </div>
+        <div class="pt-4 border-t border-borde-suave space-y-2">
+          <h4 class="text-sm font-extrabold text-azul-noche">2. Aviso Legal y Propiedad Intelectual</h4>
+          <p><strong>© 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados.</strong></p>
+          <p>El diseño editorial, arquitectura HTML/CSS/JS, textos, metodologías, recursos interactivos, simuladores, logotipos y marcos propios (<em>Consola DSC</em>, <em>Del Modo Pregunta al Socio Digital</em> y <em>EpartnerLAB</em>) son propiedad intelectual de su autora.</p>
+          <p>Queda prohibida la copia, extracción automatizada, ingeniería inversa, redistribución o uso comercial total o parcial sin autorización previa y por escrito.</p>
+        </div>
+        <div class="pt-2 text-right">
+          <button id="acceptLegalPrivacyBtn" type="button" class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold px-5 py-2 text-xs">Entendido</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1287,6 +1318,7 @@
          3. PORTAPAPELES SEGURO (document.execCommand + fallback)
          ----------------------------------------------------------------------- */
       function copyTextSafely(text, onSuccess) {
+        window.__EP_ALLOW_COPY__ = true;
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1304,6 +1336,8 @@
           }
         } catch (err) {
           console.error('Error al copiar:', err);
+        } finally {
+          window.__EP_ALLOW_COPY__ = false;
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
@@ -1349,7 +1383,7 @@
         }
       }
 
-      ['demoModal', 'contactModal'].forEach((id) => {
+      ['demoModal', 'contactModal', 'legalPrivacyModal'].forEach((id) => {
         const backdrop = document.getElementById(id);
         if (backdrop) {
           backdrop.addEventListener('click', (e) => {
@@ -1360,6 +1394,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          closeModal('legalPrivacyModal');
           closeModal('demoModal');
           closeModal('contactModal');
         }
@@ -1377,11 +1412,9 @@
         openModal('contactModal');
       });
       document.getElementById('openContactBottom').addEventListener('click', () => openModal('contactModal'));
-      document.getElementById('footerPrivacyBtn').addEventListener('click', () => {
-        openModal('contactModal');
-        const box = document.getElementById('inlinePolicyBox');
-        if (box) box.classList.remove('hidden');
-      });
+      document.getElementById('footerPrivacyBtn').addEventListener('click', () => openModal('legalPrivacyModal'));
+      document.getElementById('closeLegalPrivacyModal').addEventListener('click', () => closeModal('legalPrivacyModal'));
+      document.getElementById('acceptLegalPrivacyBtn').addEventListener('click', () => closeModal('legalPrivacyModal'));
       document.getElementById('closeContactModal').addEventListener('click', () => closeModal('contactModal'));
       document.getElementById('closeDemoModal').addEventListener('click', () => closeModal('demoModal'));
 
@@ -1443,10 +1476,9 @@
       }
 
       const toggleInlinePolicy = document.getElementById('toggleInlinePolicy');
-      const inlinePolicyBox = document.getElementById('inlinePolicyBox');
-      if (toggleInlinePolicy && inlinePolicyBox) {
+      if (toggleInlinePolicy) {
         toggleInlinePolicy.addEventListener('click', () => {
-          inlinePolicyBox.classList.toggle('hidden');
+          openModal('legalPrivacyModal');
         });
       }
 
@@ -1457,10 +1489,11 @@
 
       function updateConsentState() {
         const selected = document.querySelector('input[name="privacyConsent"]:checked');
-        const approved = selected && selected.value === 'si';
+        const approved = Boolean(selected && selected.value === 'si');
+        const declined = Boolean(selected && selected.value === 'no');
         contactSubmitBtn.disabled = !approved;
         contactWhatsappBtn.disabled = !approved;
-        privacyNoNotice.classList.toggle('hidden', approved);
+        privacyNoNotice.classList.toggle('hidden', !declined);
         if (!approved) contactFormStatus.textContent = '';
       }
 
@@ -1522,5 +1555,6 @@ Resumen: ${d.summary}`
       });
     })();
   </script>
+  <script src="assets/content-guard.js"></script>
 </body>
 </html>
