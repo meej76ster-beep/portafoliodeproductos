@@ -86,6 +86,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes ecoBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .eco-live-indicator {
+      animation: ecoBlink 2.6s ease-in-out infinite;
+    }
+
     /* Barra de desplazamiento discreta */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -142,9 +150,9 @@
   <div class="h-1 w-full bg-gradient-to-r from-navy-deep via-gold-seal to-lab-teal"></div>
 
   <!-- =====================================================================
-       ENCABEZADO PRINCIPAL (NAVEGACIÓN MINIMALISTA DE 4 PUERTAS)
+       ENCABEZADO PRINCIPAL (NAVEGACIÓN DE 5 PUERTAS)
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-marfil-editorial/95 backdrop-blur-md border-b border-[#E7E3D9]">
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-[#E7E3D9]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
 
@@ -153,30 +161,35 @@
           <button type="button" onclick="switchView('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
             <div id="headerLogoSlot" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-105"></div>
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-navy-deep leading-none">EpartnerLAB</span>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-lab-tealSoft text-lab-tealDark border border-lab-teal/25">
-                  Ecosistema Vivo
+              <span class="font-display block text-xl sm:text-2xl font-bold tracking-tight text-navy-deep leading-none">EpartnerLAB</span>
+              <div class="flex items-center gap-1.5 mt-1 min-w-0">
+                <span class="eco-live-indicator inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-gold-deep shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-seal inline-block"></span>
+                  <span>Ecosistema vivo</span>
                 </span>
+                <span class="hidden sm:inline text-[10px] text-slate-300">·</span>
+                <span class="hidden sm:inline text-[11px] text-slate-500 truncate">María Esther Espinoza</span>
               </div>
-              <p class="text-[11px] sm:text-xs text-slate-500 truncate mt-0.5">por María Esther Espinoza</p>
             </div>
           </button>
         </div>
 
         <!-- Navegación central (Escritorio) -->
-        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden lg:flex items-center gap-1.5 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
-          <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-pill active px-4 py-2 rounded-full text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
+        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden lg:flex items-center gap-1 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
+          <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-pill active px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Mi Inicio
           </button>
-          <button type="button" data-nav="aprender" onclick="switchView('aprender')" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
+          <button type="button" data-nav="aprender" onclick="switchView('aprender')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Explorar y Aprender
           </button>
-          <button type="button" data-nav="cajas" onclick="switchView('cajas')" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
+          <button type="button" data-nav="cajas" onclick="switchView('cajas')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Cajas del Lab
           </button>
-          <button type="button" data-nav="pulso" onclick="switchView('pulso')" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
+          <button type="button" data-nav="pulso" onclick="switchView('pulso')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Pulso Lab y Foco
+          </button>
+          <button type="button" data-nav="campus" onclick="switchView('campus')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+            Campus Virtual
           </button>
         </nav>
 
@@ -216,6 +229,7 @@
           <button type="button" data-nav="aprender" onclick="switchView('aprender'); toggleMobileMenu(false);" class="nav-pill px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Explorar y Aprender</button>
           <button type="button" data-nav="cajas" onclick="switchView('cajas'); toggleMobileMenu(false);" class="nav-pill px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Cajas del Lab</button>
           <button type="button" data-nav="pulso" onclick="switchView('pulso'); toggleMobileMenu(false);" class="nav-pill px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Pulso Lab y Foco</button>
+          <button type="button" data-nav="campus" onclick="switchView('campus'); toggleMobileMenu(false);" class="nav-pill col-span-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Campus Virtual</button>
         </div>
         <div class="flex items-center justify-between pt-2 text-xs text-slate-600">
           <button type="button" onclick="toggleSealTheme()" class="underline font-semibold text-navy-exec">Cambiar sello (Azul / Blanco)</button>
@@ -791,6 +805,108 @@
       </div>
     </section>
 
+    <!-- *******************************************************************
+         VISTA 5: CAMPUS VIRTUAL (Moodle PACIE + IA Ética + Aulas Reales)
+         ******************************************************************* -->
+    <section id="view-campus" class="view-section space-y-8">
+      <!-- Hero editorial del Campus Virtual -->
+      <div class="rounded-3xl bg-white border border-[#E7E3D9] p-6 sm:p-9 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-gold-pale via-lab-tealSoft/55 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory border border-[#E7E3D9] text-[11px] font-bold uppercase tracking-wider text-gold-deep">
+              Campus Virtual Moodle · Metodología PACIE + IA Ética
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-deep leading-tight">
+              Campus Virtual EpartnerLAB
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Aulas virtuales diseñadas sin saturación ni improvisación: sustituimos las listas interminables de enlaces por recorridos claros, iconográficos, accesibles (WCAG 2.2 AA) y acompañados con tutoría humana.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <button type="button" onclick="openComboRequestModal('Campus Virtual Moodle · Acceso y Matrícula')" class="px-6 py-3 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              Solicitar acceso / Matricularme →
+            </button>
+            <a href="portafolio.html#portafolio" class="px-6 py-3 rounded-full bg-ivory hover:bg-gold-pale border border-[#E7E3D9] text-navy-deep text-xs sm:text-sm font-bold text-center transition">
+              Ver aulas reales en el Portafolio ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pilares del Campus Virtual -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="editorial-card rounded-3xl p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-deep">Presencia y Alcance</span>
+          <h3 class="font-display text-2xl font-bold text-navy-deep mt-1.5">Bienvenida clara y propósito</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Estructura limpia en bloques para que cada estudiante o equipo se ubique desde su primer ingreso sin fricción.</p>
+        </div>
+        <div class="editorial-card rounded-3xl p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-lab-tealDark">Capacitación e Interacción</span>
+          <h3 class="font-display text-2xl font-bold text-navy-deep mt-1.5">Práctica y diálogo real</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Actividades interactivas, simuladores y foros guiados que promueven el contraste de ideas y la transferencia real.</p>
+        </div>
+        <div class="editorial-card rounded-3xl p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-exec">E-learning y Criterio Humano</span>
+          <h3 class="font-display text-2xl font-bold text-navy-deep mt-1.5">IA como apoyo, no sustituto</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Integración de la Consola DSC y supervisión humana en cada entrega evaluativa dentro del aula virtual.</p>
+        </div>
+      </div>
+
+      <!-- Aulas y Programas Activos en el Campus -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-deep">Espacios disponibles</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-deep mt-0.5">Aulas, programas y muestra navegable</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Tarjeta 1: Diplomado Moodle -->
+          <div class="editorial-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-navy-deep">
+            <div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-lab-tealSoft text-lab-tealDark border border-lab-teal/25">Programa · Campus Moodle</span>
+              <h4 class="font-display text-2xl font-bold text-navy-deep mt-3">Diplomado en Tutoría Virtual e IA Educativa</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Arquitectura de aulas bajo metodología PACIE, diseño instruccional moderno y acompañamiento tutorial ético.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3]">
+              <button type="button" onclick="openComboRequestModal('Diplomado en Tutoría Virtual e IA Educativa · Campus Moodle')" class="w-full py-2.5 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">
+                Consultar próxima cohorte →
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Socio Digital Plus -->
+          <div class="editorial-card rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-gold-seal">
+            <div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-gold-pale text-gold-deep border border-gold-seal/35">5 Módulos · Campus + Foco</span>
+              <h4 class="font-display text-2xl font-bold text-navy-deep mt-3">Programa Diseña tu Socio Digital Plus</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">De tus procesos clave a un asistente operativo con base de conocimiento limpia, candados éticos y evaluación real.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3]">
+              <button type="button" onclick="switchView('inicio', 'ruta')" class="w-full py-2.5 px-4 rounded-full bg-ivory hover:bg-gold-pale border border-gold-seal text-navy-deep text-xs font-bold transition">
+                Ver mi avance 50 % OFF →
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Muestra real navegable -->
+          <div class="rounded-3xl bg-navy-deep text-white p-6 flex flex-col justify-between border border-gold-seal/40 shadow-md">
+            <div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-gold-seal/20 text-gold-seal border border-gold-seal/35">Demo Real · HTML5 Moodle</span>
+              <h4 class="font-display text-2xl font-bold text-white mt-3">Tablero Curso 1 · IA Agéntica Aplicada</h4>
+              <p class="text-xs sm:text-sm text-white/80 mt-2 leading-relaxed">Explora por dentro una pantalla real lista para Moodle: 6 sesiones en 3 bloques, Consola DSC y rúbrica WCAG 2.2 AA.</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/15">
+              <a href="muestras/pantallas/dashboard-curso1-ia-agentica.html" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">
+                Explorar aula por dentro ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- =====================================================================
@@ -817,6 +933,7 @@
             <a href="portafolio.html" class="hover:text-white transition">Portafolio Interactivo (21 muestras)</a>
             <button type="button" onclick="switchView('cajas')" class="text-left hover:text-white transition">Caja de Herramientas y Caja de Recursos</button>
             <button type="button" onclick="switchView('pulso')" class="text-left hover:text-white transition">Pulso Lab y Foco Privado</button>
+            <button type="button" onclick="switchView('campus')" class="text-left hover:text-white transition">Campus Virtual (Moodle · PACIE)</button>
           </div>
         </div>
 
