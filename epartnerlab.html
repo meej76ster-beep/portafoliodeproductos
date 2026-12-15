@@ -158,25 +158,21 @@
        ===================================================================== -->
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-[#E7E3D9]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+      <div class="flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center h-16 sm:h-20 gap-3">
 
-        <!-- Identidad ME Tech + EpartnerLAB -->
-        <div class="flex items-center gap-3 shrink-0">
-          <button type="button" onclick="switchView('inicio')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-            <div id="headerLogoSlot" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105"></div>
-            <div class="leading-tight">
-              <span class="font-display block text-xl sm:text-[22px] font-bold tracking-tight text-navy-deep leading-none whitespace-nowrap">EpartnerLAB</span>
-              <p class="text-[11px] font-medium text-slate-500 whitespace-nowrap mt-0.5">María Esther Espinoza</p>
-              <span class="eco-live-indicator inline-flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-widest text-gold-deep leading-none mt-0.5 whitespace-nowrap">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-seal inline-block"></span>
-                <span>Ecosistema vivo</span>
-              </span>
+        <!-- Identidad ME Tech + EpartnerLAB (alineada a la altura del logo) -->
+        <div class="flex items-center shrink-0 xl:justify-self-start">
+          <button type="button" onclick="switchView('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div id="headerLogoSlot" class="w-11 h-11 shrink-0 transition-transform duration-200 group-hover:scale-105"></div>
+            <div class="flex flex-col justify-center">
+              <span class="font-display text-[21px] sm:text-[23px] font-bold tracking-tight text-navy-deep leading-none whitespace-nowrap">EpartnerLAB</span>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-500 leading-none mt-1 whitespace-nowrap">María Esther Espinoza</span>
             </div>
           </button>
         </div>
 
-        <!-- Navegación central (Escritorio >= 1280px) -->
-        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden xl:flex items-center gap-1 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
+        <!-- Navegación central (Escritorio >= 1280px, centrada geométricamente) -->
+        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden xl:flex xl:justify-self-center items-center gap-1 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
           <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-pill active px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Mi Inicio
           </button>
@@ -194,19 +190,18 @@
           </button>
         </nav>
 
-        <!-- Controles derechos: Progreso y Cuenta -->
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <!-- Indicador rápido de meta 3 piezas -->
-          <button type="button" onclick="switchView('inicio', 'ruta')" title="Ver avance de tu Ruta Viva" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-pale border border-gold-seal/40 text-xs font-bold text-navy-deep hover:border-gold-seal transition whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-lab-teal shrink-0"></span>
-            <span id="headerProgressText">0/3 piezas</span>
-          </button>
-
-          <!-- Botón de Perfil / Acceso -->
-          <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-semibold transition shadow-sm whitespace-nowrap">
-            <span id="authAvatar" class="w-5 h-5 rounded-full bg-gold-seal text-navy-deep flex items-center justify-center text-[11px] font-extrabold">I</span>
-            <span id="authBtnLabel" class="hidden sm:inline">Modo Invitado</span>
-          </button>
+        <!-- Controles derechos: Perfil + indicador Ecosistema en vivo debajo -->
+        <div class="flex items-center gap-2.5 shrink-0 xl:justify-self-end">
+          <div class="flex flex-col items-end">
+            <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-semibold transition shadow-sm whitespace-nowrap">
+              <span id="authAvatar" class="w-5 h-5 rounded-full bg-gold-seal text-navy-deep flex items-center justify-center text-[11px] font-extrabold">I</span>
+              <span id="authBtnLabel" class="hidden sm:inline">Modo Invitado</span>
+            </button>
+            <span class="eco-live-indicator inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-gold-deep leading-none mt-1 pr-1 whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-seal inline-block"></span>
+              <span>Ecosistema en vivo</span>
+            </span>
+          </div>
 
           <!-- Botón Menú Móvil / Tablet (< 1280px) -->
           <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="xl:hidden p-2.5 rounded-xl border border-[#E7E3D9] bg-white text-navy-deep">
@@ -1884,9 +1879,10 @@
       const capped = Math.min(total, 3);
       const pct = Math.round((capped / 3) * 100);
 
-      document.getElementById('headerProgressText').textContent = unlocked
-        ? `${total}/9 · 50% OFF`
-        : `${total}/3 piezas`;
+      const headerProgEl = document.getElementById('headerProgressText');
+      if (headerProgEl) {
+        headerProgEl.textContent = unlocked ? `${total}/9 · 50% OFF` : `${total}/3 piezas`;
+      }
       document.getElementById('heroProgressPct').textContent = `${pct} %`;
       document.getElementById('heroProgressBar').style.width = `${pct}%`;
 
