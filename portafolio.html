@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio · María Esther Espinoza Juárez · EpartnerLAB</title>
+  <meta name="description" content="Portafolio profesional de María Esther Espinoza Juárez: 21 muestras interactivas de diseño instruccional, aulas Moodle, simuladores HTML5, juegos educativos, Genially, Articulate 360, videocasts e IA aplicada." />
+
+  <!-- Favicon SVG dinámico sincronizado con el selector Azul + Oro / Blanco + Oro -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%230B192C'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23D4A853'%3EME%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Sistema Tipográfico Oficial (Cormorant Garamond + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de la Paleta Oficial Azul Dorado · Blanco Dorado -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          colors: {
+            'azul-noche': '#0B192C',
+            'azul-ejecutivo': '#162B49',
+            'dorado-sello': '#D4A853',
+            'dorado-profundo': '#9A6B1A',
+            'dorado-champan': '#F3E2B8',
+            'dorado-suave': '#FBF7EE',
+            'marfil-editorial': '#FAF9F5',
+            'texto-principal': '#0B192C',
+            'texto-secundario': '#475569',
+            'borde-suave': '#E2E8F0'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      /* Sistema Tipográfico Oficial compartido con index.html y epartnerlab.html */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Paleta Oficial Azul Dorado · Blanco Dorado */
+      --azul-noche: #0B192C;
+      --azul-ejecutivo: #162B49;
+      --dorado-sello: #D4A853;
+      --dorado-profundo: #9A6B1A;
+      --dorado-champan: #F3E2B8;
+      --blanco-puro: #FFFFFF;
+      --marfil-editorial: #FAF9F5;
+      --texto-principal: #0B192C;
+      --texto-secundario: #475569;
+      --borde-suave: #E2E8F0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      background-color: var(--marfil-editorial);
+      color: var(--texto-principal);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Jerarquía Tipográfica Estricta de Marca Personal */
+    .type-brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .type-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .type-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .type-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .type-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .type-lead {
+      font-family: var(--font-sans);
+      font-size: 1.04rem;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .type-h3, .type-h4 {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-ribbon {
+      height: 4px;
+      background: linear-gradient(90deg, var(--azul-noche) 0%, var(--azul-ejecutivo) 38%, var(--dorado-sello) 76%, var(--dorado-champan) 100%);
+    }
+
+    /* Arquitectura del Portafolio en Escritorio (> 1120px) */
+    .portfolio-workspace {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr) 365px;
+      min-height: 690px;
+      background: var(--blanco-puro);
+      border: 1px solid rgba(212, 168, 83, 0.55);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(11, 25, 44, 0.10);
+    }
+
+    @media (max-width: 1120px) {
+      .portfolio-workspace {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    /* Scrollbars limpios */
+    .tabs-scroll::-webkit-scrollbar { height: 5px; }
+    .tabs-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+    .tabs-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+
+    .inspector-scroll::-webkit-scrollbar { width: 6px; }
+    .inspector-scroll::-webkit-scrollbar-track { background: var(--marfil-editorial); }
+    .inspector-scroll::-webkit-scrollbar-thumb { background: rgba(212, 168, 83, 0.45); border-radius: 99px; }
+
+    /* Toast de confirmación */
+    .toast-banner {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-marfil-editorial text-texto-principal selection:bg-dorado-champan selection:text-azul-noche">
+
+  <!-- Franja superior de identidad -->
+  <div class="brand-ribbon w-full sticky top-0 z-50" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. ENCABEZADO FIJO CORPORATIVO
+       ========================================================================= -->
+  <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-borde-suave">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+
+      <!-- Identidad: Logo Oficial + Nombre en Cormorant Garamond 700 + Subtítulo -->
+      <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-dorado-sello rounded-xl">
+        <span id="headerLogoMount" class="w-11 h-11 shrink-0 rounded-full overflow-hidden shadow-sm border border-dorado-sello/40 transition-transform duration-200 group-hover:scale-105" aria-hidden="true"></span>
+        <div class="leading-tight">
+          <span class="type-brand-name block text-lg sm:text-[1.22rem] text-azul-noche leading-none">María Esther Espinoza</span>
+          <span class="block text-[11px] font-semibold text-dorado-profundo mt-1">Tecnopedagogía · IA Aplicada · EpartnerLAB</span>
+        </div>
+      </a>
+
+      <!-- Navegación escritorio limpia -->
+      <nav class="hidden xl:flex items-center gap-7" aria-label="Navegación principal">
+        <a href="index.html" class="text-sm font-semibold text-texto-secundario hover:text-azul-noche transition-colors">Inicio</a>
+        <a href="#portafolio" aria-current="page" class="inline-flex items-center gap-1.5 text-sm font-bold text-azul-noche border-b-2 border-dorado-sello pb-0.5">
+          <span>Portafolio</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-dorado-suave text-dorado-profundo border border-dorado-sello/45">21</span>
+        </a>
+        <a href="#trayectoria" class="text-sm font-semibold text-texto-secundario hover:text-azul-noche transition-colors">Trayectoria</a>
+        <a href="epartnerlab.html" class="text-sm font-bold text-dorado-profundo hover:text-azul-noche transition-colors">EpartnerLAB</a>
+      </nav>
+
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2">
+        <button id="headerSealToggle" type="button" class="seal-toggle-btn hidden md:inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial hover:border-dorado-sello px-3.5 py-2 text-xs font-bold text-azul-noche transition-colors" title="Alternar presentación del logotipo oficial">
+          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+
+        <button id="openContactTop" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-dorado-champan font-bold text-xs sm:text-sm px-5 py-2 border border-dorado-sello/45 shadow-sm transition-all">
+          Conversemos
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="xl:hidden p-2 rounded-xl border border-borde-suave bg-marfil-editorial text-azul-noche hover:border-dorado-sello">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileNav" class="hidden xl:hidden border-t border-borde-suave bg-white px-5 py-4 space-y-2.5 shadow-xl">
+      <a href="index.html" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Inicio</a>
+      <a href="#portafolio" class="mobile-link block py-1.5 text-sm font-bold text-azul-noche">Portafolio (21 muestras)</a>
+      <a href="#trayectoria" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Trayectoria</a>
+      <a href="epartnerlab.html" class="mobile-link block py-1.5 text-sm font-bold text-dorado-profundo">EpartnerLAB ↗</a>
+      <div class="pt-3 border-t border-borde-suave flex flex-wrap gap-2">
+        <button id="mobileSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial px-3.5 py-2 text-xs font-bold text-azul-noche">
+          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+        <button id="openContactMobile" type="button" class="rounded-full bg-azul-noche text-dorado-champan font-bold px-5 py-2 text-xs">Conversemos</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. HERO EJECUTIVO DE PORTAFOLIO (LISTO PARA COMPARTIR INDIVIDUALMENTE)
+       ========================================================================= -->
+  <section id="inicio" class="bg-white border-b border-borde-suave pt-10 pb-10 sm:pt-14 sm:pb-12">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <p class="type-eyebrow text-dorado-profundo">
+            María Esther Espinoza Juárez · Portafolio Profesional
+          </p>
+          <h1 class="type-h1 text-azul-noche">
+            Diseño instruccional, ecosistemas virtuales e inteligencia artificial aplicada con criterio humano
+          </h1>
+          <p class="type-lead text-texto-secundario max-w-3xl">
+            Especialista en Diseño Instruccional, Tecnopedagogía e Inteligencia Artificial Aplicada. Aquí reúno muestras reales de aulas Moodle, simuladores HTML5, juegos evaluativos, pantallas interactivas y arquitecturas formativas listas para explorar en vivo.
+          </p>
+
+          <!-- Botones de acción del Hero -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#portafolio" class="inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold px-6 py-3 text-sm border border-dorado-sello/50 shadow-sm transition-all hover:-translate-y-0.5">
+              <span>Ver portafolio</span>
+              <span class="text-dorado-champan" aria-hidden="true">↓</span>
+            </a>
+
+            <button
+              id="shareHeroBtn"
+              type="button"
+              title="Copia la dirección de este portafolio para enviarla por WhatsApp, correo o LinkedIn"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-marfil-editorial hover:bg-dorado-suave text-azul-noche border border-dorado-sello/60 font-bold px-5 py-3 text-sm transition-colors"
+            >
+              <svg class="w-4 h-4 text-dorado-profundo" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span>Compartir portafolio</span>
+            </button>
+
+            <button id="openProposalHero" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-marfil-editorial text-azul-noche border border-borde-suave hover:border-azul-noche font-bold px-5 py-3 text-sm transition-colors">
+              <span>Solicitar propuesta</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cita editorial de autoría -->
+        <div class="lg:col-span-4">
+          <blockquote class="rounded-2xl bg-marfil-editorial border border-dorado-sello/45 border-l-4 border-l-dorado-sello p-5 sm:p-6">
+            <p class="type-quote text-xl sm:text-[1.32rem] text-azul-noche leading-snug">
+              «Evolucionamos la forma de educar y gestionar cuando diseñamos experiencias sistémicas y éticas con inteligencia artificial, poniendo siempre en el centro la humanidad, el contacto y el aprender a aprender con pensamiento crítico.»
+            </p>
+            <footer class="mt-3 text-xs font-bold text-dorado-profundo">
+              — María Esther Espinoza Juárez
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Franja de 4 métricas verificables -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-borde-suave">
+        <div class="rounded-2xl bg-marfil-editorial border border-borde-suave px-5 py-4">
+          <p class="type-h3 text-xl text-azul-noche">+6 años</p>
+          <p class="text-xs text-texto-secundario mt-1">Proyectos remotos en LATAM y España.</p>
+        </div>
+        <div class="rounded-2xl bg-marfil-editorial border border-borde-suave px-5 py-4">
+          <p class="type-h3 text-xl text-azul-noche">+50 aulas · +450 objetos</p>
+          <p class="text-xs text-texto-secundario mt-1">Desplegados en entornos virtuales reales.</p>
+        </div>
+        <div class="rounded-2xl bg-marfil-editorial border border-borde-suave px-5 py-4">
+          <p class="type-h3 text-xl text-azul-noche">51,41 %</p>
+          <p class="text-xs text-texto-secundario mt-1">Optimización en producción con IA supervisada.</p>
+        </div>
+        <div class="rounded-2xl bg-azul-noche text-white border border-dorado-sello/45 px-5 py-4">
+          <p class="type-h3 text-xl text-dorado-champan">21 muestras</p>
+          <p class="text-xs text-white/80 mt-1">Recursos interactivos y arquitecturas verificables.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SECCIÓN PRINCIPAL: PORTAFOLIO (CATEGORÍAS · PESTAÑAS/VISOR · FICHA)
+       ========================================================================= -->
+  <section id="portafolio" class="py-10 sm:py-14">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+      <!-- Encabezado directo de la sección -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="type-eyebrow text-dorado-profundo mb-1.5">Muestras interactivas y arquitectura</p>
+          <h2 class="type-h2 text-azul-noche">Portafolio</h2>
+        </div>
+        <p class="text-sm text-texto-secundario max-w-xl">
+          Selecciona una categoría a la izquierda, elige cualquier muestra en las pestañas superiores para interactuar en vivo y consulta a la derecha cómo fue diseñada y construida.
+        </p>
+      </div>
+
+      <!-- Espacio principal de Portafolio -->
+      <div class="portfolio-workspace">
+
+        <!-- A. Columna izquierda: Buscador + 5 Categorías (Azul Noche) -->
+        <aside class="bg-azul-noche text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-dorado-sello/25">
+          <div class="p-4 sm:p-5 space-y-4">
+            <!-- Buscador instantáneo -->
+            <div>
+              <label for="sidebarSearch" class="sr-only">Buscar en el portafolio por título, herramienta o metodología</label>
+              <div class="relative">
+                <input
+                  id="sidebarSearch"
+                  type="search"
+                  placeholder="Buscar Moodle, Genially, IA..."
+                  class="w-full rounded-xl bg-azul-ejecutivo border border-white/15 focus:border-dorado-sello text-white placeholder:text-white/50 pl-9 pr-3 py-2 text-xs font-medium focus:outline-none"
+                />
+                <svg class="w-4 h-4 text-dorado-champan absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                </svg>
+              </div>
+              <div id="searchQuickResults" class="hidden mt-2 rounded-xl bg-azul-ejecutivo border border-dorado-sello/40 max-h-56 overflow-y-auto divide-y divide-white/10"></div>
+            </div>
+
+            <!-- Lista vertical de 5 categorías -->
+            <div>
+              <div class="mb-2.5 px-1">
+                <span class="type-eyebrow text-dorado-champan" style="font-size:0.68rem;">Categorías (21)</span>
+              </div>
+              <nav id="categoryList" class="space-y-1.5" aria-label="Categorías del portafolio"></nav>
+            </div>
+          </div>
+
+          <!-- Nota de transparencia ética -->
+          <div class="p-4 border-t border-white/10 bg-azul-ejecutivo/55">
+            <p class="text-[11px] leading-relaxed text-white/75">
+              <strong class="text-dorado-champan">Transparencia ética:</strong> Recursos diseñados con criterio tecnopedagógico humano y apoyo supervisado de IA.
+            </p>
+          </div>
+        </aside>
+
+        <!-- B. Columna central: Pestañas superiores + Barra del visor + Visor en vivo -->
+        <div class="flex flex-col min-w-0 bg-white border-b lg:border-b-0 lg:border-r border-borde-suave">
+
+          <!-- Barra horizontal de pestañas de recursos -->
+          <div class="bg-marfil-editorial border-b border-borde-suave px-3 py-2.5 flex items-center gap-2">
+            <button id="scrollTabsLeft" type="button" aria-label="Desplazar pestañas a la izquierda" class="w-7 h-7 shrink-0 rounded-full bg-white border border-borde-suave hover:border-dorado-sello text-azul-noche text-xs font-bold flex items-center justify-center">‹</button>
+            <div id="resourceTabsBar" class="tabs-scroll flex-1 flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Muestras de la categoría seleccionada"></div>
+            <button id="scrollTabsRight" type="button" aria-label="Desplazar pestañas a la derecha" class="w-7 h-7 shrink-0 rounded-full bg-white border border-borde-suave hover:border-dorado-sello text-azul-noche text-xs font-bold flex items-center justify-center">›</button>
+          </div>
+
+          <!-- Barra superior del visor -->
+          <div class="px-4 py-2.5 border-b border-borde-suave bg-white flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2">
+              <span id="stageTypeBadge" class="px-2.5 py-0.5 rounded-full bg-dorado-suave text-dorado-profundo border border-dorado-sello/40 text-[10px] font-bold uppercase tracking-wider shrink-0">Muestra</span>
+              <h3 id="stageTitle" class="type-h3 text-xs sm:text-sm text-azul-noche truncate">Cargando recurso...</h3>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="expandViewerBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-marfil-editorial hover:bg-dorado-suave border border-borde-suave hover:border-dorado-sello text-azul-noche font-bold px-3 py-1.5 text-[11px] transition-colors">
+                <span>Ampliar visor</span>
+                <span aria-hidden="true">⤢</span>
+              </button>
+              <a id="stageExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-dorado-champan font-bold px-3 py-1.5 text-[11px] transition-colors">
+                <span>Abrir en nueva pestaña ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Visor central en vivo -->
+          <div id="centerStage" class="relative flex-1 min-h-[545px] bg-marfil-editorial overflow-hidden flex flex-col"></div>
+        </div>
+
+        <!-- C. Columna derecha: Ficha «Cómo se construyó» siempre visible y sincronizada -->
+        <aside class="bg-marfil-editorial/70 flex flex-col justify-between max-h-[690px] lg:max-h-[715px]">
+          <div class="px-5 py-3 border-b border-borde-suave bg-white flex items-center justify-between">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.7rem;">Cómo se construyó</span>
+            <span id="inspectorCatBadge" class="text-[11px] font-semibold text-texto-secundario">Ficha técnica</span>
+          </div>
+
+          <div id="rightInspectorBody" class="inspector-scroll p-5 space-y-4 overflow-y-auto flex-1"></div>
+
+          <div class="p-4 border-t border-borde-suave bg-white">
+            <button id="requestSimilarBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-dorado-champan font-bold py-3 px-4 text-xs sm:text-sm border border-dorado-sello/45 shadow-sm transition-all hover:-translate-y-0.5">
+              <span>Solicitar un recurso similar</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. TRAYECTORIA Y 6 ACREDITACIONES VERIFICABLES (#trayectoria)
+       ========================================================================= -->
+  <section id="trayectoria" class="py-14 sm:py-20 bg-white border-t border-borde-suave">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- Trayectoria -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="type-eyebrow text-dorado-profundo">Experiencia verificable</p>
+          <h2 class="type-h2 text-azul-noche">Trayectoria</h2>
+          <p class="text-sm text-texto-secundario leading-relaxed">
+            Más de seis años liderando arquitectura instruccional, campus virtuales e integración ética de inteligencia artificial para instituciones educativas, organizaciones públicas y empresas en LATAM y España.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.68rem;">Universo Digital Interactivo (eUDI)</span>
+            <h3 class="type-h3 text-base text-azul-noche mt-1.5">+50 Aulas Virtuales · +450 Objetos · 51,41 % Ahorro</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Arquitectura curricular, flujos modulares con IA supervisada y control de calidad en 40 entornos virtuales sin desviaciones.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.68rem;">Edupan S.A. · ESTER Panamá</span>
+            <h3 class="type-h3 text-base text-azul-noche mt-1.5">Plataforma Nacional &amp; MOOC UNESCO</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Diseño instruccional y producción interactiva en Biología, Física, Química, Matemática, Gestión Empresarial y programas abiertos con UNESCO.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.68rem;">Planeta FATLA · Desde 2017</span>
+            <h3 class="type-h3 text-base text-azul-noche mt-1.5">Dirección de Programas LATAM</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Dirección académica, mentoría docente y estándares de calidad en educación virtual y metodología PACIE en toda Latinoamérica.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-dorado-sello/45 p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.68rem;">Decovelones · España &amp; Sector Público</span>
+            <h3 class="type-h3 text-base text-azul-noche mt-1.5">Dirección E-Learning &amp; Proyectos Corporativos</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Dirección de proyectos e-learning en España y desarrollos interactivos para IDAAN–ADAGUA, INADEH y MICI.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6 Acreditaciones Verificables -->
+      <div class="space-y-5 pt-4 border-t border-borde-suave">
+        <div>
+          <p class="type-eyebrow text-dorado-profundo mb-1">Respaldo académico y técnico</p>
+          <h2 class="type-h2 text-azul-noche">Acreditaciones</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Anthropic</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Claude 101 &amp; AI Fluency Framework</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Teaching the AI Fluency Framework &amp; AI Fluency for Nonprofits.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Google</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Google Workspace &amp; IA Generativa para Educadores</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Ecosistemas colaborativos e inteligencia artificial aplicada a la enseñanza.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Planeta FATLA / VGCORP</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Certificación Internacional en Tecnopedagogía</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Acreditación internacional TPD / TPA en diseño tecnopedagógico.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Planeta FATLA</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Experta en Educación Virtual · PACIE</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Arquitectura de entornos virtuales, tutoría humanizada y comunidades.</p>
+          </article>
+
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Iklox by Structuralia</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Introducción al Big Data</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Lectura estratégica de datos para educación y gestión organizacional.</p>
+          </article>
+
+          <article class="rounded-2xl bg-dorado-suave border border-dorado-sello/50 p-5">
+            <span class="type-eyebrow text-dorado-profundo" style="font-size:0.66rem;">Formación continua</span>
+            <h3 class="type-h3 text-sm sm:text-base text-azul-noche mt-1.5">Especializaciones en curso</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1">Actualización permanente en agentes supervisados y ecosistemas interactivos.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Cierre ejecutivo -->
+      <div class="rounded-3xl bg-azul-noche text-white p-7 sm:p-10 border border-dorado-sello/45 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="type-eyebrow text-dorado-champan">Conexión directa</p>
+          <h2 class="type-h2 text-white">¿Diseñamos tu próximo proyecto o aula interactiva?</h2>
+          <p class="text-sm text-white/80">Comparte este portafolio con tu equipo o escríbeme directamente para conversar sobre tus objetivos.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button id="shareFooterBtn" type="button" title="Copia la dirección de este portafolio para enviarla por WhatsApp, correo o LinkedIn" class="rounded-full bg-white/10 hover:bg-white/20 text-dorado-champan border border-dorado-sello/45 font-bold px-4 py-2.5 text-xs transition-colors">
+            Compartir portafolio
+          </button>
+          <a href="https://wa.me/5493781400468?text=Hola%20Mar%C3%ADa%20Esther%2C%20te%20contacto%20desde%20tu%20portafolio." target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-4 py-2.5 text-xs transition-colors">WhatsApp ↗</a>
+          <button id="openContactBottom" type="button" class="rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche font-bold px-5 py-2.5 text-xs transition-colors">Conversemos</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. PIE DE PÁGINA
+       ========================================================================= -->
+  <footer class="bg-marfil-editorial border-t border-borde-suave py-9">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-3.5">
+        <span id="footerLogoMount" class="w-11 h-11 rounded-full overflow-hidden shrink-0 shadow-sm border border-dorado-sello/40" aria-hidden="true"></span>
+        <div>
+          <p class="type-brand-name text-lg text-azul-noche leading-none">María Esther Espinoza Juárez</p>
+          <p class="text-xs text-texto-secundario mt-1">© 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-texto-secundario">
+        <a href="index.html" class="hover:text-azul-noche transition-colors">Inicio</a>
+        <a href="#portafolio" class="hover:text-azul-noche transition-colors">Portafolio</a>
+        <a href="epartnerlab.html" class="font-bold text-dorado-profundo hover:text-azul-noche transition-colors">EpartnerLAB</a>
+        <a href="mailto:mestherespinoza@gmail.com" class="hover:text-azul-noche transition-colors">mestherespinoza@gmail.com</a>
+        <button id="footerSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-white hover:border-dorado-sello px-3 py-1.5 text-xs font-bold text-azul-noche transition-colors">
+          <span class="seal-dot w-2 h-2 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: VISOR AMPLIADO A PANTALLA AMPLIA
+       ========================================================================= -->
+  <div id="expandModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-azul-noche/85 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="expandModalTitle">
+    <div class="bg-white rounded-3xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-dorado-sello/45">
+      <div class="bg-azul-noche text-white px-5 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="expandModalBadge" class="type-eyebrow text-dorado-champan block" style="font-size:0.65rem;">Visor ampliado</span>
+          <h3 id="expandModalTitle" class="type-h3 text-sm sm:text-base text-white truncate">Muestra</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="expandExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche font-bold px-3.5 py-1.5 text-xs">Abrir en nueva pestaña ↗</a>
+          <button id="closeExpandModal" type="button" aria-label="Cerrar visor ampliado" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">✕</button>
+        </div>
+      </div>
+      <div id="expandModalContent" class="flex-1 bg-marfil-editorial overflow-hidden relative flex flex-col"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: CONTACTO CORPORATIVO CON POLÍTICA DE PRIVACIDAD (SÍ / NO APRUEBO)
+       ========================================================================= -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-azul-noche/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-borde-suave p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="type-eyebrow text-dorado-profundo block" style="font-size:0.68rem;">Consultoría y Proyectos</span>
+          <h3 id="contactModalTitle" class="type-h2 text-2xl text-azul-noche mt-0.5">Conversemos</h3>
+        </div>
+        <button id="closeContactModal" type="button" aria-label="Cerrar formulario" class="w-9 h-9 rounded-full bg-marfil-editorial hover:bg-dorado-suave text-azul-noche font-bold flex items-center justify-center border border-borde-suave">✕</button>
+      </div>
+
+      <form id="contactForm" class="space-y-4">
+        <div>
+          <label for="cName" class="block text-xs font-bold text-azul-noche mb-1.5">1. Nombre y apellido</label>
+          <input id="cName" type="text" required placeholder="Ingresa tu nombre completo" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-texto-principal focus:border-dorado-sello focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="cEmail" class="block text-xs font-bold text-azul-noche mb-1.5">2. Correo electrónico</label>
+          <input id="cEmail" type="email" required placeholder="nombre@organizacion.com" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-texto-principal focus:border-dorado-sello focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="cContext" class="block text-xs font-bold text-azul-noche mb-1.5">3. Contexto de la consulta</label>
+          <select id="cContext" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-texto-principal bg-white focus:border-dorado-sello focus:outline-none">
+            <option value="Institución educativa / Universidad">Institución educativa / Universidad</option>
+            <option value="Empresa / Organización">Empresa / Organización</option>
+            <option value="Proyecto EdTech / Reclutamiento">Proyecto EdTech / Reclutamiento</option>
+            <option value="Familia Homeschool / Formación">Familia Homeschool / Formación</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cSummary" class="block text-xs font-bold text-azul-noche mb-1.5">4. Resumen del proyecto</label>
+          <textarea id="cSummary" rows="3" required placeholder="Cuéntame brevemente qué necesitas diseñar, mejorar o evaluar..." class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-texto-principal focus:border-dorado-sello focus:outline-none"></textarea>
+        </div>
+
+        <fieldset class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4 space-y-3">
+          <legend class="text-xs font-bold text-azul-noche px-1">Política de Privacidad y Seguridad de Datos</legend>
+          <p class="text-xs text-texto-secundario leading-relaxed">
+            Para atender tu consulta necesitamos tu aprobación expresa.
+            <button id="toggleInlinePolicy" type="button" class="text-dorado-profundo font-bold underline underline-offset-2 ml-1">Leer política completa</button>
+          </p>
+
+          <div id="inlinePolicyBox" class="hidden rounded-xl bg-white border border-borde-suave p-3 text-xs text-texto-secundario leading-relaxed space-y-1.5">
+            <p><strong>Responsable:</strong> María Esther Espinoza Juárez (www.mariaestherespinoza.com).</p>
+            <p><strong>Finalidad exclusiva:</strong> Tus datos se utilizan únicamente para responder a tu consulta profesional, preparar una propuesta o coordinar una reunión.</p>
+            <p><strong>Seguridad:</strong> No vendemos ni cedemos datos a terceros. Solicita rectificación o eliminación en <strong>mestherespinoza@gmail.com</strong>.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-azul-noche cursor-pointer">
+              <input type="radio" name="privacyConsent" value="si" checked class="accent-azul-noche" />
+              <span>Sí, apruebo</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-texto-secundario cursor-pointer">
+              <input type="radio" name="privacyConsent" value="no" class="accent-azul-noche" />
+              <span>No apruebo</span>
+            </label>
+          </div>
+
+          <p id="privacyNoNotice" class="hidden rounded-xl bg-dorado-suave border border-dorado-sello/50 p-3 text-xs text-azul-noche leading-relaxed">
+            Respetamos tu decisión: no se enviarán ni registrarán tus datos. Puedes continuar explorando libremente el Portafolio y EpartnerLAB.
+          </p>
+        </fieldset>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button id="contactSubmitBtn" type="submit" class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-xs sm:text-sm border border-dorado-sello/45 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Preparar correo
+          </button>
+          <button id="contactWhatsappBtn" type="button" class="rounded-full bg-dorado-suave hover:bg-dorado-champan text-azul-noche border border-dorado-sello/60 font-bold py-3 px-4 text-xs sm:text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Enviar por WhatsApp ↗
+          </button>
+        </div>
+
+        <p id="contactFormStatus" class="text-xs font-bold text-dorado-profundo text-center min-h-[18px]" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div id="toastBanner" class="toast-banner fixed bottom-5 right-5 z-50 bg-azul-noche text-white border border-dorado-sello rounded-full px-5 py-3 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-dorado-champan shrink-0"></span>
+    <span id="toastText">Acción completada</span>
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA JAVASCRIPT AUTOCONTENIDA (21 RECURSOS VERIFICADOS + LOGOS + TOAST)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. LOGOTIPO OFICIAL ME (AZUL + ORO / BLANCO + ORO) + FAVICON SVG
+         ----------------------------------------------------------------------- */
+      let sealMode = 'azul';
+
+      function buildMeTechSVG(mode, uid) {
+        const isAzul = mode === 'azul';
+        const gMain = `meGoldMain_${uid}`;
+        const gText = `meGoldText_${uid}`;
+        const gBg = `meNavyBg_${uid}`;
+        const bgDef = isAzul
+          ? `<radialGradient id="${gBg}" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#162B49" /><stop offset="100%" stop-color="#0B192C" /></radialGradient>`
+          : '';
+        const stops = isAzul
+          ? `<stop offset="0%" stop-color="#F0D594" /><stop offset="50%" stop-color="#D4A853" /><stop offset="100%" stop-color="#9A6B1A" />`
+          : `<stop offset="0%" stop-color="#D4A853" /><stop offset="50%" stop-color="#9A6B1A" /><stop offset="100%" stop-color="#D4A853" />`;
+        const bgShape = isAzul
+          ? `<circle cx="120" cy="120" r="118" fill="url(#${gBg})" />`
+          : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#D4A853" stroke-width="2.2" />`;
+        const nodeBg = isAzul ? '#0B192C' : '#FFFFFF';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" role="img" aria-label="Logotipo ME María Esther Espinoza"><defs>${bgDef}<linearGradient id="${gMain}" x1="12%" y1="10%" x2="88%" y2="90%">${stops}</linearGradient><linearGradient id="${gText}" x1="15%" y1="10%" x2="85%" y2="90%">${stops}</linearGradient></defs>${bgShape}<g fill="none" stroke="url(#${gMain})" stroke-width="2.4" stroke-linecap="round"><path d="M 142 30.7 A 92 92 0 0 1 209.3 98" /><path d="M 209.3 142 A 92 92 0 0 1 142 209.3" /><path d="M 98 209.3 A 92 92 0 0 1 30.7 142" /><path d="M 30.7 98 A 92 92 0 0 1 98 30.7" /></g><g><circle cx="120" cy="28" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="212" cy="120" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="120" cy="212" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="28" cy="120" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /></g><text x="120" y="141" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="700" letter-spacing="-1" fill="url(#${gText})">ME</text></svg>`;
+      }
+
+      function buildLogoHTML(mode, uid) {
+        const src = mode === 'azul' ? 'assets/logo-me-azul-dorado.jpg' : 'assets/logo-me-blanco-dorado.jpg';
+        return `<img src="${src}" alt="Logotipo oficial ME · María Esther Espinoza" class="w-full h-full object-cover rounded-full" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(buildMeTechSVG(mode, uid))}');" />`;
+      }
+
+      function syncAllLogos() {
+        const isAzul = sealMode === 'azul';
+        const hMount = document.getElementById('headerLogoMount');
+        const fMount = document.getElementById('footerLogoMount');
+        if (hMount) hMount.innerHTML = buildLogoHTML(sealMode, 'hdr');
+        if (fMount) fMount.innerHTML = buildLogoHTML(sealMode, 'ftr');
+
+        document.querySelectorAll('.seal-toggle-btn').forEach((btn) => {
+          const label = btn.querySelector('.seal-label');
+          const dot = btn.querySelector('.seal-dot');
+          if (label) label.textContent = isAzul ? 'Sello: Azul + Oro' : 'Sello: Blanco + Oro';
+          if (dot) {
+            dot.classList.toggle('bg-azul-noche', isAzul);
+            dot.classList.toggle('bg-white', !isAzul);
+          }
+        });
+
+        const faviconLink = document.getElementById('dynamicFavicon');
+        if (faviconLink) {
+          faviconLink.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(buildMeTechSVG(sealMode, 'fav')));
+        }
+      }
+
+      document.querySelectorAll('.seal-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sealMode = sealMode === 'azul' ? 'blanco' : 'azul';
+          syncAllLogos();
+        });
+      });
+
+      syncAllLogos();
+
+      /* -----------------------------------------------------------------------
+         2. TOAST DE CONFIRMACIÓN Y COPIADO SEGURO
+         ----------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastText');
+        if (!banner || !textEl) return;
+        textEl.textContent = message;
+        banner.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => banner.classList.remove('show'), 3200);
+      }
+
+      function copyTextSafely(text, toastMessage) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(toastMessage);
+            return;
+          }
+        } catch (err) {
+          console.error('Error al copiar:', err);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(toastMessage)).catch(() => showToast(text));
+        } else {
+          showToast(text);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. LOS 21 RECURSOS EXACTOS EN 5 CATEGORÍAS (RUTAS REALES VERIFICADAS)
+         ----------------------------------------------------------------------- */
+      const CATEGORIES = [
+        {
+          key: 'pantallas',
+          label: 'Pantallas de Navegación Inicial y Tableros LMS',
+          shortLabel: 'Pantallas y Tableros LMS',
+          icon: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>'
+        },
+        {
+          key: 'simuladores',
+          label: 'Aplicaciones y Simuladores Educativos',
+          shortLabel: 'Apps y Simuladores',
+          icon: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>'
+        },
+        {
+          key: 'juegos',
+          label: 'Juegos y Retos Interactivos',
+          shortLabel: 'Juegos y Retos',
+          icon: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>'
+        },
+        {
+          key: 'videos',
+          label: 'Videos Educativos y Videocasts',
+          shortLabel: 'Videos y Videocasts',
+          icon: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+        },
+        {
+          key: 'certificacion',
+          label: 'Certificación Digital',
+          shortLabel: 'Certificación Digital',
+          icon: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"/></svg>'
+        }
+      ];
+
+      const PORTFOLIO_ITEMS = [
+        /* --- CATEGORÍA 1: PANTALLAS DE NAVEGACIÓN INICIAL Y TABLEROS LMS (8) --- */
+        {
+          id: 'dashboard-c1',
+          category: 'pantallas',
+          kind: 'local-html',
+          localPath: 'muestras/pantallas/dashboard-curso1-ia-agentica.html',
+          tabLabel: 'Tablero Curso 1 · IA',
+          typeLabel: 'Pantalla y Tablero LMS',
+          title: 'Tablero del Curso 1 · IA Agéntica Aplicada',
+          summary: 'Interfaz estructurada en bloques para navegar sesiones, glosario ejecutivo, Consola DSC y rúbrica de evaluación en aula virtual.',
+          quote: '«La tecnología cobra sentido cuando ordena el recorrido y deja intacto el criterio de quien aprende y acompaña.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Alineación Constructiva, Metodología PACIE y Consola DSC (Delegar, Supervisar, Conservar). Articula 6 sesiones en 3 bloques temáticos con glosario ejecutivo y rúbrica de 4 niveles.',
+          uiUxMethod: 'Diseño UI/UX para pantalla de Moodle con botones de acceso directo, tarjetas de contraste, retícula equilibrada y divulgación progresiva bajo accesibilidad WCAG 2.2 AA.',
+          buildMethod: 'Construido en HTML5 y CSS3 encapsulado compatible con Moodle (Atto/TinyMCE) sin dependencias externas. Co-prototipado con IA bajo curaduría tecnopedagógica humana.',
+          tools: ['HTML5/CSS3', 'Moodle', 'PACIE', 'Consola DSC', 'WCAG 2.2 AA', 'IA supervisada']
+        },
+        {
+          id: 'articulate-mooc-doc',
+          category: 'pantallas',
+          kind: 'articulate-direct',
+          tabLabel: 'MOOC · Articulate 360',
+          typeLabel: 'Documento interactivo · Articulate 360',
+          title: 'MOOC Electronic Learning Document · Articulate 360',
+          summary: 'Documento electrónico interactivo desarrollado en Articulate 360 para programa formativo MOOC, con navegación instruccional limpia y recursos multimedia.',
+          quote: '«La estructura pedagógica clara permite que cada participante navegue a su ritmo sin perder el hilo conceptual.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Diseño Instruccional Modular para MOOC basado en microlearning y aprendizaje autodirigido, dosificando contenidos en bloques secuenciales claros.',
+          uiUxMethod: 'Diseño UI/UX centrado en el estudiante con navegación instruccional guiada, jerarquía visual limpia y lectura cómoda adaptable a múltiples dispositivos.',
+          buildMethod: 'Desarrollado en Articulate Storyline / Rise 360 y publicado en Articulate Review 360. Se abre directamente en una nueva pestaña para conservar todas sus funciones interactivas.',
+          tools: ['Articulate 360', 'Microlearning MOOC', 'Multimedia', 'UI/UX Responsivo'],
+          externalUrl: 'https://360.articulate.com/review/content/a4193b6f-55b3-403a-aef3-e113c654d43f/review'
+        },
+        {
+          id: 'genially-mooc-unesco',
+          category: 'pantallas',
+          kind: 'external-embed',
+          tabLabel: 'MOOC UNESCO',
+          typeLabel: 'Pantalla de presentación · Genially',
+          title: 'EDS UNESCO · Portada Tutorizada de Curso MOOC',
+          summary: 'Pantalla de presentación interactiva en Genially diseñada para el programa MOOC sobre Educación para el Desarrollo Sostenible (EDS UNESCO).',
+          quote: '«Un entorno visual bien estructurado convierte la exploración en un recorrido comprensible y motivador.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Arquitectura Instruccional Modular para MOOC (Bloque de Orientación Inicial), concebida como puerta de entrada visual hacia las etapas del programa.',
+          uiUxMethod: 'Diseño UI/UX de pantalla de presentación interactiva para aula virtual, con distribución limpia por bloques y micro-interacciones visuales.',
+          buildMethod: 'Diseñada en Genially por capas visuales lista para incrustar en LMS. Corresponde a la portada interactiva EDS UNESCO.',
+          tools: ['Genially', 'Arquitectura MOOC', 'UNESCO', 'UI/UX Modular'],
+          externalUrl: 'https://view.genially.com/632cd3ef45471f001b92255b'
+        },
+        {
+          id: 'genially-welcome',
+          category: 'pantallas',
+          kind: 'external-embed',
+          tabLabel: 'MOOC · Plan Crecimiento',
+          typeLabel: 'Pantalla de presentación · Genially',
+          title: 'MOOC Plan de Crecimiento · Bienvenida e Inducción Interactiva',
+          summary: 'Pantalla de presentación e inducción interactiva en Genially diseñada para recibir al participante y presentar visualmente la ruta del Plan de Crecimiento.',
+          quote: '«Diseñar experiencias de aprendizaje es tender puentes entre la intención formativa y la curiosidad real.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Metodología PACIE aplicada al Bloque 0 (Presencia y Alcance), orientada a reducir la incertidumbre inicial en entornos virtuales.',
+          uiUxMethod: 'Diseño UI/UX de onboarding educativo con jerarquía visual amable, botones informativos y composición escaneable sin sobrecarga de texto.',
+          buildMethod: 'Construida en Genially mediante capas visuales e interactividad ligera para integrarse como portada en aulas Moodle.',
+          tools: ['Genially', 'PACIE Bloque 0', 'Onboarding Visual', 'Moodle'],
+          externalUrl: 'https://view.genially.com/64a7099e34223200187b8513'
+        },
+        {
+          id: 'genially-biologia-nav',
+          category: 'pantallas',
+          kind: 'external-embed',
+          tabLabel: 'Navegación · Biología',
+          typeLabel: 'Pantalla de navegación · Genially',
+          title: 'Pantalla de Navegación Principal: Biología',
+          summary: 'Portada de navegación inicial en Genially estructurada para orientar a estudiantes de Biología hacia sus módulos, recursos y actividades clave.',
+          quote: '«Una pantalla de navegación clara libera la mente del estudiante para concentrarse en descubrir la ciencia.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Organización curricular por unidades temáticas para educación media, facilitando el acceso autónomo a contenidos y evidencias de Biología.',
+          uiUxMethod: 'Diseño UI/UX visual con iconografía científica, botones de ruta claros y estructura intuitiva que reemplaza listas extensas de enlaces.',
+          buildMethod: 'Desarrollada en Genially como pantalla de navegación principal adaptable a plataformas LMS institucionales.',
+          tools: ['Genially', 'Navegación Curricular', 'UI/UX Ciencias', 'LMS'],
+          externalUrl: 'https://view.genially.com/5ef6555c68e2b80d623bafb7'
+        },
+        {
+          id: 'tema3-evaluacion',
+          category: 'pantallas',
+          kind: 'local-html',
+          localPath: 'muestras/certificacion/evaluacion-comunitaria-pacie.html',
+          tabLabel: 'Cierre PACIE',
+          typeLabel: 'Pantalla de cierre PACIE',
+          title: 'Socio Digital + Plus · Evaluación Comunitaria PACIE',
+          summary: 'Pantalla formativa de cierre proyectivo para Moodle con pilares de revisión entre pares, gobernanza ética Human-in-the-Loop y checklist de entregables.',
+          quote: '«El cierre de un proceso formativo es una experiencia de construcción colaborativa y retroalimentación entre pares.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Metodología PACIE (Bloque de Cierre y Construcción Colaborativa) con evaluación cualitativa entre pares y gobernanza ética Human-in-the-Loop.',
+          uiUxMethod: 'Diseño UI/UX para Moodle con tarjetas de 3 pilares en contraste, botones de acción directa y checklist escaneable de los 4 entregables.',
+          buildMethod: 'Construida en HTML5 y CSS3 encapsulado para Moodle. Co-creada con asistencia de IA y diseño instruccional propio.',
+          tools: ['HTML5/CSS3', 'Moodle', 'PACIE', 'Human-in-the-Loop', 'IA supervisada']
+        },
+        {
+          id: 'scrum-architecture-case',
+          category: 'pantallas',
+          kind: 'arch-scrum',
+          tabLabel: 'Scrum (IDAAN)',
+          typeLabel: 'Caso Documentado · Confidencial',
+          title: 'Curso Virtual Metodología Scrum · Genially + LMS',
+          summary: 'Arquitectura instruccional en tres bloques (Inicio, Académico y Cierre) con 5 módulos secuenciales, video interactivo sobre Scrumban y test V/F.',
+          quote: '«Cuando cada módulo combina objetivos claros, recursos interactivos y comprobación inmediata, el aprendizaje se vuelve tangible.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Diseño Instruccional por Bloques (Inicio, Académico y Cierre) con Pre-Test diagnóstico, 5 módulos secuenciales y evaluación formativa inmediata.',
+          uiUxMethod: 'Diseño UI/UX navegable en Genially + LMS con botones de retorno rápido al video interactivo sobre Scrumban y flujo intuitivo hacia el test Verdadero/Falso.',
+          buildMethod: 'Integración de pantallas Genially en LMS institucional (IDAAN – ADAGUA Academia del Agua). Documentado como mapa interactivo de arquitectura por confidencialidad del cliente.',
+          tools: ['Genially', 'LMS Institucional', 'Diseño Modular', 'Video Interactivo']
+        },
+        {
+          id: 'moodle-gamified-sheets',
+          category: 'pantallas',
+          kind: 'arch-moodle',
+          tabLabel: 'Moodle · Google Sheets',
+          typeLabel: 'Caso Privado · E-Partner Class',
+          title: 'Aula Gamificada en Moodle · Google Sheets Nivel 1',
+          summary: 'Mapa de progresión visual tipo rompecabezas implementado en Moodle con navegación iconográfica que sustituye las listas lineales tradicionales.',
+          quote: '«Una buena pantalla invita a explorar sin abrumar; la claridad visual es una forma de cuidado pedagógico.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Metodología PACIE combinada con gamificación estructural para formación técnica autoguiada desde Actividades Iniciales hasta 4 módulos prácticos y cierre.',
+          uiUxMethod: 'Diseño UI/UX iconográfico para Moodle mediante piezas visuales tipo rompecabezas que elevan la claridad y autonomía del participante.',
+          buildMethod: 'Implementado directamente en Moodle (E-Partner Class) con paneles gráficos a medida. Presentado como mapa interactivo por pertenecer a un campus privado.',
+          tools: ['Moodle', 'PACIE', 'Gamificación LMS', 'UI/UX Iconográfico']
+        },
+
+        /* --- CATEGORÍA 2: APLICACIONES Y SIMULADORES EDUCATIVOS (5) --- */
+        {
+          id: 'simulador-gota',
+          category: 'simuladores',
+          kind: 'local-html',
+          localPath: 'muestras/apps/simulador-ciclo-del-agua.html',
+          tabLabel: 'Viaje de una Gota',
+          typeLabel: 'Simulador interactivo',
+          title: 'Viaje de una Gota · Simulador del Ciclo del Agua',
+          summary: 'Simulador exploratorio para observar etapas del agua, variar la energía solar (0–100 %), formular hipótesis y analizar los límites del modelo.',
+          quote: '«Aprender con pensamiento crítico empieza cuando podemos probar ideas, observar evidencias y conversar sobre lo que un modelo muestra o calla.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje Basado en Indagación (IBL) y Pensamiento Crítico: invita a formular hipótesis, experimentar con variables y analizar los límites del modelo.',
+          uiUxMethod: 'Diseño UI/UX exploratorio con paisaje SVG reactivo, control deslizable de energía solar y lectura accesible sin registro de datos.',
+          buildMethod: 'Programado en HTML5, CSS3 y JavaScript puro autocontenido con ilustración SVG. Co-creado con IA y validación docente explícita.',
+          tools: ['HTML5/CSS3', 'JavaScript', 'SVG Interactivo', 'Indagación IBL', 'IA supervisada']
+        },
+        {
+          id: 'genially-neurona',
+          category: 'simuladores',
+          kind: 'external-embed',
+          tabLabel: 'Estructura Neurona',
+          typeLabel: 'Imagen interactiva · Genially',
+          title: 'Estructura de la Neurona · Imagen Interactiva',
+          summary: 'Recurso visual interactivo en Genially que permite explorar las partes y funciones de la neurona mediante puntos de información desplegables.',
+          quote: '«Explorar una imagen interactiva convierte la memorización anatómica en descubrimiento activo.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje visual y dosificación conceptual en Biología, presentando cada estructura neuronal bajo demanda para evitar saturación cognitiva.',
+          uiUxMethod: 'Diseño UI/UX de imagen interactiva con marcadores de alto contraste y ventanas emergentes breves de lectura rápida.',
+          buildMethod: 'Construida en Genially con capas de información interactiva integrables en aulas virtuales de ciencias.',
+          tools: ['Genially', 'Imagen Interactiva', 'Aprendizaje Visual', 'Biología'],
+          externalUrl: 'https://view.genially.com/5f6a4fb6f1ba0a0d16ddb8fa'
+        },
+        {
+          id: 'genially-interactive-feedback',
+          category: 'simuladores',
+          kind: 'external-embed',
+          tabLabel: 'Ejercicio Feedback',
+          typeLabel: 'Actividad con feedback · Genially',
+          title: 'Ejercicio Interactivo con Retroalimentación Inmediata',
+          summary: 'Actividad formativa de autoevaluación en Genially con retroalimentación automatizada inmediata para reforzar la comprensión y participación activa.',
+          quote: '«La retroalimentación oportuna convierte cada pregunta en una oportunidad para comprender el porqué.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Evaluación Formativa Activa con retroalimentación inmediata sin penalización punitiva para consolidar aprendizajes.',
+          uiUxMethod: 'Diseño UI/UX de micro-interacción con botones de selección claros, respuestas visuales diferenciadas y recorrido sin fricción.',
+          buildMethod: 'Desarrollada en Genially mediante lógica de capas interactivas lista para embeber en LMS o explorar en pantalla completa.',
+          tools: ['Genially', 'Evaluación Formativa', 'Feedback Inmediato', 'UI/UX'],
+          externalUrl: 'https://view.genially.com/634d5b75c3fac10017a1bfc5'
+        },
+        {
+          id: 'modulo7-velas',
+          category: 'simuladores',
+          kind: 'local-html',
+          localPath: 'muestras/apps/modulo7-velas-globo-nieve.html',
+          tabLabel: 'Módulo 7 · Velas',
+          typeLabel: 'Taller interactivo + Copiloto',
+          title: 'Módulo 7 · Velas Globo de Nieve y Diario Emocional',
+          summary: 'Experiencia completa con calculadora real de gramos de cera, fragancia y precio de venta, lista de pasos, diario reflexivo exportable y copiloto de estudio.',
+          quote: '«Cuando el oficio técnico se une con la memoria y la emoción, crear se convierte en un acto profundamente humano.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje Técnico-Práctico integrado con Inteligencia Emocional, vinculando formulación y costeo con la reflexión personal.',
+          uiUxMethod: 'Diseño UI/UX modular en doble panel (técnico y emocional) con calculadoras en tiempo real, exportación de diario y copiloto de estudio.',
+          buildMethod: 'Desarrollado en HTML5, CSS3 y JavaScript con cálculos dinámicos en navegador. Prototipado con IA y dirección académica propia.',
+          tools: ['HTML5/CSS3', 'JavaScript', 'Calculadora en Vivo', 'Copiloto IA', 'IA supervisada']
+        },
+        {
+          id: 'sociodigital-plus-web',
+          category: 'simuladores',
+          kind: 'external-embed',
+          tabLabel: 'SocioDigital Plus',
+          typeLabel: 'Aplicación Web · GitHub Pages',
+          title: 'SocioDigital Plus · Creación de Asistentes con IA',
+          summary: 'Plataforma web interactiva desplegada en GitHub Pages para aprender a estructurar asistentes y flujos responsables con supervisión humana.',
+          quote: '«Un socio digital no reemplaza el criterio humano: ordena tareas operativas para devolver tiempo a lo importante.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Metodologías de Creación de Cursos con IA y Gobernanza Human-in-the-Loop (Consola DSC) para diseñar asistentes útiles y seguros.',
+          uiUxMethod: 'Diseño UI/UX web claro y orientado a la acción con bloques temáticos modulares y lectura responsiva.',
+          buildMethod: 'Aplicación web estática ligera publicada en abierto en GitHub Pages con validación tecnopedagógica humana.',
+          tools: ['GitHub Pages', 'HTML5/CSS3', 'Consola DSC', 'IA Ética'],
+          externalUrl: 'https://meej76ster-beep.github.io/sociodigitalplus/'
+        },
+
+        /* --- CATEGORÍA 3: JUEGOS Y RETOS INTERACTIVOS (5) --- */
+        {
+          id: 'math-obby-6',
+          category: 'juegos',
+          kind: 'local-html',
+          localPath: 'muestras/juegos/math-obby-6.html',
+          tabLabel: 'MATH OBBY 6°',
+          typeLabel: 'Juego interactivo',
+          title: 'MATH OBBY 6° · Misión Evaluación',
+          summary: 'Minijuego jugable con selector de personaje, desafíos de proporcionalidad, porcentajes, tablas y polígonos, barra de avance y boletín final.',
+          quote: '«El juego bien diseñado quita el miedo al error y convierte cada intento en una pista para comprender mejor.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje Basado en Juegos (ABJ) y Evaluación Formativa Progresiva (Matemática 6.° grado) con andamiaje y pistas graduadas.',
+          uiUxMethod: 'Diseño UI/UX lúdico con selector de personaje, barra HUD, progreso en vivo y retroalimentación empática inmediata.',
+          buildMethod: 'Programado desde cero en HTML5, CSS3 y JavaScript puro autocontenido. Co-creado con IA y curaduría pedagógica.',
+          tools: ['HTML5/CSS3', 'JavaScript', 'ABJ', 'Evaluación Formativa', 'IA supervisada']
+        },
+        {
+          id: 'reto-7-dias-respeto',
+          category: 'juegos',
+          kind: 'local-html',
+          localPath: 'muestras/juegos/reto-7-dias-respeto.html',
+          tabLabel: 'Reto 7 Días',
+          typeLabel: 'Juego y reto de 7 días',
+          title: 'Conectando desde el Respeto · Reto de 7 Días',
+          summary: 'Rompecabezas interactivo de 7 piezas encajables con retos diarios de empatía, escucha activa y barra de progreso en vivo.',
+          quote: '«La empatía se entrena en lo cotidiano: en cómo escuchamos, nombramos y construimos acuerdos.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje Socioemocional (SEL) y Micro-retos Diarios Gamificados para entrenar hábitos de escucha y construcción de acuerdos.',
+          uiUxMethod: 'Diseño UI/UX basado en piezas encajables diarias con cambio de estado visual y barra de avance motivadora.',
+          buildMethod: 'Construido en HTML5, CSS3 y JavaScript interactivo en el navegador con enfoque socioemocional humano.',
+          tools: ['HTML5/CSS3', 'JavaScript', 'Aprendizaje SEL', 'Puzzle Progresivo']
+        },
+        {
+          id: 'genially-quiz-vial',
+          category: 'juegos',
+          kind: 'external-embed',
+          tabLabel: 'Quiz Video · Vial',
+          typeLabel: 'Quiz Video · Genially',
+          title: 'Quiz Video · Inteligencia Vial',
+          summary: 'Actividad formativa interactiva en formato Quiz Video diseñada para un curso de inteligencia vial, combinando observación audiovisual y preguntas de decisión.',
+          quote: '«Evaluar sobre situaciones reales en video prepara mejor para decidir con responsabilidad fuera de la pantalla.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Evaluación formativa situada mediante video-casos para fortalecer la toma de decisiones responsables en seguridad e inteligencia vial.',
+          uiUxMethod: 'Diseño UI/UX que integra video y preguntas interactivas secuenciales con retroalimentación visual inmediata.',
+          buildMethod: 'Desarrollado en Genially combinando recursos audiovisuales y lógica de cuestionario interactivo.',
+          tools: ['Genially', 'Quiz Video', 'Aprendizaje Situado', 'Seguridad Vial'],
+          externalUrl: 'https://view.genially.com/6111a517ad79e50d2295ac30'
+        },
+        {
+          id: 'genially-descubre-vial',
+          category: 'juegos',
+          kind: 'external-embed',
+          tabLabel: 'Juego Descubre · Vial',
+          typeLabel: 'Juego Descubre · Genially',
+          title: 'Juego Descubre · Inteligencia Vial',
+          summary: 'Dinámica lúdica para un curso de inteligencia vial donde el participante elimina el concepto que no corresponde y descubre el correcto.',
+          quote: '«Discriminar qué no corresponde activa el pensamiento analítico mucho más que repetir definiciones.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje activo por descarte y contraste conceptual para afianzar criterios clave de inteligencia vial.',
+          uiUxMethod: 'Diseño UI/UX lúdico de selección y eliminación con feedback visual claro que refuerza el acierto.',
+          buildMethod: 'Construido en Genially como micro-juego formativo integrable en plataformas virtuales.',
+          tools: ['Genially', 'Gamificación', 'Pensamiento Analítico', 'Descarte Activo'],
+          externalUrl: 'https://view.genially.com/611d32fdcef1a10d86510f9f'
+        },
+        {
+          id: 'genially-imagen-escondida',
+          category: 'juegos',
+          kind: 'external-embed',
+          tabLabel: 'Quiz Imagen Escondida',
+          typeLabel: 'Quiz Gamificado · Genially',
+          title: 'Quiz Imagen Escondida · Mutación Genética',
+          summary: 'Reto interactivo en Genially donde cada respuesta acertada sobre mutación genética despeja una sección hasta revelar la imagen escondida.',
+          quote: '«La curiosidad sostenida por un reto visual convierte la comprobación de saberes en un momento disfrutable.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Evaluación formativa gamificada que utiliza la recompensa visual progresiva para mantener la motivación del participante.',
+          uiUxMethod: 'Diseño UI/UX de revelación por cuadrantes con interacción intuitiva y retroalimentación inmediata.',
+          buildMethod: 'Elaborado en Genially mediante capas condicionales y mecánica de descubrimiento visual.',
+          tools: ['Genially', 'Gamificación Formativa', 'Revelación Progresiva'],
+          externalUrl: 'https://view.genially.com/5efe9a88078cea0d7289858a'
+        },
+
+        /* --- CATEGORÍA 4: VIDEOS EDUCATIVOS Y VIDEOCASTS (2) --- */
+        {
+          id: 'video-higiene-digital',
+          category: 'videos',
+          kind: 'video-mp4',
+          tabLabel: 'Higiene Digital Gmail',
+          typeLabel: 'Video Paso a Paso · Gmail',
+          title: 'Higiene Digital en Gmail',
+          summary: 'Cápsula educativa práctica para ordenar, depurar y mantener hábitos saludables de higiene digital en la gestión diaria del correo electrónico.',
+          quote: '«El orden digital reduce el ruido mental y devuelve foco a las decisiones que realmente importan.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Microlearning demostrativo paso a paso enfocado en transferencia inmediata a la rutina laboral y educativa.',
+          uiUxMethod: 'Diseño audiovisual limpio con ritmo claro, señalización visual en pantalla y foco en acciones concretas.',
+          buildMethod: 'Producción audiovisual en formato MP4 optimizado para reproducción HTML5 directa. (En repositorio local usa respaldo automático; para GitHub Pages requiere versión comprimida debajo de 100 MB).',
+          tools: ['Video MP4', 'Microlearning', 'Gmail', 'Productividad Digital'],
+          videoSrc: 'videos/higiene-digital.mp4',
+          localFallbackSrc: 'Portafolio-Esp Maria Esther Espinoza/VideoClases-VF/Higiene Digital.mp4',
+          steps: [
+            '1. Audita suscripciones y boletines que ya no aportan valor.',
+            '2. Crea etiquetas simples por prioridad y proyectos activos.',
+            '3. Programa un bloque semanal de 10 minutos para depuración.'
+          ]
+        },
+        {
+          id: 'video-bandeja-cero',
+          category: 'videos',
+          kind: 'video-mp4',
+          tabLabel: 'Bandeja a Cero · 101',
+          typeLabel: 'Videocast · Gmail',
+          title: 'Organización 101: Mantén tu Bandeja a Cero',
+          summary: 'Videocast formativo con criterios simples y aplicables para clasificar mensajes, automatizar filtros y sostener una bandeja de entrada en cero.',
+          quote: '«Un sistema sencillo que se sostiene cada día vale más que una herramienta compleja que se abandona.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Aprendizaje práctico basado en hábitos y reglas simples de clasificación para equipos remotos y docentes.',
+          uiUxMethod: 'Formato videocast cercano con estructura clara en pasos accionables y ejemplos reales en pantalla.',
+          buildMethod: 'Grabación y edición en formato MP4 integrado en reproductor HTML5 nativo desde videos/organizacion-101-bandeja-cero.mp4.',
+          tools: ['Videocast MP4', 'Gestión del Tiempo', 'Gmail', 'HTML5 Video'],
+          videoSrc: 'videos/organizacion-101-bandeja-cero.mp4',
+          steps: [
+            '1. Aplica la regla de los 2 minutos para respuestas rápidas.',
+            '2. Configura filtros automáticos hacia carpetas de lectura diferida.',
+            '3. Archiva todo correo resuelto para mantener claridad visual.'
+          ]
+        },
+
+        /* --- CATEGORÍA 5: CERTIFICACIÓN DIGITAL (1) --- */
+        {
+          id: 'certificado-a4',
+          category: 'certificacion',
+          kind: 'local-html',
+          localPath: 'muestras/certificacion/emisor-certificados-a4.html',
+          tabLabel: 'Certificados A4',
+          typeLabel: 'Certificación digital',
+          title: 'Emisor de Certificados A4 en Tiempo Real',
+          summary: 'Aplicación interactiva con vista previa inmediata en formato horizontal A4 para personalizar nombre, curso y fecha, y exportar/imprimir en PDF.',
+          quote: '«Cerrar un proceso formativo con claridad y reconocimiento fortalece la identidad de quienes completan el camino.» — María Esther Espinoza Juárez',
+          pedagogicalMethod: 'Diseño de Cierre de Experiencia Formativa centrado en el reconocimiento inmediato del logro y culminación del recorrido.',
+          uiUxMethod: 'Diseño UI/UX WYSIWYG: actualiza el diploma A4 apaisado en tiempo real mientras se escribe, con exportación en un clic.',
+          buildMethod: 'Desarrollada en HTML5, CSS3 y JavaScript con vista previa fiel A4 e impresión/guardado directo en PDF desde el navegador.',
+          tools: ['HTML5/CSS3', 'JavaScript', 'WYSIWYG A4', 'Exportación PDF']
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         4. ESTADO DEL PORTAFOLIO Y RENDERIZADORES SINCRONIZADOS
+         ----------------------------------------------------------------------- */
+      let activeCategory = 'pantallas';
+      let activeResourceId = 'dashboard-c1';
+
+      const categoryListEl = document.getElementById('categoryList');
+      const resourceTabsBarEl = document.getElementById('resourceTabsBar');
+      const centerStageEl = document.getElementById('centerStage');
+      const rightInspectorEl = document.getElementById('rightInspectorBody');
+      const inspectorCatBadgeEl = document.getElementById('inspectorCatBadge');
+      const stageTypeBadgeEl = document.getElementById('stageTypeBadge');
+      const stageTitleEl = document.getElementById('stageTitle');
+      const stageExternalBtnEl = document.getElementById('stageExternalBtn');
+
+      function getActiveItem() {
+        return PORTFOLIO_ITEMS.find((i) => i.id === activeResourceId) || PORTFOLIO_ITEMS[0];
+      }
+
+      /* A. Render Categorías (izquierda) */
+      function renderCategories() {
+        categoryListEl.innerHTML = CATEGORIES.map((cat) => {
+          const count = PORTFOLIO_ITEMS.filter((i) => i.category === cat.key).length;
+          const isActive = cat.key === activeCategory;
+          return `
+            <button type="button" data-cat="${cat.key}" class="w-full text-left rounded-xl px-3.5 py-3 flex items-start justify-between gap-2.5 transition-all border-l-4 ${isActive ? 'bg-azul-ejecutivo border-dorado-sello text-white shadow-sm' : 'bg-transparent border-transparent text-white/75 hover:bg-white/5 hover:text-white'}">
+              <span class="flex items-start gap-2.5 min-w-0">
+                <span class="mt-0.5 ${isActive ? 'text-dorado-champan' : 'text-white/50'}">${cat.icon}</span>
+                <span class="text-xs font-bold leading-snug">${cat.label}</span>
+              </span>
+              <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-dorado-sello text-azul-noche' : 'bg-white/10 text-dorado-champan'}">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        categoryListEl.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            const firstInCat = PORTFOLIO_ITEMS.find((i) => i.category === activeCategory);
+            if (firstInCat) activeResourceId = firstInCat.id;
+            renderPortfolio();
+          });
+        });
+      }
+
+      /* B. Render Pestañas Superiores */
+      function renderResourceTabs() {
+        const itemsInCat = PORTFOLIO_ITEMS.filter((i) => i.category === activeCategory);
+        resourceTabsBarEl.innerHTML = itemsInCat.map((item) => {
+          const isActive = item.id === activeResourceId;
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" data-res-id="${item.id}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition-all whitespace-nowrap ${isActive ? 'bg-azul-noche text-dorado-champan border-azul-noche shadow-sm' : 'bg-white text-azul-noche border-borde-suave hover:border-dorado-sello'}">
+              ${item.tabLabel}
+            </button>
+          `;
+        }).join('');
+
+        resourceTabsBarEl.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeResourceId = btn.dataset.resId;
+            renderResourceTabs();
+            const cur = getActiveItem();
+            updateStageToolbar(cur);
+            renderStageInto(centerStageEl, cur);
+            renderRightInspector(cur);
+          });
+        });
+      }
+
+      function updateStageToolbar(item) {
+        stageTypeBadgeEl.textContent = item.typeLabel;
+        stageTitleEl.textContent = item.title;
+        if (item.externalUrl) {
+          stageExternalBtnEl.href = item.externalUrl;
+          stageExternalBtnEl.classList.remove('hidden');
+        } else if (item.kind === 'local-html' && item.localPath) {
+          stageExternalBtnEl.href = item.localPath;
+          stageExternalBtnEl.classList.remove('hidden');
+        } else {
+          stageExternalBtnEl.classList.add('hidden');
+        }
+      }
+
+      /* C. Render Visor Central */
+      function renderStageInto(container, item) {
+        container.innerHTML = '';
+
+        if (item.kind === 'local-html' && item.localPath) {
+          container.innerHTML = `
+            <div class="relative flex-1 w-full min-h-[545px] bg-white">
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-texto-secundario pointer-events-none z-0">
+                <span class="w-6 h-6 rounded-full border-2 border-dorado-sello border-t-azul-noche animate-spin"></span>
+                <span>Cargando muestra interactiva...</span>
+              </div>
+              <iframe src="${item.localPath}" allowfullscreen class="relative z-10 w-full h-full min-h-[545px] border-0 bg-white" title="${item.title}"></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        if (item.kind === 'external-embed') {
+          container.innerHTML = `
+            <div class="relative flex-1 w-full min-h-[545px] bg-white">
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-texto-secundario pointer-events-none z-0">
+                <span class="w-6 h-6 rounded-full border-2 border-dorado-sello border-t-azul-noche animate-spin"></span>
+                <span>Cargando recurso interactivo...</span>
+              </div>
+              <iframe src="${item.externalUrl}" allowfullscreen class="relative z-10 w-full h-full min-h-[545px] border-0 bg-white" title="${item.title}"></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        if (item.kind === 'articulate-direct') {
+          container.innerHTML = `
+            <div class="flex-1 p-6 sm:p-10 bg-gradient-to-br from-azul-noche via-azul-ejecutivo to-azul-noche text-white flex flex-col items-center justify-center text-center gap-6">
+              <span class="type-eyebrow px-3.5 py-1 rounded-full bg-white/10 text-dorado-champan border border-dorado-sello/45" style="font-size:0.68rem;">
+                Articulate Review 360 · Apertura Directa
+              </span>
+              <div class="max-w-lg space-y-2.5">
+                <h3 class="type-h2 text-2xl sm:text-3xl text-white">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  Para conservar intactos sus controles multimedia y navegación modular, este documento interactivo de Articulate Review 360 se abre directamente en una nueva pestaña.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-xl text-left">
+                <div class="rounded-xl bg-white/10 border border-dorado-sello/30 p-3"><span class="block text-[10px] font-bold text-dorado-champan">BLOQUE 01</span><span class="text-xs font-bold">Encuadre MOOC</span></div>
+                <div class="rounded-xl bg-white/10 border border-dorado-sello/30 p-3"><span class="block text-[10px] font-bold text-dorado-champan">BLOQUE 02</span><span class="text-xs font-bold">Navegación Guiada</span></div>
+                <div class="rounded-xl bg-white/10 border border-dorado-sello/30 p-3"><span class="block text-[10px] font-bold text-dorado-champan">BLOQUE 03</span><span class="text-xs font-bold">Multimedia</span></div>
+                <div class="rounded-xl bg-white/10 border border-dorado-sello/30 p-3"><span class="block text-[10px] font-bold text-dorado-champan">BLOQUE 04</span><span class="text-xs font-bold">Autoevaluación</span></div>
+              </div>
+              <a href="${item.externalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche font-bold px-7 py-3.5 text-sm shadow-xl transition-all hover:-translate-y-0.5">
+                <span>Abrir en nueva pestaña ↗</span>
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        if (item.kind === 'arch-scrum') {
+          container.innerHTML = `
+            <div class="flex-1 p-6 sm:p-8 bg-white flex flex-col justify-between gap-5 overflow-y-auto">
+              <div class="space-y-2">
+                <span class="type-eyebrow inline-block px-3 py-1 rounded-full bg-azul-noche text-dorado-champan" style="font-size:0.65rem;">Caso Documentado Confidencial · IDAAN – ADAGUA</span>
+                <h3 class="type-h2 text-2xl text-azul-noche">Mapa Interactivo de Arquitectura · Scrum</h3>
+                <p class="text-xs text-texto-secundario">Haz clic en cada bloque o módulo para inspeccionar cómo se estructuró el curso.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-sc="inicio" class="sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-azul-noche text-dorado-champan">Bloque Inicio</button>
+                <button type="button" data-sc="m1" class="sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-marfil-editorial border border-borde-suave text-azul-noche">Mód. I y II</button>
+                <button type="button" data-sc="m3" class="sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-marfil-editorial border border-borde-suave text-azul-noche">Mód. III y IV (Scrumban)</button>
+                <button type="button" data-sc="cierre" class="sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-marfil-editorial border border-borde-suave text-azul-noche">Mód. V y Cierre</button>
+              </div>
+              <div id="scrumDetail" class="rounded-2xl bg-marfil-editorial border border-dorado-sello/45 p-5 space-y-2"></div>
+              <div class="rounded-xl bg-dorado-suave border border-dorado-sello/45 p-3.5 text-xs text-azul-noche">
+                <strong>Confidencialidad:</strong> El aula original pertenece a la institución cliente (IDAAN – ADAGUA), por lo que se exhibe su arquitectura instruccional documentada.
+              </div>
+            </div>
+          `;
+          const scData = {
+            inicio: '<h4 class="type-h4 text-sm text-azul-noche">Bloque de Inicio · Encuadre y Diagnóstico</h4><p class="text-xs text-texto-secundario leading-relaxed">Incluye Objetivo General, Pre-Test diagnóstico, Ruta de Aprendizaje visual en Genially, Sala de Consultas y canales de contacto tutorial.</p>',
+            m1: '<h4 class="type-h4 text-sm text-azul-noche">Módulo I (Tema y Concepto) · Módulo II (Planificación y Estimación)</h4><p class="text-xs text-texto-secundario leading-relaxed">Cada módulo integra objetivos específicos, materiales de estudio (lectura, PDF descargable, recurso interactivo) y comprobación de conocimientos.</p>',
+            m3: '<h4 class="type-h4 text-sm text-azul-noche">Módulo III (Sprint y Release) · Módulo IV (Scrum y Metodologías Ágiles)</h4><p class="text-xs text-texto-secundario leading-relaxed">Destaca el <strong>Video Interactivo sobre Scrumban</strong> con instrucciones guiadas, botón de retorno rápido para repasar segmentos y Test Verdadero/Falso inmediato.</p>',
+            cierre: '<h4 class="type-h4 text-sm text-azul-noche">Módulo V (Caso de Estudio) · Bloque de Cierre</h4><p class="text-xs text-texto-secundario leading-relaxed">Integra análisis de caso práctico, Examen Final, Post-Test comparativo, Evaluación de satisfacción del curso y emisión de Certificado.</p>'
+          };
+          const detailBox = container.querySelector('#scrumDetail');
+          detailBox.innerHTML = scData.inicio;
+          container.querySelectorAll('.sc-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              container.querySelectorAll('.sc-btn').forEach((x) => {
+                x.className = 'sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-marfil-editorial border border-borde-suave text-azul-noche';
+              });
+              b.className = 'sc-btn px-3.5 py-2 rounded-full text-xs font-bold bg-azul-noche text-dorado-champan';
+              detailBox.innerHTML = scData[b.dataset.sc];
+            });
+          });
+          return;
+        }
+
+        if (item.kind === 'arch-moodle') {
+          container.innerHTML = `
+            <div class="flex-1 p-6 sm:p-8 bg-white flex flex-col justify-between gap-5 overflow-y-auto">
+              <div class="space-y-2">
+                <span class="type-eyebrow inline-block px-3 py-1 rounded-full bg-azul-noche text-dorado-champan" style="font-size:0.65rem;">Caso Privado · Campus Moodle E-Partner Class</span>
+                <h3 class="type-h2 text-2xl text-azul-noche">Mapa Rompecabezas · Google Sheets Nivel 1</h3>
+                <p class="text-xs text-texto-secundario">Haz clic en cada pieza del mapa iconográfico para revisar la progresión gamificada dentro de Moodle.</p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <button type="button" data-pz="0" class="pz-btn rounded-2xl p-4 text-left border-2 border-dorado-sello bg-azul-noche text-white"><span class="block text-[10px] font-bold text-dorado-champan">PIEZA 0</span><span class="text-xs font-bold">Actividades Iniciales</span></button>
+                <button type="button" data-pz="1" class="pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche"><span class="block text-[10px] font-bold text-dorado-profundo">MÓDULO I</span><span class="text-xs font-bold">Introducción</span></button>
+                <button type="button" data-pz="2" class="pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche"><span class="block text-[10px] font-bold text-dorado-profundo">MÓDULO II</span><span class="text-xs font-bold">Interfaz Principal</span></button>
+                <button type="button" data-pz="3" class="pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche"><span class="block text-[10px] font-bold text-dorado-profundo">MÓDULO III</span><span class="text-xs font-bold">Fórmulas y Funciones</span></button>
+                <button type="button" data-pz="4" class="pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche"><span class="block text-[10px] font-bold text-dorado-profundo">MÓDULO IV</span><span class="text-xs font-bold">Gráficos y Reportes</span></button>
+                <button type="button" data-pz="5" class="pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche"><span class="block text-[10px] font-bold text-dorado-profundo">CIERRE</span><span class="text-xs font-bold">Evaluación y Logro</span></button>
+              </div>
+              <div id="pzDetail" class="rounded-2xl bg-dorado-suave border border-dorado-sello/45 p-4 text-xs text-azul-noche font-medium"></div>
+            </div>
+          `;
+          const pzTexts = [
+            'Actividades Iniciales: Bienvenida visual, guía de navegación iconográfica y verificación de acceso a Google Drive.',
+            'Módulo I · Introducción: Creación de hojas de cálculo, gestión de archivos en la nube y trabajo colaborativo en tiempo real.',
+            'Módulo II · Interfaz Principal: Filas, columnas, rangos, formatos condicionales y atajos esenciales de productividad.',
+            'Módulo III · Fórmulas y Funciones: Referencias relativas/absolutas, SUMA, PROMEDIO, SI, BUSCARV y práctica guiada.',
+            'Módulo IV · Gráficos: Selección del gráfico adecuado según el tipo de dato, personalización visual y exportación.',
+            'Actividades de Cierre: Reto práctico integrador, retroalimentación y reconocimiento de finalización en Moodle.'
+          ];
+          const pzDetail = container.querySelector('#pzDetail');
+          pzDetail.textContent = pzTexts[0];
+          container.querySelectorAll('.pz-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              container.querySelectorAll('.pz-btn').forEach((x) => {
+                x.className = 'pz-btn rounded-2xl p-4 text-left border border-borde-suave bg-marfil-editorial text-azul-noche';
+              });
+              btn.className = 'pz-btn rounded-2xl p-4 text-left border-2 border-dorado-sello bg-azul-noche text-white';
+              pzDetail.textContent = pzTexts[Number(btn.dataset.pz)];
+            });
+          });
+          return;
+        }
+
+        if (item.kind === 'video-mp4') {
+          const stepsHTML = (item.steps || []).map((s) => `<li class="text-xs text-white/85">${s}</li>`).join('');
+          container.innerHTML = `
+            <div class="flex-1 p-6 bg-azul-noche text-white flex flex-col items-center justify-center gap-4 overflow-y-auto">
+              <div class="text-center max-w-lg">
+                <span class="type-eyebrow text-dorado-champan" style="font-size:0.66rem;">${item.typeLabel}</span>
+                <h3 class="type-h2 text-2xl text-white mt-1">${item.title}</h3>
+              </div>
+              <video id="stageVideoEl" controls playsinline preload="metadata" class="w-full max-w-2xl max-h-[310px] rounded-2xl border border-dorado-sello/45 bg-black shadow-2xl">
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+              <div id="stageVideoFallback" class="hidden max-w-xl rounded-2xl bg-white/10 border border-dorado-sello/45 p-4 text-center text-xs text-dorado-champan leading-relaxed">
+                <strong>Video pendiente de versión ligera para web:</strong> Este archivo supera el límite de 100 MB de GitHub (en local usa respaldo automático si está disponible; para la web requiere subirse comprimido en <code>${item.videoSrc}</code>).
+              </div>
+              <div class="w-full max-w-2xl rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="type-eyebrow text-dorado-champan mb-2" style="font-size:0.65rem;">Guía paso a paso</p>
+                <ul class="space-y-1">${stepsHTML}</ul>
+              </div>
+            </div>
+          `;
+          const v = container.querySelector('#stageVideoEl');
+          const fb = container.querySelector('#stageVideoFallback');
+          if (v && fb) {
+            let triedFallback = false;
+            v.onerror = () => {
+              if (!triedFallback && item.localFallbackSrc) {
+                triedFallback = true;
+                v.src = encodeURI(item.localFallbackSrc);
+              } else {
+                fb.classList.remove('hidden');
+              }
+            };
+            v.src = item.videoSrc;
+          }
+        }
+      }
+
+      /* D. Render Ficha «Cómo se construyó» (derecha) */
+      function renderRightInspector(item) {
+        const catObj = CATEGORIES.find((c) => c.key === item.category);
+        if (inspectorCatBadgeEl) {
+          inspectorCatBadgeEl.textContent = catObj ? catObj.shortLabel : item.typeLabel;
+        }
+
+        rightInspectorEl.innerHTML = `
+          <div class="space-y-1.5">
+            <h3 class="type-h3 text-base sm:text-lg text-azul-noche leading-snug">${item.title}</h3>
+            <p class="text-xs text-texto-secundario leading-relaxed">${item.summary}</p>
+          </div>
+
+          <blockquote class="rounded-xl bg-white border border-borde-suave border-l-4 border-l-dorado-sello p-3.5 type-quote text-base text-azul-noche leading-snug">
+            ${item.quote}
+          </blockquote>
+
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-white border border-borde-suave border-l-4 border-l-azul-noche p-3.5">
+              <h4 class="type-h4 text-[11px] uppercase tracking-wider text-azul-noche mb-1">1. Metodología tecnopedagógica y diseño instruccional</h4>
+              <p class="text-xs text-texto-secundario leading-relaxed">${item.pedagogicalMethod}</p>
+            </div>
+
+            <div class="rounded-2xl bg-dorado-suave/70 border border-dorado-sello/40 border-l-4 border-l-dorado-sello p-3.5">
+              <h4 class="type-h4 text-[11px] uppercase tracking-wider text-dorado-profundo mb-1">2. Diseño UI / UX y experiencia del usuario</h4>
+              <p class="text-xs text-texto-secundario leading-relaxed">${item.uiUxMethod}</p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-borde-suave border-l-4 border-l-azul-ejecutivo p-3.5 space-y-2">
+              <h4 class="type-h4 text-[11px] uppercase tracking-wider text-azul-ejecutivo">3. Técnicas, herramientas y construcción</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tools.map((t) => `<span class="px-2 py-0.5 rounded-full bg-marfil-editorial border border-borde-suave text-[10px] font-bold text-azul-noche">${t}</span>`).join('')}
+              </div>
+              <p class="text-xs text-texto-secundario leading-relaxed">${item.buildMethod}</p>
+            </div>
+          </div>
+        `;
+        rightInspectorEl.scrollTop = 0;
+      }
+
+      function renderPortfolio() {
+        const item = getActiveItem();
+        renderCategories();
+        renderResourceTabs();
+        updateStageToolbar(item);
+        renderStageInto(centerStageEl, item);
+        renderRightInspector(item);
+      }
+
+      /* Flechas de desplazamiento horizontal de pestañas */
+      document.getElementById('scrollTabsLeft').addEventListener('click', () => {
+        resourceTabsBarEl.scrollBy({ left: -200, behavior: 'smooth' });
+      });
+      document.getElementById('scrollTabsRight').addEventListener('click', () => {
+        resourceTabsBarEl.scrollBy({ left: 200, behavior: 'smooth' });
+      });
+
+      /* Buscador instantáneo */
+      const sidebarSearch = document.getElementById('sidebarSearch');
+      const searchQuickResults = document.getElementById('searchQuickResults');
+      sidebarSearch.addEventListener('input', () => {
+        const q = sidebarSearch.value.trim().toLowerCase();
+        if (!q) {
+          searchQuickResults.classList.add('hidden');
+          searchQuickResults.innerHTML = '';
+          return;
+        }
+        const matches = PORTFOLIO_ITEMS.filter((i) =>
+          `${i.title} ${i.summary} ${i.tools.join(' ')} ${i.pedagogicalMethod}`.toLowerCase().includes(q)
+        );
+        searchQuickResults.classList.remove('hidden');
+        if (!matches.length) {
+          searchQuickResults.innerHTML = '<div class="p-3 text-[11px] text-white/70">Sin coincidencias para esa búsqueda.</div>';
+          return;
+        }
+        searchQuickResults.innerHTML = matches.map((m) => `
+          <button type="button" data-jump-id="${m.id}" class="w-full text-left px-3 py-2 hover:bg-white/10 transition-colors">
+            <span class="block text-[11px] font-bold text-white leading-tight">${m.title}</span>
+            <span class="block text-[10px] text-dorado-champan mt-0.5">${m.typeLabel}</span>
+          </button>
+        `).join('');
+        searchQuickResults.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            const target = PORTFOLIO_ITEMS.find((x) => x.id === b.dataset.jumpId);
+            if (!target) return;
+            activeCategory = target.category;
+            activeResourceId = target.id;
+            sidebarSearch.value = '';
+            searchQuickResults.classList.add('hidden');
+            renderPortfolio();
+          });
+        });
+      });
+
+      renderPortfolio();
+
+      /* -----------------------------------------------------------------------
+         5. COMPARTIR PORTAFOLIO, MODALES Y FORMULARIO DE CONTACTO
+         ----------------------------------------------------------------------- */
+      const PORTFOLIO_URL = window.location.protocol.startsWith('http')
+        ? window.location.href.split('#')[0]
+        : 'https://meej76ster-beep.github.io/portafoliodeproductos/portafolio.html';
+      const SHARE_TOAST = 'Enlace copiado: listo para pegar en WhatsApp, correo o LinkedIn';
+
+      ['shareHeroBtn', 'shareFooterBtn'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => copyTextSafely(PORTFOLIO_URL, SHARE_TOAST));
+      });
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        if (id === 'expandModal') {
+          document.getElementById('expandModalContent').innerHTML = '';
+        }
+      }
+
+      ['expandModal', 'contactModal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('expandModal');
+          closeModal('contactModal');
+        }
+      });
+
+      document.getElementById('expandViewerBtn').addEventListener('click', () => {
+        const item = getActiveItem();
+        document.getElementById('expandModalBadge').textContent = item.typeLabel;
+        document.getElementById('expandModalTitle').textContent = item.title;
+        const ext = document.getElementById('expandExternalBtn');
+        if (item.externalUrl) {
+          ext.href = item.externalUrl;
+          ext.classList.remove('hidden');
+        } else if (item.kind === 'local-html' && item.localPath) {
+          ext.href = item.localPath;
+          ext.classList.remove('hidden');
+        } else {
+          ext.classList.add('hidden');
+        }
+        renderStageInto(document.getElementById('expandModalContent'), item);
+        openModal('expandModal');
+      });
+
+      document.getElementById('closeExpandModal').addEventListener('click', () => closeModal('expandModal'));
+      document.getElementById('closeContactModal').addEventListener('click', () => closeModal('contactModal'));
+
+      document.getElementById('requestSimilarBtn').addEventListener('click', () => {
+        const item = getActiveItem();
+        document.getElementById('cSummary').value = `Hola María Esther, me interesa conversar sobre un recurso o solución similar a: "${item.title}".`;
+        openModal('contactModal');
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach((l) => {
+        l.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      ['openContactTop', 'openProposalHero', 'openContactBottom'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => openModal('contactModal'));
+      });
+      document.getElementById('openContactMobile').addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        openModal('contactModal');
+      });
+
+      document.getElementById('toggleInlinePolicy').addEventListener('click', () => {
+        document.getElementById('inlinePolicyBox').classList.toggle('hidden');
+      });
+
+      const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+      const contactWhatsappBtn = document.getElementById('contactWhatsappBtn');
+      const privacyNoNotice = document.getElementById('privacyNoNotice');
+      const contactFormStatus = document.getElementById('contactFormStatus');
+
+      function updateConsentState() {
+        const selected = document.querySelector('input[name="privacyConsent"]:checked');
+        const approved = selected && selected.value === 'si';
+        contactSubmitBtn.disabled = !approved;
+        contactWhatsappBtn.disabled = !approved;
+        privacyNoNotice.classList.toggle('hidden', approved);
+        if (!approved) contactFormStatus.textContent = '';
+      }
+      document.querySelectorAll('input[name="privacyConsent"]').forEach((r) => r.addEventListener('change', updateConsentState));
+      updateConsentState();
+
+      function getFormData() {
+        return {
+          name: document.getElementById('cName').value.trim(),
+          email: document.getElementById('cEmail').value.trim(),
+          context: document.getElementById('cContext').value,
+          summary: document.getElementById('cSummary').value.trim()
+        };
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selected = document.querySelector('input[name="privacyConsent"]:checked');
+        if (!selected || selected.value !== 'si') return;
+        const d = getFormData();
+        const subject = encodeURIComponent(`Consulta desde Portafolio · ${d.context}`);
+        const body = encodeURIComponent(`Hola María Esther,\n\nNombre: ${d.name}\nCorreo: ${d.email}\nContexto: ${d.context}\n\nResumen:\n${d.summary}\n\n[Política de Privacidad aprobada.]`);
+        window.location.href = `mailto:mestherespinoza@gmail.com?subject=${subject}&body=${body}`;
+        contactFormStatus.textContent = '✓ Correo preparado hacia mestherespinoza@gmail.com.';
+      });
+
+      contactWhatsappBtn.addEventListener('click', () => {
+        const selected = document.querySelector('input[name="privacyConsent"]:checked');
+        if (!selected || selected.value !== 'si') return;
+        const d = getFormData();
+        if (!d.name || !d.summary) {
+          contactFormStatus.textContent = 'Completa tu nombre y el resumen antes de abrir WhatsApp.';
+          return;
+        }
+        const msg = encodeURIComponent(`Hola María Esther, te escribo desde tu portafolio.\nNombre: ${d.name}\nCorreo: ${d.email || 'No indicado'}\nContexto: ${d.context}\nResumen: ${d.summary}`);
+        window.open(`https://wa.me/5493781400468?text=${msg}`, '_blank', 'noopener,noreferrer');
+        contactFormStatus.textContent = '✓ Resumen preparado para WhatsApp.';
+      });
+    })();
+  </script>
+</body>
+</html>

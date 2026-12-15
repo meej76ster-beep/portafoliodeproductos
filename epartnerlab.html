@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpartnerLAB · Laboratorio Vivo de Aprendizaje e IA Ética · María Esther Espinoza</title>
+  <meta name="description" content="EpartnerLAB: laboratorio abierto de aprendizaje e inteligencia artificial ética. Explora las 3 estaciones progresivas, retos gratuitos, microclases, Campus Moodle bajo metodología PACIE y nuestra agenda vigente." />
+
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%230B192C'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23D4A853'%3EME%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          colors: {
+            'azul-noche': '#0B192C',
+            'azul-ejecutivo': '#162B49',
+            'dorado-sello': '#D4A853',
+            'dorado-profundo': '#9A6B1A',
+            'dorado-champan': '#F3E2B8',
+            'dorado-suave': '#FBF7EE',
+            'marfil-editorial': '#FAF9F5',
+            'texto-principal': '#0B192C',
+            'texto-secundario': '#475569',
+            'borde-suave': '#E2E8F0'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --azul-noche: #0B192C;
+      --azul-ejecutivo: #162B49;
+      --dorado-sello: #D4A853;
+      --dorado-profundo: #9A6B1A;
+      --dorado-champan: #F3E2B8;
+      --marfil-editorial: #FAF9F5;
+      --borde-suave: #E2E8F0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--marfil-editorial);
+      color: var(--azul-noche);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .type-brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; letter-spacing: -0.01em; }
+    .type-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.15rem, 4vw, 3.3rem); font-weight: 700; line-height: 1.1; }
+    .type-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+    .type-eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+    .brand-ribbon {
+      height: 4px;
+      background: linear-gradient(90deg, var(--azul-noche) 0%, var(--azul-ejecutivo) 38%, var(--dorado-sello) 76%, var(--dorado-champan) 100%);
+    }
+  </style>
+</head>
+<body class="bg-marfil-editorial text-azul-noche selection:bg-dorado-champan selection:text-azul-noche">
+
+  <div class="brand-ribbon w-full sticky top-0 z-50" aria-hidden="true"></div>
+
+  <!-- ENCABEZADO -->
+  <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-borde-suave">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-dorado-sello rounded-xl">
+        <span id="headerLogoMount" class="w-11 h-11 shrink-0 rounded-full overflow-hidden shadow-sm border border-dorado-sello/40 transition-transform duration-200 group-hover:scale-105" aria-hidden="true"></span>
+        <div class="leading-tight">
+          <span class="type-brand-name block text-lg sm:text-[1.22rem] text-azul-noche leading-none">María Esther Espinoza</span>
+          <span class="block text-[11px] font-semibold text-dorado-profundo mt-1">EpartnerLAB · Laboratorio Vivo</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Navegación principal">
+        <a href="index.html" class="text-sm font-semibold text-texto-secundario hover:text-azul-noche transition-colors">Inicio</a>
+        <a href="portafolio.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-texto-secundario hover:text-azul-noche transition-colors">
+          <span>Portafolio</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-dorado-suave text-dorado-profundo border border-dorado-sello/45">21</span>
+        </a>
+        <a href="#estaciones" aria-current="page" class="text-sm font-bold text-azul-noche border-b-2 border-dorado-sello pb-0.5">EpartnerLAB</a>
+        <a href="#moodle" class="text-sm font-semibold text-texto-secundario hover:text-azul-noche transition-colors">Campus Moodle</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="headerSealToggle" type="button" class="seal-toggle-btn hidden sm:inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial hover:border-dorado-sello px-3.5 py-2 text-xs font-bold text-azul-noche transition-colors" title="Alternar presentación del logotipo oficial">
+          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+
+        <button id="openContactTop" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-dorado-champan font-bold text-xs sm:text-sm px-5 py-2 border border-dorado-sello/45 shadow-sm transition-all">
+          Conversemos
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden p-2 rounded-xl border border-borde-suave bg-marfil-editorial text-azul-noche hover:border-dorado-sello">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden lg:hidden border-t border-borde-suave bg-white px-5 py-4 space-y-2.5 shadow-xl">
+      <a href="index.html" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Inicio</a>
+      <a href="portafolio.html" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Portafolio (21 recursos)</a>
+      <a href="#estaciones" class="mobile-link block py-1.5 text-sm font-bold text-azul-noche">EpartnerLAB · 3 Estaciones</a>
+      <a href="#moodle" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Campus Virtual Moodle</a>
+      <div class="pt-3 border-t border-borde-suave flex flex-wrap gap-2">
+        <button id="mobileSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial px-3.5 py-2 text-xs font-bold text-azul-noche">
+          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+        <button id="openContactMobile" type="button" class="rounded-full bg-azul-noche text-dorado-champan font-bold px-5 py-2 text-xs">Conversemos</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO EPARTNERLAB -->
+  <section class="bg-white border-b border-borde-suave py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <p class="type-eyebrow text-dorado-profundo">Comunidad y Laboratorio Abierto</p>
+        <h1 class="type-h1 text-azul-noche">
+          EpartnerLAB: aprende haciendo y construye ecosistemas vivos de aprendizaje
+        </h1>
+        <p class="text-base text-texto-secundario leading-relaxed max-w-3xl">
+          Un espacio práctico donde compartimos <strong>retos gratuitos, clases y microclases, tips accionables</strong>, arquitectura Moodle bajo metodología PACIE e inteligencia artificial supervisada con criterio humano.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#estaciones" class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold px-6 py-3 text-sm border border-dorado-sello/45 transition-colors">Explorar las 3 estaciones ↓</a>
+          <a href="portafolio.html" class="rounded-full bg-marfil-editorial hover:bg-dorado-suave text-azul-noche border border-dorado-sello/55 font-bold px-6 py-3 text-sm transition-colors">Ver 21 muestras en Portafolio →</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 rounded-3xl bg-azul-noche text-white p-6 border border-dorado-sello/45 space-y-3 shadow-lg">
+        <span class="type-eyebrow text-dorado-champan" style="font-size:0.68rem;">Para quién es</span>
+        <ul class="space-y-2 text-xs sm:text-sm text-white/85">
+          <li>✓ Docentes e instituciones educativas</li>
+          <li>✓ Líderes y equipos que adoptan IA ética</li>
+          <li>✓ Familias en <em>homeschool</em> y comunidades</li>
+        </ul>
+        <button type="button" data-lab-ctx="Familia Homeschool / Formación" class="lab-contact-btn w-full rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche font-extrabold py-2.5 px-4 text-xs transition-colors">Sumarme a EpartnerLAB →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAS 3 ESTACIONES PROGRESIVAS -->
+  <section id="estaciones" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-2xl">
+        <p class="type-eyebrow text-dorado-profundo mb-1.5">Ruta formativa</p>
+        <h2 class="type-h2 text-azul-noche">Las 3 estaciones progresivas</h2>
+        <p class="text-sm text-texto-secundario mt-2">Elige una estación para explorar sus contenidos, actividades y entregables en vivo.</p>
+      </div>
+
+      <!-- Selector de pestañas -->
+      <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Estaciones de EpartnerLAB">
+        <button type="button" data-station="01" role="tab" aria-selected="true" class="station-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-azul-noche text-dorado-champan border border-azul-noche shadow-sm transition-colors">01 · Brújula Humana e IA Ética</button>
+        <button type="button" data-station="02" role="tab" aria-selected="false" class="station-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-azul-noche border border-borde-suave hover:border-dorado-sello transition-colors">02 · Estación de Práctica Viva</button>
+        <button type="button" data-station="03" role="tab" aria-selected="false" class="station-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-azul-noche border border-borde-suave hover:border-dorado-sello transition-colors">03 · Creación y Escalamiento</button>
+      </div>
+
+      <div id="stationContent" class="rounded-3xl bg-white border border-dorado-sello/45 p-6 sm:p-8 shadow-sm"></div>
+    </div>
+  </section>
+
+  <!-- CAMPUS VIRTUAL MOODLE Y EN QUÉ ESTAMOS HOY -->
+  <section id="moodle" class="py-14 sm:py-20 bg-white border-t border-borde-suave">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <div class="rounded-3xl bg-marfil-editorial border border-borde-suave p-7 sm:p-9 space-y-6">
+        <div>
+          <p class="type-eyebrow text-dorado-profundo mb-1">Campus Virtual Moodle · Metodología PACIE + IA Ética</p>
+          <h2 class="type-h2 text-azul-noche">Aulas virtuales sin saturación ni improvisación</h2>
+          <p class="text-sm text-texto-secundario mt-2 max-w-3xl">Diseñamos campus y tableros Moodle que reemplazan listas interminables de enlaces por recorridos claros, iconográficos y accesibles.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white border border-borde-suave p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">Presencia y Alcance</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">Bienvenida clara y propósito</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Estructura limpia para que estudiantes y equipos se ubiquen desde el primer ingreso.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-borde-suave p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">Capacitación e Interacción</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">Práctica y diálogo real</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Actividades que promueven el contraste de ideas, la reflexión y el trabajo colaborativo.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-borde-suave p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">E-learning y Criterio</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">IA como apoyo, no sustituto</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Uso responsable de herramientas digitales acompañado de orientación humana.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="type-eyebrow text-dorado-profundo mb-1.5">En qué estamos hoy</p>
+        <h2 class="type-h2 text-azul-noche mb-6">Webinars, talleres y lanzamientos</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave border-t-4 border-t-dorado-sello p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">Webinar · 45 min</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">El rol del docente en ambientes mediados por IA</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Cómo sostener la humanidad, la guía pedagógica y el pensamiento crítico en el aula.</p>
+          </article>
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave border-t-4 border-t-azul-noche p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">Webinar · 45 min</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">Tu socio digital con criterio</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Cómo pasar de consultas sueltas a asistentes útiles con reglas claras y supervisión humana.</p>
+          </article>
+          <article class="rounded-2xl bg-marfil-editorial border border-borde-suave border-t-4 border-t-azul-ejecutivo p-5">
+            <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">Talleres y cápsulas</span>
+            <h3 class="text-base font-extrabold text-azul-noche mt-1.5">Formación, evaluación y prompts</h3>
+            <p class="text-xs sm:text-sm text-texto-secundario mt-1.5">Workshops aplicados para educadores, familias en <em>homeschool</em> y áreas organizacionales.</p>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-marfil-editorial border-t border-borde-suave py-9">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-3.5">
+        <span id="footerLogoMount" class="w-11 h-11 rounded-full overflow-hidden shrink-0 shadow-sm border border-dorado-sello/40" aria-hidden="true"></span>
+        <div>
+          <p class="type-brand-name text-lg text-azul-noche leading-none">María Esther Espinoza Juárez</p>
+          <p class="text-xs text-texto-secundario mt-1">© 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-texto-secundario">
+        <a href="index.html" class="hover:text-azul-noche transition-colors">Inicio</a>
+        <a href="portafolio.html" class="hover:text-azul-noche transition-colors">Portafolio</a>
+        <a href="#estaciones" class="font-bold text-dorado-profundo">EpartnerLAB</a>
+        <a href="mailto:mestherespinoza@gmail.com" class="hover:text-azul-noche transition-colors">mestherespinoza@gmail.com</a>
+        <button id="footerSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-white hover:border-dorado-sello px-3 py-1.5 text-xs font-bold text-azul-noche transition-colors">
+          <span class="seal-dot w-2 h-2 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
+          <span class="seal-label">Sello: Azul + Oro</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONTACTO -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-azul-noche/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-borde-suave p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="type-eyebrow text-dorado-profundo block" style="font-size:0.68rem;">EpartnerLAB · Comunidad</span>
+          <h3 id="contactModalTitle" class="type-h2 text-2xl text-azul-noche mt-0.5">Conversemos</h3>
+        </div>
+        <button id="closeContactModal" type="button" aria-label="Cerrar formulario" class="w-9 h-9 rounded-full bg-marfil-editorial hover:bg-dorado-suave text-azul-noche font-bold flex items-center justify-center border border-borde-suave">✕</button>
+      </div>
+
+      <form id="contactForm" class="space-y-4">
+        <div>
+          <label for="cName" class="block text-xs font-bold text-azul-noche mb-1.5">1. Nombre y apellido</label>
+          <input id="cName" type="text" required placeholder="Ingresa tu nombre completo" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-azul-noche focus:border-dorado-sello focus:outline-none" />
+        </div>
+        <div>
+          <label for="cEmail" class="block text-xs font-bold text-azul-noche mb-1.5">2. Correo electrónico</label>
+          <input id="cEmail" type="email" required placeholder="nombre@organizacion.com" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-azul-noche focus:border-dorado-sello focus:outline-none" />
+        </div>
+        <div>
+          <label for="cContext" class="block text-xs font-bold text-azul-noche mb-1.5">3. Contexto de la consulta</label>
+          <select id="cContext" class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-azul-noche bg-white focus:border-dorado-sello focus:outline-none">
+            <option value="Institución educativa / Universidad">Institución educativa / Universidad</option>
+            <option value="Empresa / Organización">Empresa / Organización</option>
+            <option value="Familia Homeschool / Formación">Familia Homeschool / Formación</option>
+            <option value="EpartnerLAB · Retos y microclases">EpartnerLAB · Retos y microclases</option>
+          </select>
+        </div>
+        <div>
+          <label for="cSummary" class="block text-xs font-bold text-azul-noche mb-1.5">4. Mensaje o interés</label>
+          <textarea id="cSummary" rows="3" required placeholder="Cuéntame en qué estación o proyecto te gustaría participar..." class="w-full rounded-xl border border-borde-suave px-4 py-2.5 text-sm text-azul-noche focus:border-dorado-sello focus:outline-none"></textarea>
+        </div>
+
+        <fieldset class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4 space-y-3">
+          <legend class="text-xs font-bold text-azul-noche px-1">Política de Privacidad y Seguridad de Datos</legend>
+          <p class="text-xs text-texto-secundario leading-relaxed">
+            Para responder necesitamos tu aprobación expresa.
+            <button id="toggleInlinePolicy" type="button" class="text-dorado-profundo font-bold underline underline-offset-2 ml-1">Leer política</button>
+          </p>
+          <div id="inlinePolicyBox" class="hidden rounded-xl bg-white border border-borde-suave p-3 text-xs text-texto-secundario space-y-1">
+            <p><strong>Responsable:</strong> María Esther Espinoza Juárez (mestherespinoza@gmail.com).</p>
+            <p><strong>Uso exclusivo:</strong> Tus datos solo se utilizan para responder tu consulta; no los vendemos ni cedemos a terceros.</p>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-azul-noche cursor-pointer">
+              <input type="radio" name="privacyConsent" value="si" checked class="accent-azul-noche" />
+              <span>Sí, apruebo</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-texto-secundario cursor-pointer">
+              <input type="radio" name="privacyConsent" value="no" class="accent-azul-noche" />
+              <span>No apruebo</span>
+            </label>
+          </div>
+          <p id="privacyNoNotice" class="hidden rounded-xl bg-dorado-suave border border-dorado-sello/50 p-3 text-xs text-azul-noche">
+            Respetamos tu decisión: no se enviarán ni registrarán tus datos.
+          </p>
+        </fieldset>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="contactSubmitBtn" type="submit" class="rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-xs sm:text-sm border border-dorado-sello/45 disabled:opacity-40">Preparar correo</button>
+          <button id="contactWhatsappBtn" type="button" class="rounded-full bg-dorado-suave hover:bg-dorado-champan text-azul-noche border border-dorado-sello/60 font-bold py-3 px-4 text-xs sm:text-sm disabled:opacity-40">Enviar por WhatsApp ↗</button>
+        </div>
+        <p id="contactFormStatus" class="text-xs font-bold text-dorado-profundo text-center min-h-[18px]" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let sealMode = 'azul';
+      function buildMeTechSVG(mode, uid) {
+        const isAzul = mode === 'azul';
+        const gMain = `meGoldMain_${uid}`, gText = `meGoldText_${uid}`, gBg = `meNavyBg_${uid}`;
+        const bgDef = isAzul ? `<radialGradient id="${gBg}" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#162B49"/><stop offset="100%" stop-color="#0B192C"/></radialGradient>` : '';
+        const stops = isAzul ? `<stop offset="0%" stop-color="#F0D594"/><stop offset="50%" stop-color="#D4A853"/><stop offset="100%" stop-color="#9A6B1A"/>` : `<stop offset="0%" stop-color="#D4A853"/><stop offset="50%" stop-color="#9A6B1A"/><stop offset="100%" stop-color="#D4A853"/>`;
+        const bgShape = isAzul ? `<circle cx="120" cy="120" r="118" fill="url(#${gBg})"/>` : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#D4A853" stroke-width="2.2"/>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%"><defs>${bgDef}<linearGradient id="${gMain}" x1="12%" y1="10%" x2="88%" y2="90%">${stops}</linearGradient><linearGradient id="${gText}" x1="15%" y1="10%" x2="85%" y2="90%">${stops}</linearGradient></defs>${bgShape}<text x="120" y="141" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="68" font-weight="700" fill="url(#${gText})">ME</text></svg>`;
+      }
+      function buildLogoHTML(mode, uid) {
+        const src = mode === 'azul' ? 'assets/logo-me-azul-dorado.jpg' : 'assets/logo-me-blanco-dorado.jpg';
+        return `<img src="${src}" alt="Logotipo oficial ME" class="w-full h-full object-cover rounded-full" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(buildMeTechSVG(mode, uid))}');" />`;
+      }
+      function syncAllLogos() {
+        const isAzul = sealMode === 'azul';
+        ['headerLogoMount', 'footerLogoMount'].forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = buildLogoHTML(sealMode, i === 0 ? 'hdr' : 'ftr');
+        });
+        document.querySelectorAll('.seal-toggle-btn').forEach((btn) => {
+          const l = btn.querySelector('.seal-label'), d = btn.querySelector('.seal-dot');
+          if (l) l.textContent = isAzul ? 'Sello: Azul + Oro' : 'Sello: Blanco + Oro';
+          if (d) { d.classList.toggle('bg-azul-noche', isAzul); d.classList.toggle('bg-white', !isAzul); }
+        });
+        const fav = document.getElementById('dynamicFavicon');
+        if (fav) fav.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(buildMeTechSVG(sealMode, 'fav')));
+      }
+      document.querySelectorAll('.seal-toggle-btn').forEach((b) => b.addEventListener('click', () => { sealMode = sealMode === 'azul' ? 'blanco' : 'azul'; syncAllLogos(); }));
+      syncAllLogos();
+
+      const STATIONS = {
+        '01': {
+          badge: 'Estación 01 · Consola DSC',
+          title: 'Brújula Humana e IA Ética',
+          desc: 'Un criterio claro para decidir qué puede apoyar la inteligencia artificial, qué requiere revisión crítica y qué pertenece siempre a las personas.',
+          cards: [
+            { tag: '1. Delegar', title: 'Lo operativo a la interfaz o IA', text: 'Borradores iniciales, guiones, organización de listas y tareas repetitivas.' },
+            { tag: '2. Supervisar', title: 'Rigor y detección de sesgos', text: 'Verificación de fuentes, coherencia didáctica y ajuste fino antes de publicar.' },
+            { tag: '3. Conservar', title: 'Lo profundamente humano', text: 'La empatía, el pensamiento crítico, la ética, la escucha activa y el vínculo cercano.' }
+          ]
+        },
+        '02': {
+          badge: 'Estación 02 · Aprender Haciendo',
+          title: 'Estación de Práctica Viva',
+          desc: 'Desafíos cortos, cápsulas enfocadas y guías accionables para pasar de la teoría a la práctica sin abrumarte.',
+          cards: [
+            { tag: 'Gratis · 3 a 7 días', title: 'Retos Gratis', text: 'Retos de prompts con Consola DSC, pensamiento crítico y hábitos socioemocionales.' },
+            { tag: 'En vivo y en cápsulas', title: 'Clases y Microclases', text: 'Sesiones breves (10–20 min) de diseño instruccional PACIE, simuladores y socios digitales.' },
+            { tag: 'Guías accionables', title: 'Tips Prácticos', text: 'Claves UI/UX para aulas Moodle limpias, atajos éticos de IA y rúbricas observables.' }
+          ]
+        },
+        '03': {
+          badge: 'Estación 03 · Arquitectura Completa',
+          title: 'Estudio de Creación y Escalamiento',
+          desc: 'Diseñamos ecosistemas completos donde pedagogía, diseño UI/UX e inteligencia artificial ética trabajan en armonía.',
+          cards: [
+            { tag: 'Campus Vivos', title: 'Aulas Moodle PACIE', text: 'Tableros accesibles WCAG 2.2 AA con navegación iconográfica y acompañamiento tutorial.' },
+            { tag: 'Indagación Activa', title: 'Laboratorios y Simuladores', text: 'Experiencias HTML5 para escuelas, universidades y hogares homeschool.' },
+            { tag: 'Gobernanza IA', title: 'Socios Digitales DSC', text: 'Asistentes calibrados con candados éticos y control Human-in-the-Loop.' }
+          ]
+        }
+      };
+
+      const stationContent = document.getElementById('stationContent');
+      function renderStation(key) {
+        const s = STATIONS[key] || STATIONS['01'];
+        stationContent.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <span class="type-eyebrow text-dorado-profundo" style="font-size:0.7rem;">${s.badge}</span>
+              <h3 class="text-2xl font-extrabold text-azul-noche mt-1">${s.title}</h3>
+              <p class="text-sm text-texto-secundario mt-1.5 max-w-3xl">${s.desc}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${s.cards.map((c) => `
+                <div class="rounded-2xl bg-marfil-editorial border border-borde-suave border-l-4 border-l-dorado-sello p-5">
+                  <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">${c.tag}</span>
+                  <h4 class="text-base font-extrabold text-azul-noche mt-1">${c.title}</h4>
+                  <p class="text-xs sm:text-sm text-texto-secundario mt-1.5 leading-relaxed">${c.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+      document.querySelectorAll('.station-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.station-tab').forEach((b) => {
+            const act = b === btn;
+            b.setAttribute('aria-selected', String(act));
+            b.className = act
+              ? 'station-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-azul-noche text-dorado-champan border border-azul-noche shadow-sm transition-colors'
+              : 'station-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-azul-noche border border-borde-suave hover:border-dorado-sello transition-colors';
+          });
+          renderStation(btn.dataset.station);
+        });
+      });
+      renderStation('01');
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+      function openModal() { const m = document.getElementById('contactModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+      function closeModal() { const m = document.getElementById('contactModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+      document.getElementById('openContactTop').addEventListener('click', openModal);
+      document.getElementById('openContactMobile').addEventListener('click', () => { mobileNav.classList.add('hidden'); openModal(); });
+      document.getElementById('closeContactModal').addEventListener('click', closeModal);
+      document.getElementById('contactModal').addEventListener('click', (e) => { if (e.target.id === 'contactModal') closeModal(); });
+      document.querySelectorAll('.lab-contact-btn').forEach((b) => b.addEventListener('click', () => {
+        const sel = document.getElementById('cContext');
+        if (sel && b.dataset.labCtx) sel.value = b.dataset.labCtx;
+        openModal();
+      }));
+
+      document.getElementById('toggleInlinePolicy').addEventListener('click', () => document.getElementById('inlinePolicyBox').classList.toggle('hidden'));
+      const submitBtn = document.getElementById('contactSubmitBtn'), waBtn = document.getElementById('contactWhatsappBtn'), noNotice = document.getElementById('privacyNoNotice'), statusEl = document.getElementById('contactFormStatus');
+      function updConsent() {
+        const sel = document.querySelector('input[name="privacyConsent"]:checked');
+        const ok = sel && sel.value === 'si';
+        submitBtn.disabled = !ok; waBtn.disabled = !ok;
+        noNotice.classList.toggle('hidden', ok);
+        if (!ok) statusEl.textContent = '';
+      }
+      document.querySelectorAll('input[name="privacyConsent"]').forEach((r) => r.addEventListener('change', updConsent));
+      updConsent();
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const n = document.getElementById('cName').value.trim(), em = document.getElementById('cEmail').value.trim(), ctx = document.getElementById('cContext').value, sum = document.getElementById('cSummary').value.trim();
+        window.location.href = `mailto:mestherespinoza@gmail.com?subject=${encodeURIComponent('Consulta EpartnerLAB · ' + ctx)}&body=${encodeURIComponent(`Hola María Esther,\n\nNombre: ${n}\nCorreo: ${em}\nContexto: ${ctx}\n\n${sum}\n\n[Política de Privacidad aprobada.]`)}`;
+        statusEl.textContent = '✓ Correo preparado hacia mestherespinoza@gmail.com.';
+      });
+      waBtn.addEventListener('click', () => {
+        const n = document.getElementById('cName').value.trim(), em = document.getElementById('cEmail').value.trim(), ctx = document.getElementById('cContext').value, sum = document.getElementById('cSummary').value.trim();
+        if (!n || !sum) { statusEl.textContent = 'Completa tu nombre y el mensaje antes de abrir WhatsApp.'; return; }
+        window.open(`https://wa.me/5493781400468?text=${encodeURIComponent(`Hola María Esther, te escribo desde EpartnerLAB.\nNombre: ${n}\nCorreo: ${em || 'No indicado'}\nContexto: ${ctx}\nMensaje: ${sum}`)}`, '_blank', 'noopener,noreferrer');
+        statusEl.textContent = '✓ Mensaje preparado para WhatsApp.';
+      });
+    })();
+  </script>
+</body>
+</html>
