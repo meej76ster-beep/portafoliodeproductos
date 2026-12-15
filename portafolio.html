@@ -10,8 +10,8 @@
   <meta name="copyright" content="© 2026 María Esther Espinoza Juárez · EpartnerLAB. Todos los derechos reservados." />
   <meta name="robots" content="index, follow, noarchive" />
 
-  <!-- Favicon SVG dinámico -->
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%231F3D3A'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23E6A23C'%3EME%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon SVG oficial Blanco + Oro -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='116' fill='%23FFFFFF' stroke='%23E6A23C' stroke-width='4'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%239E6614'%3EME%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Sistema Tipográfico Oficial (Cormorant Garamond + Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -205,11 +205,6 @@
 
       <!-- Acciones derecha -->
       <div class="flex items-center gap-2">
-        <button id="headerSealToggle" type="button" class="seal-toggle-btn hidden md:inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial hover:border-dorado-sello px-3.5 py-2 text-xs font-bold text-azul-noche transition-colors" title="Alternar presentación del logotipo oficial">
-          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
-          <span class="seal-label">Sello: Azul + Oro</span>
-        </button>
-
         <button id="openContactTop" type="button" class="hidden sm:inline-flex items-center justify-center rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-dorado-champan font-bold text-xs sm:text-sm px-5 py-2 border border-dorado-sello/45 shadow-sm transition-all">
           Conversemos
         </button>
@@ -229,10 +224,6 @@
       <a href="#trayectoria" class="mobile-link block py-1.5 text-sm font-semibold text-texto-secundario">Trayectoria</a>
       <a href="epartnerlab.html" class="mobile-link block py-1.5 text-sm font-bold text-dorado-profundo">EpartnerLAB ↗</a>
       <div class="pt-3 border-t border-borde-suave flex flex-wrap gap-2">
-        <button id="mobileSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-marfil-editorial px-3.5 py-2 text-xs font-bold text-azul-noche">
-          <span class="seal-dot w-2.5 h-2.5 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
-          <span class="seal-label">Sello: Azul + Oro</span>
-        </button>
         <button id="openContactMobile" type="button" class="rounded-full bg-azul-noche text-dorado-champan font-bold px-5 py-2 text-xs">Conversemos</button>
       </div>
     </div>
@@ -591,10 +582,6 @@
         <a href="epartnerlab.html" class="font-bold text-dorado-profundo hover:text-azul-noche transition-colors">EpartnerLAB</a>
         <button id="footerPrivacyBtn" type="button" class="hover:text-azul-noche underline underline-offset-2 transition-colors">Privacidad y Aviso Legal</button>
         <a href="mailto:mestherespinoza@gmail.com" class="hover:text-azul-noche transition-colors">mestherespinoza@gmail.com</a>
-        <button id="footerSealToggle" type="button" class="seal-toggle-btn inline-flex items-center gap-2 rounded-full border border-borde-suave bg-white hover:border-dorado-sello px-3 py-1.5 text-xs font-bold text-azul-noche transition-colors">
-          <span class="seal-dot w-2 h-2 rounded-full bg-azul-noche border border-dorado-sello inline-block"></span>
-          <span class="seal-label">Sello: Azul + Oro</span>
-        </button>
       </div>
     </div>
   </footer>
@@ -743,7 +730,7 @@
       /* -----------------------------------------------------------------------
          1. LOGOTIPO OFICIAL ME (AZUL + ORO / BLANCO + ORO) + FAVICON SVG
          ----------------------------------------------------------------------- */
-      let sealMode = 'azul';
+      let sealMode = 'blanco'; // Logotipo oficial predeterminado Blanco + Oro
 
       function buildMeTechSVG(mode, uid) {
         const isAzul = mode === 'azul';

@@ -161,64 +161,55 @@
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
 
         <!-- Identidad ME Tech + EpartnerLAB -->
-        <div class="flex items-center gap-3 min-w-0">
-          <button type="button" onclick="switchView('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
-            <div id="headerLogoSlot" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-105"></div>
-            <div class="min-w-0">
-              <span class="font-display block text-xl sm:text-2xl font-bold tracking-tight text-navy-deep leading-none">EpartnerLAB</span>
-              <div class="flex items-center gap-1.5 mt-1 min-w-0">
-                <span class="eco-live-indicator inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-gold-deep shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full bg-gold-seal inline-block"></span>
-                  <span>Ecosistema vivo</span>
-                </span>
-                <span class="hidden sm:inline text-[10px] text-slate-300">·</span>
-                <span class="hidden sm:inline text-[11px] text-slate-500 truncate">María Esther Espinoza</span>
-              </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="switchView('inicio')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div id="headerLogoSlot" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105"></div>
+            <div class="leading-tight">
+              <span class="font-display block text-xl sm:text-[22px] font-bold tracking-tight text-navy-deep leading-none whitespace-nowrap">EpartnerLAB</span>
+              <p class="text-[11px] font-medium text-slate-500 whitespace-nowrap mt-0.5">María Esther Espinoza</p>
+              <span class="eco-live-indicator inline-flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-widest text-gold-deep leading-none mt-0.5 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-seal inline-block"></span>
+                <span>Ecosistema vivo</span>
+              </span>
             </div>
           </button>
         </div>
 
-        <!-- Navegación central (Escritorio) -->
-        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden lg:flex items-center gap-1 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
-          <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-pill active px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+        <!-- Navegación central (Escritorio >= 1280px) -->
+        <nav aria-label="Navegación principal de EpartnerLAB" class="hidden xl:flex items-center gap-1 bg-ivory p-1.5 rounded-full border border-[#E7E3D9]">
+          <button type="button" data-nav="inicio" onclick="switchView('inicio')" class="nav-pill active px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Mi Inicio
           </button>
-          <button type="button" data-nav="aprender" onclick="switchView('aprender')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+          <button type="button" data-nav="aprender" onclick="switchView('aprender')" class="nav-pill px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Explorar y Aprender
           </button>
-          <button type="button" data-nav="cajas" onclick="switchView('cajas')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+          <button type="button" data-nav="cajas" onclick="switchView('cajas')" class="nav-pill px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Cajas del Lab
           </button>
-          <button type="button" data-nav="pulso" onclick="switchView('pulso')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+          <button type="button" data-nav="pulso" onclick="switchView('pulso')" class="nav-pill px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Pulso Lab y Foco
           </button>
-          <button type="button" data-nav="campus" onclick="switchView('campus')" class="nav-pill px-3 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
+          <button type="button" data-nav="campus" onclick="switchView('campus')" class="nav-pill px-3 py-1.5 rounded-full text-[13px] font-semibold text-navy-exec hover:text-navy-deep transition whitespace-nowrap">
             Campus Virtual
           </button>
         </nav>
 
-        <!-- Controles derechos: Progreso, Selector de Sello y Cuenta -->
+        <!-- Controles derechos: Progreso y Cuenta -->
         <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <!-- Indicador rápido de meta 3 piezas -->
-          <button type="button" onclick="switchView('inicio', 'ruta')" title="Ver avance de tu Ruta Viva" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-pale border border-gold-seal/40 text-xs font-bold text-navy-deep hover:border-gold-seal transition">
-            <span class="w-2 h-2 rounded-full bg-lab-teal"></span>
+          <button type="button" onclick="switchView('inicio', 'ruta')" title="Ver avance de tu Ruta Viva" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-pale border border-gold-seal/40 text-xs font-bold text-navy-deep hover:border-gold-seal transition whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-lab-teal shrink-0"></span>
             <span id="headerProgressText">0/3 piezas</span>
           </button>
 
-          <!-- Selector en vivo del Sello ME (Azul+Oro / Blanco+Oro) -->
-          <button type="button" id="sealToggleBtn" onclick="toggleSealTheme()" title="Alternar presentación del sello ME Tech" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E7E3D9] bg-white hover:border-gold-seal text-xs font-semibold text-navy-exec transition">
-            <span id="sealDot" class="w-2.5 h-2.5 rounded-full bg-navy-deep border border-gold-seal"></span>
-            <span id="sealLabel">Azul + Oro</span>
-          </button>
-
           <!-- Botón de Perfil / Acceso -->
-          <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+          <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-semibold transition shadow-sm whitespace-nowrap">
             <span id="authAvatar" class="w-5 h-5 rounded-full bg-gold-seal text-navy-deep flex items-center justify-center text-[11px] font-extrabold">I</span>
             <span id="authBtnLabel" class="hidden sm:inline">Modo Invitado</span>
           </button>
 
-          <!-- Botón Menú Móvil -->
-          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl border border-[#E7E3D9] bg-white text-navy-deep">
+          <!-- Botón Menú Móvil / Tablet (< 1280px) -->
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="xl:hidden p-2.5 rounded-xl border border-[#E7E3D9] bg-white text-navy-deep">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -226,8 +217,8 @@
         </div>
       </div>
 
-      <!-- Menú Móvil Desplegable -->
-      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#E7E3D9] space-y-2">
+      <!-- Menú Móvil / Tablet Desplegable -->
+      <div id="mobileMenu" class="hidden xl:hidden pb-4 pt-2 border-t border-[#E7E3D9] space-y-2">
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-nav="inicio" onclick="switchView('inicio'); toggleMobileMenu(false);" class="nav-pill active px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9]">Mi Inicio</button>
           <button type="button" data-nav="aprender" onclick="switchView('aprender'); toggleMobileMenu(false);" class="nav-pill px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Explorar y Aprender</button>
@@ -235,12 +226,9 @@
           <button type="button" data-nav="pulso" onclick="switchView('pulso'); toggleMobileMenu(false);" class="nav-pill px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Pulso Lab y Foco</button>
           <button type="button" data-nav="campus" onclick="switchView('campus'); toggleMobileMenu(false);" class="nav-pill col-span-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-left border border-[#E7E3D9] bg-white">Campus Virtual</button>
         </div>
-        <div class="flex items-center justify-between pt-2 text-xs text-slate-600">
-          <button type="button" onclick="toggleSealTheme()" class="underline font-semibold text-navy-exec">Cambiar sello (Azul / Blanco)</button>
-          <div class="flex gap-3">
-            <a href="index.html" class="hover:text-navy-deep font-medium">Portada ↗</a>
-            <a href="portafolio.html" class="hover:text-navy-deep font-medium">Portafolio ↗</a>
-          </div>
+        <div class="flex items-center justify-end gap-4 pt-2 text-xs text-slate-600">
+          <a href="index.html" class="hover:text-navy-deep font-medium">Portada ↗</a>
+          <a href="portafolio.html" class="hover:text-navy-deep font-medium">Portafolio ↗</a>
         </div>
       </div>
     </div>
@@ -1293,7 +1281,7 @@
        1. ESTADO DEL ECOSISTEMA
        --------------------------------------------------------------------- */
     const state = {
-      sealTheme: 'blue', // 'blue' (Azul + Oro) | 'white' (Blanco + Oro)
+      sealTheme: 'white', // Logotipo oficial predeterminado Blanco + Oro
       activeView: 'inicio',
       activeSubView: 'continuar',
       learningListTab: 'pending',
@@ -1897,7 +1885,7 @@
       const pct = Math.round((capped / 3) * 100);
 
       document.getElementById('headerProgressText').textContent = unlocked
-        ? `${total} piezas · 50% OFF activo`
+        ? `${total}/9 · 50% OFF`
         : `${total}/3 piezas`;
       document.getElementById('heroProgressPct').textContent = `${pct} %`;
       document.getElementById('heroProgressBar').style.width = `${pct}%`;
