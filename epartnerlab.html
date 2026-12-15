@@ -982,13 +982,13 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 3: ACCESO / CUENTA / CONSENTIMIENTO + CONEXIÓN GOOGLE SHEETS + ARCO
+       MODAL 3: ACCESO / REGISTRO (FIREBASE AUTH) + CLOUD FIRESTORE + ARCO
        ===================================================================== -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/70 backdrop-blur-sm p-3 sm:p-5">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-gold-seal/30">
       <div class="px-6 py-4 bg-navy-deep text-white flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-seal">Cuenta y Sincronización</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-seal">Cuenta y Sincronización · Firebase</span>
           <h3 class="font-display text-2xl font-bold">Tu espacio en EpartnerLAB</h3>
         </div>
         <button type="button" onclick="closeModal('authModal')" aria-label="Cerrar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">✕</button>
@@ -997,36 +997,57 @@
       <form onsubmit="saveProfileSession(event)" class="p-6 overflow-y-auto space-y-4">
         <div class="p-4 rounded-2xl bg-ivory border border-[#E7E3D9]">
           <p class="text-xs font-bold uppercase tracking-wider text-navy-exec mb-1">Estado actual de sesión</p>
-          <p id="authModalStatusText" class="text-sm text-slate-700">Estás explorando en <strong>Modo Invitado</strong>. Conecta tu correo para guardar y recuperar tu avance en la Base de Datos de EpartnerLAB.</p>
+          <p id="authModalStatusText" class="text-sm text-slate-700">Estás explorando en <strong>Modo Invitado</strong>. Inicia sesión o crea tu cuenta para guardar tu avance en Cloud Firestore.</p>
         </div>
 
-        <!-- Campos de registro / recuperación en Google Sheets -->
+        <!-- Selector Iniciar sesión / Crear cuenta (solo en Modo Invitado) -->
+        <div id="authTabsContainer" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-ivory border border-[#E7E3D9]">
+          <button type="button" id="authTabLogin" onclick="setAuthMode('login')" class="py-2 px-3 rounded-xl text-xs font-bold bg-navy-deep text-white transition">
+            Iniciar sesión
+          </button>
+          <button type="button" id="authTabRegister" onclick="setAuthMode('register')" class="py-2 px-3 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition">
+            Crear cuenta
+          </button>
+        </div>
+
+        <!-- Campos de Firebase Authentication y perfil en Firestore -->
         <div class="space-y-3">
           <div>
-            <label for="profileEmailInput" class="block text-xs font-bold text-navy-exec mb-1">Correo electrónico (para guardar o recuperar tu progreso)</label>
+            <label for="profileEmailInput" class="block text-xs font-bold text-navy-exec mb-1">Correo electrónico</label>
             <input type="email" id="profileEmailInput" required placeholder="tu@correo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
-            <p class="text-[11px] text-slate-500 mt-1">Si ya participaste antes, ingresa el mismo correo para recuperar tus piezas y <em>Mis Laboratorios</em>.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="profileNameInput" class="block text-xs font-bold text-navy-exec mb-1">Nombre para el Lab y Constancia</label>
-              <input type="text" id="profileNameInput" required placeholder="Ej. Ana Martínez" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+          <div id="profilePasswordGroup">
+            <div class="flex items-center justify-between mb-1">
+              <label for="profilePasswordInput" class="block text-xs font-bold text-navy-exec">Contraseña (mínimo 6 caracteres)</label>
+              <button type="button" id="forgotPasswordBtn" onclick="requestPasswordReset()" class="text-[11px] font-semibold text-gold-deep hover:underline">
+                ¿Olvidaste tu contraseña?
+              </button>
             </div>
-            <div>
-              <label for="profileRoleSelect" class="block text-xs font-bold text-navy-exec mb-1">Perfil principal</label>
-              <select id="profileRoleSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm bg-white focus:outline-none focus:border-gold-seal">
-                <option value="Docente">Docente</option>
-                <option value="Socio Digital · Administración">Socio Digital · Administración</option>
-                <option value="Familias Homeschool">Familias Homeschool</option>
-              </select>
+            <input type="password" id="profilePasswordInput" minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+          </div>
+
+          <div id="registerOnlyFields" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="profileNameInput" class="block text-xs font-bold text-navy-exec mb-1">Nombre para el Lab y Constancia</label>
+                <input type="text" id="profileNameInput" placeholder="Ej. Ana Martínez" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+              </div>
+              <div>
+                <label for="profileRoleSelect" class="block text-xs font-bold text-navy-exec mb-1">Perfil principal</label>
+                <select id="profileRoleSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm bg-white focus:outline-none focus:border-gold-seal">
+                  <option value="Docente">Docente</option>
+                  <option value="Socio Digital · Administración">Socio Digital · Administración</option>
+                  <option value="Familias Homeschool">Familias Homeschool</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <!-- Aprobación explícita de Política de Seguridad de Datos y +18 -->
-          <div class="p-4 rounded-2xl bg-gold-pale/60 border border-gold-seal/40 space-y-2.5 text-xs text-slate-700">
+          <!-- Aprobación explícita de Política de Seguridad de Datos y +18 (solo al crear cuenta) -->
+          <div id="authConsentBlock" class="hidden p-4 rounded-2xl bg-gold-pale/60 border border-gold-seal/40 space-y-2.5 text-xs text-slate-700">
             <p class="font-bold text-navy-deep">Consentimiento informado y protección de menores</p>
-            <p>El registro de cuentas está reservado exclusivamente a <strong>mayores de 18 años</strong> (docentes, profesionales, padres o tutores legales). Solo guardamos tu correo, nombre, perfil y entregas del Lab en nuestra base de datos segura.</p>
+            <p>El registro de cuentas está reservado exclusivamente a <strong>mayores de 18 años</strong> (docentes, profesionales, padres o tutores legales). Solo guardamos tu correo, nombre, perfil y entregas del Lab en Cloud Firestore.</p>
             <div class="flex flex-wrap gap-3 pt-1">
               <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-navy-deep">
                 <input type="radio" name="authPrivacyChoice" value="approve" onchange="updateAuthConsentUI()" class="accent-[#1F3D3A]" />
@@ -1041,26 +1062,26 @@
           </div>
 
           <div id="authDeclineNotice" class="hidden p-3 rounded-xl bg-slate-100 text-xs text-slate-600">
-            Respetamos tu decisión. No se enviarán ni registrarán datos personales; puedes continuar explorando y probando todo EpartnerLAB en Modo Invitado.
+            Respetamos tu decisión. No se creará cuenta ni se enviarán datos; puedes continuar explorando y probando todo EpartnerLAB en Modo Invitado.
           </div>
 
-          <button type="submit" id="confirmProfileBtn" disabled class="w-full py-3 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
-            Conectar y sincronizar con EpartnerLAB
+          <button type="submit" id="confirmProfileBtn" class="w-full py-3 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Iniciar sesión en EpartnerLAB
           </button>
         </div>
 
-        <!-- Derechos ARCO (Exportar / Cerrar sesión local / Eliminar cuenta de Google Sheets) -->
+        <!-- Derechos ARCO (Exportar / Cerrar sesión / Eliminar cuenta en Firebase) -->
         <div class="pt-4 border-t border-[#E7E3D9] space-y-3 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="button" onclick="exportMyLabSummary()" class="font-semibold text-lab-tealDark hover:underline">Exportar mis laboratorios</button>
-            <button type="button" onclick="logoutLocalSession()" class="font-semibold text-slate-600 hover:text-navy-deep hover:underline">Cerrar sesión en este navegador</button>
+            <button type="button" id="authLogoutBtn" onclick="logoutLocalSession()" class="hidden font-semibold text-slate-600 hover:text-navy-deep hover:underline">Cerrar sesión</button>
           </div>
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="toggleDeleteConfirm(true)" class="font-semibold text-rose-700 hover:underline">Eliminar mi cuenta y datos (ARCO)</button>
           </div>
           <div id="deleteConfirmBox" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2.5">
             <p class="font-bold text-rose-900">¿Confirmas el borrado permanente?</p>
-            <p class="text-[11px] text-rose-800 leading-relaxed">Esta acción eliminará todos tus registros de progreso, laboratorios, votos y reservas tanto de este navegador como de la Base de Datos de EpartnerLAB.</p>
+            <p class="text-[11px] text-rose-800 leading-relaxed">Esta acción eliminará tu cuenta de Firebase Authentication y todos tus documentos de progreso y laboratorios en Cloud Firestore.</p>
             <div class="flex gap-2 justify-end">
               <button type="button" onclick="toggleDeleteConfirm(false)" class="px-3 py-1.5 rounded-full bg-white border border-rose-200 text-slate-700 font-semibold">Cancelar</button>
               <button type="button" id="confirmDeleteBtn" onclick="confirmDeleteAccount()" class="px-3.5 py-1.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-bold">Sí, eliminar todo</button>
@@ -1147,7 +1168,7 @@
         <div class="space-y-2.5">
           <h4 class="text-sm font-extrabold text-navy-deep">1. Política de Privacidad y Seguridad de Datos</h4>
           <p><strong>Responsable:</strong> María Esther Espinoza Juárez · EpartnerLAB (<em>mestherespinoza@gmail.com</em>).</p>
-          <p><strong>Minimización de datos:</strong> En modo invitado no recopilamos ningún dato personal. Al conectar tu correo o enviar una solicitud, solo registramos tu nombre, correo electrónico, perfil y entregas del Lab con el único fin de guardar tu progreso en Google Sheets, emitir tu constancia y responder tus consultas.</p>
+          <p><strong>Minimización de datos:</strong> En modo invitado no recopilamos ningún dato personal. Al crear tu cuenta, iniciar sesión o enviar una solicitud, solo registramos tu nombre, correo electrónico, perfil y entregas del Lab con el único fin de guardar tu progreso en Firebase (Authentication y Cloud Firestore), emitir tu constancia y responder tus consultas.</p>
           <p><strong>Protección de menores (+18):</strong> El registro de cuentas y envío de formularios está reservado exclusivamente a personas <strong>mayores de 18 años</strong> (docentes, líderes, padres, madres o tutores legales). No solicitamos ni almacenamos datos personales de niñas, niños o adolescentes.</p>
           <p><strong>No cesión y Derechos ARCO:</strong> Tus datos nunca serán vendidos ni cedidos a terceros. Puedes exportar tus laboratorios o eliminar permanentemente tu cuenta y registros en cualquier momento desde <em>Cuenta y Sincronización</em> o escribiendo a <strong>mestherespinoza@gmail.com</strong>.</p>
         </div>
@@ -1204,67 +1225,28 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- =====================================================================
-       LÓGICA DEL ECOSISTEMA EPARTNERLAB + PUENTE GOOGLE APPS SCRIPT
+       LÓGICA DEL ECOSISTEMA EPARTNERLAB + FIREBASE (AUTH & CLOUD FIRESTORE)
        ===================================================================== -->
+  <script type="module" src="assets/firebase-service.js"></script>
   <script>
     /* ---------------------------------------------------------------------
-       0. CONEXIÓN CON GOOGLE APPS SCRIPT Y GOOGLE SHEETS (PUENTE API v1.0)
+       0. CONEXIÓN CON FIREBASE AUTHENTICATION Y CLOUD FIRESTORE
        --------------------------------------------------------------------- */
-    const EPARTNER_API_URL = 'https://script.google.com/macros/s/AKfycbx9pWcNZRJZ00YLfH7XHDL7a3zLlM7jUO13RpTLC5MXRQqJMng7xFwB9zQIkFJgTnJo/exec';
-    const SESSION_STORAGE_KEY = 'epartnerlab_session_v1';
+    let isAuthSubmitting = false;
+    let firebaseBridgeInitialized = false;
 
-    async function apiPost(payload) {
-      setSyncBadge('syncing');
-      try {
-        const resp = await fetch(EPARTNER_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          redirect: 'follow'
-        });
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
-        }
-        const data = await resp.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || 'Respuesta no válida de la API.');
-        }
-        if (state.user.email) {
-          setSyncBadge('connected', state.user.email);
-        } else {
-          setSyncBadge('invitado');
-        }
-        return data;
-      } catch (err) {
-        console.error('Error al sincronizar con EpartnerLAB API:', err);
-        setSyncBadge('error');
-        throw err;
-      }
-    }
-
-    async function checkApiHealth() {
-      try {
-        const resp = await fetch(EPARTNER_API_URL, { method: 'GET', redirect: 'follow' });
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data && data.ok) {
-            return true;
-          }
-        }
-      } catch (err) {
-        console.warn('Verificación de salud del puente pendiente:', err);
-      }
-      return false;
+    function getFirebaseService() {
+      return window.EpartnerFirebase || null;
     }
 
     function setSyncBadge(status, detail) {
       const badge = document.getElementById('cloudSyncBadge');
       if (!badge) return;
       if (status === 'syncing') {
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-seal animate-pulse"></span><span>Sincronizando con Google Sheets...</span>`;
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-seal animate-pulse"></span><span>Sincronizando con Firestore...</span>`;
       } else if (status === 'connected') {
         const label = detail || state.user.email || 'Conectado';
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>☁ Sincronizado · ${escapeHtml(label)}</span>`;
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>☁ Firestore · ${escapeHtml(label)}</span>`;
       } else if (status === 'error') {
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Sin conexión · Guardado local</span>`;
       } else {
@@ -1282,7 +1264,9 @@
       learningListTab: 'pending',
       catalogFilters: { line: 'all', level: 'all' },
       resourceFilter: 'all',
+      authMode: 'login', // 'login' | 'register'
       user: {
+        uid: '',
         name: '',
         email: '',
         perfil: 'Docente',
@@ -2105,7 +2089,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       10. CÁPSULA DE PIEZA GRATUITA (MICROPREGUNTA + GOOGLE SHEETS)
+       10. CÁPSULA DE PIEZA GRATUITA (MICROPREGUNTA + CLOUD FIRESTORE)
        --------------------------------------------------------------------- */
     function openPieceModal(pieceId) {
       const piece = FREE_PIECES.find(p => p.id === pieceId);
@@ -2146,7 +2130,7 @@
         <form onsubmit="validateAndCompletePiece(event, '${piece.id}')" class="p-4 sm:p-5 rounded-2xl bg-gold-pale/60 border border-gold-seal/40 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold uppercase tracking-wider text-gold-deep">Micropregunta de validación</span>
-            <span class="text-[11px] font-semibold text-lab-tealDark">${state.user.email ? '☁ Se guarda en Google Sheets' : 'Guardado en Mis Laboratorios'}</span>
+            <span class="text-[11px] font-semibold text-lab-tealDark">${state.user.uid ? '☁ Se guarda en Cloud Firestore' : 'Guardado en Mis Laboratorios'}</span>
           </div>
           <label for="validationAnswerInput" class="block text-sm font-bold text-navy-deep">${piece.validationQuestion}</label>
           <textarea id="validationAnswerInput" rows="3" required minlength="8" placeholder="${piece.placeholder}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal">${existingArtifact ? escapeHtml(existingArtifact.content) : ''}</textarea>
@@ -2174,7 +2158,7 @@
       const btn = document.getElementById('validatePieceSubmitBtn');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = state.user.email ? 'Sincronizando...' : 'Guardando...';
+        btn.textContent = state.user.uid ? 'Sincronizando...' : 'Guardando...';
       }
 
       const wasUnlockedBefore = state.completedPieceIds.length >= 3;
@@ -2184,7 +2168,7 @@
 
       const existingIdx = state.artifacts.findIndex(a => a.pieceId === pieceId);
       const artifactObj = {
-        id: existingIdx >= 0 ? state.artifacts[existingIdx].id : 'art-' + Date.now(),
+        id: existingIdx >= 0 ? state.artifacts[existingIdx].id : piece.id,
         pieceId: piece.id,
         line: piece.line,
         source: piece.title,
@@ -2200,33 +2184,36 @@
         state.artifacts.unshift(artifactObj);
       }
 
-      if (state.user.email) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
         try {
-          const res = await apiPost({
-            action: 'complete_piece',
-            correo: state.user.email,
-            nombre: state.user.name || 'Participante',
-            perfil: state.user.perfil || 'Docente',
+          const completedCodes = state.completedPieceIds
+            .map(id => FREE_PIECES.find(p => p.id === id)?.code)
+            .filter(Boolean);
+          const record = await fb.completePiece(state.user.uid, state.user, {
+            pieceId: piece.id,
             pieceCode: piece.code,
             piezaTitulo: piece.title,
+            artifactTitle: piece.artifactTitle,
             linea: LINES[piece.line].name,
-            respuesta: answer
+            respuesta: answer,
+            completedCodes
           });
-          if (res.record) {
-            hydrateFromRecord(res.record);
-          }
+          if (record) hydrateFromRecord(record);
           closeModal('pieceModal');
           if (!wasUnlockedBefore && state.completedPieceIds.length >= 3) {
-            showToast('¡3 piezas validadas y guardadas en Google Sheets! Desbloqueaste el 50 % OFF y tu Constancia A4.');
+            showToast('¡3 piezas validadas y guardadas en Cloud Firestore! Desbloqueaste el 50 % OFF y tu Constancia A4.');
             switchView('inicio', 'ruta');
           } else {
-            showToast(`☁ Guardado en Google Sheets: «${piece.artifactTitle}».`);
+            showToast(`☁ Guardado en Cloud Firestore: «${piece.artifactTitle}».`);
           }
           return;
         } catch (err) {
+          setSyncBadge('error');
           closeModal('pieceModal');
           refreshAllProgressUI();
-          showToast('Guardado en esta sesión; hubo un problema temporal al sincronizar con Google Sheets.');
+          showToast(`Guardado en sesión local; error al sincronizar con Firestore: ${err.message}`);
           return;
         }
       }
@@ -2235,15 +2222,15 @@
       refreshAllProgressUI();
 
       if (!wasUnlockedBefore && state.completedPieceIds.length >= 3) {
-        showToast('¡3 piezas validadas! Conecta tu correo en «Modo Invitado» para guardarlas en la nube.');
+        showToast('¡3 piezas validadas! Inicia sesión o crea tu cuenta en «Modo Invitado» para guardarlas en Cloud Firestore.');
         switchView('inicio', 'ruta');
       } else {
-        showToast(`Guardado local: «${piece.artifactTitle}». Conecta tu correo arriba para guardarlo en Google Sheets.`);
+        showToast(`Guardado local: «${piece.artifactTitle}». Inicia sesión o crea tu cuenta arriba para guardarlo en Cloud Firestore.`);
       }
     }
 
     /* ---------------------------------------------------------------------
-       11. MIS LABORATORIOS (TARJETAS EDITABLES + SYNC CON SHEETS)
+       11. MIS LABORATORIOS (TARJETAS EDITABLES + SYNC CON CLOUD FIRESTORE)
        --------------------------------------------------------------------- */
     function renderMyLabArtifacts() {
       const grid = document.getElementById('myLabArtifactsGrid');
@@ -2320,30 +2307,46 @@
       refreshAllProgressUI();
       switchView('inicio', 'laboratorios');
 
-      if (state.user.email) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
         try {
-          const res = await apiPost({
-            action: 'save_lab_draft',
-            correo: state.user.email,
-            nombre: state.user.name || 'Participante',
+          const record = await fb.saveLabDraft(state.user.uid, state.user, {
             herramienta: title,
             linea: LINES[line] ? LINES[line].name : 'General',
             borrador: content
           });
-          if (res.record) hydrateFromRecord(res.record);
-          showToast('☁ Borrador guardado en Google Sheets y Mis Laboratorios.');
+          if (record) hydrateFromRecord(record);
+          showToast('☁ Borrador guardado en Cloud Firestore y Mis Laboratorios.');
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Borrador guardado en sesión local; reintenta sincronizar más tarde.');
           return;
         }
       }
-      showToast('Borrador guardado localmente. Conecta tu correo arriba para subirlo a Google Sheets.');
+      showToast('Borrador guardado localmente. Inicia sesión arriba para subirlo a Cloud Firestore.');
     }
 
-    function deleteArtifact(id) {
+    async function deleteArtifact(id) {
+      const target = state.artifacts.find(a => a.id === id);
       state.artifacts = state.artifacts.filter(a => a.id !== id);
       refreshAllProgressUI();
+
+      const fb = getFirebaseService();
+      if (state.user.uid && fb && target && target.synced) {
+        setSyncBadge('syncing');
+        try {
+          await fb.deleteLabDraft(state.user.uid, id);
+          setSyncBadge('connected', state.user.email);
+          showToast('☁ Borrador eliminado de Cloud Firestore.');
+          return;
+        } catch (err) {
+          setSyncBadge('error');
+          showToast('Quitado de la vista; no se pudo eliminar en Cloud Firestore.');
+          return;
+        }
+      }
       showToast('Borrador quitado de la vista actual.');
     }
 
@@ -2580,20 +2583,20 @@
       closeModal('interactiveModal');
       refreshAllProgressUI();
 
-      if (state.user.email) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
         try {
-          const res = await apiPost({
-            action: 'save_lab_draft',
-            correo: state.user.email,
-            nombre: state.user.name || 'Participante',
+          const record = await fb.saveLabDraft(state.user.uid, state.user, {
             herramienta: title,
             linea: 'Rol Docente',
             borrador: content
           });
-          if (res.record) hydrateFromRecord(res.record);
-          showToast('☁ Consola DSC guardada en Google Sheets y Mis Laboratorios.');
+          if (record) hydrateFromRecord(record);
+          showToast('☁ Consola DSC guardada en Cloud Firestore y Mis Laboratorios.');
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Consola DSC guardada localmente.');
           return;
         }
@@ -2635,20 +2638,20 @@
       closeModal('interactiveModal');
       refreshAllProgressUI();
 
-      if (state.user.email) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
         try {
-          const res = await apiPost({
-            action: 'save_lab_draft',
-            correo: state.user.email,
-            nombre: state.user.name || 'Participante',
+          const record = await fb.saveLabDraft(state.user.uid, state.user, {
             herramienta: title,
             linea: LINES[lineKey].name,
             borrador: out
           });
-          if (res.record) hydrateFromRecord(res.record);
-          showToast('☁ Prompt Maestro guardado en Google Sheets y Mis Laboratorios.');
+          if (record) hydrateFromRecord(record);
+          showToast('☁ Prompt Maestro guardado en Cloud Firestore y Mis Laboratorios.');
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Prompt Maestro guardado localmente.');
           return;
         }
@@ -2904,24 +2907,29 @@
       state.secondaryVotes[id]++;
       renderSecondaryVote();
 
-      if (state.user.email && sub) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb && sub) {
+        setSyncBadge('syncing');
         try {
-          await apiPost({
-            action: 'save_interaction',
+          await fb.saveInteraction({
+            uid: state.user.uid,
             correo: state.user.email,
             nombre: state.user.name || 'Participante',
             tipo: 'Voto Secundaria LATAM',
             asignaturaOEvento: sub.name,
-            mensaje: 'Voto desde Caja de Recursos · Secundaria LATAM'
+            mensaje: 'Voto desde Caja de Recursos · Secundaria LATAM',
+            userPatch: { votosSecundaria: state.votedSecondaryIds }
           });
-          showToast(`☁ Voto por ${sub.name} registrado en Google Sheets.`);
+          setSyncBadge('connected', state.user.email);
+          showToast(`☁ Voto por ${sub.name} registrado en Cloud Firestore.`);
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Voto sumado en esta sesión; reintenta sincronizar más tarde.');
           return;
         }
       }
-      showToast('Voto registrado en sesión. Conecta tu correo arriba para guardarlo en la base de datos.');
+      showToast('Voto registrado en sesión. Inicia sesión arriba para guardarlo en Cloud Firestore.');
     }
 
     async function submitTopicSuggestion(e) {
@@ -2933,24 +2941,28 @@
       input.value = '';
       renderSecondaryVote();
 
-      if (state.user.email) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
         try {
-          await apiPost({
-            action: 'save_interaction',
+          await fb.saveInteraction({
+            uid: state.user.uid,
             correo: state.user.email,
             nombre: state.user.name || 'Participante',
             tipo: 'Propuesta de Tema',
             asignaturaOEvento: 'Investigación Viva',
             mensaje: val
           });
-          showToast('☁ Tema propuesto registrado en Google Sheets.');
+          setSyncBadge('connected', state.user.email);
+          showToast('☁ Tema propuesto registrado en Cloud Firestore.');
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Tema visible en sesión; error temporal al sincronizar.');
           return;
         }
       }
-      showToast('Tema anotado en sesión. Conecta tu correo arriba para enviarlo a nuestra base de datos.');
+      showToast('Tema anotado en sesión. Inicia sesión arriba para enviarlo a Cloud Firestore.');
     }
 
     /* ---------------------------------------------------------------------
@@ -3002,24 +3014,29 @@
       state.reservedPulsoIds.push(id);
       renderPulsoEvents();
 
-      if (state.user.email && ev) {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb && ev) {
+        setSyncBadge('syncing');
         try {
-          await apiPost({
-            action: 'save_interaction',
+          await fb.saveInteraction({
+            uid: state.user.uid,
             correo: state.user.email,
             nombre: state.user.name || 'Participante',
             tipo: 'Reserva Pulso Lab',
             asignaturaOEvento: ev.title,
-            mensaje: ev.dateLabel
+            mensaje: ev.dateLabel,
+            userPatch: { reservasPulso: state.reservedPulsoIds }
           });
-          showToast('☁ ¡Cupo reservado y guardado en Google Sheets!');
+          setSyncBadge('connected', state.user.email);
+          showToast('☁ ¡Cupo reservado y guardado en Cloud Firestore!');
           return;
         } catch (err) {
+          setSyncBadge('error');
           showToast('Cupo anotado en sesión; error temporal al sincronizar.');
           return;
         }
       }
-      showToast('Cupo reservado en sesión. Conecta tu correo arriba para confirmar tu inscripción.');
+      showToast('Cupo reservado en sesión. Inicia sesión arriba para confirmar tu inscripción.');
     }
 
     function openRecordingSummary(id) {
@@ -3080,7 +3097,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       16. CUENTA, SINCRONIZACIÓN GOOGLE SHEETS, PRIVACIDAD Y DERECHOS ARCO
+       16. CUENTA (FIREBASE AUTH), CLOUD FIRESTORE, PRIVACIDAD Y DERECHOS ARCO
        --------------------------------------------------------------------- */
     function inferLineKeyFromText(lineaText) {
       const s = String(lineaText || '').toLowerCase();
@@ -3089,9 +3106,27 @@
       return 'docente';
     }
 
+    function applyGuestStateUI() {
+      state.completedPieceIds = [];
+      state.artifacts = [];
+      state.reservedPulsoIds = [];
+      state.votedSecondaryIds = [];
+      state.user = { uid: '', name: '', email: '', perfil: 'Docente', mode: 'invitado', privacyApproved: false };
+      document.getElementById('authAvatar').textContent = 'I';
+      document.getElementById('authBtnLabel').textContent = 'Modo Invitado';
+      document.getElementById('welcomeUserGreeting').textContent = 'Tu avance en el Lab';
+      document.getElementById('authModalStatusText').innerHTML = 'Estás explorando en <strong>Modo Invitado</strong>. Inicia sesión o crea tu cuenta para guardar tu avance en Cloud Firestore.';
+      document.getElementById('certNameInput').value = '';
+      setSyncBadge('invitado');
+      refreshAllProgressUI();
+      renderSecondaryVote();
+      renderPulsoEvents();
+    }
+
     function hydrateFromRecord(record) {
       if (!record) return;
       state.user = {
+        uid: record.uid || state.user.uid,
         name: record.nombre || 'Participante',
         email: record.correo || state.user.email,
         perfil: record.perfil || 'Docente',
@@ -3104,17 +3139,24 @@
         .map(code => FREE_PIECES.find(p => p.code === String(code).toUpperCase())?.id)
         .filter(Boolean);
 
+      if (Array.isArray(record.reservasPulso)) {
+        state.reservedPulsoIds = record.reservasPulso;
+      }
+      if (Array.isArray(record.votosSecundaria)) {
+        state.votedSecondaryIds = record.votosSecundaria;
+      }
+
       const labs = Array.isArray(record.laboratorios) ? record.laboratorios : [];
       state.artifacts = labs.map((lab, idx) => {
         const matchedPiece = FREE_PIECES.find(
-          p => p.title === lab.pieza || p.code === lab.pieza || p.artifactTitle === lab.pieza
+          p => p.id === lab.pieceId || p.title === lab.pieza || p.code === lab.pieceCode || p.artifactTitle === lab.titulo
         );
         return {
-          id: lab.id || ('sheet-' + idx),
+          id: lab.id || ('fs-' + idx),
           pieceId: matchedPiece ? matchedPiece.id : null,
           line: matchedPiece ? matchedPiece.line : inferLineKeyFromText(lab.linea),
-          source: matchedPiece ? matchedPiece.title : (lab.linea || 'Mis Laboratorios · Google Sheets'),
-          title: matchedPiece ? matchedPiece.artifactTitle : (lab.pieza || 'Entregable'),
+          source: matchedPiece ? matchedPiece.title : (lab.linea || 'Mis Laboratorios · Cloud Firestore'),
+          title: matchedPiece ? matchedPiece.artifactTitle : (lab.titulo || lab.pieza || 'Entregable'),
           content: String(lab.texto || ''),
           updatedAt: lab.fecha ? String(lab.fecha) : 'Sincronizado',
           synced: true
@@ -3125,47 +3167,156 @@
       document.getElementById('authAvatar').textContent = state.user.name.charAt(0).toUpperCase();
       document.getElementById('authBtnLabel').textContent = firstName;
       document.getElementById('welcomeUserGreeting').textContent = `Hola, ${firstName} · Tu avance`;
-      document.getElementById('authModalStatusText').innerHTML = `Conectado como <strong>${escapeHtml(state.user.name)}</strong> (${escapeHtml(state.user.email)}) · Sincronizado con Google Sheets.`;
+      document.getElementById('authModalStatusText').innerHTML = `Conectado como <strong>${escapeHtml(state.user.name)}</strong> (${escapeHtml(state.user.email)}) · Sincronizado con Cloud Firestore.`;
       document.getElementById('certNameInput').value = state.user.name;
 
       setSyncBadge('connected', state.user.email);
-      try {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-          email: state.user.email,
-          name: state.user.name,
-          perfil: state.user.perfil
-        }));
-      } catch (e) {}
-
       refreshAllProgressUI();
+      renderSecondaryVote();
+      renderPulsoEvents();
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode === 'register' ? 'register' : 'login';
+      const isSignedIn = Boolean(state.user.uid);
+      const isRegister = !isSignedIn && state.authMode === 'register';
+
+      const tabsBox = document.getElementById('authTabsContainer');
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabReg = document.getElementById('authTabRegister');
+      const passGroup = document.getElementById('profilePasswordGroup');
+      const passInput = document.getElementById('profilePasswordInput');
+      const forgotBtn = document.getElementById('forgotPasswordBtn');
+      const regFields = document.getElementById('registerOnlyFields');
+      const nameInput = document.getElementById('profileNameInput');
+      const emailInput = document.getElementById('profileEmailInput');
+      const consentBlock = document.getElementById('authConsentBlock');
+      const declineNotice = document.getElementById('authDeclineNotice');
+      const submitBtn = document.getElementById('confirmProfileBtn');
+      const logoutBtn = document.getElementById('authLogoutBtn');
+
+      tabsBox.classList.toggle('hidden', isSignedIn);
+      passGroup.classList.toggle('hidden', isSignedIn);
+      passInput.required = !isSignedIn;
+      forgotBtn.classList.toggle('hidden', isSignedIn || isRegister);
+      regFields.classList.toggle('hidden', !isSignedIn && !isRegister);
+      nameInput.required = isSignedIn || isRegister;
+      emailInput.readOnly = isSignedIn;
+      emailInput.classList.toggle('bg-ivory', isSignedIn);
+      consentBlock.classList.toggle('hidden', !isRegister);
+      logoutBtn.classList.toggle('hidden', !isSignedIn);
+
+      if (!isRegister && declineNotice) {
+        declineNotice.classList.add('hidden');
+      }
+
+      if (tabLogin && tabReg) {
+        tabLogin.className = !isRegister
+          ? 'py-2 px-3 rounded-xl text-xs font-bold bg-navy-deep text-white transition'
+          : 'py-2 px-3 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition';
+        tabReg.className = isRegister
+          ? 'py-2 px-3 rounded-xl text-xs font-bold bg-navy-deep text-white transition'
+          : 'py-2 px-3 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition';
+      }
+
+      if (isSignedIn) {
+        submitBtn.textContent = 'Guardar cambios en mi perfil';
+        submitBtn.disabled = false;
+      } else if (isRegister) {
+        submitBtn.textContent = 'Crear cuenta en EpartnerLAB';
+        updateAuthConsentUI();
+      } else {
+        submitBtn.textContent = 'Iniciar sesión en EpartnerLAB';
+        submitBtn.disabled = false;
+      }
     }
 
     function openAuthModal() {
       document.getElementById('profileEmailInput').value = state.user.email || '';
+      document.getElementById('profilePasswordInput').value = '';
       document.getElementById('profileNameInput').value = state.user.name || '';
       if (state.user.perfil) {
         document.getElementById('profileRoleSelect').value = state.user.perfil;
       }
       toggleDeleteConfirm(false);
-      if (state.user.privacyApproved) {
-        const approveRadio = document.querySelector('input[name="authPrivacyChoice"][value="approve"]');
-        if (approveRadio) {
-          approveRadio.checked = true;
-          updateAuthConsentUI();
-        }
-      }
+      setAuthMode(state.authMode || 'login');
       openModal('authModal');
     }
 
     function updateAuthConsentUI() {
       const choice = document.querySelector('input[name="authPrivacyChoice"]:checked')?.value;
-      document.getElementById('confirmProfileBtn').disabled = choice !== 'approve';
-      document.getElementById('authDeclineNotice').classList.toggle('hidden', choice !== 'decline');
+      const isSignedIn = Boolean(state.user.uid);
+      const isRegister = !isSignedIn && state.authMode === 'register';
+      document.getElementById('confirmProfileBtn').disabled = isRegister && choice !== 'approve';
+      document.getElementById('authDeclineNotice').classList.toggle('hidden', !(isRegister && choice === 'decline'));
+    }
+
+    async function requestPasswordReset() {
+      const email = document.getElementById('profileEmailInput').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Escribe tu correo electrónico arriba para enviarte el enlace de recuperación.');
+        return;
+      }
+      const fb = getFirebaseService();
+      if (!fb) {
+        showToast('Firebase aún se está inicializando.');
+        return;
+      }
+      try {
+        await fb.resetPassword(email);
+        showToast(`Enviamos un correo para restablecer tu contraseña a ${email}.`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function syncGuestProgressToFirebase(fb, uid, userMeta, baseRecord) {
+      let latestRecord = baseRecord;
+      const remoteCodes = new Set((latestRecord && latestRecord.completedPieces) || []);
+      const guestCompletedIds = [...state.completedPieceIds];
+      const guestArtifacts = [...state.artifacts];
+
+      for (const pId of guestCompletedIds) {
+        const piece = FREE_PIECES.find(p => p.id === pId);
+        if (piece && !remoteCodes.has(piece.code)) {
+          const art = guestArtifacts.find(a => a.pieceId === pId);
+          const mergedCodes = Array.from(new Set([...Array.from(remoteCodes), piece.code]));
+          latestRecord = await fb.completePiece(uid, userMeta, {
+            pieceId: piece.id,
+            pieceCode: piece.code,
+            piezaTitulo: piece.title,
+            artifactTitle: piece.artifactTitle,
+            linea: LINES[piece.line].name,
+            respuesta: (art && art.content) || 'Validado en sesión previa',
+            completedCodes: mergedCodes
+          });
+          remoteCodes.add(piece.code);
+        }
+      }
+
+      for (const art of guestArtifacts) {
+        if (!art.pieceId && !art.synced) {
+          latestRecord = await fb.saveLabDraft(uid, userMeta, {
+            herramienta: art.title,
+            linea: (LINES[art.line] || LINES.docente).name,
+            borrador: art.content
+          });
+        }
+      }
+
+      return latestRecord;
     }
 
     async function saveProfileSession(e) {
       if (e) e.preventDefault();
+      const fb = getFirebaseService();
+      if (!fb) {
+        showToast('Los servicios de Firebase se están cargando, intenta en un momento.');
+        return;
+      }
+
       const email = document.getElementById('profileEmailInput').value.trim().toLowerCase();
+      const password = document.getElementById('profilePasswordInput').value;
       const name = document.getElementById('profileNameInput').value.trim() || 'Participante';
       const perfil = document.getElementById('profileRoleSelect').value || 'Docente';
       const choice = document.querySelector('input[name="authPrivacyChoice"]:checked')?.value;
@@ -3174,91 +3325,75 @@
         showToast('Ingresa un correo electrónico válido.');
         return;
       }
-      if (choice !== 'approve') {
-        showToast('Debes aprobar la Política de Seguridad de Datos (+18).');
-        return;
-      }
 
       const btn = document.getElementById('confirmProfileBtn');
       const prevBtnText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Conectando con Google Sheets...';
-
-      // Captura progreso hecho antes de conectar el correo (Modo Invitado)
-      const guestCompletedIds = [...state.completedPieceIds];
-      const guestArtifacts = [...state.artifacts];
 
       try {
-        const res = await apiPost({
-          action: 'register_or_login',
-          correo: email,
-          nombre: name,
-          perfil: perfil,
-          consentimiento: true
-        });
-
-        let latestRecord = res.record;
-        const remoteCodes = new Set((latestRecord && latestRecord.completedPieces) || []);
-
-        for (const pId of guestCompletedIds) {
-          const piece = FREE_PIECES.find(p => p.id === pId);
-          if (piece && !remoteCodes.has(piece.code)) {
-            const art = guestArtifacts.find(a => a.pieceId === pId);
-            const stepRes = await apiPost({
-              action: 'complete_piece',
-              correo: email,
-              nombre: name,
-              perfil: perfil,
-              pieceCode: piece.code,
-              piezaTitulo: piece.title,
-              linea: LINES[piece.line].name,
-              respuesta: (art && art.content) || 'Validado en sesión previa'
-            });
-            if (stepRes.record) latestRecord = stepRes.record;
-          }
+        if (state.user.uid) {
+          btn.textContent = 'Guardando perfil...';
+          setSyncBadge('syncing');
+          const updated = await fb.updateUserProfile(state.user.uid, { nombre: name, perfil });
+          hydrateFromRecord(updated);
+          closeModal('authModal');
+          showToast(`☁ Perfil actualizado en Cloud Firestore para ${updated.nombre}.`);
+          return;
         }
 
-        for (const art of guestArtifacts) {
-          if (!art.pieceId && !art.synced) {
-            const draftRes = await apiPost({
-              action: 'save_lab_draft',
-              correo: email,
-              nombre: name,
-              herramienta: art.title,
-              linea: (LINES[art.line] || LINES.docente).name,
-              borrador: art.content
-            });
-            if (draftRes.record) latestRecord = draftRes.record;
-          }
+        if (!password || password.length < 6) {
+          showToast('La contraseña debe tener al menos 6 caracteres.');
+          return;
         }
 
-        hydrateFromRecord(latestRecord);
-        closeModal('authModal');
-        showToast(`☁ Sesión sincronizada con Google Sheets para ${latestRecord.nombre}.`);
+        isAuthSubmitting = true;
+        setSyncBadge('syncing');
+
+        if (state.authMode === 'register') {
+          if (choice !== 'approve') {
+            showToast('Debes aprobar la Política de Seguridad de Datos (+18).');
+            return;
+          }
+          btn.textContent = 'Creando cuenta en Firebase...';
+          const { user, record } = await fb.registerWithEmail({ email, password, nombre: name, perfil });
+          const syncedRecord = await syncGuestProgressToFirebase(fb, user.uid, { email, name, perfil }, record);
+          hydrateFromRecord(syncedRecord);
+          closeModal('authModal');
+          showToast(`☁ Cuenta creada y documento guardado en usuarios/${user.uid}.`);
+        } else {
+          btn.textContent = 'Iniciando sesión...';
+          const { user, record } = await fb.loginWithEmail({ email, password });
+          const syncedRecord = await syncGuestProgressToFirebase(fb, user.uid, {
+            email: record.correo,
+            name: record.nombre,
+            perfil: record.perfil
+          }, record);
+          hydrateFromRecord(syncedRecord);
+          closeModal('authModal');
+          showToast(`☁ Sesión iniciada como ${syncedRecord.nombre}.`);
+        }
       } catch (err) {
-        showToast(`No se pudo conectar con Google Sheets: ${err.message}`);
+        setSyncBadge(state.user.uid ? 'connected' : 'error', state.user.email);
+        showToast(err.message);
       } finally {
-        btn.textContent = prevBtnText;
-        updateAuthConsentUI();
+        isAuthSubmitting = false;
+        setAuthMode(state.authMode);
       }
     }
 
-    function logoutLocalSession() {
-      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-      state.completedPieceIds = [];
-      state.artifacts = [];
-      state.reservedPulsoIds = [];
-      state.user = { name: '', email: '', perfil: 'Docente', mode: 'invitado', privacyApproved: false };
-      document.getElementById('authAvatar').textContent = 'I';
-      document.getElementById('authBtnLabel').textContent = 'Modo Invitado';
-      document.getElementById('welcomeUserGreeting').textContent = 'Tu avance en el Lab';
-      document.getElementById('authModalStatusText').innerHTML = 'Estás explorando en <strong>Modo Invitado</strong>. Conecta tu correo para guardar y recuperar tu avance en la Base de Datos de EpartnerLAB.';
-      document.getElementById('certNameInput').value = '';
-      setSyncBadge('invitado');
+    async function logoutLocalSession() {
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        try {
+          await fb.logout();
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
+      }
+      applyGuestStateUI();
       closeModal('authModal');
-      refreshAllProgressUI();
-      renderPulsoEvents();
-      showToast('Sesión cerrada en este navegador. Tus datos siguen seguros en Google Sheets.');
+      showToast('Sesión cerrada. Tus datos siguen guardados de forma segura en Cloud Firestore.');
     }
 
     function toggleDeleteConfirm(show) {
@@ -3273,27 +3408,54 @@
         btn.textContent = 'Eliminando...';
       }
 
-      const emailToDelete = state.user.email;
-      if (emailToDelete) {
+      const uidToDelete = state.user.uid;
+      const fb = getFirebaseService();
+      if (uidToDelete && fb) {
         try {
-          await apiPost({ action: 'delete_account', correo: emailToDelete });
+          await fb.deleteAccountAndData(uidToDelete);
         } catch (err) {
           if (btn) {
             btn.disabled = false;
             btn.textContent = 'Sí, eliminar todo';
           }
-          showToast(`No se pudo completar el borrado remoto: ${err.message}`);
+          showToast(err.message);
           return;
         }
       }
 
-      logoutLocalSession();
+      applyGuestStateUI();
+      closeModal('authModal');
       if (btn) {
         btn.disabled = false;
         btn.textContent = 'Sí, eliminar todo';
       }
-      showToast(emailToDelete ? 'Cuenta y registros eliminados de Google Sheets y de esta sesión.' : 'Avance local eliminado.');
+      showToast(uidToDelete ? 'Cuenta de Firebase Auth y registros en Cloud Firestore eliminados.' : 'Avance local eliminado.');
     }
+
+    function initFirebaseBridge() {
+      if (firebaseBridgeInitialized) return;
+      const fb = getFirebaseService();
+      if (!fb) return;
+      firebaseBridgeInitialized = true;
+
+      fb.onAuthChange(async (firebaseUser) => {
+        if (isAuthSubmitting) return;
+        if (firebaseUser) {
+          setSyncBadge('syncing');
+          try {
+            const record = await fb.loadUserRecord(firebaseUser.uid, firebaseUser);
+            hydrateFromRecord(record);
+          } catch (err) {
+            setSyncBadge('error');
+            showToast(`No se pudo cargar tu progreso desde Firestore: ${err.message}`);
+          }
+        } else if (state.user.uid) {
+          applyGuestStateUI();
+        }
+      });
+    }
+
+    window.addEventListener('epartner:firebase-ready', initFirebaseBridge);
 
     function openComboRequestModal(label) {
       state.selectedComboLabel = label;
@@ -3344,18 +3506,26 @@
 
       const { total, dominant } = getLineStats();
       const detail = `Piezas: ${total}/3 · Línea: ${dominant ? LINES[dominant].name : 'Exploración'} · Nota: ${note || 'Sin nota adicional'}`;
+      const fb = getFirebaseService();
+      if (!fb) {
+        showToast('Firebase aún se está inicializando; intenta en un momento.');
+        return false;
+      }
       try {
-        await apiPost({
-          action: 'save_interaction',
+        setSyncBadge('syncing');
+        await fb.saveInteraction({
+          uid: state.user.uid || null,
           correo: email,
           nombre: name,
           tipo: 'Solicitud Combo / Foco Privado',
           asignaturaOEvento: state.selectedComboLabel,
           mensaje: detail
         });
+        setSyncBadge(state.user.uid ? 'connected' : 'invitado', state.user.email);
         return true;
       } catch (err) {
-        showToast('Solicitud preparada; no pudo registrarse en línea en este momento.');
+        setSyncBadge('error');
+        showToast('Solicitud preparada; no pudo registrarse en Firestore en este momento.');
         return false;
       }
     }
@@ -3472,35 +3642,13 @@
     /* ---------------------------------------------------------------------
        18. INICIALIZACIÓN AL CARGAR LA VENTANA
        --------------------------------------------------------------------- */
-    window.onload = async function () {
+    window.onload = function () {
       syncLogosAndFavicon();
       refreshAllProgressUI();
       renderResourcesGrid();
       renderSecondaryVote();
       renderPulsoEvents('all');
-
-      await checkApiHealth();
-
-      try {
-        const savedRaw = localStorage.getItem(SESSION_STORAGE_KEY);
-        if (savedRaw) {
-          const saved = JSON.parse(savedRaw);
-          if (saved && saved.email) {
-            const res = await apiPost({
-              action: 'register_or_login',
-              correo: saved.email,
-              nombre: saved.name || 'Participante',
-              perfil: saved.perfil || 'Docente',
-              consentimiento: true
-            });
-            if (res && res.record) {
-              hydrateFromRecord(res.record);
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('No se pudo restaurar sesión previa:', err);
-      }
+      initFirebaseBridge();
     };
   </script>
   <script src="assets/content-guard.js"></script>
