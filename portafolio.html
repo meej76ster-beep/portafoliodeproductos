@@ -6,8 +6,8 @@
   <title>Portafolio · María Esther Espinoza Juárez · EpartnerLAB</title>
   <meta name="description" content="Portafolio profesional de María Esther Espinoza Juárez: 21 muestras interactivas de diseño instruccional, aulas Moodle, simuladores HTML5, juegos educativos, Genially, Articulate 360, videocasts e IA aplicada." />
 
-  <!-- Favicon SVG dinámico sincronizado con el selector Azul + Oro / Blanco + Oro -->
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%230B192C'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23D4A853'%3EME%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon SVG dinámico -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%231F3D3A'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23E6A23C'%3EME%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Sistema Tipográfico Oficial (Cormorant Garamond + Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Configuración de la Paleta Oficial Azul Dorado · Blanco Dorado -->
+  <!-- Paleta 60-30-10 · Human Intelligence — Tecnología humana (#F7F4EC · #1F3D3A · #E6A23C) -->
   <script>
     tailwind.config = {
       theme: {
@@ -27,16 +27,16 @@
             sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
-            'azul-noche': '#0B192C',
-            'azul-ejecutivo': '#162B49',
-            'dorado-sello': '#D4A853',
-            'dorado-profundo': '#9A6B1A',
-            'dorado-champan': '#F3E2B8',
-            'dorado-suave': '#FBF7EE',
-            'marfil-editorial': '#FAF9F5',
-            'texto-principal': '#0B192C',
-            'texto-secundario': '#475569',
-            'borde-suave': '#E2E8F0'
+            'azul-noche': '#1F3D3A',
+            'azul-ejecutivo': '#2A524E',
+            'dorado-sello': '#E6A23C',
+            'dorado-profundo': '#9E6614',
+            'dorado-champan': '#F7DBA7',
+            'dorado-suave': '#FDF5E6',
+            'marfil-editorial': '#F7F4EC',
+            'texto-principal': '#1F3D3A',
+            'texto-secundario': '#465B58',
+            'borde-suave': '#E3DDD0'
           }
         }
       }
@@ -49,17 +49,17 @@
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      /* Paleta Oficial Azul Dorado · Blanco Dorado */
-      --azul-noche: #0B192C;
-      --azul-ejecutivo: #162B49;
-      --dorado-sello: #D4A853;
-      --dorado-profundo: #9A6B1A;
-      --dorado-champan: #F3E2B8;
+      /* Paleta 60-30-10 · Human Intelligence — Tecnología humana */
+      --azul-noche: #1F3D3A;
+      --azul-ejecutivo: #2A524E;
+      --dorado-sello: #E6A23C;
+      --dorado-profundo: #9E6614;
+      --dorado-champan: #F7DBA7;
       --blanco-puro: #FFFFFF;
-      --marfil-editorial: #FAF9F5;
-      --texto-principal: #0B192C;
-      --texto-secundario: #475569;
-      --borde-suave: #E2E8F0;
+      --marfil-editorial: #F7F4EC;
+      --texto-principal: #1F3D3A;
+      --texto-secundario: #465B58;
+      --borde-suave: #E3DDD0;
     }
 
     body {
@@ -133,10 +133,10 @@
       grid-template-columns: 265px minmax(0, 1fr) 365px;
       min-height: 690px;
       background: var(--blanco-puro);
-      border: 1px solid rgba(212, 168, 83, 0.55);
+      border: 1px solid rgba(230, 162, 60, 0.55);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 22px 54px rgba(11, 25, 44, 0.10);
+      box-shadow: 0 22px 54px rgba(31, 61, 58, 0.10);
     }
 
     @media (max-width: 1120px) {
@@ -148,12 +148,12 @@
 
     /* Scrollbars limpios */
     .tabs-scroll::-webkit-scrollbar { height: 5px; }
-    .tabs-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
-    .tabs-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    .tabs-scroll::-webkit-scrollbar-track { background: #EFEBE0; }
+    .tabs-scroll::-webkit-scrollbar-thumb { background: #C9C1B0; border-radius: 99px; }
 
     .inspector-scroll::-webkit-scrollbar { width: 6px; }
     .inspector-scroll::-webkit-scrollbar-track { background: var(--marfil-editorial); }
-    .inspector-scroll::-webkit-scrollbar-thumb { background: rgba(212, 168, 83, 0.45); border-radius: 99px; }
+    .inspector-scroll::-webkit-scrollbar-thumb { background: rgba(230, 162, 60, 0.45); border-radius: 99px; }
 
     /* Toast de confirmación */
     .toast-banner {
@@ -176,7 +176,7 @@
   <!-- =========================================================================
        1. ENCABEZADO FIJO CORPORATIVO
        ========================================================================= -->
-  <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-borde-suave">
+  <header class="sticky top-[4px] z-40 bg-marfil-editorial/95 backdrop-blur-md border-b border-borde-suave">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
 
       <!-- Identidad: Logo Oficial + Nombre en Cormorant Garamond 700 + Subtítulo -->
@@ -719,15 +719,15 @@
         const gText = `meGoldText_${uid}`;
         const gBg = `meNavyBg_${uid}`;
         const bgDef = isAzul
-          ? `<radialGradient id="${gBg}" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#162B49" /><stop offset="100%" stop-color="#0B192C" /></radialGradient>`
+          ? `<radialGradient id="${gBg}" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#2A524E" /><stop offset="100%" stop-color="#1F3D3A" /></radialGradient>`
           : '';
         const stops = isAzul
-          ? `<stop offset="0%" stop-color="#F0D594" /><stop offset="50%" stop-color="#D4A853" /><stop offset="100%" stop-color="#9A6B1A" />`
-          : `<stop offset="0%" stop-color="#D4A853" /><stop offset="50%" stop-color="#9A6B1A" /><stop offset="100%" stop-color="#D4A853" />`;
+          ? `<stop offset="0%" stop-color="#F7DBA7" /><stop offset="50%" stop-color="#E6A23C" /><stop offset="100%" stop-color="#9E6614" />`
+          : `<stop offset="0%" stop-color="#E6A23C" /><stop offset="50%" stop-color="#9E6614" /><stop offset="100%" stop-color="#E6A23C" />`;
         const bgShape = isAzul
           ? `<circle cx="120" cy="120" r="118" fill="url(#${gBg})" />`
-          : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#D4A853" stroke-width="2.2" />`;
-        const nodeBg = isAzul ? '#0B192C' : '#FFFFFF';
+          : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#E6A23C" stroke-width="2.2" />`;
+        const nodeBg = isAzul ? '#1F3D3A' : '#FFFFFF';
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" role="img" aria-label="Logotipo ME María Esther Espinoza"><defs>${bgDef}<linearGradient id="${gMain}" x1="12%" y1="10%" x2="88%" y2="90%">${stops}</linearGradient><linearGradient id="${gText}" x1="15%" y1="10%" x2="85%" y2="90%">${stops}</linearGradient></defs>${bgShape}<g fill="none" stroke="url(#${gMain})" stroke-width="2.4" stroke-linecap="round"><path d="M 142 30.7 A 92 92 0 0 1 209.3 98" /><path d="M 209.3 142 A 92 92 0 0 1 142 209.3" /><path d="M 98 209.3 A 92 92 0 0 1 30.7 142" /><path d="M 30.7 98 A 92 92 0 0 1 98 30.7" /></g><g><circle cx="120" cy="28" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="212" cy="120" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="120" cy="212" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /><circle cx="28" cy="120" r="5.2" fill="${nodeBg}" stroke="url(#${gMain})" stroke-width="2" /></g><text x="120" y="141" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="700" letter-spacing="-1" fill="url(#${gText})">ME</text></svg>`;
       }
 

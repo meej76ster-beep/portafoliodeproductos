@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS · Paleta Human Intelligence (60% #F7F4EC · 30% #1F3D3A · 10% #E6A23C) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,20 +20,20 @@
         extend: {
           colors: {
             navy: {
-              deep: '#0B192C',
-              exec: '#162B49',
-              soft: '#1E3A5F'
+              deep: '#1F3D3A',
+              exec: '#2A524E',
+              soft: '#355D58'
             },
             gold: {
-              seal: '#D4A853',
-              deep: '#9A6B1A',
-              pale: '#FBF6EA'
+              seal: '#E6A23C',
+              deep: '#9E6614',
+              pale: '#FDF5E6'
             },
-            ivory: '#FAF9F5',
+            ivory: '#F7F4EC',
             lab: {
-              teal: '#0E9AA7',
-              tealDark: '#0B7285',
-              tealSoft: '#ECFEFF'
+              teal: '#2F635E',
+              tealDark: '#1F3D3A',
+              tealSoft: '#EBF3F1'
             }
           },
           fontFamily: {
@@ -49,12 +49,12 @@
     :root {
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --navy-deep: #0B192C;
-      --navy-exec: #162B49;
-      --gold-seal: #D4A853;
-      --gold-deep: #9A6B1A;
-      --ivory: #FAF9F5;
-      --lab-teal: #0E9AA7;
+      --navy-deep: #1F3D3A;
+      --navy-exec: #2A524E;
+      --gold-seal: #E6A23C;
+      --gold-deep: #9E6614;
+      --ivory: #F7F4EC;
+      --lab-teal: #2F635E;
     }
 
     html {
@@ -94,26 +94,26 @@
     .editorial-card {
       background: #FFFFFF;
       border: 1px solid #E7E3D9;
-      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.03);
+      box-shadow: 0 2px 10px rgba(31, 61, 58, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .editorial-card:hover {
-      border-color: #D4A853;
-      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.07);
+      border-color: #E6A23C;
+      box-shadow: 0 10px 28px rgba(31, 61, 58, 0.09);
     }
 
     /* Botón de navegación activo */
     .nav-pill.active {
-      background-color: #0B192C;
+      background-color: #1F3D3A;
       color: #FFFFFF;
     }
 
     /* Sidebar de Mi Inicio */
     .subnav-btn.active {
       background-color: #FFFFFF;
-      color: #0B192C;
-      border-color: #D4A853;
-      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.05);
+      color: #1F3D3A;
+      border-color: #E6A23C;
+      box-shadow: 0 4px 12px rgba(31, 61, 58, 0.06);
       font-weight: 700;
     }
 
@@ -128,7 +128,7 @@
         height: auto !important;
         margin: 0 !important;
         box-shadow: none !important;
-        border: 4px double #D4A853 !important;
+        border: 4px double #E6A23C !important;
         background: #FFFFFF !important;
       }
     }
@@ -144,7 +144,7 @@
   <!-- =====================================================================
        ENCABEZADO PRINCIPAL (NAVEGACIÓN MINIMALISTA DE 4 PUERTAS)
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E7E3D9]">
+  <header class="sticky top-0 z-40 bg-marfil-editorial/95 backdrop-blur-md border-b border-[#E7E3D9]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
 
@@ -289,7 +289,7 @@
               Completa tus primeras <strong>3 piezas gratuitas</strong> respondiendo su micropregunta para desbloquear tu ruta sugerida al 50 % OFF.
             </p>
             <div class="flex gap-2">
-              <button type="button" onclick="switchView('aprender')" class="flex-1 py-2 px-3 rounded-xl bg-gold-seal hover:bg-[#c69841] text-navy-deep text-xs font-extrabold transition">
+              <button type="button" onclick="switchView('aprender')" class="flex-1 py-2 px-3 rounded-xl bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">
                 Explorar 9 piezas →
               </button>
               <button type="button" onclick="switchView('cajas')" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
@@ -761,7 +761,7 @@
             </ul>
           </div>
           <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap gap-2.5">
-            <button type="button" onclick="openComboRequestModal('Foco Privado · Combo o Membresía')" class="px-5 py-2.5 rounded-full bg-gold-seal hover:bg-[#c69841] text-navy-deep text-xs sm:text-sm font-extrabold transition">
+            <button type="button" onclick="openComboRequestModal('Foco Privado · Combo o Membresía')" class="px-5 py-2.5 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition">
               Consultar acceso en combos →
             </button>
             <button type="button" onclick="switchView('inicio', 'ruta')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
@@ -925,11 +925,11 @@
             <p>El registro de cuentas está reservado exclusivamente a <strong>mayores de 18 años</strong> (docentes, profesionales, padres o tutores legales). Solo guardamos tu correo, nombre, perfil y entregas del Lab en nuestra base de datos segura.</p>
             <div class="flex flex-wrap gap-3 pt-1">
               <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-navy-deep">
-                <input type="radio" name="authPrivacyChoice" value="approve" onchange="updateAuthConsentUI()" class="accent-[#0B192C]" />
+                <input type="radio" name="authPrivacyChoice" value="approve" onchange="updateAuthConsentUI()" class="accent-[#1F3D3A]" />
                 Sí, soy mayor de 18 años y apruebo la política
               </label>
               <label class="inline-flex items-center gap-2 cursor-pointer text-slate-600">
-                <input type="radio" name="authPrivacyChoice" value="decline" onchange="updateAuthConsentUI()" class="accent-[#0B192C]" />
+                <input type="radio" name="authPrivacyChoice" value="decline" onchange="updateAuthConsentUI()" class="accent-[#1F3D3A]" />
                 No apruebo (seguir solo como invitado)
               </label>
             </div>
@@ -1001,11 +1001,11 @@
           <p class="font-bold text-navy-deep">Aprobación de Política de Seguridad de Datos</p>
           <div class="flex flex-wrap gap-4">
             <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-              <input type="radio" name="comboPrivacy" value="approve" onchange="updateComboPrivacyUI()" class="accent-[#0B192C]" />
+              <input type="radio" name="comboPrivacy" value="approve" onchange="updateComboPrivacyUI()" class="accent-[#1F3D3A]" />
               Sí, apruebo
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer text-slate-600">
-              <input type="radio" name="comboPrivacy" value="decline" onchange="updateComboPrivacyUI()" class="accent-[#0B192C]" />
+              <input type="radio" name="comboPrivacy" value="decline" onchange="updateComboPrivacyUI()" class="accent-[#1F3D3A]" />
               No apruebo
             </label>
           </div>
@@ -1014,7 +1014,7 @@
         </div>
 
         <div class="space-y-2 pt-1">
-          <button type="button" id="comboSubmitDirectBtn" onclick="registerComboOnly()" disabled class="w-full py-2.5 px-4 rounded-full bg-gold-seal hover:bg-[#c69841] text-navy-deep text-xs sm:text-sm font-extrabold transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <button type="button" id="comboSubmitDirectBtn" onclick="registerComboOnly()" disabled class="w-full py-2.5 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition disabled:opacity-40 disabled:cursor-not-allowed">
             Registrar solicitud en EpartnerLAB ✓
           </button>
           <div class="flex flex-wrap gap-2.5">
@@ -1204,7 +1204,7 @@
         name: 'Rol Docente',
         short: 'Docente',
         tagline: 'Del contenido plano al aula viva con criterio pedagógico.',
-        accent: '#0E9AA7',
+        accent: '#2F635E',
         badgeClass: 'bg-lab-tealSoft text-lab-tealDark border-lab-teal/30',
         intermediate: {
           title: 'Microclase Aplicada: Innovación Educativa y Taller Artefacto Vivo (Aula 2030)',
@@ -1222,7 +1222,7 @@
         name: 'Socio Digital · Administración',
         short: 'Socio Digital',
         tagline: 'Ordena procesos antes de automatizar con supervisión humana.',
-        accent: '#D4A853',
+        accent: '#E6A23C',
         badgeClass: 'bg-gold-pale text-gold-deep border-gold-seal/40',
         intermediate: {
           title: 'Microclase Aplicada: Prompt Maestro y Bases de Conocimiento (RAG)',
@@ -1240,7 +1240,7 @@
         name: 'Familias Homeschool',
         short: 'Homeschool',
         tagline: 'Aprender a aprender en casa con juego, respeto y pensamiento crítico.',
-        accent: '#162B49',
+        accent: '#1F3D3A',
         badgeClass: 'bg-slate-100 text-navy-exec border-slate-300',
         intermediate: {
           title: 'Taller Práctico: Crea mini-juegos y simuladores para estudiar en casa sin programar',
@@ -1626,11 +1626,11 @@
        --------------------------------------------------------------------- */
     function getMETechSVG(theme = state.sealTheme) {
       const isBlue = theme === 'blue';
-      const bg = isBlue ? '#0B192C' : '#FFFFFF';
-      const ring = '#D4A853';
-      const trace = isBlue ? '#D4A853' : '#9A6B1A';
-      const textFill = isBlue ? '#D4A853' : '#0B192C';
-      const borderStroke = '#D4A853';
+      const bg = isBlue ? '#1F3D3A' : '#FFFFFF';
+      const ring = '#E6A23C';
+      const trace = isBlue ? '#E6A23C' : '#9E6614';
+      const textFill = isBlue ? '#E6A23C' : '#1F3D3A';
+      const borderStroke = '#E6A23C';
 
       return `
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm" role="img" aria-label="Sello ME Tech María Esther Espinoza">
@@ -1982,7 +1982,7 @@
                 <h4 class="font-bold text-base text-white mt-1">Resto de programas al 50 % OFF + Foco Privado</h4>
                 <p class="text-xs text-white/80 mt-1.5">Incluye ruta hacia <em>${activeLine.advanced.title}</em> + sesión personalizada de <strong>Foco Privado</strong> para destrabar tu proyecto.</p>
               </div>
-              <button type="button" onclick="openComboRequestModal('Combo 2 · Ecosistema Completo + Foco Privado (50% OFF) — ${activeLine.name}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-gold-seal hover:bg-[#c69841] text-navy-deep text-xs font-extrabold transition">
+              <button type="button" onclick="openComboRequestModal('Combo 2 · Ecosistema Completo + Foco Privado (50% OFF) — ${activeLine.name}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">
                 Solicitar Combo 2 + Foco Privado →
               </button>
             </div>
@@ -2428,7 +2428,7 @@
           <div class="space-y-2">
             ${checks.map(c => `
               <label class="flex items-start gap-3 p-3 rounded-xl bg-ivory border border-[#E7E3D9] cursor-pointer hover:border-gold-seal transition text-xs sm:text-sm">
-                <input type="checkbox" class="ethics-chk mt-0.5 accent-[#0E9AA7]" onchange="updateEthicsScore()" />
+                <input type="checkbox" class="ethics-chk mt-0.5 accent-[#2F635E]" onchange="updateEthicsScore()" />
                 <span>${c}</span>
               </label>
             `).join('')}
@@ -2627,7 +2627,7 @@
             <h4 id="gotaStage" class="font-display text-2xl font-bold text-navy-deep">Estado Líquido · Ríos y Mares (22 °C)</h4>
             <p id="gotaDesc" class="text-xs sm:text-sm text-slate-700 max-w-md mx-auto">A temperatura templada el agua fluye en ríos, lagos y océanos esperando energía solar para iniciar su viaje.</p>
             <div class="max-w-md mx-auto pt-2">
-              <input type="range" id="gotaSlider" min="-10" max="105" value="22" oninput="updateGotaSim(this.value)" class="w-full accent-[#0E9AA7]" />
+              <input type="range" id="gotaSlider" min="-10" max="105" value="22" oninput="updateGotaSim(this.value)" class="w-full accent-[#2F635E]" />
               <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-1">
                 <span>-10 °C (Hielo)</span>
                 <span>22 °C (Líquido)</span>

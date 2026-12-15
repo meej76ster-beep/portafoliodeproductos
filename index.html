@@ -6,8 +6,8 @@
   <title>María Esther Espinoza · Consultoría en Tecnopedagogía, IA Ética &amp; EpartnerLAB</title>
   <meta name="description" content="Transformo cursos estáticos y procesos complejos en experiencias interactivas con IA, preservando el criterio humano. Consultoría en tecnopedagogía, diseño instruccional, Portafolio de 21 recursos y EpartnerLAB." />
 
-  <!-- Favicon SVG dinámico (se sincroniza en vivo con el selector Azul + Oro / Blanco + Oro) -->
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%230B192C'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23D4A853'%3EME%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon SVG dinámico -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%231F3D3A'/%3E%3Ctext x='120' y='142' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='700' fill='%23E6A23C'%3EME%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Cormorant Garamond (Editorial & Monograma ME) + Plus Jakarta Sans (Interfaz corporativa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Configuración estricta de la Paleta Oficial Azul Dorado · Blanco Dorado -->
+  <!-- Paleta 60-30-10 · Human Intelligence — Tecnología humana (#F7F4EC · #1F3D3A · #E6A23C) -->
   <script>
     tailwind.config = {
       theme: {
@@ -27,16 +27,16 @@
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif']
           },
           colors: {
-            'azul-noche': '#0B192C',
-            'azul-ejecutivo': '#162B49',
-            'dorado-sello': '#D4A853',
-            'dorado-profundo': '#9A6B1A',
-            'dorado-champan': '#F0D594',
-            'dorado-suave': '#FBF7EE',
-            'marfil-editorial': '#FAF9F5',
-            'texto-principal': '#0B192C',
-            'texto-secundario': '#475569',
-            'borde-suave': '#E2E8F0'
+            'azul-noche': '#1F3D3A',
+            'azul-ejecutivo': '#2A524E',
+            'dorado-sello': '#E6A23C',
+            'dorado-profundo': '#9E6614',
+            'dorado-champan': '#F7DBA7',
+            'dorado-suave': '#FDF5E6',
+            'marfil-editorial': '#F7F4EC',
+            'texto-principal': '#1F3D3A',
+            'texto-secundario': '#465B58',
+            'borde-suave': '#E3DDD0'
           }
         }
       }
@@ -45,28 +45,28 @@
 
   <style>
     :root {
-      --azul-noche: #0B192C;
-      --azul-ejecutivo: #162B49;
-      --dorado-sello: #D4A853;
-      --dorado-profundo: #9A6B1A;
-      --dorado-champan: #F0D594;
-      --dorado-suave: #FBF7EE;
+      --azul-noche: #1F3D3A;
+      --azul-ejecutivo: #2A524E;
+      --dorado-sello: #E6A23C;
+      --dorado-profundo: #9E6614;
+      --dorado-champan: #F7DBA7;
+      --dorado-suave: #FDF5E6;
       --blanco-puro: #FFFFFF;
-      --marfil-editorial: #FAF9F5;
-      --texto-principal: #0B192C;
-      --texto-secundario: #475569;
-      --borde-suave: #E2E8F0;
+      --marfil-editorial: #F7F4EC;
+      --texto-principal: #1F3D3A;
+      --texto-secundario: #465B58;
+      --borde-suave: #E3DDD0;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--blanco-puro);
+      background-color: var(--marfil-editorial);
       color: var(--texto-principal);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Franja ejecutiva superior Azul Noche -> Dorado */
+    /* Franja ejecutiva superior Verde Petróleo -> Ámbar */
     .brand-ribbon {
       height: 4px;
       background: linear-gradient(90deg, var(--azul-noche) 0%, var(--azul-ejecutivo) 38%, var(--dorado-sello) 76%, var(--dorado-champan) 100%);
@@ -112,7 +112,7 @@
     }
   </style>
 </head>
-<body class="bg-white text-texto-principal selection:bg-dorado-suave selection:text-azul-noche">
+<body class="bg-marfil-editorial text-texto-principal selection:bg-dorado-suave selection:text-azul-noche">
 
   <!-- Franja superior de identidad -->
   <div class="brand-ribbon w-full sticky top-0 z-50" aria-hidden="true"></div>
@@ -120,7 +120,7 @@
   <!-- =========================================================================
        1. HEADER FIJO Y RESPONSIVO
        ========================================================================= -->
-  <header class="sticky top-[4px] z-40 bg-white/95 backdrop-blur-md border-b border-borde-suave">
+  <header class="sticky top-[4px] z-40 bg-marfil-editorial/95 backdrop-blur-md border-b border-borde-suave">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
 
       <!-- Identidad: Logo Oficial + Nombre + Subtítulo -->
@@ -191,7 +191,7 @@
   <!-- =========================================================================
        2. HERO EJECUTIVO (REGLA DE LOS 5 SEGUNDOS · REJILLA 60/40)
        ========================================================================= -->
-  <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-marfil-editorial via-white to-white pt-12 pb-16 sm:pt-16 sm:pb-24">
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-marfil-editorial via-marfil-editorial to-white pt-12 pb-16 sm:pt-16 sm:pb-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
@@ -309,7 +309,7 @@
   <!-- =========================================================================
        4. COMPARADOR INTERACTIVO «ANTES Y DESPUÉS» 50/50 COMPLETO (4 ESCENARIOS)
        ========================================================================= -->
-  <section id="antes-despues" class="py-16 sm:py-24 bg-white">
+  <section id="antes-despues" class="py-16 sm:py-24 bg-marfil-editorial">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-8">
         <p class="text-xs font-extrabold uppercase tracking-widest text-dorado-profundo mb-2">Transformación real · Antes y Después</p>
@@ -385,8 +385,8 @@
           </div>
         </div>
 
-        <!-- CAPA SUPERIOR RECORTADA: ANTES (Tono azul pizarra oscuro sobrio) -->
-        <div id="baBeforeLayer" class="ba-before-layer absolute inset-0 bg-gradient-to-br from-azul-noche via-azul-ejecutivo to-[#0F223A] text-white p-5 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-14 z-10">
+        <!-- CAPA SUPERIOR RECORTADA: ANTES (Verde petróleo profundo sobrio) -->
+        <div id="baBeforeLayer" class="ba-before-layer absolute inset-0 bg-gradient-to-br from-azul-noche via-azul-ejecutivo to-[#162D2B] text-white p-5 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-14 z-10">
 
           <!-- Mitad izquierda de la capa ANTES: bloque principal ANTES (siempre legible al 50% y 100%) -->
           <div class="flex flex-col justify-center space-y-3 md:pr-2">
@@ -419,8 +419,8 @@
           </div>
         </div>
 
-        <!-- Divisor vertical dorado y tirador central -->
-        <div id="baDivider" class="absolute top-0 bottom-0 left-1/2 w-1 bg-dorado-sello z-20 -translate-x-1/2 shadow-[0_0_16px_rgba(212,168,83,0.8)]"></div>
+        <!-- Divisor vertical ámbar y tirador central -->
+        <div id="baDivider" class="absolute top-0 bottom-0 left-1/2 w-1 bg-dorado-sello z-20 -translate-x-1/2 shadow-[0_0_16px_rgba(230,162,60,0.8)]"></div>
         <button
           id="baHandle"
           type="button"
@@ -548,7 +548,7 @@
   <!-- =========================================================================
        6. ADELANTO INTERACTIVO DEL PORTAFOLIO (3 MUESTRAS + PUENTE A portafolio.html)
        ========================================================================= -->
-  <section id="adelanto-portafolio" class="py-16 sm:py-24 bg-white">
+  <section id="adelanto-portafolio" class="py-16 sm:py-24 bg-marfil-editorial">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-12">
         <p class="text-xs font-extrabold uppercase tracking-widest text-dorado-profundo mb-2">Adelanto interactivo del portafolio</p>
@@ -723,7 +723,7 @@
   <!-- =========================================================================
        8. CIERRE DE DOBLE EMBUDO (EPARTNERLAB + CONTACTO CORPORATIVO)
        ========================================================================= -->
-  <section id="contacto" class="py-16 sm:py-24 bg-white">
+  <section id="contacto" class="py-16 sm:py-24 bg-marfil-editorial">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
 
@@ -963,32 +963,32 @@
 
         const bgDef = isAzul
           ? `<radialGradient id="${gBg}" cx="50%" cy="40%" r="62%">
-              <stop offset="0%" stop-color="#162B49" />
-              <stop offset="100%" stop-color="#0B192C" />
+              <stop offset="0%" stop-color="#2A524E" />
+              <stop offset="100%" stop-color="#1F3D3A" />
             </radialGradient>`
           : '';
 
         const mainStops = isAzul
-          ? `<stop offset="0%" stop-color="#F0D594" />
-             <stop offset="50%" stop-color="#D4A853" />
-             <stop offset="100%" stop-color="#9A6B1A" />`
-          : `<stop offset="0%" stop-color="#D4A853" />
-             <stop offset="50%" stop-color="#9A6B1A" />
-             <stop offset="100%" stop-color="#D4A853" />`;
+          ? `<stop offset="0%" stop-color="#F7DBA7" />
+             <stop offset="50%" stop-color="#E6A23C" />
+             <stop offset="100%" stop-color="#9E6614" />`
+          : `<stop offset="0%" stop-color="#E6A23C" />
+             <stop offset="50%" stop-color="#9E6614" />
+             <stop offset="100%" stop-color="#E6A23C" />`;
 
         const textStops = isAzul
-          ? `<stop offset="0%" stop-color="#F0D594" />
-             <stop offset="55%" stop-color="#D4A853" />
-             <stop offset="100%" stop-color="#9A6B1A" />`
-          : `<stop offset="0%" stop-color="#B6862C" />
-             <stop offset="52%" stop-color="#9A6B1A" />
-             <stop offset="100%" stop-color="#D4A853" />`;
+          ? `<stop offset="0%" stop-color="#F7DBA7" />
+             <stop offset="55%" stop-color="#E6A23C" />
+             <stop offset="100%" stop-color="#9E6614" />`
+          : `<stop offset="0%" stop-color="#B5771A" />
+             <stop offset="52%" stop-color="#9E6614" />
+             <stop offset="100%" stop-color="#E6A23C" />`;
 
         const bgShape = isAzul
           ? `<circle cx="120" cy="120" r="118" fill="url(#${gBg})" />`
-          : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#D4A853" stroke-width="2.2" />`;
+          : `<circle cx="120" cy="120" r="117" fill="#FFFFFF" stroke="#E6A23C" stroke-width="2.2" />`;
 
-        const nodeBg = isAzul ? '#0B192C' : '#FFFFFF';
+        const nodeBg = isAzul ? '#1F3D3A' : '#FFFFFF';
 
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" role="img" aria-label="Logotipo ME Tech María Esther Espinoza">
           <defs>
