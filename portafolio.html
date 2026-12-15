@@ -319,15 +319,50 @@
   <section id="portafolio" class="py-10 sm:py-14">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-      <!-- Encabezado directo de la sección -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="type-eyebrow text-dorado-profundo mb-1.5">Muestras interactivas y arquitectura</p>
-          <h2 class="type-h2 text-azul-noche">Portafolio</h2>
+      <!-- Encabezado directo de la sección y guía de exploración -->
+      <div class="space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+          <div>
+            <p class="type-eyebrow text-dorado-profundo mb-1.5">Muestras interactivas y arquitectura</p>
+            <h2 class="type-h2 text-azul-noche">Portafolio</h2>
+          </div>
+          <p class="text-sm text-texto-secundario max-w-2xl leading-relaxed">
+            <strong class="text-azul-noche font-semibold">¿Cómo explorar cada recurso?</strong> Este espacio reúne 21 muestras reales en tres paneles sincronizados para que puedas navegar por categoría, probar cada recurso en vivo y conocer cómo fue construido.
+          </p>
         </div>
-        <p class="text-sm text-texto-secundario max-w-xl">
-          Selecciona una categoría a la izquierda, elige cualquier muestra en las pestañas superiores para interactuar en vivo y consulta a la derecha cómo fue diseñada y construida.
-        </p>
+
+        <!-- Guía rápida de los 3 paneles (alineada con la estructura inferior) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" aria-label="Guía rápida para explorar el portafolio">
+          <div class="rounded-2xl bg-white border border-borde-suave px-4 py-3.5 shadow-sm flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-azul-noche text-dorado-champan text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-azul-noche uppercase tracking-wide">Panel izquierdo · Categorías</p>
+              <p class="text-xs text-texto-secundario leading-relaxed">
+                Encuentra las 5 categorías: <strong class="text-azul-noche font-semibold">Pantallas de Navegación Inicial y Tableros LMS</strong>, <strong class="text-azul-noche font-semibold">Aplicaciones y Simuladores Educativos</strong>, <strong class="text-azul-noche font-semibold">Juegos y Retos Interactivos</strong>, <strong class="text-azul-noche font-semibold">Videos Educativos y Videocasts</strong> y <strong class="text-azul-noche font-semibold">Certificación Digital</strong>, además del buscador instantáneo.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-borde-suave px-4 py-3.5 shadow-sm flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-dorado-suave text-dorado-profundo border border-dorado-sello/50 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-azul-noche uppercase tracking-wide">Visor central · Pestañas en vivo</p>
+              <p class="text-xs text-texto-secundario leading-relaxed">
+                Selecciona en el <strong class="text-azul-noche font-semibold">menú de pestañas de arriba</strong> cada muestra de la categoría para visualizar cómo funciona e interactuar en vivo. También puedes usar <strong class="text-azul-noche font-semibold">«Ampliar visor»</strong> o abrirla en nueva pestaña.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-borde-suave px-4 py-3.5 shadow-sm flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-marfil-editorial text-azul-noche border border-dorado-sello/40 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-azul-noche uppercase tracking-wide">Panel derecho · Cómo se construyó</p>
+              <p class="text-xs text-texto-secundario leading-relaxed">
+                Descubre al instante la ficha técnica del recurso activo: <strong class="text-azul-noche font-semibold">metodología tecnopedagógica</strong>, <strong class="text-azul-noche font-semibold">diseño UI/UX</strong>, proceso de construcción y herramientas utilizadas.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Espacio principal de Portafolio -->
