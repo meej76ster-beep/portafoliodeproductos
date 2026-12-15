@@ -89,6 +89,27 @@
     .vapor-float {
       animation: vaporFloat 2.4s ease-in-out infinite;
     }
+
+    /* Vista previa real escalada de las 3 muestras estrella */
+    .star-preview-window {
+      position: relative;
+      height: 210px;
+      width: 100%;
+      overflow: hidden;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--borde-suave);
+      cursor: pointer;
+    }
+
+    .star-preview-iframe {
+      width: 300%;
+      height: 300%;
+      border: 0;
+      transform: scale(0.3334);
+      transform-origin: 0 0;
+      pointer-events: none;
+      background: #FFFFFF;
+    }
   </style>
 </head>
 <body class="bg-white text-texto-principal selection:bg-dorado-suave selection:text-azul-noche">
@@ -539,93 +560,84 @@
         </p>
       </div>
 
-      <!-- 3 Muestras Estrella -->
+      <!-- 3 Muestras Estrella Reales -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-12">
 
-        <!-- Muestra 1: Simulador Viaje de una Gota -->
-        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <!-- Muestra 1 Real: Simulador Viaje de una Gota -->
+        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div>
-            <div class="h-40 bg-gradient-to-br from-azul-noche via-azul-ejecutivo to-azul-noche p-5 flex flex-col justify-between">
-              <span class="self-start px-3 py-1 rounded-full bg-white/10 text-dorado-champan text-[11px] font-bold uppercase tracking-wider border border-dorado-sello/35">Simulador Exploratorio</span>
-              <svg class="w-full h-20" viewBox="0 0 280 80" aria-hidden="true">
-                <circle cx="235" cy="22" r="14" fill="#D4A853" />
-                <path d="M52 34 Q65 16 88 26 Q106 14 122 28 Q136 30 132 40 L52 40 Z" fill="#FFFFFF" opacity="0.95" />
-                <path d="M12 68 Q84 54 156 66 T268 64 L268 80 L12 80 Z" fill="#D4A853" opacity="0.28" />
-              </svg>
+            <div class="star-preview-window" data-demo="simulador" title="Clic para abrir el simulador real Viaje de una Gota">
+              <iframe src="muestras/apps/simulador-ciclo-del-agua.html" title="Vista previa real de Viaje de una Gota" class="star-preview-iframe" loading="lazy" tabindex="-1"></iframe>
+              <div class="pointer-events-none absolute inset-0 p-3.5 flex flex-col justify-between bg-gradient-to-t from-azul-noche/55 via-transparent to-azul-noche/10">
+                <span class="self-start px-3 py-1 rounded-full bg-azul-noche/90 text-dorado-champan text-[10px] font-bold uppercase tracking-wider border border-dorado-sello/45 shadow-sm">Simulador Exploratorio · Real</span>
+                <span class="self-end px-3 py-1 rounded-full bg-white text-azul-noche text-[11px] font-extrabold shadow-md group-hover:bg-dorado-champan transition-colors">Probar muestra real ▶</span>
+              </div>
             </div>
             <div class="p-6">
               <h3 class="text-lg font-extrabold text-azul-noche mb-2">Viaje de una Gota · Simulador del Ciclo del Agua</h3>
               <p class="text-sm text-texto-secundario leading-relaxed">
-                Control deslizante de energía solar (0 % a 100 %) que actualiza en vivo la fase del agua y activa una pregunta de pensamiento crítico.
+                Simulador completo en HTML5 con 5 etapas interactivas, hipótesis inicial, deslizador de energía solar, pistas guiadas y sección sobre los límites del modelo.
               </p>
             </div>
           </div>
-          <div class="px-6 pb-6">
-            <button type="button" data-demo="simulador" class="open-demo-btn w-full inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
+          <div class="px-6 pb-6 flex items-center gap-2">
+            <button type="button" data-demo="simulador" class="open-demo-btn flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
               <span>Probar en vivo</span>
               <span class="text-dorado-champan" aria-hidden="true">▶</span>
             </button>
+            <a href="muestras/apps/simulador-ciclo-del-agua.html" target="_blank" rel="noopener noreferrer" title="Abrir en nueva pestaña" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-dorado-suave text-azul-noche border border-borde-suave hover:border-dorado-sello font-bold text-sm transition-colors">↗</a>
           </div>
         </article>
 
-        <!-- Muestra 2: MATH OBBY 6° -->
-        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <!-- Muestra 2 Real: MATH OBBY 6° -->
+        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div>
-            <div class="h-40 bg-gradient-to-br from-dorado-suave via-white to-dorado-champan/45 p-5 flex flex-col justify-between border-b border-borde-suave">
-              <span class="self-start px-3 py-1 rounded-full bg-white text-dorado-profundo text-[11px] font-bold uppercase tracking-wider border border-dorado-sello/45">Juego Evaluativo</span>
-              <svg class="w-full h-20" viewBox="0 0 280 80" aria-hidden="true">
-                <rect x="20" y="48" width="58" height="20" rx="6" fill="#0B192C" />
-                <rect x="102" y="36" width="60" height="20" rx="6" fill="#9A6B1A" />
-                <rect x="184" y="24" width="62" height="20" rx="6" fill="#162B49" />
-                <text x="49" y="62" text-anchor="middle" fill="#F0D594" font-size="9.5" font-weight="700">NIVEL 1</text>
-                <text x="132" y="50" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">25%</text>
-                <text x="215" y="38" text-anchor="middle" fill="#F0D594" font-size="9.5" font-weight="700">META</text>
-              </svg>
+            <div class="star-preview-window" data-demo="juego" title="Clic para abrir el juego real MATH OBBY 6°">
+              <iframe src="muestras/juegos/math-obby-6.html" title="Vista previa real de MATH OBBY 6°" class="star-preview-iframe" loading="lazy" tabindex="-1"></iframe>
+              <div class="pointer-events-none absolute inset-0 p-3.5 flex flex-col justify-between bg-gradient-to-t from-azul-noche/55 via-transparent to-azul-noche/10">
+                <span class="self-start px-3 py-1 rounded-full bg-azul-noche/90 text-dorado-champan text-[10px] font-bold uppercase tracking-wider border border-dorado-sello/45 shadow-sm">Juego Evaluativo · Real</span>
+                <span class="self-end px-3 py-1 rounded-full bg-white text-azul-noche text-[11px] font-extrabold shadow-md group-hover:bg-dorado-champan transition-colors">Probar muestra real ▶</span>
+              </div>
             </div>
             <div class="p-6">
               <h3 class="text-lg font-extrabold text-azul-noche mb-2">MATH OBBY 6° · Misión Evaluación</h3>
               <p class="text-sm text-texto-secundario leading-relaxed">
-                Mini-reto interactivo de 3 preguntas progresivas sobre proporcionalidad, porcentajes y polígonos con puntuación y retroalimentación inmediata.
+                Videojuego educativo completo con 4 skins elegibles, 5 niveles hasta el Boss Final, Mochila de Tips, pista animada con sonido y boletín de avance.
               </p>
             </div>
           </div>
-          <div class="px-6 pb-6">
-            <button type="button" data-demo="juego" class="open-demo-btn w-full inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
+          <div class="px-6 pb-6 flex items-center gap-2">
+            <button type="button" data-demo="juego" class="open-demo-btn flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
               <span>Probar en vivo</span>
               <span class="text-dorado-champan" aria-hidden="true">▶</span>
             </button>
+            <a href="muestras/juegos/math-obby-6.html" target="_blank" rel="noopener noreferrer" title="Abrir en nueva pestaña" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-dorado-suave text-azul-noche border border-borde-suave hover:border-dorado-sello font-bold text-sm transition-colors">↗</a>
           </div>
         </article>
 
-        <!-- Muestra 3: Tablero Curso 1 · IA Agéntica & Consola DSC -->
-        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <!-- Muestra 3 Real: Tablero Curso 1 · IA Agéntica -->
+        <article class="rounded-3xl bg-marfil-editorial border border-borde-suave overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div>
-            <div class="h-40 bg-gradient-to-br from-azul-noche to-azul-ejecutivo p-5 flex flex-col justify-between">
-              <span class="self-start px-3 py-1 rounded-full bg-white/10 text-dorado-champan text-[11px] font-bold uppercase tracking-wider border border-dorado-sello/35">Tablero LMS · Marco DSC</span>
-              <div class="grid grid-cols-3 gap-2">
-                <div class="rounded-xl bg-white/10 border border-dorado-sello/35 p-2 text-center">
-                  <span class="block text-[10px] font-bold uppercase text-dorado-champan">Delegar</span>
-                </div>
-                <div class="rounded-xl bg-white/10 border border-dorado-sello/35 p-2 text-center">
-                  <span class="block text-[10px] font-bold uppercase text-dorado-champan">Supervisar</span>
-                </div>
-                <div class="rounded-xl bg-white/10 border border-dorado-sello/35 p-2 text-center">
-                  <span class="block text-[10px] font-bold uppercase text-dorado-champan">Conservar</span>
-                </div>
+            <div class="star-preview-window" data-demo="dsc" title="Clic para abrir el tablero real Curso 1 · IA Agéntica">
+              <iframe src="muestras/pantallas/dashboard-curso1-ia-agentica.html" title="Vista previa real de Tablero Curso 1 · IA Agéntica" class="star-preview-iframe" loading="lazy" tabindex="-1"></iframe>
+              <div class="pointer-events-none absolute inset-0 p-3.5 flex flex-col justify-between bg-gradient-to-t from-azul-noche/55 via-transparent to-azul-noche/10">
+                <span class="self-start px-3 py-1 rounded-full bg-azul-noche/90 text-dorado-champan text-[10px] font-bold uppercase tracking-wider border border-dorado-sello/45 shadow-sm">Tablero LMS Moodle · Real</span>
+                <span class="self-end px-3 py-1 rounded-full bg-white text-azul-noche text-[11px] font-extrabold shadow-md group-hover:bg-dorado-champan transition-colors">Probar muestra real ▶</span>
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-lg font-extrabold text-azul-noche mb-2">Tablero Curso 1 · IA Agéntica &amp; Consola DSC</h3>
+              <h3 class="text-lg font-extrabold text-azul-noche mb-2">Tablero del Curso 1 · IA Agéntica Aplicada</h3>
               <p class="text-sm text-texto-secundario leading-relaxed">
-                Consola interactiva DSC con 3 escenarios (Educación, Gestión Empresarial y Homeschool) que clasifica qué Delegar, Supervisar y Conservar.
+                Pantalla real para Moodle (WCAG 2.2 AA) con 6 sesiones en 3 bloques, brújula conceptual, glosario ejecutivo, Consola DSC y rúbrica evaluativa.
               </p>
             </div>
           </div>
-          <div class="px-6 pb-6">
-            <button type="button" data-demo="dsc" class="open-demo-btn w-full inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
+          <div class="px-6 pb-6 flex items-center gap-2">
+            <button type="button" data-demo="dsc" class="open-demo-btn flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-azul-noche hover:bg-azul-ejecutivo text-white font-bold py-3 px-4 text-sm transition-colors">
               <span>Probar en vivo</span>
               <span class="text-dorado-champan" aria-hidden="true">▶</span>
             </button>
+            <a href="muestras/pantallas/dashboard-curso1-ia-agentica.html" target="_blank" rel="noopener noreferrer" title="Abrir en nueva pestaña" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-dorado-suave text-azul-noche border border-borde-suave hover:border-dorado-sello font-bold text-sm transition-colors">↗</a>
           </div>
         </article>
 
@@ -824,18 +836,22 @@
   </footer>
 
   <!-- =========================================================================
-       MODAL 1: VISOR DE DEMOSTRACIONES INTERACTIVAS EN VIVO
+       MODAL 1: VISOR DE LAS 3 MUESTRAS ESTRELLA REALES EN VIVO
        ========================================================================= -->
-  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-azul-noche/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-borde-suave">
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-borde-suave px-6 py-4 flex items-center justify-between gap-4 z-10">
-        <div>
-          <span id="demoModalBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-dorado-profundo">Demostración en vivo</span>
-          <h3 id="demoModalTitle" class="text-lg sm:text-xl font-extrabold text-azul-noche">Recurso interactivo</h3>
+  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-azul-noche/85 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="bg-white rounded-3xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-dorado-sello/45">
+      <div class="bg-azul-noche text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="demoModalBadge" class="block text-[10px] font-extrabold uppercase tracking-wider text-dorado-champan">Muestra real en vivo</span>
+          <h3 id="demoModalTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Recurso interactivo</h3>
         </div>
-        <button id="closeDemoModal" type="button" aria-label="Cerrar demostración" class="w-9 h-9 rounded-full bg-marfil-editorial hover:bg-dorado-suave text-azul-noche font-bold flex items-center justify-center border border-borde-suave">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="demoExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche font-bold px-3.5 py-1.5 text-xs transition-colors">Abrir en nueva pestaña ↗</a>
+          <a href="portafolio.html" class="hidden sm:inline-flex rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-3.5 py-1.5 text-xs transition-colors">Ver las 21 muestras →</a>
+          <button id="closeDemoModal" type="button" aria-label="Cerrar visor" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">✕</button>
+        </div>
       </div>
-      <div id="demoModalBody" class="p-6"></div>
+      <div id="demoModalBody" class="flex-1 bg-white overflow-hidden relative flex flex-col"></div>
     </div>
   </div>
 
@@ -1327,6 +1343,10 @@
         if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
+        if (id === 'demoModal') {
+          const bodyEl = document.getElementById('demoModalBody');
+          if (bodyEl) bodyEl.innerHTML = '';
+        }
       }
 
       ['demoModal', 'contactModal'].forEach((id) => {
@@ -1370,259 +1390,43 @@
       });
 
       /* -----------------------------------------------------------------------
-         5. LAS 3 DEMOSTRACIONES INTERACTIVAS EN VIVO
+         5. LAS 3 MUESTRAS ESTRELLA REALES (ARCHIVOS HTML5 DE muestras/)
          ----------------------------------------------------------------------- */
       const demoBadge = document.getElementById('demoModalBadge');
       const demoTitle = document.getElementById('demoModalTitle');
       const demoBody = document.getElementById('demoModalBody');
+      const demoExternalBtn = document.getElementById('demoExternalBtn');
 
-      function mountWaterSimulator() {
-        demoBadge.textContent = 'Simulador Exploratorio · HTML5';
-        demoTitle.textContent = 'Viaje de una Gota · Simulador del Ciclo del Agua';
-        demoBody.innerHTML = `
-          <div class="space-y-5">
-            <div class="rounded-2xl bg-gradient-to-b from-azul-noche to-azul-ejecutivo p-5 text-white">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span id="waterPhaseBadge" class="px-3 py-1 rounded-full bg-white/10 text-dorado-champan text-xs font-bold border border-dorado-sello/40">Fase: Equilibrio dinámico</span>
-                <span id="waterSolarLabel" class="text-sm font-extrabold text-dorado-champan">Energía solar: 50 %</span>
-              </div>
-              <svg class="w-full h-40" viewBox="0 0 360 150" aria-hidden="true">
-                <circle id="simSun" cx="305" cy="36" r="20" fill="#D4A853" />
-                <path id="simCloud" d="M68 52 Q82 26 112 38 Q136 20 160 40 Q180 42 176 58 L68 58 Z" fill="#FFFFFF" opacity="0.95" />
-                <g id="simRain" opacity="0.5">
-                  <line x1="94" y1="64" x2="88" y2="88" stroke="#F0D594" stroke-width="2.4" stroke-linecap="round" />
-                  <line x1="120" y1="64" x2="114" y2="90" stroke="#F0D594" stroke-width="2.4" stroke-linecap="round" />
-                  <line x1="146" y1="64" x2="140" y2="88" stroke="#F0D594" stroke-width="2.4" stroke-linecap="round" />
-                </g>
-                <g id="simVapor" opacity="0.55" class="vapor-float">
-                  <path d="M225 112 Q232 95 225 80" stroke="#F0D594" stroke-width="2.2" stroke-dasharray="4 3" fill="none" />
-                  <path d="M255 112 Q262 92 255 76" stroke="#F0D594" stroke-width="2.2" stroke-dasharray="4 3" fill="none" />
-                  <path d="M285 112 Q292 95 285 80" stroke="#F0D594" stroke-width="2.2" stroke-dasharray="4 3" fill="none" />
-                </g>
-                <path d="M0 120 Q90 106 180 118 T360 116 L360 150 L0 150 Z" fill="#D4A853" opacity="0.28" />
-                <text x="180" y="138" text-anchor="middle" fill="#F0D594" font-size="11" font-weight="700">Cuerpo de agua (océanos, ríos y lagos)</text>
-              </svg>
-              <div class="mt-3">
-                <label for="solarInput" class="block text-xs font-semibold text-white/85 mb-1">Ajusta la energía solar (0 % a 100 %):</label>
-                <input id="solarInput" type="range" min="0" max="100" value="50" class="w-full accent-dorado-sello cursor-pointer" />
-              </div>
-            </div>
-            <div class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4 space-y-2">
-              <p id="waterObs" class="text-sm text-texto-principal"><strong>Observación:</strong> Con energía solar moderada, evaporación, condensación y precipitación mantienen un equilibrio estable.</p>
-              <p id="waterQuestion" class="text-xs text-texto-secundario border-t border-borde-suave pt-2">
-                <strong class="text-dorado-profundo">Pregunta crítica:</strong> ¿Qué factores locales (vegetación, temperatura o suelo) modificarían el comportamiento que observas en este modelo?
-              </p>
-            </div>
-          </div>
-        `;
-
-        const input = document.getElementById('solarInput');
-        const sun = document.getElementById('simSun');
-        const rain = document.getElementById('simRain');
-        const vapor = document.getElementById('simVapor');
-        const cloud = document.getElementById('simCloud');
-        const badge = document.getElementById('waterPhaseBadge');
-        const label = document.getElementById('waterSolarLabel');
-        const obs = document.getElementById('waterObs');
-        const qBox = document.getElementById('waterQuestion');
-
-        input.addEventListener('input', () => {
-          const v = Number(input.value);
-          label.textContent = `Energía solar: ${v} %`;
-          sun.setAttribute('r', String(11 + v * 0.16));
-          if (v < 35) {
-            badge.textContent = 'Fase: Condensación y precipitación';
-            vapor.setAttribute('opacity', '0.12');
-            rain.setAttribute('opacity', '1');
-            cloud.setAttribute('fill', '#CBD5E1');
-            obs.innerHTML = '<strong>Observación:</strong> Al disminuir la energía solar, el vapor se condensa en gotas densas y predomina la precipitación.';
-            qBox.innerHTML = '<strong class="text-dorado-profundo">Pregunta crítica:</strong> ¿Qué ocurre con el agua de lluvia cuando cae sobre suelo pavimentado frente a un suelo con vegetación?';
-          } else if (v > 70) {
-            badge.textContent = 'Fase: Evaporación acelerada';
-            vapor.setAttribute('opacity', '1');
-            rain.setAttribute('opacity', '0.15');
-            cloud.setAttribute('fill', '#FFFFFF');
-            obs.innerHTML = '<strong>Observación:</strong> Con alta energía solar, las moléculas de agua ascienden rápidamente en forma de vapor.';
-            qBox.innerHTML = '<strong class="text-dorado-profundo">Pregunta crítica:</strong> Si la evaporación supera de forma sostenida a la precipitación en una región, ¿qué decisiones humanas ayudan a conservar el agua?';
-          } else {
-            badge.textContent = 'Fase: Equilibrio dinámico';
-            vapor.setAttribute('opacity', '0.55');
-            rain.setAttribute('opacity', '0.5');
-            cloud.setAttribute('fill', '#FFFFFF');
-            obs.innerHTML = '<strong>Observación:</strong> Con energía solar moderada, evaporación, condensación y precipitación mantienen un equilibrio estable.';
-            qBox.innerHTML = '<strong class="text-dorado-profundo">Pregunta crítica:</strong> ¿Qué factores locales (vegetación, temperatura o suelo) modificarían el comportamiento que observas en este modelo?';
-          }
-        });
-      }
-
-      function mountMathObby() {
-        demoBadge.textContent = 'Juego Evaluativo · Evaluación Activa';
-        demoTitle.textContent = 'MATH OBBY 6° · Misión Evaluación';
-
-        const questions = [
-          {
-            topic: 'Pregunta 1 · Proporcionalidad',
-            q: 'Si 3 laboratorios utilizan 6 guías impresas, ¿cuántas guías se necesitan para 5 laboratorios manteniendo la misma proporción?',
-            opts: ['8 guías', '10 guías', '12 guías'],
-            correct: 1,
-            hint: 'Calcula primero la unidad: 6 ÷ 3 = 2 guías por laboratorio. Luego multiplica 5 × 2.'
-          },
-          {
-            topic: 'Pregunta 2 · Porcentajes',
-            q: 'En un grupo de 40 estudiantes, el 25 % completó el diagnóstico inicial. ¿Cuántos estudiantes representan?',
-            opts: ['8 estudiantes', '10 estudiantes', '15 estudiantes'],
-            correct: 1,
-            hint: 'El 25 % equivale a una cuarta parte del total (40 ÷ 4).'
-          },
-          {
-            topic: 'Pregunta 3 · Polígonos',
-            q: 'Un patio escolar tiene forma de hexágono regular y cada lado mide 8 metros. ¿Cuál es su perímetro total?',
-            opts: ['40 metros', '48 metros', '64 metros'],
-            correct: 1,
-            hint: 'Un hexágono regular tiene 6 lados iguales. Multiplica 6 × 8.'
-          }
-        ];
-
-        let idx = 0;
-        let score = 0;
-
-        function renderQ() {
-          if (idx >= questions.length) {
-            demoBody.innerHTML = `
-              <div class="text-center py-6 space-y-4">
-                <div class="w-16 h-16 mx-auto rounded-full bg-dorado-suave border-2 border-dorado-sello flex items-center justify-center font-serif text-2xl font-bold text-dorado-profundo">${score}/3</div>
-                <h4 class="text-2xl font-extrabold text-azul-noche">Mini-reto completado</h4>
-                <p class="text-sm text-texto-secundario max-w-md mx-auto">
-                  Puntuación obtenida: <strong>${score} de ${questions.length}</strong>. Cada intento entrega retroalimentación inmediata para convertir el error en comprensión.
-                </p>
-                <div class="flex flex-wrap justify-center gap-3 pt-2">
-                  <button type="button" id="retryMathBtn" class="rounded-full border border-borde-suave px-5 py-2.5 text-xs font-bold text-azul-noche hover:bg-marfil-editorial">Reiniciar reto</button>
-                  <a href="portafolio.html" class="rounded-full bg-azul-noche text-white px-5 py-2.5 text-xs font-bold hover:bg-azul-ejecutivo">Ver versión completa en Portafolio →</a>
-                </div>
-              </div>
-            `;
-            document.getElementById('retryMathBtn').addEventListener('click', () => { idx = 0; score = 0; renderQ(); });
-            return;
-          }
-
-          const item = questions[idx];
-          const pct = Math.round((idx / questions.length) * 100);
-          demoBody.innerHTML = `
-            <div class="space-y-5">
-              <div class="flex items-center justify-between text-xs font-bold text-texto-secundario">
-                <span>${item.topic}</span>
-                <span class="text-dorado-profundo">Puntuación: ${score} · Avance: ${pct}%</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-marfil-editorial overflow-hidden border border-borde-suave">
-                <div class="h-full bg-dorado-sello transition-all duration-300" style="width:${pct}%"></div>
-              </div>
-              <div class="rounded-2xl bg-dorado-suave/60 border border-dorado-sello/40 p-5">
-                <p class="text-base font-bold text-azul-noche leading-relaxed">${item.q}</p>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                ${item.opts.map((o, i) => `
-                  <button type="button" data-opt="${i}" class="math-opt-btn rounded-2xl border border-borde-suave hover:border-azul-noche bg-white px-4 py-3.5 text-sm font-bold text-azul-noche transition-colors">${o}</button>
-                `).join('')}
-              </div>
-              <div id="mathFeedback" class="hidden rounded-2xl p-4 text-sm"></div>
-            </div>
-          `;
-
-          const fb = document.getElementById('mathFeedback');
-          demoBody.querySelectorAll('.math-opt-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const choice = Number(btn.dataset.opt);
-              fb.classList.remove('hidden');
-              if (choice === item.correct) {
-                score += 1;
-                fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-marfil-editorial border border-dorado-sello text-azul-noche flex flex-wrap items-center justify-between gap-3';
-                fb.innerHTML = `
-                  <span>✓ Respuesta correcta.</span>
-                  <button type="button" id="nextMathBtn" class="rounded-full bg-azul-noche text-white px-4 py-2 text-xs font-bold hover:bg-azul-ejecutivo">${idx + 1 < questions.length ? 'Siguiente pregunta →' : 'Ver resultado →'}</button>
-                `;
-                demoBody.querySelectorAll('.math-opt-btn').forEach((b) => { b.disabled = true; });
-                document.getElementById('nextMathBtn').addEventListener('click', () => { idx += 1; renderQ(); });
-              } else {
-                fb.className = 'rounded-2xl p-4 text-sm bg-dorado-suave border border-dorado-sello/50 text-azul-noche';
-                fb.innerHTML = `<strong>Pista pedagógica:</strong> ${item.hint}`;
-              }
-            });
-          });
+      const STAR_SAMPLES = {
+        simulador: {
+          badge: 'Simulador Exploratorio · HTML5 Real',
+          title: 'Viaje de una Gota · Simulador del Ciclo del Agua',
+          url: 'muestras/apps/simulador-ciclo-del-agua.html'
+        },
+        juego: {
+          badge: 'Juego Evaluativo · HTML5 Real',
+          title: 'MATH OBBY 6° · Misión Evaluación',
+          url: 'muestras/juegos/math-obby-6.html'
+        },
+        dsc: {
+          badge: 'Tablero LMS Moodle · HTML5 Real',
+          title: 'Tablero del Curso 1 · IA Agéntica Aplicada',
+          url: 'muestras/pantallas/dashboard-curso1-ia-agentica.html'
         }
+      };
 
-        renderQ();
+      function openRealStarSample(key) {
+        const sample = STAR_SAMPLES[key];
+        if (!sample) return;
+        demoBadge.textContent = sample.badge;
+        demoTitle.textContent = sample.title;
+        if (demoExternalBtn) demoExternalBtn.href = sample.url;
+        demoBody.innerHTML = `<iframe src="${sample.url}" title="${sample.title}" allowfullscreen class="w-full h-full flex-1 border-0 bg-white"></iframe>`;
+        openModal('demoModal');
       }
 
-      function mountDscConsole() {
-        demoBadge.textContent = 'Tablero Curso 1 · Marco Propio';
-        demoTitle.textContent = 'IA Agéntica & Consola DSC';
-
-        const scenarios = {
-          educacion: {
-            label: 'Educación',
-            delegar: 'Proponer 3 casos cotidianos y la estructura base de una rúbrica en 4 niveles.',
-            supervisar: 'Verificar rigor disciplinar, pertinencia cultural y ausencia de sesgos antes de publicar.',
-            conservar: 'La evaluación final, la retroalimentación empática y la conducción del diálogo en aula.'
-          },
-          empresa: {
-            label: 'Gestión Empresarial',
-            delegar: 'Clasificar incidencias recurrentes, sintetizar minutas y estructurar reportes semanales.',
-            supervisar: 'Auditar cifras, supuestos y protección de información confidencial antes de compartir.',
-            conservar: 'La priorización estratégica, las conversaciones de liderazgo y la aprobación final.'
-          },
-          homeschool: {
-            label: 'Homeschool',
-            delegar: 'Sugerir un proyecto práctico con materiales cotidianos y preguntas guía paso a paso.',
-            supervisar: 'Ajustar el nivel de dificultad al ritmo del estudiante y revisar la claridad del lenguaje.',
-            conservar: 'El diálogo familiar, la observación cercana y la celebración del proceso de aprendizaje.'
-          }
-        };
-
-        function renderDsc(key) {
-          const sc = scenarios[key] || scenarios.educacion;
-          demoBody.innerHTML = `
-            <div class="space-y-4">
-              <div class="flex flex-wrap gap-2">
-                ${Object.keys(scenarios).map((k) => `
-                  <button type="button" data-dsc="${k}" class="dsc-tab-btn px-4 py-2 rounded-full text-xs font-bold border transition-colors ${k === key ? 'bg-azul-noche text-dorado-champan border-azul-noche' : 'bg-white text-azul-noche border-borde-suave hover:border-dorado-sello'}">${scenarios[k].label}</button>
-                `).join('')}
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4">
-                  <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">1. Delegar</span>
-                  <p class="text-xs text-texto-principal mt-1.5 leading-relaxed">${sc.delegar}</p>
-                </div>
-                <div class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4">
-                  <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">2. Supervisar</span>
-                  <p class="text-xs text-texto-principal mt-1.5 leading-relaxed">${sc.supervisar}</p>
-                </div>
-                <div class="rounded-2xl bg-marfil-editorial border border-borde-suave p-4">
-                  <span class="text-[11px] font-extrabold uppercase text-dorado-profundo">3. Conservar</span>
-                  <p class="text-xs text-texto-principal mt-1.5 leading-relaxed">${sc.conservar}</p>
-                </div>
-              </div>
-              <div class="rounded-2xl bg-azul-noche text-white p-4 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs text-dorado-champan font-semibold">Marco de gobernanza Human-in-the-Loop aplicado a ${sc.label}.</span>
-                <a href="portafolio.html" class="rounded-full bg-dorado-sello hover:bg-dorado-champan text-azul-noche px-4 py-2 text-xs font-extrabold transition-colors">Ver tablero completo →</a>
-              </div>
-            </div>
-          `;
-          demoBody.querySelectorAll('.dsc-tab-btn').forEach((btn) => {
-            btn.addEventListener('click', () => renderDsc(btn.dataset.dsc));
-          });
-        }
-
-        renderDsc('educacion');
-      }
-
-      document.querySelectorAll('.open-demo-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const type = btn.dataset.demo;
-          if (type === 'simulador') mountWaterSimulator();
-          else if (type === 'juego') mountMathObby();
-          else if (type === 'dsc') mountDscConsole();
-          openModal('demoModal');
-        });
+      document.querySelectorAll('.open-demo-btn, .star-preview-window').forEach((el) => {
+        el.addEventListener('click', () => openRealStarSample(el.dataset.demo));
       });
 
       /* -----------------------------------------------------------------------
