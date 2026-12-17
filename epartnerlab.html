@@ -568,19 +568,19 @@
          VISTA 3: CAJAS DEL LAB (Estilo Google Labs: Herramientas + Recursos)
          ******************************************************************* -->
     <section id="view-cajas" class="view-section">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div class="min-w-0">
           <span class="text-xs font-bold uppercase tracking-wider text-lab-tealDark">Escaparate Vivo · Toca y Experimenta</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-deep mt-1">Las dos Cajas de EpartnerLAB</h2>
-          <p class="text-sm text-slate-600 mt-1 max-w-2xl">Separamos lo que te sirve para <strong>crear y auditar con IA</strong> de lo que ya está listo para <strong>enseñar y practicar en el aula o en casa</strong>.</p>
+          <p class="text-sm text-slate-600 mt-1 max-w-xl">Separamos lo que te sirve para <strong>crear y auditar con IA</strong> de lo que ya está listo para <strong>enseñar y practicar en el aula o en casa</strong>.</p>
         </div>
 
         <!-- Conmutador limpio entre las dos Cajas -->
-        <div class="inline-flex p-1.5 rounded-full bg-white border border-[#E7E3D9] shadow-sm self-start">
-          <button type="button" id="cajaTabTools" onclick="switchCajaTab('herramientas')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-deep text-white transition">
+        <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-full bg-white border border-[#E7E3D9] shadow-sm self-start lg:self-end shrink-0">
+          <button type="button" id="cajaTabTools" onclick="switchCajaTab('herramientas')" class="px-4 py-2 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition">
             Caja de Herramientas (Gratis · 4)
           </button>
-          <button type="button" id="cajaTabResources" onclick="switchCajaTab('recursos')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
+          <button type="button" id="cajaTabResources" onclick="switchCajaTab('recursos')" class="px-4 py-2 rounded-full text-xs font-semibold text-navy-exec hover:text-navy-deep whitespace-nowrap transition">
             Caja de Recursos (Gratis + Membresía)
           </button>
         </div>
@@ -2816,13 +2816,13 @@
       if (tab === 'herramientas') {
         tPanel.classList.remove('hidden');
         rPanel.classList.add('hidden');
-        tBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-deep text-white transition';
-        rBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-navy-exec hover:text-navy-deep transition';
+        tBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition';
+        rBtn.className = 'px-4 py-2 rounded-full text-xs font-semibold text-navy-exec hover:text-navy-deep whitespace-nowrap transition';
       } else {
         rPanel.classList.remove('hidden');
         tPanel.classList.add('hidden');
-        rBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-deep text-white transition';
-        tBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-navy-exec hover:text-navy-deep transition';
+        rBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition';
+        tBtn.className = 'px-4 py-2 rounded-full text-xs font-semibold text-navy-exec hover:text-navy-deep whitespace-nowrap transition';
       }
     }
 
