@@ -129,6 +129,8 @@ async function loadUserRecord(uid, authUser) {
         lineaDominante: 'Explorando',
         nivelActual: 'Básico',
         desbloqueo50Off: 'Pendiente',
+        accesoBasicoCompleto: false,
+        cursosHabilitados: [],
         reservasPulso: [],
         votosSecundaria: [],
         fechaRegistro: serverTimestamp(),
@@ -171,6 +173,8 @@ async function loadUserRecord(uid, authUser) {
       lineaDominante: metrics.lineaDominante,
       nivelActual: metrics.nivelActual,
       desbloqueo50Off: metrics.desbloqueo50Off,
+      accesoBasicoCompleto: Boolean(data.accesoBasicoCompleto),
+      cursosHabilitados: Array.isArray(data.cursosHabilitados) ? data.cursosHabilitados : [],
       reservasPulso: Array.isArray(data.reservasPulso) ? data.reservasPulso : [],
       votosSecundaria: Array.isArray(data.votosSecundaria) ? data.votosSecundaria : [],
       laboratorios
@@ -203,6 +207,8 @@ async function registerWithEmail({ email, password, nombre, perfil }) {
       lineaDominante: 'Explorando',
       nivelActual: 'Básico',
       desbloqueo50Off: 'Pendiente',
+      accesoBasicoCompleto: false,
+      cursosHabilitados: [],
       reservasPulso: [],
       votosSecundaria: [],
       fechaRegistro: serverTimestamp(),
@@ -379,6 +385,42 @@ async function saveInteraction({ uid, correo, nombre, tipo, asignaturaOEvento, m
   }
 }
 
+async function registerPayment({
+  uid,
+  correo,
+  nombre,
+  producto,
+  categoria,
+  precioRegularUSD,
+  precioFinalUSD,
+  descuento50Off,
+  metodoPago,
+  referencia,
+  nota
+}) {
+  try {
+    const docRef = await addDoc(collection(db, 'pagos'), {
+      uid: uid || null,
+      correo: String(correo || '').trim().toLowerCase(),
+      nombre: String(nombre || 'Participante').trim(),
+      producto: producto || '',
+      categoria: categoria || 'EpartnerLAB',
+      precioRegularUSD: precioRegularUSD != null ? Number(precioRegularUSD) : null,
+      precioFinalUSD: precioFinalUSD != null ? Number(precioFinalUSD) : null,
+      descuento50Off: Boolean(descuento50Off),
+      metodoPago: metodoPago || '',
+      referencia: String(referencia || '').trim(),
+      nota: String(nota || '').trim(),
+      estado: 'pendiente_verificacion',
+      fechaISO: todayISO(),
+      creadoEn: serverTimestamp()
+    });
+    return { ok: true, id: docRef.id };
+  } catch (err) {
+    throw new Error(mapFirebaseError(err));
+  }
+}
+
 async function deleteAccountAndData(uid) {
   try {
     const labsSnap = await getDocs(collection(db, 'usuarios', uid, 'laboratorios'));
@@ -415,6 +457,7 @@ window.EpartnerFirebase = {
   saveLabDraft,
   deleteLabDraft,
   saveInteraction,
+  registerPayment,
   deleteAccountAndData
 };
 

@@ -574,16 +574,20 @@
         <!-- Conmutador limpio entre las dos Cajas -->
         <div class="inline-flex p-1.5 rounded-full bg-white border border-[#E7E3D9] shadow-sm self-start">
           <button type="button" id="cajaTabTools" onclick="switchCajaTab('herramientas')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-deep text-white transition">
-            Caja de Herramientas (4)
+            Caja de Herramientas (Gratis · 4)
           </button>
           <button type="button" id="cajaTabResources" onclick="switchCajaTab('recursos')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-navy-exec hover:text-navy-deep transition">
-            Caja de Recursos (4 + Votación)
+            Caja de Recursos (Gratis + Membresía)
           </button>
         </div>
       </div>
 
-      <!-- CAJA 1: CAJA DE HERRAMIENTAS (Interactivas en vivo) -->
+      <!-- CAJA 1: CAJA DE HERRAMIENTAS (Interactivas en vivo · 100% Gratis) -->
       <div id="caja-herramientas" class="space-y-6">
+        <div class="rounded-2xl bg-lab-tealSoft/70 border border-lab-teal/30 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-navy-deep">
+          <span><strong>Acceso 100 % gratuito:</strong> Usa libremente nuestra Consola DSC, Constructor de Prompts Maestros, Candados Éticos y Emisor A4.</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-lab-teal/30 font-bold text-lab-tealDark">Siempre gratis</span>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Herramienta 1: Consola DSC -->
           <div class="editorial-card rounded-3xl p-6 flex flex-col justify-between">
@@ -672,6 +676,36 @@
         <!-- Tarjetas de recursos jugables -->
         <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Renderizado por JS -->
+        </div>
+
+        <!-- Bloque de Membresía Caja de Recursos (Gratis en muestra + planes flexibles) -->
+        <div class="rounded-3xl bg-white border border-gold-seal/45 p-6 sm:p-7 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lab-tealSoft text-lab-tealDark text-[11px] font-bold uppercase tracking-wider">
+                Caja de Recursos · Muestra gratis + Membresía
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-deep">Membresía Biblioteca Viva · Caja de Recursos</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Los 4 recursos de muestra arriba son <strong>gratuitos</strong> para que los pruebes en aula o casa. Si deseas acceso ampliado y nuevos simuladores/juegos por grado, elige tu modalidad de membresía:
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Modalidades de membresía Caja de Recursos">
+                <button type="button" data-res-plan="Semanal" onclick="selectResourcePlan('Semanal')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Semanal</button>
+                <button type="button" data-res-plan="Mensual" onclick="selectResourcePlan('Mensual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition">Mensual</button>
+                <button type="button" data-res-plan="Trimestral" onclick="selectResourcePlan('Trimestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Trimestral</button>
+                <button type="button" data-res-plan="Semestral" onclick="selectResourcePlan('Semestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Semestral</button>
+                <button type="button" data-res-plan="Anual" onclick="selectResourcePlan('Anual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Anual</button>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+              <button type="button" onclick="openComboRequestModal('Membresía Caja de Recursos (' + state.selectedResourcePlan + ')')" class="px-5 py-2.5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition">
+                Consultar plan <span id="selectedResourcePlanLabel">Mensual</span> →
+              </button>
+              <button type="button" onclick="openPaymentModal('membresia-recursos')" class="px-5 py-2.5 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition">
+                Ver medios de pago ↗
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Bloque de Investigación Viva: Vota el próximo recurso (Secundaria LATAM) -->
@@ -1108,6 +1142,17 @@
       <form id="comboRequestForm" onsubmit="submitComboRequest(event)" class="p-6 overflow-y-auto space-y-4">
         <div id="comboContextSummary" class="p-3.5 rounded-2xl bg-ivory border border-[#E7E3D9] text-xs text-slate-700 leading-relaxed"></div>
 
+        <!-- Datos de contacto directo para Combo 2, Pulso Lab, Foco Privado y Programas Avanzados -->
+        <div class="p-3.5 rounded-2xl bg-lab-tealSoft/60 border border-lab-teal/25 text-xs text-navy-deep flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-lab-tealDark">Contacto directo de María Esther Espinoza</p>
+            <p class="text-[11px] text-slate-700 mt-0.5">Correo: <strong>mestherespinoza@gmail.com</strong> · WhatsApp: <strong>+54 9 3781 400468</strong></p>
+          </div>
+          <button type="button" onclick="copyTextToClipboard('mestherespinoza@gmail.com', 'Correo copiado al portapapeles.')" class="self-start sm:self-center px-3 py-1 rounded-full bg-white border border-lab-teal/30 text-[11px] font-bold text-lab-tealDark hover:bg-lab-tealSoft">
+            Copiar correo
+          </button>
+        </div>
+
         <div>
           <label for="crName" class="block text-xs font-bold text-navy-exec mb-1">Nombre y apellido</label>
           <input type="text" id="crName" required placeholder="Tu nombre completo" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
@@ -1220,6 +1265,221 @@
   </div>
 
   <!-- =====================================================================
+       MODAL 7: AVISO DE LÍMITE DE 3 PIEZAS GRATUITAS DEL NIVEL BÁSICO
+       ===================================================================== -->
+  <div id="basicLimitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/75 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold-seal/45">
+      <div class="px-6 py-4 bg-navy-deep text-white flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-seal">Acceso Nivel Básico · 3/3 Completadas</span>
+          <h3 class="font-display text-2xl font-bold leading-tight">Ya completaste tus 3 piezas gratuitas</h3>
+        </div>
+        <button type="button" onclick="closeModal('basicLimitModal')" aria-label="Cerrar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-ivory border border-[#E7E3D9] text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p>Intentaste abrir: <strong id="basicLimitAttemptTitle" class="text-navy-deep">Pieza adicional</strong>.</p>
+          <p class="mt-2">Tu cuenta incluye <strong>3 piezas gratuitas</strong> elegidas libremente (y esas 3 quedan siempre abiertas para ti). Además, por haber completado tus 3 piezas, ya desbloqueaste tu <strong>50 % OFF</strong> en talleres o el acceso especial <strong>2 por 1</strong>.</p>
+        </div>
+        <div class="space-y-2.5">
+          <button type="button" onclick="closeModal('basicLimitModal'); openPaymentModal('combo-1');" class="w-full py-3 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition">
+            Ir a Pagar · Combo 1 (2 por 1 · USD $60) →
+          </button>
+          <button type="button" onclick="closeModal('basicLimitModal'); openPaymentModal('int-adm');" class="w-full py-2.5 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition">
+            Ver Workshops y Talleres con 50 % OFF (desde USD $27.50) →
+          </button>
+          <button type="button" onclick="closeModal('basicLimitModal'); openComboRequestModal('Combo 2 · Ecosistema Completo + Foco Privado');" class="w-full py-2.5 px-4 rounded-full bg-ivory hover:bg-gold-pale border border-[#E7E3D9] text-navy-deep text-xs font-bold transition">
+            Consultar Combo 2 + Foco Privado
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 8: VENTANA EMERGENTE DE PAGO + REGISTRO EN FIRESTORE (pagos)
+       ===================================================================== -->
+  <div id="paymentModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-navy-deep/80 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-gold-seal/45">
+      <div class="px-6 py-4 bg-navy-deep text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-seal">Inscripción y Medios de Pago · EpartnerLAB</span>
+          <h3 id="payModalHeading" class="font-display text-2xl sm:text-3xl font-bold leading-tight">Completa tu inscripción</h3>
+        </div>
+        <button type="button" onclick="closeModal('paymentModal')" aria-label="Cerrar ventana de pago" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">✕</button>
+      </div>
+
+      <form id="paymentForm" onsubmit="submitPayment(event, 'register')" class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Selección de oferta + cálculo automático de precio / 50% OFF -->
+        <div class="rounded-2xl bg-ivory border border-[#E7E3D9] p-4 space-y-3">
+          <div>
+            <label for="payOfferSelect" class="block text-xs font-bold text-navy-exec mb-1">Producto o capacitación seleccionada</label>
+            <select id="payOfferSelect" onchange="updatePaymentSummaryUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3D9] bg-white text-sm font-semibold text-navy-deep focus:outline-none focus:border-gold-seal"></select>
+          </div>
+          <div id="payPriceSummary" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E7E3D9]"></div>
+        </div>
+
+        <!-- Medios de pago reales (Mercado Pago, Brubank USD/ARS, ARQ, Nequi) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-navy-deep">Elige tu medio de pago</span>
+            <span class="text-[11px] text-slate-500">Copia los datos con 1 clic</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-ivory border border-[#E7E3D9]">
+            <button type="button" data-paytab="mp" onclick="switchPaymentMethodTab('mp')" class="pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-navy-deep text-white transition">Mercado Pago</button>
+            <button type="button" data-paytab="brubank" onclick="switchPaymentMethodTab('brubank')" class="pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition">Brubank USD/ARS</button>
+            <button type="button" data-paytab="arq" onclick="switchPaymentMethodTab('arq')" class="pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition">ARQ (USD)</button>
+            <button type="button" data-paytab="nequi" onclick="switchPaymentMethodTab('nequi')" class="pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition">Nequi (COL)</button>
+          </div>
+
+          <!-- Panel Mercado Pago -->
+          <div id="payPanel-mp" class="pay-method-panel p-4 rounded-2xl border border-[#E7E3D9] bg-white space-y-3 text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F0ECE3]">
+              <div>
+                <p class="font-bold text-navy-deep text-sm">Mercado Pago · Link directo o transferencia</p>
+                <p class="text-slate-600">Titular: <strong>Maria Esther Espinoza Juarez</strong></p>
+              </div>
+              <a href="https://mpago.la/17YKQdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-lab-teal hover:bg-lab-tealDark text-white font-bold transition shrink-0">
+                Pagar con Link Mercado Pago ↗
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-ivory border border-[#E7E3D9] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Alias</p>
+                  <p class="font-bold text-navy-deep truncate allow-select">epartnerlab</p>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('epartnerlab', 'Alias epartnerlab copiado.')" class="px-2.5 py-1 rounded-full bg-white border border-[#E7E3D9] text-[11px] font-bold text-navy-deep hover:border-gold-seal shrink-0">Copiar</button>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border border-[#E7E3D9] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">CVU</p>
+                  <p class="font-bold text-navy-deep truncate allow-select">0000003100081148620800</p>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('0000003100081148620800', 'CVU de Mercado Pago copiado.')" class="px-2.5 py-1 rounded-full bg-white border border-[#E7E3D9] text-[11px] font-bold text-navy-deep hover:border-gold-seal shrink-0">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Brubank USD / ARS -->
+          <div id="payPanel-brubank" class="pay-method-panel hidden p-4 rounded-2xl border border-[#E7E3D9] bg-white space-y-3 text-xs">
+            <p class="font-bold text-navy-deep text-sm">Brubank · Titular: MARIA ESTHER ESPINOZA JUAREZ · CUIT/CUIL: <span class="allow-select">20-96384520-1</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Dólares -->
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold uppercase">Brubank · Dólares (USD)</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div><span class="text-slate-500">Alias:</span> <strong class="allow-select">mariae.espinozaj</strong></div>
+                  <button type="button" onclick="copyTextToClipboard('mariae.espinozaj', 'Alias Brubank USD copiado.')" class="px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[10px] font-bold">Copiar</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0"><span class="text-slate-500">CBU:</span> <strong class="allow-select break-all">1430001714043475710022</strong></div>
+                  <button type="button" onclick="copyTextToClipboard('1430001714043475710022', 'CBU Brubank USD copiado.')" class="px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[10px] font-bold shrink-0">Copiar</button>
+                </div>
+                <div><span class="text-slate-500">N.º Cuenta:</span> <strong class="allow-select">1404347571002</strong></div>
+              </div>
+              <!-- Pesos -->
+              <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold uppercase">Brubank · Pesos (ARS)</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div><span class="text-slate-500">Alias:</span> <strong class="allow-select">mariae.espinoza</strong></div>
+                  <button type="button" onclick="copyTextToClipboard('mariae.espinoza', 'Alias Brubank ARS copiado.')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-[10px] font-bold">Copiar</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0"><span class="text-slate-500">CBU:</span> <strong class="allow-select break-all">1430001713043475710014</strong></div>
+                  <button type="button" onclick="copyTextToClipboard('1430001713043475710014', 'CBU Brubank ARS copiado.')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-[10px] font-bold shrink-0">Copiar</button>
+                </div>
+                <div><span class="text-slate-500">N.º Cuenta:</span> <strong class="allow-select">1304347571001</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel ARQ -->
+          <div id="payPanel-arq" class="pay-method-panel hidden p-4 rounded-2xl border border-[#E7E3D9] bg-white space-y-3 text-xs">
+            <p class="font-bold text-navy-deep text-sm">ARQ · Cuenta en Dólares (USD)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-ivory border border-[#E7E3D9] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Alias</p>
+                  <p class="font-bold text-navy-deep truncate allow-select">ARQ.FINANCE.USD</p>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('ARQ.FINANCE.USD', 'Alias ARQ copiado.')" class="px-2.5 py-1 rounded-full bg-white border border-[#E7E3D9] text-[11px] font-bold text-navy-deep hover:border-gold-seal shrink-0">Copiar</button>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border border-[#E7E3D9] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">CBU</p>
+                  <p class="font-bold text-navy-deep truncate allow-select">4310009942700000131448</p>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('4310009942700000131448', 'CBU ARQ copiado.')" class="px-2.5 py-1 rounded-full bg-white border border-[#E7E3D9] text-[11px] font-bold text-navy-deep hover:border-gold-seal shrink-0">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Nequi -->
+          <div id="payPanel-nequi" class="pay-method-panel hidden p-4 rounded-2xl border border-[#E7E3D9] bg-white space-y-3 text-xs">
+            <p class="font-bold text-navy-deep text-sm">Nequi (Colombia) · Titular: María Esther Espinoza Juárez</p>
+            <div class="p-3 rounded-xl bg-ivory border border-[#E7E3D9] flex items-center justify-between gap-2 max-w-sm">
+              <div>
+                <p class="text-[10px] font-bold uppercase text-slate-500">Número Nequi</p>
+                <p class="font-bold text-base text-navy-deep allow-select">3012076082</p>
+              </div>
+              <button type="button" onclick="copyTextToClipboard('3012076082', 'Número Nequi 3012076082 copiado.')" class="px-3 py-1.5 rounded-full bg-white border border-[#E7E3D9] text-xs font-bold text-navy-deep hover:border-gold-seal">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario de comprobante para registro en Firestore (pagos) + WhatsApp -->
+        <div class="space-y-3 pt-2 border-t border-[#E7E3D9]">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold-deep">2. Registra tu pago y envía tu comprobante</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="payName" class="block text-xs font-bold text-navy-exec mb-1">Nombre completo</label>
+              <input type="text" id="payName" required placeholder="Tu nombre y apellido" class="w-full px-3.5 py-2 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+            </div>
+            <div>
+              <label for="payEmail" class="block text-xs font-bold text-navy-exec mb-1">Correo electrónico</label>
+              <input type="email" id="payEmail" required placeholder="tu@correo.com" class="w-full px-3.5 py-2 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="payMethodSelect" class="block text-xs font-bold text-navy-exec mb-1">Método utilizado</label>
+              <select id="payMethodSelect" class="w-full px-3.5 py-2 rounded-xl border border-[#E7E3D9] bg-white text-sm focus:outline-none focus:border-gold-seal">
+                <option value="Mercado Pago (Link / Alias / CVU)">Mercado Pago (Link / Alias / CVU)</option>
+                <option value="Brubank Dólares (USD)">Brubank Dólares (USD)</option>
+                <option value="Brubank Pesos (ARS)">Brubank Pesos (ARS)</option>
+                <option value="ARQ (USD)">ARQ (USD)</option>
+                <option value="Nequi (Colombia)">Nequi (Colombia)</option>
+              </select>
+            </div>
+            <div>
+              <label for="payReference" class="block text-xs font-bold text-navy-exec mb-1">N.º de comprobante / referencia (opcional)</label>
+              <input type="text" id="payReference" placeholder="Ej. #123456 o últimos 4 dígitos" class="w-full px-3.5 py-2 rounded-xl border border-[#E7E3D9] text-sm focus:outline-none focus:border-gold-seal" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-gold-pale/60 border border-gold-seal/35 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="payPrivacyApprove" class="mt-0.5 accent-[#1F3D3A]" />
+            <span>Soy mayor de 18 años y apruebo el registro de este pago en Cloud Firestore bajo la <button type="button" onclick="openPrivacyModal()" class="underline font-bold text-gold-deep">Política de Privacidad</button>.</span>
+          </label>
+
+          <div id="payResultBanner" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed"></div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="button" id="payWaBtn" onclick="submitPayment(event, 'whatsapp')" class="flex-1 py-3 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition shadow-sm">
+              Registrar pago y enviar comprobante por WhatsApp ↗
+            </button>
+            <button type="submit" id="payOnlyBtn" class="py-3 px-5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition">
+              Solo registrar pago ✓
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        NOTIFICACIÓN TOAST NO INTRUSIVA (SIN alert())
        ===================================================================== -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
@@ -1264,6 +1524,9 @@
       learningListTab: 'pending',
       catalogFilters: { line: 'all', level: 'all' },
       resourceFilter: 'all',
+      selectedResourcePlan: 'Mensual',
+      selectedPayOfferId: 'combo-1',
+      activePayTab: 'mp',
       authMode: 'login', // 'login' | 'register'
       user: {
         uid: '',
@@ -1271,7 +1534,9 @@
         email: '',
         perfil: 'Docente',
         mode: 'invitado',
-        privacyApproved: false
+        privacyApproved: false,
+        accesoBasicoCompleto: false,
+        cursosHabilitados: []
       },
       completedPieceIds: [],
       artifacts: [],
@@ -1534,7 +1799,7 @@
     ];
 
     /* ---------------------------------------------------------------------
-       4. CURSOS INTERMEDIOS Y PROGRAMAS AVANZADOS (CATÁLOGO COMPLETO)
+       4. CURSOS INTERMEDIOS, PROGRAMAS AVANZADOS Y PRECIOS DE PAGO
        --------------------------------------------------------------------- */
     const PAID_OFFERS = [
       {
@@ -1546,18 +1811,24 @@
         title: 'Innovación Educativa y Artefacto Vivo (Aula 2030)',
         learns: 'Diseñar actividades interactivas con criterio tecnopedagógico y diseño UI/UX limpio sin programar.',
         takesAway: 'Tu propio recurso interactivo publicado y guía de diseño instruccional.',
-        accessNote: '50 % OFF al completar 3 piezas gratuitas'
+        priceUSD: 75,
+        allowHalfOff: true,
+        ctaMode: 'pay',
+        accessNote: 'USD $75 · 50 % OFF ($37.50) tras 3 piezas'
       },
       {
         id: 'int-adm',
         line: 'admin',
         level: 'intermedio',
-        format: 'Microclase aplicada',
+        format: 'Curso corto / Workshop',
         duration: '90 min + kit',
         title: 'Prompt Maestro y Bases de Conocimiento (RAG)',
         learns: 'Configurar instrucciones de precisión y estructurar documentos de referencia sin alucinaciones.',
         takesAway: 'Arquitectura y base documental lista para tu Gem o GPT operativo.',
-        accessNote: '50 % OFF al completar 3 piezas gratuitas'
+        priceUSD: 55,
+        allowHalfOff: true,
+        ctaMode: 'pay',
+        accessNote: 'USD $55 · 50 % OFF ($27.50) tras 3 piezas'
       },
       {
         id: 'int-hom',
@@ -1568,7 +1839,10 @@
         title: 'Crea mini-juegos y simuladores para estudiar en casa',
         learns: 'Convertir cualquier tema del grado escolar en juegos, cuentos y quizzes adaptados al ritmo de tus hijos.',
         takesAway: '3 plantillas reutilizables y tu primer juego interactivo casero.',
-        accessNote: '50 % OFF al completar 3 piezas gratuitas'
+        priceUSD: 90,
+        allowHalfOff: true,
+        ctaMode: 'pay',
+        accessNote: 'USD $90 · 50 % OFF ($45) tras 3 piezas'
       },
       {
         id: 'adv-doc',
@@ -1579,7 +1853,8 @@
         title: 'Tutoría Virtual, PACIE e IA Educativa',
         learns: 'Integrar metodología PACIE, diseño de aulas virtuales modernas y tutoría mediada por IA ética.',
         takesAway: 'Aula virtual diseñada, certificación y acceso a Pulso Lab + opción Foco Privado.',
-        accessNote: 'Programa integral · Disponible en combo'
+        ctaMode: 'contact',
+        accessNote: 'Programa integral · Consultar por contacto'
       },
       {
         id: 'adv-adm',
@@ -1590,7 +1865,8 @@
         title: 'Diseña tu Socio Digital Plus',
         learns: 'Desde detección de retos y RAG hasta evaluación de desempeño, integraciones sencillas y cierre comunitario.',
         takesAway: 'Socio Digital operativo funcionando + Foco Privado en combo completo.',
-        accessNote: 'Programa integral · Disponible en combo'
+        ctaMode: 'contact',
+        accessNote: 'Programa integral · Consultar por contacto'
       },
       {
         id: 'adv-hom',
@@ -1601,7 +1877,56 @@
         title: 'Membresía Laboratorio Homeschool',
         learns: 'Acompañamiento mensual para diseñar rutas de indagación, pensamiento crítico y proyectos por edad.',
         takesAway: 'Biblioteca creciente de recursos interactivos + Pulso Lab familiar + Foco Privado.',
-        accessNote: 'Membresía · Beneficio especial tras 3 piezas'
+        ctaMode: 'contact',
+        accessNote: 'Membresía · Consultar por contacto'
+      }
+    ];
+
+    const PAYMENT_CATALOG = [
+      {
+        id: 'combo-1',
+        title: 'Combo 1 · Sigue tu Ruta (2 por 1)',
+        category: 'Combo 2×1 · Ruta Intermedia',
+        priceUSD: 60,
+        allowHalfOff: false,
+        badge: 'Promoción 2 por 1 · USD $60',
+        desc: 'Incluye tus 3 piezas gratuitas + 1 capacitación aplicada + acceso al Pulso Lab del reto.'
+      },
+      {
+        id: 'int-adm',
+        title: 'Curso corto / Workshop · Prompt Maestro y Bases de Conocimiento (RAG)',
+        category: 'Curso corto / Workshop',
+        priceUSD: 55,
+        allowHalfOff: true,
+        badge: 'Curso corto / Workshop · USD $55',
+        desc: 'Microclase aplicada de 90 min + kit documental para tu Socio Digital.'
+      },
+      {
+        id: 'int-doc',
+        title: 'Microclase + Taller · Artefacto Vivo (Aula 2030)',
+        category: 'Microclase + Taller',
+        priceUSD: 75,
+        allowHalfOff: true,
+        badge: 'Microclase + Taller · USD $75',
+        desc: 'Diseña y valida un recurso interactivo completo para Moodle o clase.'
+      },
+      {
+        id: 'int-hom',
+        title: 'Taller práctico · Crea mini-juegos y simuladores Homeschool',
+        category: 'Taller práctico',
+        priceUSD: 90,
+        allowHalfOff: true,
+        badge: 'Taller práctico · USD $90',
+        desc: '2 horas prácticas + 3 plantillas reutilizables para estudiar en casa.'
+      },
+      {
+        id: 'membresia-recursos',
+        title: 'Membresía Caja de Recursos',
+        category: 'Membresía Biblioteca Viva',
+        priceUSD: null,
+        allowHalfOff: false,
+        badge: 'Semanal · Mensual · Trimestral · Semestral · Anual',
+        desc: 'Acceso ampliado a simuladores y juegos según modalidad (valor a confirmar con María Esther).'
       }
     ];
 
@@ -1954,14 +2279,16 @@
         return;
       }
 
+      const limitReached = state.completedPieceIds.length >= 3 && !state.user.accesoBasicoCompleto;
       container.innerHTML = list.map(piece => {
         const line = LINES[piece.line];
         const isDone = state.completedPieceIds.includes(piece.id);
+        const lockedByLimit = !isDone && limitReached;
         return `
           <div class="p-4 rounded-2xl border ${isDone ? 'border-lab-teal/40 bg-lab-tealSoft/30' : 'border-[#E7E3D9] bg-white'} hover:border-gold-seal transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${isDone ? 'bg-lab-teal text-white' : 'bg-gold-pale text-gold-deep border border-gold-seal/30'}">
-                ${isDone ? '✓' : piece.code}
+              <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${isDone ? 'bg-lab-teal text-white' : (lockedByLimit ? 'bg-slate-100 text-slate-500 border border-[#E7E3D9]' : 'bg-gold-pale text-gold-deep border border-gold-seal/30')}">
+                ${isDone ? '✓' : (lockedByLimit ? '🔒' : piece.code)}
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -1973,9 +2300,9 @@
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
-              <span class="text-xs font-bold ${isDone ? 'text-lab-tealDark' : 'text-slate-400'}">${isDone ? '100 %' : '0 %'}</span>
-              <button type="button" onclick="openPieceModal('${piece.id}')" class="px-4 py-2 rounded-full ${isDone ? 'bg-white border border-lab-teal text-lab-tealDark hover:bg-lab-tealSoft' : 'bg-navy-deep hover:bg-navy-exec text-white'} text-xs font-bold transition">
-                ${isDone ? 'Revisar / Actualizar' : 'Explorar y validar →'}
+              <span class="text-xs font-bold ${isDone ? 'text-lab-tealDark' : (lockedByLimit ? 'text-gold-deep' : 'text-slate-400')}">${isDone ? 'Siempre abierta' : (lockedByLimit ? 'Límite 3/3' : 'Gratis')}</span>
+              <button type="button" onclick="openPieceModal('${piece.id}')" class="px-4 py-2 rounded-full ${isDone ? 'bg-white border border-lab-teal text-lab-tealDark hover:bg-lab-tealSoft' : (lockedByLimit ? 'bg-gold-pale border border-gold-seal text-navy-deep hover:bg-gold-seal/25' : 'bg-navy-deep hover:bg-navy-exec text-white')} text-xs font-bold transition">
+                ${isDone ? 'Revisar / Actualizar' : (lockedByLimit ? 'Desbloquear →' : 'Explorar y validar →')}
               </button>
             </div>
           </div>
@@ -2065,22 +2392,22 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between">
               <div>
-                <span class="text-[11px] font-bold text-gold-seal uppercase">Combo 1 · Sigue tu Ruta</span>
-                <h4 class="font-bold text-base text-white mt-1">3 gratis ya logradas + 1 capacitación aplicada al 50 % OFF</h4>
-                <p class="text-xs text-white/75 mt-1.5">Incluye: <em>${activeLine.intermediate.title}</em> + acceso al Pulso Lab mensual de tu reto.</p>
+                <span class="text-[11px] font-bold text-gold-seal uppercase">Combo 1 · Sigue tu Ruta (2 por 1)</span>
+                <h4 class="font-bold text-base text-white mt-1">3 gratis ya logradas + 1 capacitación aplicada · USD $60</h4>
+                <p class="text-xs text-white/75 mt-1.5">Promoción 2 por 1: incluye <em>${activeLine.intermediate.title}</em> + acceso al Pulso Lab mensual de tu reto.</p>
               </div>
-              <button type="button" onclick="openComboRequestModal('Combo 1 · Sigue tu Ruta (50% OFF) — ${activeLine.name}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white text-navy-deep hover:bg-gold-pale text-xs font-extrabold transition">
-                Solicitar Combo 1 (50 % OFF) →
+              <button type="button" onclick="openPaymentModal('combo-1')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-white text-navy-deep hover:bg-gold-pale text-xs font-extrabold transition">
+                Pagar Combo 1 (2×1 · USD $60) →
               </button>
             </div>
             <div class="p-5 rounded-2xl bg-gold-seal/15 border border-gold-seal/50 flex flex-col justify-between">
               <div>
                 <span class="text-[11px] font-bold text-gold-seal uppercase">Combo 2 · Ecosistema Completo</span>
-                <h4 class="font-bold text-base text-white mt-1">Resto de programas al 50 % OFF + Foco Privado</h4>
+                <h4 class="font-bold text-base text-white mt-1">Programas Avanzados + Pulso Lab + Foco Privado</h4>
                 <p class="text-xs text-white/80 mt-1.5">Incluye ruta hacia <em>${activeLine.advanced.title}</em> + sesión personalizada de <strong>Foco Privado</strong> para destrabar tu proyecto.</p>
               </div>
-              <button type="button" onclick="openComboRequestModal('Combo 2 · Ecosistema Completo + Foco Privado (50% OFF) — ${activeLine.name}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">
-                Solicitar Combo 2 + Foco Privado →
+              <button type="button" onclick="openComboRequestModal('Combo 2 · Ecosistema Completo + Foco Privado — ${activeLine.name}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">
+                Consultar Combo 2 + Foco Privado →
               </button>
             </div>
           </div>
@@ -2089,11 +2416,20 @@
     }
 
     /* ---------------------------------------------------------------------
-       10. CÁPSULA DE PIEZA GRATUITA (MICROPREGUNTA + CLOUD FIRESTORE)
+       10. CÁPSULA DE PIEZA GRATUITA (REGLA 3/3 + MICROPREGUNTA + FIRESTORE)
        --------------------------------------------------------------------- */
     function openPieceModal(pieceId) {
       const piece = FREE_PIECES.find(p => p.id === pieceId);
       if (!piece) return;
+
+      const isAlreadyOwned = state.completedPieceIds.includes(pieceId);
+      if (!isAlreadyOwned && state.completedPieceIds.length >= 3 && !state.user.accesoBasicoCompleto) {
+        const titleEl = document.getElementById('basicLimitAttemptTitle');
+        if (titleEl) titleEl.textContent = `${piece.code} · ${piece.title}`;
+        openModal('basicLimitModal');
+        return;
+      }
+
       const line = LINES[piece.line];
       const existingArtifact = state.artifacts.find(a => a.pieceId === piece.id);
 
@@ -2402,12 +2738,35 @@
         return;
       }
 
+      const limitReached = state.completedPieceIds.length >= 3 && !state.user.accesoBasicoCompleto;
       grid.innerHTML = filtered.map(item => {
         const line = LINES[item.line];
         const isFree = item.level === 'basico';
         const isDone = isFree && state.completedPieceIds.includes(item.id);
+        const lockedByLimit = isFree && !isDone && limitReached;
         const topColor = isFree ? 'bg-lab-teal' : (item.level === 'intermedio' ? 'bg-gold-seal' : 'bg-navy-deep');
         const levelLabel = isFree ? `Nivel Básico · Gratis (${item.code})` : (item.level === 'intermedio' ? 'Nivel Intermedio' : 'Nivel Avanzado');
+
+        let priceBadge = item.accessNote || '';
+        if (isFree) {
+          priceBadge = isDone ? '✓ Siempre abierta en tu cuenta' : (lockedByLimit ? '🔒 Límite 3/3 gratuitas' : 'Incluida en tus 3 gratis');
+        } else if (item.ctaMode === 'pay' && item.priceUSD) {
+          if (unlocked && item.allowHalfOff) {
+            const halfVal = item.priceUSD % 2 === 0 ? (item.priceUSD / 2) : (item.priceUSD / 2).toFixed(2);
+            priceBadge = `USD $${item.priceUSD} → $${halfVal} (50 % OFF)`;
+          } else {
+            priceBadge = `USD $${item.priceUSD}`;
+          }
+        }
+
+        let actionHtml = '';
+        if (isFree) {
+          actionHtml = `<button type="button" onclick="openPieceModal('${item.id}')" class="px-3.5 py-1.5 rounded-full ${lockedByLimit ? 'bg-gold-pale border border-gold-seal text-navy-deep' : 'bg-navy-deep hover:bg-navy-exec text-white'} text-xs font-bold transition">${isDone ? 'Revisar' : (lockedByLimit ? 'Desbloquear →' : 'Abrir →')}</button>`;
+        } else if (item.ctaMode === 'pay') {
+          actionHtml = `<button type="button" onclick="openPaymentModal('${item.id}')" class="px-3.5 py-1.5 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold transition">Pagar / Inscribirme →</button>`;
+        } else {
+          actionHtml = `<button type="button" onclick="openComboRequestModal('${item.title.replace(/'/g, '')}')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold-pale border border-gold-seal text-navy-deep text-xs font-bold transition">Consultar por contacto →</button>`;
+        }
 
         return `
           <article class="editorial-card rounded-3xl overflow-hidden flex flex-col justify-between">
@@ -2425,13 +2784,10 @@
               </div>
             </div>
             <div class="px-5 py-3.5 bg-ivory border-t border-[#F0ECE3] flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold ${isFree ? 'text-lab-tealDark' : 'text-gold-deep'}">
-                ${isFree ? 'Acceso abierto' : (unlocked ? '★ 50 % OFF desbloqueado' : item.accessNote)}
+              <span class="text-[11px] font-bold ${isFree ? (lockedByLimit ? 'text-gold-deep' : 'text-lab-tealDark') : 'text-gold-deep'}">
+                ${priceBadge}
               </span>
-              ${isFree
-                ? `<button type="button" onclick="openPieceModal('${item.id}')" class="px-3.5 py-1.5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">${isDone ? 'Revisar' : 'Abrir →'}</button>`
-                : `<button type="button" onclick="openComboRequestModal('${item.title.replace(/'/g, '')}')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold-pale border border-gold-seal text-navy-deep text-xs font-bold transition">Consultar →</button>`
-              }
+              ${actionHtml}
             </div>
           </article>
         `;
@@ -3111,7 +3467,16 @@
       state.artifacts = [];
       state.reservedPulsoIds = [];
       state.votedSecondaryIds = [];
-      state.user = { uid: '', name: '', email: '', perfil: 'Docente', mode: 'invitado', privacyApproved: false };
+      state.user = {
+        uid: '',
+        name: '',
+        email: '',
+        perfil: 'Docente',
+        mode: 'invitado',
+        privacyApproved: false,
+        accesoBasicoCompleto: false,
+        cursosHabilitados: []
+      };
       document.getElementById('authAvatar').textContent = 'I';
       document.getElementById('authBtnLabel').textContent = 'Modo Invitado';
       document.getElementById('welcomeUserGreeting').textContent = 'Tu avance en el Lab';
@@ -3131,7 +3496,9 @@
         email: record.correo || state.user.email,
         perfil: record.perfil || 'Docente',
         mode: 'conectado',
-        privacyApproved: true
+        privacyApproved: true,
+        accesoBasicoCompleto: Boolean(record.accesoBasicoCompleto),
+        cursosHabilitados: Array.isArray(record.cursosHabilitados) ? record.cursosHabilitados : []
       };
 
       const completedCodes = Array.isArray(record.completedPieces) ? record.completedPieces : [];
@@ -3556,9 +3923,211 @@
       }
       await persistComboInteraction();
       const text = encodeURIComponent(buildComboMessage());
-      window.open(`https://wa.me/543781400468?text=${text}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/5493781400468?text=${text}`, '_blank', 'noopener,noreferrer');
       closeModal('comboModal');
       showToast('☁ Solicitud registrada y abriendo WhatsApp.');
+    }
+
+    /* ---------------------------------------------------------------------
+       16B. CAJA DE RECURSOS (MEMBRESÍA) + VENTANA DE PAGO (FIRESTORE pagos)
+       --------------------------------------------------------------------- */
+    function selectResourcePlan(period) {
+      state.selectedResourcePlan = period;
+      document.querySelectorAll('.res-plan-btn').forEach(btn => {
+        const active = btn.getAttribute('data-res-plan') === period;
+        btn.className = active
+          ? 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition'
+          : 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition';
+      });
+      const lbl = document.getElementById('selectedResourcePlanLabel');
+      if (lbl) lbl.textContent = period;
+    }
+
+    function openPaymentModal(offerId = 'combo-1') {
+      const sel = document.getElementById('payOfferSelect');
+      if (sel) {
+        sel.innerHTML = PAYMENT_CATALOG.map(o => {
+          const titleText = o.id === 'membresia-recursos'
+            ? `Membresía Caja de Recursos (${state.selectedResourcePlan})`
+            : o.title;
+          return `<option value="${o.id}">${escapeHtml(titleText)}</option>`;
+        }).join('');
+        sel.value = PAYMENT_CATALOG.some(o => o.id === offerId) ? offerId : 'combo-1';
+      }
+
+      if (state.user.name) document.getElementById('payName').value = state.user.name;
+      if (state.user.email) document.getElementById('payEmail').value = state.user.email;
+      document.getElementById('payReference').value = '';
+      const privacyChk = document.getElementById('payPrivacyApprove');
+      if (privacyChk) privacyChk.checked = Boolean(state.user.privacyApproved);
+
+      const banner = document.getElementById('payResultBanner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+      }
+
+      updatePaymentSummaryUI();
+      switchPaymentMethodTab(state.activePayTab || 'mp');
+      openModal('paymentModal');
+    }
+
+    function getSelectedPaymentDetails() {
+      const sel = document.getElementById('payOfferSelect');
+      const offerId = (sel && sel.value) || 'combo-1';
+      const base = PAYMENT_CATALOG.find(o => o.id === offerId) || PAYMENT_CATALOG[0];
+      const { unlocked } = getLineStats();
+
+      const productTitle = base.id === 'membresia-recursos'
+        ? `Membresía Caja de Recursos (${state.selectedResourcePlan})`
+        : base.title;
+
+      let regularUSD = base.priceUSD;
+      let finalUSD = base.priceUSD;
+      let hasHalfOff = false;
+
+      if (regularUSD != null && unlocked && base.allowHalfOff) {
+        hasHalfOff = true;
+        finalUSD = Number((regularUSD / 2).toFixed(2));
+      }
+
+      return { base, productTitle, regularUSD, finalUSD, hasHalfOff };
+    }
+
+    function updatePaymentSummaryUI() {
+      const { base, productTitle, regularUSD, finalUSD, hasHalfOff } = getSelectedPaymentDetails();
+      const box = document.getElementById('payPriceSummary');
+      const heading = document.getElementById('payModalHeading');
+      if (heading) heading.textContent = productTitle;
+      if (!box) return;
+
+      if (regularUSD == null) {
+        box.innerHTML = `
+          <div>
+            <span class="text-[11px] font-bold uppercase text-gold-deep">${escapeHtml(base.badge)}</span>
+            <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(base.desc)}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-gold-pale border border-gold-seal/40 text-xs font-extrabold text-navy-deep shrink-0">A confirmar según modalidad</span>
+        `;
+        return;
+      }
+
+      const finalStr = Number.isInteger(finalUSD) ? finalUSD : finalUSD.toFixed(2);
+      box.innerHTML = `
+        <div class="max-w-md">
+          <span class="text-[11px] font-bold uppercase text-gold-deep">${escapeHtml(base.badge)}</span>
+          <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(base.desc)}</p>
+        </div>
+        <div class="text-right shrink-0">
+          ${hasHalfOff ? `<span class="block text-xs text-slate-400 line-through">USD $${regularUSD}</span>` : ''}
+          <span class="font-display text-2xl font-bold text-navy-deep">USD $${finalStr}</span>
+          ${hasHalfOff ? '<span class="block text-[10px] font-extrabold uppercase text-lab-tealDark">50 % OFF aplicado</span>' : ''}
+        </div>
+      `;
+    }
+
+    function switchPaymentMethodTab(tabKey) {
+      state.activePayTab = tabKey;
+      document.querySelectorAll('.pay-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-paytab') === tabKey;
+        btn.className = active
+          ? 'pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-navy-deep text-white transition'
+          : 'pay-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold text-navy-exec hover:text-navy-deep transition';
+      });
+      document.querySelectorAll('.pay-method-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`payPanel-${tabKey}`);
+      if (panel) panel.classList.remove('hidden');
+
+      const methodMap = {
+        mp: 'Mercado Pago (Link / Alias / CVU)',
+        brubank: 'Brubank Dólares (USD)',
+        arq: 'ARQ (USD)',
+        nequi: 'Nequi (Colombia)'
+      };
+      const sel = document.getElementById('payMethodSelect');
+      if (sel && methodMap[tabKey]) sel.value = methodMap[tabKey];
+    }
+
+    async function submitPayment(e, mode = 'register') {
+      if (e && e.preventDefault) e.preventDefault();
+
+      const name = document.getElementById('payName').value.trim();
+      const email = document.getElementById('payEmail').value.trim().toLowerCase();
+      const method = document.getElementById('payMethodSelect').value;
+      const reference = document.getElementById('payReference').value.trim();
+      const approved = document.getElementById('payPrivacyApprove').checked;
+
+      if (!name || !email || !email.includes('@')) {
+        showToast('Ingresa tu nombre completo y un correo electrónico válido.');
+        return;
+      }
+      if (!approved) {
+        showToast('Marca la casilla de aprobación (+18 y Política de Privacidad) para registrar el pago.');
+        return;
+      }
+
+      const fb = getFirebaseService();
+      if (!fb || !fb.registerPayment) {
+        showToast('Firebase aún se está inicializando; intenta en un momento.');
+        return;
+      }
+
+      const { base, productTitle, regularUSD, finalUSD, hasHalfOff } = getSelectedPaymentDetails();
+      const waBtn = document.getElementById('payWaBtn');
+      const onlyBtn = document.getElementById('payOnlyBtn');
+      if (waBtn) waBtn.disabled = true;
+      if (onlyBtn) onlyBtn.disabled = true;
+
+      let pagoId = '';
+      try {
+        setSyncBadge('syncing');
+        const res = await fb.registerPayment({
+          uid: state.user.uid || null,
+          correo: email,
+          nombre: name,
+          producto: productTitle,
+          categoria: base.category,
+          precioRegularUSD: regularUSD,
+          precioFinalUSD: finalUSD,
+          descuento50Off: hasHalfOff,
+          metodoPago: method,
+          referencia: reference,
+          nota: state.user.uid ? `Cuenta UID: ${state.user.uid}` : 'Registro sin inicio de sesión previo'
+        });
+        pagoId = (res && res.id) || '';
+        setSyncBadge(state.user.uid ? 'connected' : 'invitado', state.user.email);
+
+        const banner = document.getElementById('payResultBanner');
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = `<strong>✓ Pago registrado en Cloud Firestore</strong> (ID: <span class="allow-select font-mono">${escapeHtml(pagoId)}</span> · Estado: <em>pendiente_verificacion</em>). Envía tu comprobante por WhatsApp para habilitar tu acceso.`;
+        }
+
+        if (mode === 'whatsapp') {
+          const montoText = finalUSD != null ? `USD $${Number.isInteger(finalUSD) ? finalUSD : finalUSD.toFixed(2)}` : 'Según modalidad elegida';
+          const waMsg = [
+            'Hola María Esther, envío mi comprobante de pago en EpartnerLAB:',
+            `• Producto: ${productTitle}`,
+            `• Monto: ${montoText}${hasHalfOff ? ' (50% OFF aplicado)' : ''}`,
+            `• Método: ${method}`,
+            reference ? `• Referencia: ${reference}` : null,
+            `• Nombre: ${name}`,
+            `• Correo: ${email}`,
+            `• UID: ${state.user.uid || 'Sin sesión'}`,
+            pagoId ? `• ID de registro Firestore: ${pagoId}` : null
+          ].filter(Boolean).join('\n');
+          window.open(`https://wa.me/5493781400468?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener,noreferrer');
+          showToast('☁ Pago guardado en Firestore y abriendo WhatsApp con tu comprobante.');
+        } else {
+          showToast(`☁ Pago registrado en Firestore (ID: ${pagoId}).`);
+        }
+      } catch (err) {
+        setSyncBadge('error');
+        showToast(`No se pudo registrar el pago en Firestore: ${err.message}`);
+      } finally {
+        if (waBtn) waBtn.disabled = false;
+        if (onlyBtn) onlyBtn.disabled = false;
+      }
     }
 
     function openPrivacyModal() { openModal('privacyModal'); }
@@ -3624,7 +4193,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    ['pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'privacyModal', 'customArtifactModal'].forEach(id => {
+    ['pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'privacyModal', 'customArtifactModal', 'basicLimitModal', 'paymentModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', e => {
@@ -3635,7 +4204,7 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['privacyModal', 'pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'customArtifactModal'].forEach(closeModal);
+        ['privacyModal', 'paymentModal', 'basicLimitModal', 'pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'customArtifactModal'].forEach(closeModal);
       }
     });
 
