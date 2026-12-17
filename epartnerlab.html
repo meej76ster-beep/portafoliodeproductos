@@ -373,11 +373,11 @@
             <!-- Pestañas En curso / Completados (estilo Lab10) -->
             <div class="editorial-card rounded-3xl p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="inline-flex p-1 rounded-full bg-ivory border border-[#E7E3D9]">
-                  <button type="button" id="tabBtnPending" onclick="setLearningListTab('pending')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy-deep shadow-sm transition">
+                <div class="inline-flex flex-wrap sm:flex-nowrap gap-1 p-1 rounded-2xl sm:rounded-full bg-ivory border border-[#E7E3D9]">
+                  <button type="button" id="tabBtnPending" onclick="setLearningListTab('pending')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-navy-deep shadow-sm whitespace-nowrap transition">
                     Disponibles / En curso (<span id="countPending">9</span>)
                   </button>
-                  <button type="button" id="tabBtnCompleted" onclick="setLearningListTab('completed')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-deep transition">
+                  <button type="button" id="tabBtnCompleted" onclick="setLearningListTab('completed')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-navy-deep whitespace-nowrap transition">
                     Completadas (<span id="countCompleted">0</span>)
                   </button>
                 </div>
@@ -541,20 +541,20 @@
       <div class="editorial-card rounded-2xl p-4 mb-6 flex flex-wrap items-center gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-bold text-slate-500 mr-1">Línea:</span>
-          <button type="button" data-cat-line="all" onclick="setCatalogFilter('line','all')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition">Todas</button>
-          <button type="button" data-cat-line="docente" onclick="setCatalogFilter('line','docente')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal transition">Rol Docente</button>
-          <button type="button" data-cat-line="admin" onclick="setCatalogFilter('line','admin')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal transition">Socio Digital · Admin</button>
-          <button type="button" data-cat-line="homeschool" onclick="setCatalogFilter('line','homeschool')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal transition">Familias Homeschool</button>
+          <button type="button" data-cat-line="all" onclick="setCatalogFilter('line','all')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition">Todas</button>
+          <button type="button" data-cat-line="docente" onclick="setCatalogFilter('line','docente')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal whitespace-nowrap transition">Rol Docente</button>
+          <button type="button" data-cat-line="admin" onclick="setCatalogFilter('line','admin')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal whitespace-nowrap transition">Socio Digital · Admin</button>
+          <button type="button" data-cat-line="homeschool" onclick="setCatalogFilter('line','homeschool')" class="cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal whitespace-nowrap transition">Familias Homeschool</button>
         </div>
 
         <div class="h-5 w-px bg-[#E7E3D9] hidden sm:block"></div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-bold text-slate-500 mr-1">Nivel:</span>
-          <button type="button" data-cat-level="all" onclick="setCatalogFilter('level','all')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lab-teal text-white transition">Todos</button>
-          <button type="button" data-cat-level="basico" onclick="setCatalogFilter('level','basico')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] transition">Básico (Gratis)</button>
-          <button type="button" data-cat-level="intermedio" onclick="setCatalogFilter('level','intermedio')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] transition">Intermedio (50% OFF)</button>
-          <button type="button" data-cat-level="avanzado" onclick="setCatalogFilter('level','avanzado')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] transition">Avanzado (Programas)</button>
+          <button type="button" data-cat-level="all" onclick="setCatalogFilter('level','all')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lab-teal text-white whitespace-nowrap transition">Todos</button>
+          <button type="button" data-cat-level="basico" onclick="setCatalogFilter('level','basico')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] whitespace-nowrap transition">Básico (Gratis)</button>
+          <button type="button" data-cat-level="intermedio" onclick="setCatalogFilter('level','intermedio')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] whitespace-nowrap transition">Intermedio (50% OFF)</button>
+          <button type="button" data-cat-level="avanzado" onclick="setCatalogFilter('level','avanzado')" class="cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] whitespace-nowrap transition">Avanzado (Programas)</button>
         </div>
       </div>
 
@@ -576,7 +576,7 @@
         </div>
 
         <!-- Conmutador limpio entre las dos Cajas -->
-        <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-full bg-white border border-[#E7E3D9] shadow-sm self-start lg:self-end shrink-0">
+        <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white border border-[#E7E3D9] shadow-sm self-start lg:self-end shrink-0">
           <button type="button" id="cajaTabTools" onclick="switchCajaTab('herramientas')" class="px-4 py-2 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition">
             Caja de Herramientas (Gratis · 4)
           </button>
@@ -603,9 +603,9 @@
               <h3 class="font-display text-2xl font-bold text-navy-deep">Consola DSC Interactiva</h3>
               <p class="text-sm text-slate-600 mt-1.5">Clasifica cualquier tarea docente, administrativa o familiar en <strong>Delegar</strong>, <strong>Supervisar</strong> y <strong>Conservar humano</strong>.</p>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between">
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
               <span class="text-xs text-slate-500">Guarda el resultado en Mis Laboratorios</span>
-              <button type="button" onclick="openToolModal('dsc')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">
+              <button type="button" onclick="openToolModal('dsc')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold shrink-0 whitespace-nowrap transition">
                 Probar ahora →
               </button>
             </div>
@@ -621,9 +621,9 @@
               <h3 class="font-display text-2xl font-bold text-navy-deep">Constructor de Prompts Maestros</h3>
               <p class="text-sm text-slate-600 mt-1.5">Convierte una idea general en un prompt estructurado con criterio pedagógico, límites éticos y pasos listos para Gemini, Claude o ChatGPT.</p>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between">
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
               <span class="text-xs text-slate-500">Copia en 1 clic o guarda tu borrador</span>
-              <button type="button" onclick="openToolModal('prompt')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">
+              <button type="button" onclick="openToolModal('prompt')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold shrink-0 whitespace-nowrap transition">
                 Probar ahora →
               </button>
             </div>
@@ -639,9 +639,9 @@
               <h3 class="font-display text-2xl font-bold text-navy-deep">Candados Éticos e Higiene Digital</h3>
               <p class="text-sm text-slate-600 mt-1.5">Verifica privacidad de menores, protección de datos institucionales y validación <em>Human-in-the-Loop</em> antes de compartir o automatizar.</p>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between">
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
               <span class="text-xs text-slate-500">Devuelve puntaje de seguridad ética</span>
-              <button type="button" onclick="openToolModal('ethics')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">
+              <button type="button" onclick="openToolModal('ethics')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold shrink-0 whitespace-nowrap transition">
                 Probar ahora →
               </button>
             </div>
@@ -657,9 +657,9 @@
               <h3 class="font-display text-2xl font-bold text-navy-deep">Emisor de Constancias A4</h3>
               <p class="text-sm text-slate-600 mt-1.5">Genera en tiempo real tu constancia personalizada de EpartnerLAB al completar tus primeras 3 piezas validadas.</p>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between">
+            <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
               <span class="text-xs text-slate-500">Lista para PDF o LinkedIn</span>
-              <button type="button" onclick="switchView('inicio', 'constancia')" class="px-4 py-2 rounded-full bg-ivory hover:bg-gold-pale border border-[#E7E3D9] text-navy-deep text-xs font-bold transition">
+              <button type="button" onclick="switchView('inicio', 'constancia')" class="px-4 py-2 rounded-full bg-ivory hover:bg-gold-pale border border-[#E7E3D9] text-navy-deep text-xs font-bold shrink-0 whitespace-nowrap transition">
                 Abrir emisor →
               </button>
             </div>
@@ -671,10 +671,10 @@
       <div id="caja-recursos" class="hidden space-y-8">
         <!-- Filtros de la Caja de Recursos -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-res-filter="all" onclick="filterResources('all')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition">Todos</button>
-          <button type="button" data-res-filter="primaria4" onclick="filterResources('primaria4')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec transition">Piloto 4.º Primaria</button>
-          <button type="button" data-res-filter="primaria" onclick="filterResources('primaria')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec transition">Primaria (4.º a 6.º)</button>
-          <button type="button" data-res-filter="homeschool" onclick="filterResources('homeschool')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec transition">Familias Homeschool</button>
+          <button type="button" data-res-filter="all" onclick="filterResources('all')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition">Todos</button>
+          <button type="button" data-res-filter="primaria4" onclick="filterResources('primaria4')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec whitespace-nowrap transition">Piloto 4.º Primaria</button>
+          <button type="button" data-res-filter="primaria" onclick="filterResources('primaria')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec whitespace-nowrap transition">Primaria (4.º a 6.º)</button>
+          <button type="button" data-res-filter="homeschool" onclick="filterResources('homeschool')" class="res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec whitespace-nowrap transition">Familias Homeschool</button>
         </div>
 
         <!-- Tarjetas de recursos jugables -->
@@ -694,18 +694,18 @@
                 Los 4 recursos de muestra arriba son <strong>gratuitos</strong> para que los pruebes en aula o casa. Si deseas acceso ampliado y nuevos simuladores/juegos por grado, elige tu modalidad de membresía:
               </p>
               <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Modalidades de membresía Caja de Recursos">
-                <button type="button" data-res-plan="Semanal" onclick="selectResourcePlan('Semanal')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Semanal</button>
-                <button type="button" data-res-plan="Mensual" onclick="selectResourcePlan('Mensual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition">Mensual</button>
-                <button type="button" data-res-plan="Trimestral" onclick="selectResourcePlan('Trimestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Trimestral</button>
-                <button type="button" data-res-plan="Semestral" onclick="selectResourcePlan('Semestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Semestral</button>
-                <button type="button" data-res-plan="Anual" onclick="selectResourcePlan('Anual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition">Anual</button>
+                <button type="button" data-res-plan="Semanal" onclick="selectResourcePlan('Semanal')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal whitespace-nowrap transition">Semanal</button>
+                <button type="button" data-res-plan="Mensual" onclick="selectResourcePlan('Mensual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition">Mensual</button>
+                <button type="button" data-res-plan="Trimestral" onclick="selectResourcePlan('Trimestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal whitespace-nowrap transition">Trimestral</button>
+                <button type="button" data-res-plan="Semestral" onclick="selectResourcePlan('Semestral')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal whitespace-nowrap transition">Semestral</button>
+                <button type="button" data-res-plan="Anual" onclick="selectResourcePlan('Anual')" class="res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal whitespace-nowrap transition">Anual</button>
               </div>
             </div>
             <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
-              <button type="button" onclick="openComboRequestModal('Membresía Caja de Recursos (' + state.selectedResourcePlan + ')')" class="px-5 py-2.5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition">
+              <button type="button" onclick="openComboRequestModal('Membresía Caja de Recursos (' + state.selectedResourcePlan + ')')" class="px-5 py-2.5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold whitespace-nowrap transition">
                 Consultar plan <span id="selectedResourcePlanLabel">Mensual</span> →
               </button>
-              <button type="button" onclick="openPaymentModal('membresia-recursos')" class="px-5 py-2.5 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition">
+              <button type="button" onclick="openPaymentModal('membresia-recursos')" class="px-5 py-2.5 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold whitespace-nowrap transition">
                 Ver medios de pago ↗
               </button>
             </div>
@@ -823,9 +823,9 @@
             <p class="text-xs sm:text-sm text-slate-600">Reserva tu lugar en las próximas sesiones grupales o revisa las claves de encuentros anteriores.</p>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-pulso-filter="all" onclick="renderPulsoEvents('all')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white">Todos</button>
-            <button type="button" data-pulso-filter="proximo" onclick="renderPulsoEvents('proximo')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec">Próximos</button>
-            <button type="button" data-pulso-filter="grabacion" onclick="renderPulsoEvents('grabacion')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec">Grabaciones</button>
+            <button type="button" data-pulso-filter="all" onclick="renderPulsoEvents('all')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap">Todos</button>
+            <button type="button" data-pulso-filter="proximo" onclick="renderPulsoEvents('proximo')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec whitespace-nowrap">Próximos</button>
+            <button type="button" data-pulso-filter="grabacion" onclick="renderPulsoEvents('grabacion')" class="pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec whitespace-nowrap">Grabaciones</button>
           </div>
         </div>
 
@@ -1198,10 +1198,10 @@
             Registrar solicitud en EpartnerLAB ✓
           </button>
           <div class="flex flex-wrap gap-2.5">
-            <button type="submit" id="comboSubmitEmailBtn" disabled class="flex-1 py-2.5 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="submit" id="comboSubmitEmailBtn" disabled class="flex-1 py-2.5 px-4 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold whitespace-nowrap transition disabled:opacity-40 disabled:cursor-not-allowed">
               Registrar + Correo →
             </button>
-            <button type="button" id="comboSubmitWaBtn" onclick="sendComboWhatsApp()" disabled class="flex-1 py-2.5 px-4 rounded-full bg-lab-teal hover:bg-lab-tealDark text-white text-xs sm:text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <button type="button" id="comboSubmitWaBtn" onclick="sendComboWhatsApp()" disabled class="flex-1 py-2.5 px-4 rounded-full bg-lab-teal hover:bg-lab-tealDark text-white text-xs font-bold whitespace-nowrap transition disabled:opacity-40 disabled:cursor-not-allowed">
               Registrar + WhatsApp ↗
             </button>
           </div>
@@ -1477,10 +1477,10 @@
           <div id="payResultBanner" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed"></div>
 
           <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <button type="button" id="payWaBtn" onclick="submitPayment(event, 'whatsapp')" class="flex-1 py-3 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs sm:text-sm font-extrabold transition shadow-sm">
-              Registrar pago y enviar comprobante por WhatsApp ↗
+            <button type="button" id="payWaBtn" onclick="submitPayment(event, 'whatsapp')" class="flex-1 py-3 px-4 rounded-full bg-gold-seal hover:bg-[#D18E28] text-navy-deep text-xs font-extrabold whitespace-nowrap transition shadow-sm">
+              Enviar comprobante por WhatsApp ↗
             </button>
-            <button type="submit" id="payOnlyBtn" class="py-3 px-5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs sm:text-sm font-bold transition">
+            <button type="submit" id="payOnlyBtn" class="py-3 px-5 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold whitespace-nowrap transition">
               Solo registrar pago ✓
             </button>
           </div>
@@ -2255,11 +2255,11 @@
       const btnP = document.getElementById('tabBtnPending');
       const btnC = document.getElementById('tabBtnCompleted');
       if (tab === 'pending') {
-        btnP.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy-deep shadow-sm transition';
-        btnC.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-deep transition';
+        btnP.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-white text-navy-deep shadow-sm whitespace-nowrap transition';
+        btnC.className = 'px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-navy-deep whitespace-nowrap transition';
       } else {
-        btnC.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy-deep shadow-sm transition';
-        btnP.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-deep transition';
+        btnC.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-white text-navy-deep shadow-sm whitespace-nowrap transition';
+        btnP.className = 'px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-navy-deep whitespace-nowrap transition';
       }
       renderInicioLearningList();
     }
@@ -2715,16 +2715,16 @@
         document.querySelectorAll('.cat-line-btn').forEach(b => {
           const active = b.getAttribute('data-cat-line') === val;
           b.className = active
-            ? 'cat-line-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition'
-            : 'cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal transition';
+            ? 'cat-line-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition'
+            : 'cat-line-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] hover:border-gold-seal whitespace-nowrap transition';
         });
       }
       if (key === 'level') {
         document.querySelectorAll('.cat-level-btn').forEach(b => {
           const active = b.getAttribute('data-cat-level') === val;
           b.className = active
-            ? 'cat-level-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lab-teal text-white transition'
-            : 'cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] transition';
+            ? 'cat-level-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lab-teal text-white whitespace-nowrap transition'
+            : 'cat-level-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-navy-exec border border-[#E7E3D9] whitespace-nowrap transition';
         });
       }
       renderCatalog();
@@ -3043,8 +3043,8 @@
       document.querySelectorAll('.res-filter-btn').forEach(b => {
         const active = b.getAttribute('data-res-filter') === cat;
         b.className = active
-          ? 'res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition'
-          : 'res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec transition';
+          ? 'res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition'
+          : 'res-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E3D9] text-navy-exec whitespace-nowrap transition';
       });
       renderResourcesGrid();
     }
@@ -3063,11 +3063,11 @@
             <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${res.desc}</p>
             <p class="text-xs text-navy-exec mt-2.5 bg-ivory p-2.5 rounded-xl border border-[#E7E3D9]"><strong>Objetivo:</strong> ${res.objective}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-2">
+          <div class="mt-5 pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
             <span class="text-xs text-slate-500">${res.age}</span>
-            <div class="flex items-center gap-2">
-              ${res.fullPath ? `<a href="${res.fullPath}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-lab-tealDark hover:underline">Versión completa ↗</a>` : ''}
-              <button type="button" onclick="openResourceDemo('${res.id}')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold transition">
+            <div class="flex items-center gap-2 shrink-0">
+              ${res.fullPath ? `<a href="${res.fullPath}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-lab-tealDark hover:underline whitespace-nowrap">Versión completa ↗</a>` : ''}
+              <button type="button" onclick="openResourceDemo('${res.id}')" class="px-4 py-2 rounded-full bg-navy-deep hover:bg-navy-exec text-white text-xs font-bold shrink-0 whitespace-nowrap transition">
                 Probar ahora →
               </button>
             </div>
@@ -3338,8 +3338,8 @@
       document.querySelectorAll('.pulso-filter-btn').forEach(b => {
         const active = b.getAttribute('data-pulso-filter') === filter;
         b.className = active
-          ? 'pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white'
-          : 'pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec';
+          ? 'pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap'
+          : 'pulso-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec whitespace-nowrap';
       });
 
       const list = PULSO_EVENTS.filter(ev => filter === 'all' || ev.type === filter);
@@ -3946,8 +3946,8 @@
       document.querySelectorAll('.res-plan-btn').forEach(btn => {
         const active = btn.getAttribute('data-res-plan') === period;
         btn.className = active
-          ? 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white transition'
-          : 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal transition';
+          ? 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-deep text-white whitespace-nowrap transition'
+          : 'res-plan-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory border border-[#E7E3D9] text-navy-exec hover:border-gold-seal whitespace-nowrap transition';
       });
       const lbl = document.getElementById('selectedResourcePlanLabel');
       if (lbl) lbl.textContent = period;
