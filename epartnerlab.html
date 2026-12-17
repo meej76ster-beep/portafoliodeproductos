@@ -1006,6 +1006,20 @@
     </div>
   </div>
 
+  <!-- MODAL 1B: PIEZA INTERACTIVA COMPLETA EN IFRAME (ej. P1 Guía rápida) -->
+  <div id="pieceRichModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-deep/75 backdrop-blur-sm p-2 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-gold-seal/40">
+      <div class="px-4 sm:px-5 py-2.5 bg-navy-deep text-white flex items-center justify-between gap-3 shrink-0">
+        <span id="prmTitle" class="text-xs sm:text-sm font-bold truncate"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="prmFullLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-bold text-gold-seal whitespace-nowrap transition">Pantalla completa ↗</a>
+          <button type="button" onclick="closeModal('pieceRichModal')" aria-label="Cerrar guía interactiva" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0">✕</button>
+        </div>
+      </div>
+      <iframe id="pieceRichIframe" title="Guía interactiva EpartnerLAB" class="w-full flex-1 border-0 bg-white"></iframe>
+    </div>
+  </div>
+
   <!-- =====================================================================
        MODAL 2: HERRAMIENTAS INTERACTIVAS & RECURSOS JUGABLES (CAJAS)
        ===================================================================== -->
@@ -1639,8 +1653,9 @@
         format: 'Guía rápida',
         duration: '7 min',
         title: 'Tu Rol Docente ante la IA',
+        interactiveUrl: 'epartnerlab-piezas/p1-rol-docente-ia.html',
         learns: 'Cómo pasar del temor o uso superficial a liderar con criterio pedagógico (marco UNESCO + guía v4.2).',
-        takesAway: 'Tu Declaración de Criterio Docente guardada en Mis Laboratorios.',
+        takesAway: 'Tu Declaración de Criterio Docente, 3 prompts listos para el aula y tu puntaje guardado en Mis Laboratorios.',
         contentPoints: [
           'La IA puede redactar borradores, pero nunca sustituye la lectura emocional del grupo ni la intención formativa.',
           'Regla de oro pedagógica: diseña primero la pregunta y la evidencia de aprendizaje; solo después elige la herramienta.',
@@ -2440,6 +2455,30 @@
         return;
       }
 
+      if (piece.interactiveUrl) {
+        const titleEl = document.getElementById('prmTitle');
+        const linkEl = document.getElementById('prmFullLink');
+        const iframe = document.getElementById('pieceRichIframe');
+        if (titleEl) titleEl.textContent = `${piece.code} · ${piece.format} · ${piece.title}`;
+        if (linkEl) linkEl.href = piece.interactiveUrl;
+        if (iframe) {
+          iframe.onload = function () {
+            try {
+              iframe.contentWindow.postMessage({
+                type: 'EPARTNERLAB_INIT',
+                payload: {
+                  name: state.user.name || '',
+                  email: state.user.email || ''
+                }
+              }, '*');
+            } catch (err) {}
+          };
+          iframe.src = piece.interactiveUrl;
+        }
+        openModal('pieceRichModal');
+        return;
+      }
+
       const line = LINES[piece.line];
       const existingArtifact = state.artifacts.find(a => a.pieceId === piece.id);
 
@@ -2574,6 +2613,86 @@
         showToast(`Guardado local: «${piece.artifactTitle}». Inicia sesión o crea tu cuenta arriba para guardarlo en Cloud Firestore.`);
       }
     }
+
+    let lastSyncedP1Sig = '';
+    window.addEventListener('message', async (e) => {
+      if (!e.data || e.data.type !== 'EPARTNERLAB_SCORE' || !e.data.payload) return;
+      const payload = e.data.payload;
+      if (payload.pieceId !== 'p1_rol_docente_ia') return;
+      if (!payload.breakdown || Number(payload.breakdown.validacion) < 25) return;
+      const declText = String(payload.declaration || '').trim();
+      if (declText.length < 20) return;
+
+      const sig = `${payload.score}|${declText}|${payload.nextStep || ''}`;
+      if (sig === lastSyncedP1Sig) return;
+      lastSyncedP1Sig = sig;
+
+      const pieceId = 'doc-1';
+      const piece = FREE_PIECES.find(p => p.id === pieceId);
+      if (!piece) return;
+
+      const wasUnlockedBefore = state.completedPieceIds.length >= 3;
+      if (!state.completedPieceIds.includes(pieceId)) {
+        state.completedPieceIds.push(pieceId);
+      }
+
+      const richContent = `${declText}${payload.nextStep ? '\n\nPróximo paso: ' + payload.nextStep : ''}\n(Puntaje P1: ${payload.score}/100 pts)`;
+      const existingIdx = state.artifacts.findIndex(a => a.pieceId === pieceId);
+      const artifactObj = {
+        id: existingIdx >= 0 ? state.artifacts[existingIdx].id : piece.id,
+        pieceId: piece.id,
+        line: piece.line,
+        source: piece.title,
+        title: piece.artifactTitle,
+        content: richContent,
+        updatedAt: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+        synced: false
+      };
+
+      if (existingIdx >= 0) {
+        state.artifacts[existingIdx] = artifactObj;
+      } else {
+        state.artifacts.unshift(artifactObj);
+      }
+
+      const fb = getFirebaseService();
+      if (state.user.uid && fb) {
+        setSyncBadge('syncing');
+        try {
+          const completedCodes = state.completedPieceIds
+            .map(id => FREE_PIECES.find(p => p.id === id)?.code)
+            .filter(Boolean);
+          const record = await fb.completePiece(state.user.uid, state.user, {
+            pieceId: piece.id,
+            pieceCode: piece.code,
+            piezaTitulo: piece.title,
+            artifactTitle: piece.artifactTitle,
+            linea: LINES[piece.line].name,
+            respuesta: richContent,
+            completedCodes
+          });
+          if (record) hydrateFromRecord(record);
+          if (!wasUnlockedBefore && state.completedPieceIds.length >= 3) {
+            showToast('¡3 piezas validadas y guardadas en Cloud Firestore! Desbloqueaste el 50 % OFF y tu Constancia A4.');
+          } else {
+            showToast(`☁ Guardado en Cloud Firestore: «${piece.artifactTitle}».`);
+          }
+          return;
+        } catch (err) {
+          setSyncBadge('error');
+          refreshAllProgressUI();
+          showToast(`Guardado en sesión local; error al sincronizar con Firestore: ${err.message}`);
+          return;
+        }
+      }
+
+      refreshAllProgressUI();
+      if (!wasUnlockedBefore && state.completedPieceIds.length >= 3) {
+        showToast('¡3 piezas validadas! Inicia sesión o crea tu cuenta en «Modo Invitado» para guardarlas en Cloud Firestore.');
+      } else {
+        showToast(`Guardado en Mis Laboratorios: «${piece.artifactTitle}».`);
+      }
+    });
 
     /* ---------------------------------------------------------------------
        11. MIS LABORATORIOS (TARJETAS EDITABLES + SYNC CON CLOUD FIRESTORE)
@@ -4203,7 +4322,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    ['pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'privacyModal', 'customArtifactModal', 'basicLimitModal', 'paymentModal'].forEach(id => {
+    ['pieceModal', 'pieceRichModal', 'interactiveModal', 'authModal', 'comboModal', 'privacyModal', 'customArtifactModal', 'basicLimitModal', 'paymentModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', e => {
@@ -4214,7 +4333,7 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['privacyModal', 'paymentModal', 'basicLimitModal', 'pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'customArtifactModal'].forEach(closeModal);
+        ['privacyModal', 'paymentModal', 'basicLimitModal', 'pieceRichModal', 'pieceModal', 'interactiveModal', 'authModal', 'comboModal', 'customArtifactModal'].forEach(closeModal);
       }
     });
 

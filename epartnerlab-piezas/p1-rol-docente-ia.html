@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Rol Docente ante la IA · P1 Guía Rápida · EpartnerLAB</title>
+
+  <!-- Tipografía editorial (Fraunces + Plus Jakarta Sans / Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Librería jsPDF para descarga real de PDF con estándar APA 7 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* =======================================================
+       DESIGN TOKENS · EPARTNERLAB EDITORIAL POPUP
+       ======================================================= */
+    :root {
+      --forest-900: #183631;
+      --forest-800: #214740;
+      --forest-700: #2b5a51;
+      --forest-100: #eaf2ef;
+      --forest-50:  #f3f7f5;
+
+      --amber-500:  #d9932e;
+      --amber-600:  #b87419;
+      --amber-700:  #8f5811;
+      --amber-100:  #fcf3e1;
+      --amber-50:   #fdf8ee;
+      --amber-line: #ecdab9;
+
+      --mint-50:    #f1f7f5;
+      --mint-line:  #d6e5e0;
+
+      --surface:    #ffffff;
+      --bg-app:     #f7f9f8;
+      --border:     #e2e8e5;
+      --border-strong: #cdd8d3;
+
+      --ink-900:    #172926;
+      --ink-700:    #334743;
+      --ink-600:    #4f635f;
+      --ink-500:    #6c807c;
+
+      --ok-bg:      #eaf6ef;
+      --ok-ink:     #1c6b43;
+      --ok-border:  #bfe4cf;
+
+      --err-bg:     #fdf0ef;
+      --err-ink:    #a3302b;
+      --err-border: #f2c4c2;
+
+      --radius-sm:  8px;
+      --radius-md:  12px;
+      --radius-lg:  16px;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans:  'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--surface);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =======================================================
+       ESTRUCTURA DE VENTANA EMERGENTE (FULL-BLEED SIN MÁRGENES)
+       ======================================================= */
+    .popup-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      max-width: 100%;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    /* =======================================================
+       1. BANNER PRINCIPAL + ÚNICA ZONA DE DESCARGA PDF
+       ======================================================= */
+    .hero-banner {
+      background: linear-gradient(135deg, #15312c 0%, var(--forest-900) 65%, #1e423b 100%);
+      color: #ffffff;
+      padding: 16px 24px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 3.5px 11px;
+      border-radius: 999px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .pill-amber {
+      background: var(--amber-500);
+      color: #1c2b27;
+    }
+
+    .pill-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #eef5f3;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 600;
+    }
+
+    .pill-brand {
+      background: rgba(217, 147, 46, 0.16);
+      color: #f8d49a;
+      border: 1px solid rgba(217, 147, 46, 0.35);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Botón de puntaje rápido que lleva a Mi Récord */
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .score-chip:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .score-chip strong {
+      color: #f7c778;
+      font-size: 14px;
+    }
+
+    /* ÚNICA ZONA DE DESCARGA PDF EN TODO EL DOCUMENTO */
+    .btn-pdf-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-500);
+      color: #162824;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: background 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-banner:hover {
+      background: #e5a33e;
+      transform: translateY(-1px);
+    }
+
+    .btn-pdf-banner:active {
+      transform: translateY(0);
+    }
+
+    /* Barra de progreso ultrafina debajo del banner */
+    .progress-rail {
+      width: 100%;
+      height: 4px;
+      background: #d7e2de;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber-500), #2b8a6b);
+      transition: width 0.35s ease;
+    }
+
+    /* =======================================================
+       2. FRANJA DUAL: QUÉ APRENDES | QUÉ TE LLEVAS
+       ======================================================= */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .summary-card {
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      border: 1px solid transparent;
+    }
+
+    .summary-card.learn {
+      background: var(--amber-50);
+      border-color: var(--amber-line);
+    }
+
+    .summary-card.takeaway {
+      background: var(--mint-50);
+      border-color: var(--mint-line);
+    }
+
+    .summary-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 3px 0;
+    }
+
+    .summary-card.learn .summary-kicker {
+      color: var(--amber-700);
+    }
+
+    .summary-card.takeaway .summary-kicker {
+      color: var(--forest-800);
+    }
+
+    .summary-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-700);
+      line-height: 1.4;
+    }
+
+    /* =======================================================
+       3. ÁREA CENTRAL: MENÚ VERTICAL IZQUIERDO + PANEL DERECHO
+       ======================================================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      flex: 1;
+      min-height: 0; /* Permite scroll interno independiente */
+      background: var(--bg-app);
+    }
+
+    /* Menú lateral de pestañas */
+    .side-menu {
+      background: #f2f6f4;
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .side-menu-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      padding: 2px 10px 8px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-tab:hover {
+      background: #e7efec;
+      color: var(--forest-900);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--forest-900);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(24, 54, 49, 0.06);
+      font-weight: 700;
+    }
+
+    .nav-tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c5d3ce;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .nav-tab.active .nav-dot {
+      background: var(--amber-500);
+    }
+
+    .nav-tab.done .nav-dot {
+      background: #1f8a5b;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e4ece9;
+      color: var(--ink-600);
+      flex-shrink: 0;
+    }
+
+    .nav-tab.active .nav-badge {
+      background: var(--amber-100);
+      color: var(--amber-700);
+    }
+
+    .nav-tab.done .nav-badge {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .side-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 6px;
+    }
+
+    /* Panel derecho de visualización de pestañas */
+    .content-stage {
+      overflow-y: auto;
+      padding: 22px 28px 28px;
+      background: var(--surface);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadePanel 0.22s ease;
+      max-width: 980px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-700);
+      margin: 0 0 3px 0;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--forest-900);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .panel-subtitle {
+      margin: 5px 0 0 0;
+      font-size: 13.5px;
+      color: var(--ink-600);
+    }
+
+    .pts-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-800);
+      background: var(--forest-100);
+      border: 1px solid var(--mint-line);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Botones estándar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--forest-900);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-800);
+    }
+
+    .btn-amber {
+      background: var(--amber-500);
+      color: #162824;
+    }
+
+    .btn-amber:hover {
+      background: #e5a33e;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--forest-900);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--forest-50);
+      border-color: var(--forest-700);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-600);
+      border-color: transparent;
+      padding: 7px 11px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--forest-50);
+      color: var(--forest-900);
+    }
+
+    .panel-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =======================================================
+       PESTAÑA 1: INICIO (IDEA CENTRAL + RUTA 6 PASOS)
+       ======================================================= */
+    .intro-callout {
+      background: var(--forest-50);
+      border: 1px solid var(--mint-line);
+      border-left: 4px solid var(--forest-900);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+    }
+
+    .intro-callout p {
+      margin: 0;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--forest-900);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-body h4 {
+      margin: 0 0 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-600);
+      line-height: 1.42;
+    }
+
+    .score-map-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .score-map-card {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .score-map-card strong {
+      display: block;
+      font-size: 16px;
+      color: var(--forest-900);
+    }
+
+    .score-map-card span {
+      font-size: 11.5px;
+      color: var(--ink-600);
+      font-weight: 600;
+    }
+
+    /* =======================================================
+       PESTAÑA 2: TEMORES (4 TARJETAS GIRATORIAS 3D)
+       ======================================================= */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 168px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+    }
+
+    .flip-front {
+      background: var(--amber-50);
+      border-color: var(--amber-line);
+    }
+
+    .flip-front .face-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-700);
+    }
+
+    .flip-front .face-quote {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest-900);
+      margin: 0;
+    }
+
+    .flip-front .face-hint {
+      font-size: 11.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+    }
+
+    .flip-back {
+      background: var(--forest-900);
+      color: #ffffff;
+      border-color: var(--forest-900);
+      transform: rotateY(180deg);
+    }
+
+    .flip-back .face-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f6c97f;
+    }
+
+    .flip-back p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #eef5f3;
+    }
+
+    .flip-back .face-hint {
+      font-size: 11px;
+      color: #a9c7bf;
+    }
+
+    /* =======================================================
+       PESTAÑA 3: CLAVES PRÁCTICAS + MICRO-DECISIONES A/B
+       ======================================================= */
+    .claves-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .clave-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .clave-card.is-open {
+      border-color: var(--forest-700);
+      box-shadow: 0 4px 12px rgba(24, 54, 49, 0.06);
+    }
+
+    .clave-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .clave-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--forest-900);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clave-title {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.4;
+    }
+
+    .clave-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--forest-50);
+      color: var(--ink-600);
+      flex-shrink: 0;
+    }
+
+    .clave-status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .clave-body {
+      display: none;
+      padding: 0 16px 16px 59px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .clave-card.is-open .clave-body {
+      display: block;
+    }
+
+    .clave-example {
+      background: var(--mint-50);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: var(--ink-700);
+    }
+
+    .clave-q {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-900);
+      margin: 0 0 8px 0;
+    }
+
+    .ab-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .ab-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .ab-btn:hover {
+      border-color: var(--forest-700);
+      background: var(--forest-50);
+    }
+
+    .ab-btn.selected-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+      font-weight: 600;
+    }
+
+    .ab-btn.selected-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-ink);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-border);
+    }
+
+    .feedback-box.err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid var(--err-border);
+    }
+
+    /* =======================================================
+       PESTAÑA 4: RETO CLASIFICADOR (COPILOTO IA VS HUMANO)
+       ======================================================= */
+    .reto-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--forest-50);
+      border: 1px solid var(--mint-line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .reto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .reto-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .reto-scenario {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-900);
+      margin: 0 0 10px 0;
+    }
+
+    .reto-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 190px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--forest-50);
+      border-color: var(--forest-700);
+    }
+
+    .choice-btn.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .choice-btn.is-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-ink);
+    }
+
+    /* =======================================================
+       PESTAÑA 5: LABORATORIO DE 3 PROMPTS MODELO + PILOTO
+       ======================================================= */
+    .vars-panel {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .vars-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .vars-header h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-700);
+    }
+
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group.span-2 {
+      grid-column: span 2;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-600);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7.5px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-900);
+      background: #ffffff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--forest-700);
+      box-shadow: 0 0 0 3px rgba(33, 71, 64, 0.12);
+    }
+
+    .prompt-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ptab-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+
+    .ptab-btn.active {
+      background: var(--forest-900);
+      color: #ffffff;
+      border-color: var(--forest-900);
+    }
+
+    .prompt-box {
+      background: #142a26;
+      color: #eef5f3;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .prompt-var {
+      background: rgba(217, 147, 46, 0.25);
+      color: #ffd894;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-card {
+      background: var(--mint-50);
+      border: 1px solid var(--mint-line);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+
+    .check-label input {
+      margin-top: 3px;
+      accent-color: var(--forest-900);
+      cursor: pointer;
+    }
+
+    details.pilot-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      background: var(--surface);
+    }
+
+    details.pilot-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+
+    .pilot-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.pilot-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.pilot-table th, table.pilot-table td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    table.pilot-table th {
+      background: var(--forest-50);
+      color: var(--forest-900);
+      font-weight: 700;
+    }
+
+    /* =======================================================
+       PESTAÑA 6: MICROPREGUNTA DE VALIDACIÓN
+       ======================================================= */
+    .val-card {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .val-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .val-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-700);
+    }
+
+    .val-sync-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-600);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .val-question {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest-900);
+      margin: 0 0 11px 0;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .idea-chip {
+      background: #ffffff;
+      border: 1px solid var(--amber-line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .idea-chip:hover {
+      background: var(--amber-100);
+    }
+
+    .declaration-preview {
+      margin-top: 16px;
+      background: var(--forest-900);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: none;
+    }
+
+    .declaration-preview.visible {
+      display: block;
+    }
+
+    .decl-quote {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: #ffffff;
+      margin: 8px 0 10px;
+    }
+
+    .decl-meta {
+      font-size: 12px;
+      color: #b7d2ca;
+      margin-bottom: 12px;
+    }
+
+    /* =======================================================
+       PESTAÑA 7: MI RÉCORD EPARTNERLAB (SIN VISTA TÉCNICA)
+       ======================================================= */
+    .record-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .ring-box {
+      background: var(--forest-900);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 10px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 124px;
+      height: 124px;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-score {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      color: #b7d2ca;
+    }
+
+    .ring-tier {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f7c778;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bk-item {
+      background: var(--forest-50);
+      border: 1px solid var(--mint-line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .bk-item span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-600);
+      font-weight: 600;
+    }
+
+    .bk-item strong {
+      font-size: 16px;
+      color: var(--forest-900);
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rewards-card {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+
+    .rewards-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rewards-bar {
+      height: 10px;
+      background: #ebdfc9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .rewards-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber-500), var(--forest-700));
+      transition: width 0.35s ease;
+    }
+
+    .tiers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .tier-card {
+      background: #ffffff;
+      border: 1px solid var(--amber-line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .tier-card.unlocked {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .tier-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .history-list {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .history-row:last-child {
+      border-bottom: none;
+    }
+
+    .history-row.current {
+      background: var(--forest-50);
+      font-weight: 700;
+    }
+
+    /* =======================================================
+       PESTAÑA 8: REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª ED.)
+       ======================================================= */
+    .apa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .apa-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Sangría francesa real APA 7 */
+    .apa-item {
+      padding-left: 2rem;
+      text-indent: -2rem;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-900);
+      word-break: break-word;
+    }
+
+    .apa-item em {
+      font-style: italic;
+    }
+
+    .apa-item a {
+      color: var(--forest-800);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .apa-item a:hover {
+      color: var(--amber-700);
+    }
+
+    /* =======================================================
+       4. BARRA INFERIOR: NOTA METODOLÓGICA
+       ======================================================= */
+    .method-bar {
+      background: var(--forest-50);
+      border-top: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--ink-600);
+    }
+
+    .method-text strong {
+      color: var(--forest-900);
+    }
+
+    .btn-reset-mini {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-600);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-reset-mini:hover {
+      background: #ffffff;
+      color: var(--forest-900);
+    }
+
+    .btn-reset-mini.armed {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-ink);
+    }
+
+    /* Toast de notificación sin alert() */
+    .toast {
+      position: fixed;
+      bottom: 54px;
+      right: 20px;
+      background: var(--forest-900);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =======================================================
+       RESPONSIVO (TABLET Y MÓVIL)
+       ======================================================= */
+    @media (max-width: 860px) {
+      .popup-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+      }
+
+      .hero-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .summary-strip {
+        grid-template-columns: 1fr;
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .side-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 12px;
+        gap: 6px;
+      }
+
+      .side-menu-label, .side-divider {
+        display: none;
+      }
+
+      .nav-tab {
+        width: auto;
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+
+      .content-stage {
+        padding: 18px 16px 24px;
+        overflow-y: visible;
+      }
+
+      .flip-grid, .ab-options, .vars-grid, .check-grid, .record-grid, .profile-row, .tiers-row, .score-map-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-group.span-2 {
+        grid-column: span 1;
+      }
+
+      .clave-body {
+        padding: 0 14px 14px 14px;
+      }
+
+      .method-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+      }
+    }
+
+    /* =======================================================
+       ESTILO DE IMPRESIÓN (RESPALDO CON SANGRÍA APA 7)
+       ======================================================= */
+    @media print {
+      .popup-shell { height: auto; overflow: visible; }
+      .side-menu, .hero-actions, .panel-footer-nav, .btn-reset-mini, .toast { display: none !important; }
+      .workspace { display: block; }
+      .tab-panel { display: block !important; margin-bottom: 24px; page-break-inside: avoid; }
+      .apa-item { padding-left: 1.27cm; text-indent: -1.27cm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-shell">
+
+    <!-- 1. BANNER PRINCIPAL CON ÚNICA ZONA DE DESCARGA PDF -->
+    <header class="hero-banner">
+      <div class="hero-left">
+        <div class="pills-row">
+          <span class="pill pill-amber">Rol Docente</span>
+          <span class="pill pill-glass">P1 · Guía rápida · 7 min</span>
+          <span class="pill pill-brand">EpartnerLAB</span>
+        </div>
+        <h1 class="hero-title">Tu Rol Docente ante la IA</h1>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="score-chip" id="btnQuickRecord" title="Ver Mi Récord EpartnerLAB">
+          <span>Mi puntaje:</span>
+          <strong id="bannerScore">0 / 100</strong>
+        </button>
+
+        <!-- ÚNICA ZONA DE DESCARGA PDF -->
+        <button type="button" class="btn-pdf-banner" id="btnDownloadUnifiedPDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Descargar PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progreso general -->
+    <div class="progress-rail" aria-label="Progreso general de la guía">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- 2. FRANJA DUAL: QUÉ APRENDES | QUÉ TE LLEVAS -->
+    <section class="summary-strip" aria-label="Resumen de aprendizaje">
+      <div class="summary-card learn">
+        <p class="summary-kicker">Qué aprendes</p>
+        <p class="summary-text">Cómo pasar del temor o uso superficial a liderar con criterio pedagógico (marco UNESCO + guía v4.2).</p>
+      </div>
+      <div class="summary-card takeaway">
+        <p class="summary-kicker">Qué te llevas</p>
+        <p class="summary-text">Tu Declaración de Criterio Docente, 3 prompts listos para el aula y tu puntaje guardado en Mis Laboratorios.</p>
+      </div>
+    </section>
+
+    <!-- 3. ESPACIO PRINCIPAL: MENÚ VERTICAL IZQUIERDO + PANEL DE CONTENIDO -->
+    <div class="workspace">
+
+      <!-- Menú vertical de pestañas (según boceto) -->
+      <nav class="side-menu" aria-label="Secciones de la guía">
+        <div class="side-menu-label">Menú de la guía</div>
+
+        <button type="button" class="nav-tab active" data-tab="inicio">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Inicio</span></span>
+          <span class="nav-badge" id="badge-inicio">Ruta</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="temores">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Temores</span></span>
+          <span class="nav-badge" id="badge-temores">0/4</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="claves">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Claves</span></span>
+          <span class="nav-badge" id="badge-claves">0/3</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="reto">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Reto</span></span>
+          <span class="nav-badge" id="badge-reto">0/4</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="prompts">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Prompts</span></span>
+          <span class="nav-badge" id="badge-prompts">0/15</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="validacion">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Validación</span></span>
+          <span class="nav-badge" id="badge-validacion">0/25</span>
+        </button>
+
+        <div class="side-divider"></div>
+
+        <button type="button" class="nav-tab" data-tab="record">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Mi Récord</span></span>
+          <span class="nav-badge" id="badge-record">0 pts</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="referencias">
+          <span class="nav-tab-left"><span class="nav-dot"></span><span>Referencias</span></span>
+          <span class="nav-badge">APA 7</span>
+        </button>
+      </nav>
+
+      <!-- Visualización dinámica del contenido de cada pestaña -->
+      <main class="content-stage" id="contentStage">
+
+        <!-- PESTAÑA: INICIO -->
+        <section class="tab-panel active" id="panel-inicio">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Punto de partida</p>
+              <h2 class="panel-title">De espectador temeroso a protagonista con criterio</h2>
+              <p class="panel-subtitle">Recorre cada pestaña a tu ritmo. Tus avances suman hasta 100 puntos en tu récord de EpartnerLAB.</p>
+            </div>
+            <span class="pts-pill">Meta: 100 pts</span>
+          </div>
+
+          <div class="intro-callout">
+            <p><strong>Idea clave:</strong> El primer paso frente a la IA es más emocional que tecnológico. La inteligencia artificial no reemplaza tu liderazgo pedagógico: actúa como asistente para planificar y crear borradores, mientras tú revisas, contextualizas y sostienes el vínculo humano del aula.</p>
+          </div>
+
+          <h3 style="font-size:14px; color:var(--forest-900); margin:0 0 10px 0;">Ruta de inicio en 6 pasos prácticos</h3>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h4>Explora sin presión</h4>
+                <p>Dedica 15 a 30 minutos a probar una sola herramienta conversacional.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h4>Tarea de bajo riesgo</h4>
+                <p>Elige una actividad concreta (ej. preguntas disparadoras o borrador de rúbrica).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h4>Cuida la privacidad</h4>
+                <p>Prueba con datos ficticios y nunca ingreses datos personales de estudiantes.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <h4>Revisa con ojo crítico</h4>
+                <p>Verifica fuentes, elimina sesgos y adapta lenguaje y tiempos a tu grupo.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <h4>Acuerdo de aula claro</h4>
+                <p>Define una política breve y aplicable sobre cuándo y cómo usar IA con tus estudiantes.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">6</div>
+              <div class="step-body">
+                <h4>Evalúa a las dos semanas</h4>
+                <p>Recoge devoluciones de estudiantes y colegas para adoptar, ajustar o descartar.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:13.5px; color:var(--forest-900); margin:0 0 9px 0;">¿Cómo se calcula tu calificación (0 a 100)?</h3>
+          <div class="score-map-grid">
+            <div class="score-map-card">
+              <strong>20 pts</strong>
+              <span>Temores + Claves</span>
+            </div>
+            <div class="score-map-card">
+              <strong>40 pts</strong>
+              <span>Decisiones + Reto</span>
+            </div>
+            <div class="score-map-card">
+              <strong>15 pts</strong>
+              <span>Laboratorio Prompts</span>
+            </div>
+            <div class="score-map-card">
+              <strong>25 pts</strong>
+              <span>Validación Docente</span>
+            </div>
+          </div>
+
+          <div class="panel-footer-nav">
+            <span style="font-size:12.5px; color:var(--ink-500);">Puedes descargar tu guía completa en PDF en cualquier momento desde el banner superior.</span>
+            <button type="button" class="btn btn-primary" data-go="temores">Comenzar con Temores →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: TEMORES -->
+        <section class="tab-panel" id="panel-temores">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Paso 1 · Reencuadre emocional</p>
+              <h2 class="panel-title">Del temor al criterio docente</h2>
+              <p class="panel-subtitle">Haz clic en cada tarjeta para girarla y contrastar los 4 mitos más frecuentes con respuestas prácticas.</p>
+            </div>
+            <span class="pts-pill" id="temoresPtsPill">0 / 12 pts</span>
+          </div>
+
+          <div class="flip-grid" id="flipGrid"></div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="inicio">← Inicio</button>
+            <button type="button" class="btn btn-primary" data-go="claves">Continuar a Claves →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: CLAVES -->
+        <section class="tab-panel" id="panel-claves">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Paso 2 · Fundamentos pedagógicos</p>
+              <h2 class="panel-title">Claves prácticas de esta pieza</h2>
+              <p class="panel-subtitle">Despliega cada clave, revisa el ejemplo de aula y resuelve la micro-decisión A/B para sumar puntos.</p>
+            </div>
+            <span class="pts-pill" id="clavesPtsPill">0 / 23 pts</span>
+          </div>
+
+          <div class="claves-list" id="clavesList"></div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="temores">← Temores</button>
+            <button type="button" class="btn btn-primary" data-go="reto">Ir al Mini-Reto →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: RETO -->
+        <section class="tab-panel" id="panel-reto">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Paso 3 · Criterio en acción</p>
+              <h2 class="panel-title">¿Copiloto IA o Criterio Humano?</h2>
+              <p class="panel-subtitle">Clasifica cada situación cotidiana del aula. Puedes reintentar si deseas mejorar tu calificación.</p>
+            </div>
+            <span class="pts-pill" id="retoPtsPill">0 / 25 pts</span>
+          </div>
+
+          <div class="reto-toolbar">
+            <div>
+              Aciertos: <strong id="retoScoreText">0 / 4</strong> · Intento <strong id="retoAttemptText">#1</strong>
+            </div>
+            <button type="button" class="btn btn-outline" id="btnRetryReto" style="padding:6px 11px; font-size:12px;">Reintentar reto</button>
+          </div>
+
+          <div class="reto-list" id="retoList"></div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="claves">← Claves</button>
+            <button type="button" class="btn btn-primary" data-go="prompts">Ir al Laboratorio de Prompts →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: PROMPTS -->
+        <section class="tab-panel" id="panel-prompts">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Paso 4 · Aplicación directa</p>
+              <h2 class="panel-title">Tres prompts modelo para planificar una clase</h2>
+              <p class="panel-subtitle">Completa tus datos de aula para personalizar automáticamente los 3 prompts. Luego cópialos y revisa el checklist crítico.</p>
+            </div>
+            <span class="pts-pill" id="promptsPtsPill">0 / 15 pts</span>
+          </div>
+
+          <div class="vars-panel">
+            <div class="vars-header">
+              <h4>Personaliza las variables de tu clase</h4>
+              <button type="button" class="btn btn-outline" id="btnFillExample" style="padding:5px 10px; font-size:12px;">Cargar ejemplo rápido</button>
+            </div>
+            <div class="vars-grid">
+              <div class="field-group">
+                <label for="varAsignatura">Asignatura</label>
+                <input class="input-control" id="varAsignatura" type="text" placeholder="Ej. Ciencias Naturales" />
+              </div>
+              <div class="field-group">
+                <label for="varNivel">Nivel / Edad</label>
+                <input class="input-control" id="varNivel" type="text" placeholder="Ej. 2.° secundaria (13-14 años)" />
+              </div>
+              <div class="field-group">
+                <label for="varPais">País</label>
+                <input class="input-control" id="varPais" type="text" placeholder="Ej. Argentina" />
+              </div>
+              <div class="field-group">
+                <label for="varDuracion">Duración</label>
+                <input class="input-control" id="varDuracion" type="text" placeholder="Ej. 80 minutos" />
+              </div>
+              <div class="field-group span-2">
+                <label for="varTema">Tema de la clase</label>
+                <input class="input-control" id="varTema" type="text" placeholder="Ej. Ecosistemas y biodiversidad local" />
+              </div>
+              <div class="field-group span-2">
+                <label for="varGrupo">Descripción del grupo (ritmos / necesidades)</label>
+                <input class="input-control" id="varGrupo" type="text" placeholder="Ej. 28 estudiantes, 2 con lectura pausada y 3 de ritmo avanzado" />
+              </div>
+              <div class="field-group">
+                <label for="varCurriculo">Currículo / Estándar</label>
+                <input class="input-control" id="varCurriculo" type="text" placeholder="Ej. NAP / Diseño Jurisdiccional" />
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-tabs" role="tablist">
+            <button type="button" class="ptab-btn active" data-ptab="p1">Prompt 1 · Planificación</button>
+            <button type="button" class="ptab-btn" data-ptab="p2">Prompt 2 · Evaluación y rúbrica</button>
+            <button type="button" class="ptab-btn" data-ptab="p3">Prompt 3 · Auditoría crítica</button>
+          </div>
+
+          <div class="prompt-box" id="promptOutput"></div>
+
+          <div class="prompt-actions">
+            <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copiar prompt activo (+10 pts)</button>
+            <button type="button" class="btn btn-outline" id="btnMarkPromptTested">Marcar como probado</button>
+            <span id="promptTestedStatus" style="font-size:12px; font-weight:600; color:var(--ink-600);"></span>
+          </div>
+
+          <div class="checklist-card">
+            <h4>Lista de verificación antes de llevar el resultado al aula (+5 pts al completar las 4)</h4>
+            <div class="check-grid">
+              <label class="check-label"><input type="checkbox" class="rev-check" value="r1" /> Contrasté coherencia entre objetivos, actividades y evaluación.</label>
+              <label class="check-label"><input type="checkbox" class="rev-check" value="r2" /> Verifiqué datos, hechos y fuentes confiables (sin alucinaciones).</label>
+              <label class="check-label"><input type="checkbox" class="rev-check" value="r3" /> Ajusté tiempos, ejemplos y lenguaje a la realidad de mi grupo.</label>
+              <label class="check-label"><input type="checkbox" class="rev-check" value="r4" /> Eliminé sesgos o contenidos que no encajan con mi currículo.</label>
+            </div>
+          </div>
+
+          <details class="pilot-details">
+            <summary>Opcional: Tabla de piloto «Antes y Después» (8 indicadores para evaluar en 2 semanas)</summary>
+            <div class="pilot-table-wrap">
+              <table class="pilot-table">
+                <thead>
+                  <tr>
+                    <th>Indicador</th>
+                    <th>Antes (sin IA)</th>
+                    <th>Después (con IA + revisión)</th>
+                  </tr>
+                </thead>
+                <tbody id="pilotTableBody"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="reto">← Reto</button>
+            <button type="button" class="btn btn-primary" data-go="validacion">Ir a Validación →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: VALIDACIÓN -->
+        <section class="tab-panel" id="panel-validacion">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Paso 5 · Cierre reflexivo</p>
+              <h2 class="panel-title">Micropregunta de validación</h2>
+              <p class="panel-subtitle">Redacta y guarda tu Declaración de Criterio Docente para completar los últimos 25 puntos de la guía.</p>
+            </div>
+            <span class="pts-pill" id="valPtsPill">0 / 25 pts</span>
+          </div>
+
+          <div class="val-card">
+            <div class="val-top">
+              <span class="val-kicker">Micropregunta de validación</span>
+              <span class="val-sync-tag" id="valSaveIndicator">Guardado en Mis Laboratorios</span>
+            </div>
+
+            <p class="val-question">¿Cuál es hoy la decisión pedagógica que nunca delegarías a una IA en tu aula?</p>
+
+            <div class="chips-row">
+              <button type="button" class="idea-chip" data-idea="La lectura emocional del grupo para pausar o cambiar el ritmo cuando percibo frustración.">Lectura emocional del grupo</button>
+              <button type="button" class="idea-chip" data-idea="La retroalimentación afectiva y personalizada que reconoce el esfuerzo individual de cada estudiante.">Retroalimentación afectiva</button>
+              <button type="button" class="idea-chip" data-idea="Definir la intención formativa y la evaluación del proceso de pensamiento, más allá del producto final.">Intención formativa y proceso</button>
+            </div>
+
+            <textarea class="textarea-control" id="declarationInput" rows="4" placeholder="Ej. La retroalimentación afectiva, observar cuándo un estudiante se frustra y ajustar el ritmo de la clase..."></textarea>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:6px 0 12px; font-size:12px; color:var(--ink-600);">
+              <span id="charCount">0 caracteres (mínimo 20 para validar)</span>
+            </div>
+
+            <div class="field-group" style="margin-bottom:14px;">
+              <label for="nextStepSelect">Mi próximo paso concreto en los próximos 7 días:</label>
+              <select class="select-control" id="nextStepSelect">
+                <option value="1. Explorar una herramienta de IA 15-30 minutos sin presión">1. Explorar una herramienta de IA 15-30 minutos sin presión</option>
+                <option value="2. Elegir una sola tarea de bajo riesgo para planificar con el Prompt 1">2. Elegir una sola tarea de bajo riesgo para planificar con el Prompt 1</option>
+                <option value="3. Probar con datos ficticios verificando privacidad de estudiantes">3. Probar con datos ficticios verificando privacidad de estudiantes</option>
+                <option value="4. Aplicar la auditoría crítica (Prompt 3) antes de usar un material">4. Aplicar la auditoría crítica (Prompt 3) antes de usar un material</option>
+                <option value="5. Acordar una política breve de uso transparente de IA con mi grupo">5. Acordar una política breve de uso transparente de IA con mi grupo</option>
+                <option value="6. Evaluar el piloto Antes/Después a las dos semanas con estudiantes y colegas">6. Evaluar el piloto Antes/Después a las dos semanas con estudiantes y colegas</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary" id="btnSaveDeclaration">Guardar mi Declaración (+25 pts)</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Declaración generada -->
+          <div class="declaration-preview" id="declarationPreview">
+            <span class="pill pill-amber" style="font-size:10.5px;">Declaración de Criterio Docente · EpartnerLAB</span>
+            <p class="decl-quote" id="declQuoteText"></p>
+            <div class="decl-meta" id="declMetaText"></div>
+            <button type="button" class="btn btn-amber" id="btnCopyDeclaration" style="padding:7px 13px; font-size:12.5px;">Copiar mi declaración</button>
+          </div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="prompts">← Prompts</button>
+            <button type="button" class="btn btn-primary" data-go="record">Ver Mi Récord EpartnerLAB →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: MI RÉCORD EPARTNERLAB (SIN VISTA TÉCNICA FIRESTORE) -->
+        <section class="tab-panel" id="panel-record">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Mis Laboratorios · EpartnerLAB</p>
+              <h2 class="panel-title">Mi Récord EpartnerLAB</h2>
+              <p class="panel-subtitle">Tu puntaje en esta guía se suma automáticamente a tu promedio y créditos canjeables por talleres y programas.</p>
+            </div>
+            <span class="pts-pill" id="recordAvgPill">Promedio: -- / 100</span>
+          </div>
+
+          <div class="record-grid">
+            <div class="ring-box">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="10"></circle>
+                  <circle id="scoreRingCircle" cx="60" cy="60" r="50" fill="none" stroke="#d9932e" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-score" id="ringScoreNum">0</span>
+                  <span class="ring-sub">de 100 pts</span>
+                </div>
+              </div>
+              <div class="ring-tier" id="ringLevelLabel">En progreso</div>
+            </div>
+
+            <div>
+              <div class="profile-row">
+                <div class="field-group">
+                  <label for="participantName">Tu nombre (para tu PDF y certificado)</label>
+                  <input class="input-control" id="participantName" type="text" placeholder="Nombre y apellido" />
+                </div>
+                <div class="field-group">
+                  <label for="participantEmail">Correo / ID de participante</label>
+                  <input class="input-control" id="participantEmail" type="email" placeholder="docente@epartnerlab.org" />
+                </div>
+              </div>
+
+              <div class="breakdown-grid">
+                <div class="bk-item">
+                  <span>Recorrido activo (Temores + Claves)</span>
+                  <strong id="bkRecorrido">0 / 20 pts</strong>
+                </div>
+                <div class="bk-item">
+                  <span>Decisiones A/B + Mini-Reto</span>
+                  <strong id="bkRetos">0 / 40 pts</strong>
+                </div>
+                <div class="bk-item">
+                  <span>Laboratorio de 3 Prompts</span>
+                  <strong id="bkPrompts">0 / 15 pts</strong>
+                </div>
+                <div class="bk-item">
+                  <span>Validación de Criterio Docente</span>
+                  <strong id="bkValidacion">0 / 25 pts</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rewards-card">
+            <div class="rewards-top">
+              <div>
+                <strong style="color:var(--forest-900); font-size:14px;">Créditos acumulados para canjes EpartnerLAB</strong>
+                <div style="font-size:12.5px; color:var(--ink-600);" id="rewardsSummaryText">Calculando tu saldo acumulado...</div>
+              </div>
+              <strong style="font-size:16px; color:var(--amber-700);" id="totalCreditsBadge">0 pts</strong>
+            </div>
+
+            <div class="rewards-bar">
+              <div class="rewards-fill" id="rewardsFill"></div>
+            </div>
+
+            <div class="tiers-row">
+              <div class="tier-card" id="tier150">
+                <strong>150 pts · 10% dto.</strong>
+                <span>Microtalleres en vivo EpartnerLAB</span>
+              </div>
+              <div class="tier-card" id="tier300">
+                <strong>300 pts · 20% dto.</strong>
+                <span>Programas de especialización docente</span>
+              </div>
+              <div class="tier-card" id="tier500">
+                <strong>500 pts · Taller bonificado</strong>
+                <span>Acceso preferencial + insignia Líder IA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-list" id="historyList"></div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="validacion">← Validación</button>
+            <button type="button" class="btn btn-outline" data-go="referencias">Ver Referencias APA 7 →</button>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: REFERENCIAS APA 7.ª EDICIÓN -->
+        <section class="tab-panel" id="panel-referencias">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Respaldo académico · Estándar permanente</p>
+              <h2 class="panel-title">Referencias bibliográficas (APA 7.ª edición)</h2>
+              <p class="panel-subtitle">Fuentes seleccionadas publicadas entre 2025 y 2026, ordenadas alfabéticamente con sangría francesa.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="btnCopyApa" style="padding:7px 12px; font-size:12.5px;">Copiar referencias (APA 7)</button>
+          </div>
+
+          <ul class="apa-list" id="apaListWeb"></ul>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn btn-ghost" data-go="record">← Mi Récord</button>
+            <span style="font-size:12px; color:var(--ink-500);">Estas 10 referencias se incluyen automáticamente en formato APA 7 al descargar el PDF superior.</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- 4. BARRA INFERIOR: NOTA METODOLÓGICA -->
+    <footer class="method-bar">
+      <div class="method-text">
+        <strong>Nota metodológica:</strong> Pieza formativa P1 de EpartnerLAB alineada al marco UNESCO y guía v4.2. Los prompts modelo y la tabla piloto son de diseño pedagógico propio. Las referencias cumplen formato APA 7.ª edición (metadatos 2025–2026; verifica cada enlace antes de citar en trabajos formales).
+      </div>
+      <button type="button" class="btn-reset-mini" id="btnResetProgress">Reiniciar guía</button>
+    </footer>
+
+  </div>
+
+  <!-- Notificación flotante accesible -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'epartnerlab_p1_popup_v2';
+
+      // =====================================================
+      // REFERENCIAS EN ESTÁNDAR APA 7.ª EDICIÓN (A–Z)
+      // =====================================================
+      const APA_REFERENCES = [
+        {
+          prefix: 'AFOE. (2025, 16 de octubre). ',
+          italic: 'Impacto de la inteligencia artificial en el aula: Guía para educadores',
+          suffix: '. ',
+          url: 'https://www.afoe.org/impacto-ia-en-el-aula/'
+        },
+        {
+          prefix: 'Dow, G., y Antaramian, S. (2026, 27 de abril). ',
+          italic: 'From technoshame to technoagency',
+          suffix: '. Virginia Education Association (VEA). ',
+          url: 'https://www.veanea.org/from-technoshame-to-technoagency/'
+        },
+        {
+          prefix: 'Ecuador Chequea. (2026, 4 de diciembre). ',
+          italic: 'Cómo enseñar a usar la IA con criterio en el aula: Guía gratuita',
+          suffix: '. ',
+          url: 'https://ecuadorchequea.com/ensenar-inteligencia-artificial-criterio-guia-fichas-docentes/'
+        },
+        {
+          prefix: 'Edodo. (2026, 7 de enero). ',
+          italic: 'From AI-anxious to AI-fluent: 90-day roadmap for educators',
+          suffix: '. ',
+          url: 'https://edodo.app/articles/ai-fluent-90-days'
+        },
+        {
+          prefix: 'Educación 3.0. (2025, 18 de noviembre). ',
+          italic: '20 cosas que todo docente debe saber antes de usar la IA en el aula',
+          suffix: '. ',
+          url: 'https://www.educaciontrespuntocero.com/tecnologia/usar-ia-en-el-aula/'
+        },
+        {
+          prefix: 'Kukarella. (2026, 13 de diciembre). ',
+          italic: 'From AI anxiety to classroom agency',
+          suffix: '. ',
+          url: 'https://www.kukarella.com/resources/ai-for-teachers/ai-anxiety-to-classroom-agency'
+        },
+        {
+          prefix: 'Megaprofe. (2026, 21 de enero). ',
+          italic: 'IA para profesores: Guía de bienvenida',
+          suffix: '. ',
+          url: 'https://megaprofe.es/guia-ia-para-profesores-bienvenida/'
+        },
+        {
+          prefix: 'Ministerio de Educación de la Ciudad Autónoma de Buenos Aires. (2026, noviembre). ',
+          italic: 'IA en la escuela: Guía para un uso crítico',
+          suffix: ' (v. 2). ',
+          url: 'https://buenosaires.gob.ar/sites/default/files/2026-11/IA%20en%20la%20escuela%20-%20Gu%C3%ADa%20para%20un%20uso%20cr%C3%ADtico%20v2.pdf'
+        },
+        {
+          prefix: 'PROIFED-UNED. (2026, 15 de junio). ',
+          italic: 'IA en el aula: Empezar sin miedo y con criterio',
+          suffix: '. Programa de Investigación y Formación en Educación a Distancia, Universidad Estatal a Distancia. ',
+          url: 'https://proifed.uned.ac.cr/2026/06/15/ia-en-el-aula-empezar-sin-miedo-y-con-criterio/'
+        },
+        {
+          prefix: 'SchoolAI. (2025, 4 de agosto). ',
+          italic: 'Simple ways teachers can start using AI in the classroom',
+          suffix: '. ',
+          url: 'https://schoolai.com/blog/getting-started-ai-in-classroom'
+        }
+      ];
+
+      // =====================================================
+      // CONTENIDO PEDAGÓGICO DE LAS PESTAÑAS
+      // =====================================================
+      const FLIP_CARDS = [
+        {
+          id: 'f1',
+          quote: '“La IA me va a reemplazar como docente.”',
+          answer: 'Es un copiloto para planificar, personalizar y crear borradores; la lectura del aula y el criterio pedagógico siguen siendo 100% tuyos.'
+        },
+        {
+          id: 'f2',
+          quote: '“Mis estudiantes solo la usarán para hacer trampa.”',
+          answer: 'Prohibir no resuelve el problema: enseñar a verificar fuentes y pedir “¿qué evidencia respalda esto?” transforma la copia en pensamiento crítico.'
+        },
+        {
+          id: 'f3',
+          quote: '“No soy experto en tecnología ni sé programar.”',
+          answer: 'Solo necesitas hablar y escribir con claridad. La competencia clave no es programar, sino redactar buenos prompts y revisar siempre el resultado.'
+        },
+        {
+          id: 'f4',
+          quote: '“Me dará errores o información inventada.”',
+          answer: 'Empieza con tareas pequeñas de bajo riesgo, formula pedidos específicos y aplica siempre tu filtro disciplinar y contextual antes de usar el material.'
+        }
+      ];
+
+      const CLAVES = [
+        {
+          id: 'c1',
+          num: 1,
+          text: 'La IA puede redactar borradores, pero nunca sustituye la lectura emocional del grupo ni la intención formativa.',
+          example: 'Ejemplo de aula: Puedes pedirle 3 disparadores para abrir un debate, pero solo tú percibes si el grupo llega cansado o necesita un clima de contención antes de empezar.',
+          question: 'Micro-decisión: Un estudiante entrega una actividad incompleta y se muestra frustrado. ¿Qué corresponde?',
+          options: [
+            { id: 'a', text: 'Pedir a la IA un correo estándar de advertencia y enviarlo sin conversar.', ok: false },
+            { id: 'b', text: 'Conversar con el estudiante para leer qué le ocurre y luego usar la IA solo si necesitas adaptar apoyos.', ok: true }
+          ],
+          fbOk: 'Exacto: el vínculo y la lectura emocional son irremplazables; la tecnología entra después como apoyo.',
+          fbErr: 'Cuidado: delegar una respuesta afectiva enfría el vínculo. Primero va tu mirada humana.'
+        },
+        {
+          id: 'c2',
+          num: 2,
+          text: 'Regla de oro pedagógica: diseña primero la pregunta y la evidencia de aprendizaje; solo después elige la herramienta.',
+          example: 'Ejemplo de aula: Antes de abrir un chat de IA, defines qué verbo de logro (ej. argumentar, comparar) y qué evidencia observable esperas ver en tus estudiantes.',
+          question: 'Micro-decisión: Vas a planificar una clase nueva de 80 minutos. ¿Cuál es el primer paso?',
+          options: [
+            { id: 'a', text: 'Definir el objetivo de aprendizaje y la evidencia concreta, y luego redactar un prompt alineado.', ok: true },
+            { id: 'b', text: 'Pedirle a la IA “dame una clase divertida” y adaptar tus objetivos a lo que genere.', ok: false }
+          ],
+          fbOk: 'Muy bien: el diseño inverso mantiene el propósito pedagógico al mando.',
+          fbErr: 'Si partes de la herramienta sin propósito, la clase pierde coherencia curricular.'
+        },
+        {
+          id: 'c3',
+          num: 3,
+          text: 'Evalúa procesos (cómo pensó el estudiante), no únicamente productos finales fáciles de copiar.',
+          example: 'Ejemplo de aula: Además del ensayo final, solicitas el mapa de ideas inicial, un registro de prompts usados y una defensa oral breve de 2 minutos.',
+          question: 'Micro-decisión: Quieres evitar que un ensayo domiciliario sea copiado íntegramente de una IA. ¿Qué ajuste conviene?',
+          options: [
+            { id: 'a', text: 'Aumentar la extensión exigida de 2 a 6 páginas con el mismo formato tradicional.', ok: false },
+            { id: 'b', text: 'Evaluar borradores intermedios, verificación de fuentes y una breve explicación oral del proceso.', ok: true }
+          ],
+          fbOk: 'Correcto: visibilizar el proceso vuelve auténtica la evaluación y desarrolla metacognición.',
+          fbErr: 'Más páginas no impiden la copia; transformar la evaluación hacia el proceso sí resuelve el fondo.'
+        }
+      ];
+
+      const RETO_ITEMS = [
+        {
+          id: 'q1',
+          scenario: '1. Adaptar un texto de Ciencias a tres niveles de complejidad lectora para atender distintos ritmos en el aula.',
+          correct: 'ia',
+          fbOk: 'Acertado: la diferenciación de borradores de lectura es una de las tareas donde la IA ahorra más tiempo bajo tu supervisión.',
+          fbErr: 'Esta tarea es ideal para usar la IA como copiloto inicial y luego revisar tú los resultados.'
+        },
+        {
+          id: 'q2',
+          scenario: '2. Decidir si conviene cambiar la dinámica del grupo porque notas tensión o desánimo tras un conflicto en el recreo.',
+          correct: 'humano',
+          fbOk: 'Exacto: leer el clima socioemocional del grupo es una competencia exclusivamente humana.',
+          fbErr: 'Ninguna IA percibe el clima emocional real del aula; esta decisión es 100% docente.'
+        },
+        {
+          id: 'q3',
+          scenario: '3. Generar un primer borrador de rúbrica analítica (4 criterios x 4 niveles) a partir de tus objetivos curriculares.',
+          correct: 'ia',
+          fbOk: 'Correcto: usar la IA para estructurar el primer borrador acelera tu trabajo y te deja energía para afinar los descriptores.',
+          fbErr: 'Puedes apoyarte en la IA como copiloto para el borrador de la rúbrica y luego ajustarla con tu criterio.'
+        },
+        {
+          id: 'q4',
+          scenario: '4. Validar si la información histórica y las fuentes citadas en una actividad son veraces y están libres de sesgos culturales.',
+          correct: 'humano',
+          fbOk: 'Muy bien: la auditoría disciplinar, la verificación de fuentes y el filtro ético son responsabilidad tuya.',
+          fbErr: 'La IA puede cometer alucinaciones o reproducir sesgos; la validación final siempre es criterio humano.'
+        }
+      ];
+
+      const PILOT_INDICATORS = [
+        { id: 'tiempo', label: 'Tiempo de planificación (min)', placeholderA: 'Ej. 75 min', placeholderD: 'Ej. 30 min' },
+        { id: 'claridad', label: 'Claridad de objetivos y criterios (1-4)', placeholderA: '1 a 4', placeholderD: '1 a 4' },
+        { id: 'coherencia', label: 'Coherencia objetivo-actividad-evaluación (1-4)', placeholderA: '1 a 4', placeholderD: '1 a 4' },
+        { id: 'variedad', label: 'Variedad y actividad del estudiante (1-4)', placeholderA: '1 a 4', placeholderD: '1 a 4' },
+        { id: 'adaptaciones', label: 'Adaptaciones para distintos ritmos (N.º)', placeholderA: 'N.º', placeholderD: 'N.º' },
+        { id: 'cambios', label: 'Cambios que hice al borrador IA (N.º / tipo)', placeholderA: '—', placeholderD: 'Ej. 4 ajustes' },
+        { id: 'respuesta', label: 'Respuesta de estudiantes (observación)', placeholderA: 'Nota breve', placeholderD: 'Nota breve' },
+        { id: 'percepcion', label: 'Mi percepción de confianza y carga (1-4)', placeholderA: '1 a 4', placeholderD: '1 a 4' }
+      ];
+
+      // =====================================================
+      // ESTADO PERSISTENTE
+      // =====================================================
+      function getDefaultState() {
+        return {
+          activeMainTab: 'inicio',
+          participantName: 'Docente EpartnerLAB',
+          participantEmail: 'docente@epartnerlab.org',
+          flipped: [],
+          clavesOpen: ['c1'],
+          clavesOpened: ['c1'],
+          clavesAnswers: {},
+          retoAnswers: {},
+          retoAttempts: 1,
+          activePromptTab: 'p1',
+          promptVars: {
+            asignatura: '',
+            nivel: '',
+            pais: '',
+            duracion: '',
+            tema: '',
+            grupo: '',
+            curriculo: ''
+          },
+          promptTested: false,
+          revChecks: [],
+          piloto: {},
+          declaration: {
+            text: '',
+            nextStep: '2. Elegir una sola tarea de bajo riesgo para planificar con el Prompt 1',
+            saved: false,
+            date: ''
+          },
+          prevHistory: [
+            { id: 'P0_diagnostico', title: 'Diagnóstico Inicial IA', score: 88 },
+            { id: 'M1_etica', title: 'Microcápsula Ética y Datos', score: 92 }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = getDefaultState();
+          return {
+            ...base,
+            ...parsed,
+            promptVars: { ...base.promptVars, ...(parsed.promptVars || {}) },
+            declaration: { ...base.declaration, ...(parsed.declaration || {}) },
+            piloto: { ...(parsed.piloto || {}) },
+            flipped: Array.isArray(parsed.flipped) ? parsed.flipped : [],
+            clavesOpen: Array.isArray(parsed.clavesOpen) ? parsed.clavesOpen : ['c1'],
+            clavesOpened: Array.isArray(parsed.clavesOpened) ? parsed.clavesOpened : ['c1'],
+            revChecks: Array.isArray(parsed.revChecks) ? parsed.revChecks : [],
+            prevHistory: Array.isArray(parsed.prevHistory) && parsed.prevHistory.length ? parsed.prevHistory : base.prevHistory
+          };
+        } catch (err) {
+          return getDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+      let resetArmed = false;
+      let resetArmTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignorar restricciones de almacenamiento en iframes privados
+        }
+        notifyParentSilently();
+      }
+
+      // =====================================================
+      // CÁLCULO DE PUNTAJE (0 A 100 PTS)
+      // =====================================================
+      function calculateScores() {
+        const flipPts = Math.min(state.flipped.length, 4) * 3; // hasta 12
+        const openedCount = Math.min(state.clavesOpened.length, 3);
+        const clavesOpenPts = openedCount === 3 ? 8 : (openedCount === 2 ? 5 : (openedCount === 1 ? 3 : 0)); // hasta 8
+        const recorrido = flipPts + clavesOpenPts; // máx 20
+
+        let abCorrect = 0;
+        CLAVES.forEach(c => {
+          const chosen = state.clavesAnswers[c.id];
+          const opt = c.options.find(o => o.id === chosen);
+          if (opt && opt.ok) abCorrect++;
+        });
+        const abPts = abCorrect * 5; // hasta 15
+
+        let retoCorrect = 0;
+        RETO_ITEMS.forEach(item => {
+          if (state.retoAnswers[item.id] === item.correct) retoCorrect++;
+        });
+        const retoPts = Math.round((retoCorrect / RETO_ITEMS.length) * 25); // hasta 25
+        const retos = abPts + retoPts; // máx 40
+
+        const promptCopyPts = state.promptTested ? 10 : 0;
+        const promptCheckPts = state.revChecks.length >= 4 ? 5 : 0;
+        const prompts = promptCopyPts + promptCheckPts; // máx 15
+
+        const validacion = (state.declaration.saved && state.declaration.text.trim().length >= 20) ? 25 : 0; // máx 25
+
+        const total = Math.min(100, recorrido + retos + prompts + validacion);
+
+        return {
+          flipPts,
+          clavesOpenPts,
+          recorrido,
+          abCorrect,
+          abPts,
+          retoCorrect,
+          retoPts,
+          retos,
+          prompts,
+          validacion,
+          total
+        };
+      }
+
+      // Sincronización silenciosa en segundo plano con la plataforma EpartnerLAB (sin interfaz técnica)
+      function notifyParentSilently() {
+        try {
+          if (window.parent && window.parent !== window) {
+            const s = calculateScores();
+            const prevSum = state.prevHistory.reduce((acc, i) => acc + i.score, 0);
+            const totalAccum = prevSum + s.total;
+            const avg = Math.round(totalAccum / (state.prevHistory.length + 1));
+
+            window.parent.postMessage({
+              type: 'EPARTNERLAB_SCORE',
+              payload: {
+                pieceId: 'p1_rol_docente_ia',
+                pieceTitle: 'Tu Rol Docente ante la IA',
+                score: s.total,
+                breakdown: {
+                  recorrido: s.recorrido,
+                  retos: s.retos,
+                  prompts: s.prompts,
+                  validacion: s.validacion
+                },
+                averageScore: avg,
+                accumulatedCredits: totalAccum,
+                declaration: state.declaration.text.trim(),
+                nextStep: state.declaration.nextStep,
+                updatedAt: new Date().toISOString()
+              }
+            }, '*');
+          }
+        } catch (err) {
+          // Silencioso en caso de entorno aislado
+        }
+      }
+
+      // =====================================================
+      // UTILIDADES: TOAST, COPIADO SEGURO IFRAME Y ESCAPE HTML
+      // =====================================================
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function copyTextSafe(text, successMsg) {
+        window.__EP_ALLOW_COPY__ = true;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Texto copiado al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente; selecciona el texto manualmente.');
+        } finally {
+          window.__EP_ALLOW_COPY__ = false;
+        }
+      }
+
+      // =====================================================
+      // NAVEGACIÓN POR PESTAÑAS DEL MENÚ IZQUIERDO
+      // =====================================================
+      function switchTab(tabId) {
+        state.activeMainTab = tabId;
+        saveState();
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+        });
+
+        const stage = document.getElementById('contentStage');
+        if (stage) stage.scrollTop = 0;
+      }
+
+      // =====================================================
+      // RENDERIZADO DE CADA SECCIÓN
+      // =====================================================
+      function renderFlipCards() {
+        const grid = document.getElementById('flipGrid');
+        if (!grid) return;
+
+        grid.innerHTML = FLIP_CARDS.map(card => {
+          const flipped = state.flipped.includes(card.id);
+          return `
+            <div class="flip-card ${flipped ? 'is-flipped' : ''}" data-flip="${card.id}" tabindex="0" role="button" aria-pressed="${flipped}">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <span class="face-tag">Temor frecuente</span>
+                  <p class="face-quote">${card.quote}</p>
+                  <span class="face-hint">Toca para girar y ver la respuesta →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <span class="face-tag">Criterio docente</span>
+                  <p>${card.answer}</p>
+                  <span class="face-hint">✓ Revisado · Toca para volver</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.flip-card').forEach(cardEl => {
+          const toggle = () => {
+            const id = cardEl.dataset.flip;
+            cardEl.classList.toggle('is-flipped');
+            if (!state.flipped.includes(id)) {
+              state.flipped.push(id);
+            }
+            saveState();
+            updateUI();
+          };
+          cardEl.addEventListener('click', toggle);
+          cardEl.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        });
+      }
+
+      function renderClaves() {
+        const list = document.getElementById('clavesList');
+        if (!list) return;
+
+        list.innerHTML = CLAVES.map(c => {
+          const isOpen = state.clavesOpen.includes(c.id);
+          const chosen = state.clavesAnswers[c.id];
+          const chosenOpt = c.options.find(o => o.id === chosen);
+          const isCorrect = chosenOpt && chosenOpt.ok;
+
+          return `
+            <article class="clave-card ${isOpen ? 'is-open' : ''}">
+              <button type="button" class="clave-header" data-toggle-clave="${c.id}">
+                <span class="clave-num">${c.num}</span>
+                <span class="clave-title">${c.text}</span>
+                <span class="clave-status ${isCorrect ? 'ok' : ''}">${isCorrect ? '✓ Validada' : (isOpen ? 'Abierta' : 'Ver clave')}</span>
+              </button>
+              <div class="clave-body">
+                <div class="clave-example">${c.example}</div>
+                <p class="clave-q">${c.question}</p>
+                <div class="ab-options">
+                  ${c.options.map(opt => {
+                    let cls = '';
+                    if (chosen === opt.id) cls = opt.ok ? 'selected-ok' : 'selected-err';
+                    return `<button type="button" class="ab-btn ${cls}" data-clave="${c.id}" data-opt="${opt.id}"><strong>${opt.id.toUpperCase()}.</strong> ${opt.text}</button>`;
+                  }).join('')}
+                </div>
+                ${chosen ? `<div class="feedback-box ${isCorrect ? 'ok' : 'err'}">${isCorrect ? c.fbOk : c.fbErr}</div>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-toggle-clave]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleClave;
+            if (state.clavesOpen.includes(id)) {
+              state.clavesOpen = state.clavesOpen.filter(x => x !== id);
+            } else {
+              state.clavesOpen.push(id);
+            }
+            if (!state.clavesOpened.includes(id)) state.clavesOpened.push(id);
+            saveState();
+            renderClaves();
+            updateUI();
+          });
+        });
+
+        list.querySelectorAll('[data-clave]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.clave;
+            const opt = btn.dataset.opt;
+            state.clavesAnswers[id] = opt;
+            if (!state.clavesOpened.includes(id)) state.clavesOpened.push(id);
+            saveState();
+            renderClaves();
+            updateUI();
+          });
+        });
+      }
+
+      function renderReto() {
+        const list = document.getElementById('retoList');
+        if (!list) return;
+
+        list.innerHTML = RETO_ITEMS.map(item => {
+          const chosen = state.retoAnswers[item.id];
+          const isOk = chosen === item.correct;
+          return `
+            <div class="reto-item">
+              <p class="reto-scenario">${item.scenario}</p>
+              <div class="reto-choices">
+                <button type="button" class="choice-btn ${chosen === 'ia' ? (isOk ? 'is-ok' : 'is-err') : ''}" data-reto="${item.id}" data-val="ia">🤖 Copiloto IA (con revisión)</button>
+                <button type="button" class="choice-btn ${chosen === 'humano' ? (isOk ? 'is-ok' : 'is-err') : ''}" data-reto="${item.id}" data-val="humano">🧭 Criterio Humano Exclusivo</button>
+              </div>
+              ${chosen ? `<div class="feedback-box ${isOk ? 'ok' : 'err'}">${isOk ? item.fbOk : item.fbErr}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-reto]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.retoAnswers[btn.dataset.reto] = btn.dataset.val;
+            saveState();
+            renderReto();
+            updateUI();
+          });
+        });
+      }
+
+      function getPromptTexts(asHtml) {
+        const v = state.promptVars;
+        const wrap = (val, fallback) => {
+          const text = (val && val.trim()) ? val.trim() : fallback;
+          return asHtml ? `<span class="prompt-var">${escapeHtml(text)}</span>` : text;
+        };
+
+        const asig = wrap(v.asignatura, '[asignatura]');
+        const niv  = wrap(v.nivel, '[nivel/edad]');
+        const pais = wrap(v.pais, '[país]');
+        const dur  = wrap(v.duracion, '[duración]');
+        const tema = wrap(v.tema, '[tema]');
+        const grp  = wrap(v.grupo, '[describir grupo]');
+        const curr = wrap(v.curriculo, '[currículo/estándar oficial]');
+
+        return {
+          p1: {
+            title: 'Prompt 1. Planificación estructurada',
+            body: `Actúa como diseñador/a curricular experto/a en ${asig} para ${niv} en ${pais}. Planifica una clase de ${dur} sobre ${tema}, con diseño inverso: 1) objetivos de aprendizaje medibles, redactados con verbos de Bloom; 2) evidencias de logro y criterios de evaluación; 3) secuencia en inicio, desarrollo y cierre con tiempos; 4) actividades activas y preguntas mediadoras; 5) adaptaciones para estudiantes con distintos ritmos y necesidades (${grp}); 6) materiales y recursos; 7) cierre con metacognición. Alinea con ${curr}. Si falta información, pregúntame antes de redactar. No inventes fuentes.`
+          },
+          p2: {
+            title: 'Prompt 2. Evaluación y rúbrica',
+            body: `A partir de la planificación anterior sobre ${tema}, crea: a) un instrumento de evaluación formativa de 5 preguntas con niveles cognitivos variados y clave de respuestas; b) una rúbrica analítica de 4 criterios y 4 niveles con descriptores observables; c) dos ideas de retroalimentación oral para cada nivel. Usa lenguaje claro para estudiantes de ${niv}.`
+          },
+          p3: {
+            title: 'Prompt 3. Auditoría crítica del resultado',
+            body: `Actúa como revisor/a pedagógico/a exigente. Evalúa la planificación anterior de ${asig} (${niv}): coherencia entre objetivos, actividades y evaluación; precisión de los contenidos; sesgos o estereotipos; carga de tiempo realista para ${dur}; inclusión para ${grp}; y riesgos de uso indebido de IA por parte de estudiantes. Lista los 5 mayores problemas, señala qué datos conviene verificar con fuentes confiables y propón mejoras concretas.`
+          }
+        };
+      }
+
+      function renderActivePrompt() {
+        const out = document.getElementById('promptOutput');
+        if (!out) return;
+        const texts = getPromptTexts(true);
+        const active = texts[state.activePromptTab] || texts.p1;
+        out.innerHTML = active.body;
+
+        document.querySelectorAll('.ptab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.ptab === state.activePromptTab);
+        });
+
+        const statusEl = document.getElementById('promptTestedStatus');
+        if (statusEl) {
+          statusEl.textContent = state.promptTested ? '✓ Prompt copiado/probado (+10 pts)' : 'Copia o marca como probado para sumar 10 pts';
+        }
+      }
+
+      function renderPilotTable() {
+        const tbody = document.getElementById('pilotTableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = PILOT_INDICATORS.map(ind => {
+          const valA = escapeHtml(state.piloto[ind.id + '_antes'] || '');
+          const valD = escapeHtml(state.piloto[ind.id + '_despues'] || '');
+          return `
+            <tr>
+              <td><strong>${ind.label}</strong></td>
+              <td><input class="input-control pilot-input" data-pkey="${ind.id}_antes" type="text" value="${valA}" placeholder="${ind.placeholderA}" style="padding:5px 8px; font-size:12px;" /></td>
+              <td><input class="input-control pilot-input" data-pkey="${ind.id}_despues" type="text" value="${valD}" placeholder="${ind.placeholderD}" style="padding:5px 8px; font-size:12px;" /></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.pilot-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            state.piloto[inp.dataset.pkey] = inp.value;
+            saveState();
+          });
+        });
+      }
+
+      function renderDeclaration() {
+        const ta = document.getElementById('declarationInput');
+        const sel = document.getElementById('nextStepSelect');
+        const charEl = document.getElementById('charCount');
+        const preview = document.getElementById('declarationPreview');
+        const quoteEl = document.getElementById('declQuoteText');
+        const metaEl = document.getElementById('declMetaText');
+
+        if (ta && ta.value !== state.declaration.text) ta.value = state.declaration.text;
+        if (sel) sel.value = state.declaration.nextStep;
+
+        const len = state.declaration.text.trim().length;
+        if (charEl) {
+          charEl.textContent = len >= 20
+            ? `${len} caracteres · Lista para guardar`
+            : `${len} caracteres (escribe al menos 20 para validar)`;
+        }
+
+        if (preview) {
+          if (state.declaration.saved && len >= 20) {
+            preview.classList.add('visible');
+            if (quoteEl) quoteEl.textContent = `“${state.declaration.text.trim()}”`;
+            if (metaEl) metaEl.textContent = `Próximo paso: ${state.declaration.nextStep} · Guardado: ${state.declaration.date || 'Hoy'}`;
+          } else {
+            preview.classList.remove('visible');
+          }
+        }
+      }
+
+      function renderApaWeb() {
+        const ul = document.getElementById('apaListWeb');
+        if (!ul) return;
+
+        ul.innerHTML = APA_REFERENCES.map(ref => `
+          <li class="apa-item">
+            ${escapeHtml(ref.prefix)}<em>${escapeHtml(ref.italic)}</em>${escapeHtml(ref.suffix)}<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.url)}</a>
+          </li>
+        `).join('');
+      }
+
+      // =====================================================
+      // ACTUALIZACIÓN INTEGRAL DE UI, BADGES Y RÉCORD
+      // =====================================================
+      function updateUI() {
+        const s = calculateScores();
+
+        // Banner y barra de progreso
+        const bannerScore = document.getElementById('bannerScore');
+        if (bannerScore) bannerScore.textContent = `${s.total} / 100`;
+
+        const fill = document.getElementById('progressFill');
+        if (fill) fill.style.width = `${s.total}%`;
+
+        // Badges del menú lateral
+        const setBadge = (tab, text, done) => {
+          const b = document.getElementById('badge-' + tab);
+          const btn = document.querySelector(`.nav-tab[data-tab="${tab}"]`);
+          if (b) b.textContent = text;
+          if (btn) btn.classList.toggle('done', Boolean(done));
+        };
+
+        setBadge('inicio', 'Ruta', s.total >= 20);
+        setBadge('temores', `${state.flipped.length}/4`, state.flipped.length >= 4);
+        setBadge('claves', `${s.abCorrect}/3`, s.abCorrect >= 3 && state.clavesOpened.length >= 3);
+        setBadge('reto', `${s.retoCorrect}/4`, s.retoCorrect >= 4);
+        setBadge('prompts', `${s.prompts}/15`, s.prompts >= 15);
+        setBadge('validacion', `${s.validacion}/25`, s.validacion >= 25);
+        setBadge('record', `${s.total} pts`, s.total >= 80);
+
+        // Píldoras internas por pestaña
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt('temoresPtsPill', `${s.flipPts} / 12 pts`);
+        setTxt('clavesPtsPill', `${s.clavesOpenPts + s.abPts} / 23 pts`);
+        setTxt('retoPtsPill', `${s.retoPts} / 25 pts`);
+        setTxt('retoScoreText', `${s.retoCorrect} / 4`);
+        setTxt('retoAttemptText', `#${state.retoAttempts}`);
+        setTxt('promptsPtsPill', `${s.prompts} / 15 pts`);
+        setTxt('valPtsPill', `${s.validacion} / 25 pts`);
+
+        // Tablero Mi Récord EpartnerLAB
+        const ringCircle = document.getElementById('scoreRingCircle');
+        if (ringCircle) {
+          const circ = 314.16;
+          ringCircle.style.strokeDashoffset = (circ - (circ * s.total) / 100).toFixed(2);
+        }
+        setTxt('ringScoreNum', String(s.total));
+        const tierLabel = s.total >= 90 ? 'Líder con Criterio IA' : (s.total >= 70 ? 'Docente Competente' : (s.total >= 40 ? 'Avance sólido' : 'En progreso'));
+        setTxt('ringLevelLabel', tierLabel);
+
+        setTxt('bkRecorrido', `${s.recorrido} / 20 pts`);
+        setTxt('bkRetos', `${s.retos} / 40 pts`);
+        setTxt('bkPrompts', `${s.prompts} / 15 pts`);
+        setTxt('bkValidacion', `${s.validacion} / 25 pts`);
+
+        const prevSum = state.prevHistory.reduce((acc, item) => acc + item.score, 0);
+        const totalCredits = prevSum + s.total;
+        const avg = Math.round(totalCredits / (state.prevHistory.length + 1));
+
+        setTxt('recordAvgPill', `Promedio: ${avg} / 100`);
+        setTxt('totalCreditsBadge', `${totalCredits} pts`);
+
+        const nextGoal = totalCredits < 150 ? 150 : (totalCredits < 300 ? 300 : (totalCredits < 500 ? 500 : 500));
+        const rem = Math.max(0, nextGoal - totalCredits);
+        setTxt('rewardsSummaryText', rem > 0
+          ? `Promedio general: ${avg}/100 · Te faltan ${rem} pts para el siguiente nivel de beneficio.`
+          : `Promedio general: ${avg}/100 · ¡Has desbloqueado todos los niveles de canje!`);
+
+        const rFill = document.getElementById('rewardsFill');
+        if (rFill) rFill.style.width = `${Math.min(100, Math.round((totalCredits / 500) * 100))}%`;
+
+        const t150 = document.getElementById('tier150');
+        const t300 = document.getElementById('tier300');
+        const t500 = document.getElementById('tier500');
+        if (t150) t150.classList.toggle('unlocked', totalCredits >= 150);
+        if (t300) t300.classList.toggle('unlocked', totalCredits >= 300);
+        if (t500) t500.classList.toggle('unlocked', totalCredits >= 500);
+
+        const hList = document.getElementById('historyList');
+        if (hList) {
+          const rows = [
+            ...state.prevHistory.map(item => `
+              <div class="history-row">
+                <span>${escapeHtml(item.title)}</span>
+                <strong>${item.score} / 100 pts</strong>
+              </div>
+            `),
+            `<div class="history-row current">
+              <span>P1 · Tu Rol Docente ante la IA (pieza actual)</span>
+              <strong>${s.total} / 100 pts</strong>
+            </div>`
+          ];
+          hList.innerHTML = rows.join('');
+        }
+      }
+
+      // =====================================================
+      // MOTOR DE DESCARGA PDF ÚNICO CON ESTÁNDAR APA 7.ª ED.
+      // =====================================================
+      function renderApaReferencesInPdf(pdfHelper) {
+        const { doc, margin, contentWidth } = pdfHelper;
+        const hang = 12.7; // Sangría francesa exacta APA 7: 0.5 pulgadas = 12.7 mm
+        const lineH = 5.4;
+
+        pdfHelper.addSection('Referencias (APA 7.ª edición)');
+
+        APA_REFERENCES.forEach(ref => {
+          // Construimos tokens con estilo normal o cursiva para mantener cursivas reales en el título
+          const segments = [
+            { text: ref.prefix, style: 'normal', isUrl: false },
+            { text: ref.italic, style: 'italic', isUrl: false },
+            { text: ref.suffix, style: 'normal', isUrl: false },
+            { text: ref.url,    style: 'normal', isUrl: true }
+          ];
+
+          // Tokenizamos en palabras respetando espacios y partiendo URLs largas si exceden el ancho
+          const tokens = [];
+          segments.forEach(seg => {
+            if (seg.isUrl) {
+              // Permitimos partir URLs largas en segmentos legibles
+              const chunks = seg.text.match(/.{1,42}/g) || [seg.text];
+              chunks.forEach((ch, idx) => {
+                tokens.push({ text: ch, style: 'normal', isUrl: true, url: ref.url, noSpace: idx > 0 });
+              });
+            } else {
+              const parts = seg.text.split(/(\s+)/).filter(p => p.length > 0);
+              parts.forEach(p => tokens.push({ text: p, style: seg.style, isUrl: false }));
+            }
+          });
+
+          // Armamos líneas respetando sangría francesa (línea 0 sin sangría, líneas >=1 con +12.7mm)
+          const lines = [];
+          let currentLine = [];
+          let currentW = 0;
+
+          const getMaxW = (lineIndex) => lineIndex === 0 ? contentWidth : (contentWidth - hang);
+
+          doc.setFontSize(9.5);
+          tokens.forEach(tok => {
+            doc.setFont('helvetica', tok.style);
+            const w = doc.getTextWidth(tok.text);
+            const maxW = getMaxW(lines.length);
+
+            if (currentW + w > maxW && currentLine.length > 0) {
+              lines.push(currentLine);
+              currentLine = [];
+              currentW = 0;
+              // Evitar espacio en blanco al inicio de la nueva línea
+              if (/^\s+$/.test(tok.text)) return;
+            }
+            currentLine.push({ ...tok, w });
+            currentW += w;
+          });
+          if (currentLine.length > 0) lines.push(currentLine);
+
+          // Salto de página si no cabe el bloque inicial
+          pdfHelper.ensureSpace(lines.length * lineH + 3);
+
+          lines.forEach((lineTokens, idx) => {
+            let x = idx === 0 ? margin : (margin + hang);
+            lineTokens.forEach(tok => {
+              doc.setFont('helvetica', tok.style);
+              doc.setFontSize(9.5);
+              if (tok.isUrl) {
+                doc.setTextColor(24, 90, 76);
+                doc.textWithLink(tok.text, x, pdfHelper.y, { url: tok.url });
+              } else {
+                doc.setTextColor(35, 50, 47);
+                doc.text(tok.text, x, pdfHelper.y);
+              }
+              x += tok.w;
+            });
+            pdfHelper.y += lineH;
+          });
+
+          pdfHelper.y += 2.2;
+        });
+
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.5);
+        doc.setTextColor(95, 110, 106);
+        const note = 'Nota metodológica: Las fechas provienen de los metadatos de publicación de cada fuente (2025–2026). Conviene verificar cada enlace antes de citar en trabajos formales.';
+        const noteLines = doc.splitTextToSize(note, contentWidth);
+        pdfHelper.ensureSpace(noteLines.length * 4.5 + 4);
+        doc.text(noteLines, margin, pdfHelper.y);
+        pdfHelper.y += noteLines.length * 4.5 + 3;
+      }
+
+      function downloadUnifiedPDF() {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('Abriendo vista de impresión para guardar en PDF...');
+            window.print();
+            return;
+          }
+
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const margin = 16;
+          const contentWidth = pageW - margin * 2;
+
+          const pdf = {
+            doc,
+            margin,
+            contentWidth,
+            y: 20,
+            ensureSpace(needed) {
+              if (this.y + needed > pageH - 18) {
+                doc.addPage();
+                this.y = 18;
+              }
+            },
+            addHeader() {
+              doc.setFillColor(24, 54, 49);
+              doc.rect(0, 0, pageW, 34, 'F');
+              doc.setFillColor(217, 147, 46);
+              doc.roundedRect(margin, 7, 30, 5.5, 2.5, 2.5, 'F');
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(7.5);
+              doc.setTextColor(24, 40, 36);
+              doc.text('ROL DOCENTE · P1', margin + 2.5, 10.7);
+
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(17);
+              doc.setTextColor(255, 255, 255);
+              doc.text('Tu Rol Docente ante la IA', margin, 21.5);
+
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(9.5);
+              doc.setTextColor(215, 232, 227);
+              const dateStr = new Date().toLocaleDateString('es-AR');
+              doc.text(`EpartnerLAB · Guía Rápida Interactiva · Participante: ${state.participantName || 'Docente EpartnerLAB'} · ${dateStr}`, margin, 28.5);
+              this.y = 43;
+            },
+            addSection(title) {
+              this.ensureSpace(14);
+              doc.setFillColor(241, 247, 245);
+              doc.roundedRect(margin, this.y - 4.5, contentWidth, 8, 1.5, 1.5, 'F');
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(11);
+              doc.setTextColor(24, 54, 49);
+              doc.text(title, margin + 3, this.y + 1);
+              this.y += 9;
+            },
+            addPara(text, indent = 0, bold = false) {
+              doc.setFont('helvetica', bold ? 'bold' : 'normal');
+              doc.setFontSize(9.5);
+              doc.setTextColor(35, 50, 47);
+              const lines = doc.splitTextToSize(text, contentWidth - indent);
+              this.ensureSpace(lines.length * 4.8 + 2.5);
+              doc.text(lines, margin + indent, this.y);
+              this.y += lines.length * 4.8 + 2.5;
+            },
+            addFooters() {
+              const totalPages = doc.internal.getNumberOfPages();
+              for (let i = 1; i <= totalPages; i++) {
+                doc.setPage(i);
+                doc.setDrawColor(220, 228, 225);
+                doc.line(margin, pageH - 12, pageW - margin, pageH - 12);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(110, 125, 122);
+                doc.text('EpartnerLAB · Tu Rol Docente ante la IA (Guía rápida P1 · Marco UNESCO + guía v4.2)', margin, pageH - 7.5);
+                doc.text(`Página ${i} de ${totalPages}`, pageW - margin - 20, pageH - 7.5);
+              }
+            }
+          };
+
+          const s = calculateScores();
+          const prevSum = state.prevHistory.reduce((acc, i) => acc + i.score, 0);
+          const totalCredits = prevSum + s.total;
+          const avg = Math.round(totalCredits / (state.prevHistory.length + 1));
+          const prompts = getPromptTexts(false);
+
+          pdf.addHeader();
+
+          // 1. Del temor al criterio + Claves
+          pdf.addSection('1. Ideas clave y reencuadre de temores');
+          FLIP_CARDS.forEach((c, i) => {
+            pdf.addPara(`${i + 1}. ${c.quote} -> ${c.answer}`, 2);
+          });
+
+          pdf.addSection('2. Claves prácticas de esta pieza');
+          CLAVES.forEach(c => {
+            pdf.addPara(`${c.num}. ${c.text}`, 2);
+          });
+
+          // 3. Prompts modelo personalizados
+          pdf.addSection('3. Tres prompts modelo para planificar tu clase');
+          pdf.addPara(prompts.p1.title, 0, true);
+          pdf.addPara(prompts.p1.body, 3);
+          pdf.addPara(prompts.p2.title, 0, true);
+          pdf.addPara(prompts.p2.body, 3);
+          pdf.addPara(prompts.p3.title, 0, true);
+          pdf.addPara(prompts.p3.body, 3);
+
+          // 4. Declaración y Récord EpartnerLAB
+          pdf.addSection('4. Tu Declaración de Criterio Docente y Récord EpartnerLAB');
+          pdf.addPara(`Calificación en Pieza P1: ${s.total} / 100 pts (Recorrido ${s.recorrido}/20 · Retos ${s.retos}/40 · Prompts ${s.prompts}/15 · Validación ${s.validacion}/25)`, 0, true);
+          pdf.addPara(`Promedio acumulado EpartnerLAB: ${avg} / 100 pts · Créditos canjeables: ${totalCredits} pts.`);
+          pdf.addPara(`Declaración personal: ${state.declaration.text.trim() ? '“' + state.declaration.text.trim() + '”' : 'Pendiente de completar en la pestaña Validación.'}`, 2);
+          pdf.addPara(`Próximo paso elegido: ${state.declaration.nextStep}`, 2);
+
+          // 5. Referencias APA 7.ª edición
+          renderApaReferencesInPdf(pdf);
+
+          pdf.addFooters();
+          doc.save('Guia_Rapida_Rol_Docente_IA_EpartnerLAB.pdf');
+          showToast('Descargando Guia_Rapida_Rol_Docente_IA_EpartnerLAB.pdf');
+        } catch (err) {
+          console.error('Error generando PDF:', err);
+          showToast('No se pudo generar el PDF automáticamente; abriendo vista de impresión.');
+          window.print();
+        }
+      }
+
+      // =====================================================
+      // ENLACE DE EVENTOS E INICIALIZACIÓN
+      // =====================================================
+      function initInputValues() {
+        const map = {
+          varAsignatura: 'asignatura',
+          varNivel: 'nivel',
+          varPais: 'pais',
+          varDuracion: 'duracion',
+          varTema: 'tema',
+          varGrupo: 'grupo',
+          varCurriculo: 'curriculo'
+        };
+        Object.keys(map).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = state.promptVars[map[id]] || '';
+        });
+
+        document.querySelectorAll('.rev-check').forEach(chk => {
+          chk.checked = state.revChecks.includes(chk.value);
+        });
+
+        const pName = document.getElementById('participantName');
+        const pEmail = document.getElementById('participantEmail');
+        if (pName) pName.value = state.participantName || '';
+        if (pEmail) pEmail.value = state.participantEmail || '';
+      }
+
+      function bindEvents() {
+        // Navegación del menú lateral y botones "Continuar / Anterior"
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.querySelectorAll('[data-go]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.go));
+        });
+
+        const quickRecord = document.getElementById('btnQuickRecord');
+        if (quickRecord) quickRecord.addEventListener('click', () => switchTab('record'));
+
+        // Botón único de descarga PDF en el banner
+        const btnPdf = document.getElementById('btnDownloadUnifiedPDF');
+        if (btnPdf) btnPdf.addEventListener('click', downloadUnifiedPDF);
+
+        // Reintentar reto
+        const btnRetry = document.getElementById('btnRetryReto');
+        if (btnRetry) {
+          btnRetry.addEventListener('click', () => {
+            state.retoAnswers = {};
+            state.retoAttempts += 1;
+            saveState();
+            renderReto();
+            updateUI();
+            showToast(`Reto reiniciado · Intento #${state.retoAttempts}`);
+          });
+        }
+
+        // Variables de prompts
+        const varMap = {
+          varAsignatura: 'asignatura',
+          varNivel: 'nivel',
+          varPais: 'pais',
+          varDuracion: 'duracion',
+          varTema: 'tema',
+          varGrupo: 'grupo',
+          varCurriculo: 'curriculo'
+        };
+        Object.keys(varMap).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', () => {
+              state.promptVars[varMap[id]] = el.value;
+              saveState();
+              renderActivePrompt();
+            });
+          }
+        });
+
+        // Ejemplo rápido de prompts
+        const btnEx = document.getElementById('btnFillExample');
+        if (btnEx) {
+          btnEx.addEventListener('click', () => {
+            state.promptVars = {
+              asignatura: 'Ciencias Naturales',
+              nivel: '2.° año de secundaria (13-14 años)',
+              pais: 'Argentina',
+              duracion: '80 minutos',
+              tema: 'Ecosistemas y conservación de humedales',
+              grupo: '28 estudiantes con ritmos lectores diversos y 3 de ritmo avanzado',
+              curriculo: 'NAP de Ciencias Naturales'
+            };
+            saveState();
+            initInputValues();
+            renderActivePrompt();
+            showToast('Ejemplo de aula cargado en los 3 prompts');
+          });
+        }
+
+        // Pestañas de prompts 1, 2, 3
+        document.querySelectorAll('.ptab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activePromptTab = btn.dataset.ptab;
+            saveState();
+            renderActivePrompt();
+          });
+        });
+
+        // Copiar prompt activo
+        const btnCopyPrompt = document.getElementById('btnCopyPrompt');
+        if (btnCopyPrompt) {
+          btnCopyPrompt.addEventListener('click', () => {
+            const texts = getPromptTexts(false);
+            const active = texts[state.activePromptTab] || texts.p1;
+            state.promptTested = true;
+            saveState();
+            renderActivePrompt();
+            updateUI();
+            copyTextSafe(active.body, 'Prompt copiado (+10 pts sumados)');
+          });
+        }
+
+        // Marcar prompt como probado
+        const btnMark = document.getElementById('btnMarkPromptTested');
+        if (btnMark) {
+          btnMark.addEventListener('click', () => {
+            state.promptTested = true;
+            saveState();
+            renderActivePrompt();
+            updateUI();
+            showToast('¡Práctica de prompt registrada! (+10 pts)');
+          });
+        }
+
+        // Checklist de 4 controles críticos
+        document.querySelectorAll('.rev-check').forEach(chk => {
+          chk.addEventListener('change', () => {
+            if (chk.checked) {
+              if (!state.revChecks.includes(chk.value)) state.revChecks.push(chk.value);
+            } else {
+              state.revChecks = state.revChecks.filter(v => v !== chk.value);
+            }
+            saveState();
+            updateUI();
+          });
+        });
+
+        // Validación docente
+        const declInput = document.getElementById('declarationInput');
+        if (declInput) {
+          declInput.addEventListener('input', () => {
+            state.declaration.text = declInput.value;
+            if (state.declaration.text.trim().length < 20) state.declaration.saved = false;
+            saveState();
+            renderDeclaration();
+            updateUI();
+          });
+        }
+
+        document.querySelectorAll('.idea-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.declaration.text = chip.dataset.idea;
+            saveState();
+            renderDeclaration();
+            updateUI();
+          });
+        });
+
+        const nextSel = document.getElementById('nextStepSelect');
+        if (nextSel) {
+          nextSel.addEventListener('change', () => {
+            state.declaration.nextStep = nextSel.value;
+            saveState();
+            renderDeclaration();
+          });
+        }
+
+        const btnSaveDecl = document.getElementById('btnSaveDeclaration');
+        if (btnSaveDecl) {
+          btnSaveDecl.addEventListener('click', () => {
+            if (state.declaration.text.trim().length < 20) {
+              showToast('Escribe al menos 20 caracteres para guardar tu declaración.');
+              return;
+            }
+            state.declaration.saved = true;
+            state.declaration.date = new Date().toLocaleDateString('es-AR');
+            saveState();
+            renderDeclaration();
+            updateUI();
+            showToast('¡Declaración guardada en Mis Laboratorios! (+25 pts)');
+          });
+        }
+
+        const btnCopyDecl = document.getElementById('btnCopyDeclaration');
+        if (btnCopyDecl) {
+          btnCopyDecl.addEventListener('click', () => {
+            const txt = `Declaración de Criterio Docente (EpartnerLAB)\n“${state.declaration.text.trim()}”\nPróximo paso: ${state.declaration.nextStep}`;
+            copyTextSafe(txt, 'Declaración copiada al portapapeles');
+          });
+        }
+
+        // Perfil en Mi Récord
+        const pName = document.getElementById('participantName');
+        const pEmail = document.getElementById('participantEmail');
+        if (pName) {
+          pName.addEventListener('input', () => {
+            state.participantName = pName.value;
+            saveState();
+          });
+        }
+        if (pEmail) {
+          pEmail.addEventListener('input', () => {
+            state.participantEmail = pEmail.value;
+            saveState();
+          });
+        }
+
+        // Copiar referencias APA 7
+        const btnCopyApa = document.getElementById('btnCopyApa');
+        if (btnCopyApa) {
+          btnCopyApa.addEventListener('click', () => {
+            const plain = APA_REFERENCES.map(r => `${r.prefix}${r.italic}${r.suffix}${r.url}`).join('\n\n');
+            copyTextSafe(plain, 'Referencias en formato APA 7 copiadas');
+          });
+        }
+
+        // Reinicio seguro en dos clics (sin confirm())
+        const btnReset = document.getElementById('btnResetProgress');
+        if (btnReset) {
+          btnReset.addEventListener('click', () => {
+            if (!resetArmed) {
+              resetArmed = true;
+              btnReset.classList.add('armed');
+              btnReset.textContent = '¿Confirmar reinicio?';
+              resetArmTimer = setTimeout(() => {
+                resetArmed = false;
+                btnReset.classList.remove('armed');
+                btnReset.textContent = 'Reiniciar guía';
+              }, 3500);
+              return;
+            }
+            resetArmed = false;
+            clearTimeout(resetArmTimer);
+            btnReset.classList.remove('armed');
+            btnReset.textContent = 'Reiniciar guía';
+            localStorage.removeItem(STORAGE_KEY);
+            state = getDefaultState();
+            initInputValues();
+            renderFlipCards();
+            renderClaves();
+            renderReto();
+            renderActivePrompt();
+            renderPilotTable();
+            renderDeclaration();
+            switchTab('inicio');
+            updateUI();
+            showToast('Progreso de la guía reiniciado');
+          });
+        }
+      }
+
+      function bootGuide() {
+        try {
+          initInputValues();
+          renderFlipCards();
+          renderClaves();
+          renderReto();
+          renderActivePrompt();
+          renderPilotTable();
+          renderDeclaration();
+          renderApaWeb();
+          bindEvents();
+          switchTab(state.activeMainTab || 'inicio');
+          updateUI();
+          window.addEventListener('message', function (e) {
+            if (!e.data || e.data.type !== 'EPARTNERLAB_INIT' || !e.data.payload) return;
+            const p = e.data.payload;
+            let changed = false;
+            if (p.name && (!state.participantName || state.participantName === 'Docente EpartnerLAB')) {
+              state.participantName = String(p.name).trim();
+              const pName = document.getElementById('participantName');
+              if (pName) pName.value = state.participantName;
+              changed = true;
+            }
+            if (p.email && (!state.participantEmail || state.participantEmail === 'docente@epartnerlab.org')) {
+              state.participantEmail = String(p.email).trim();
+              const pEmail = document.getElementById('participantEmail');
+              if (pEmail) pEmail.value = state.participantEmail;
+              changed = true;
+            }
+            if (changed) saveState();
+          });
+        } catch (err) {
+          console.error('Error al inicializar la guía EpartnerLAB:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootGuide);
+      } else {
+        bootGuide();
+      }
+    })();
+  </script>
+  <script src="../assets/content-guard.js"></script>
+</body>
+</html>
